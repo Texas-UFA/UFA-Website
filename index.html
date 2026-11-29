@@ -4078,6 +4078,9 @@ button[onclick="pubFlipbookNext()"]:hover {
         </div>
       </div>
 
+      <!-- MEET THE TEAM: filled by ufaTeamSync() (see TEAM_DATA). Hidden unless a board member is signed in, until TEAM_SECTION_PUBLIC is true. -->
+      <div id="team-investment" class="tm-section" style="display:none;"></div>
+
     </div><!-- /invest-lower -->
     </div><!-- /tab-investment -->
 
@@ -19423,6 +19426,115 @@ async function toggleVisibility(uiKey, settingKey, turnOn) {
     document.querySelectorAll('[data-reopen-term]').forEach(el => { el.textContent = REOPEN_TERM; });
   }
   document.addEventListener('DOMContentLoaded', renderReopenTerm);
+
+  /* ════════════════════════════════════════════════════════════════
+     MEET THE TEAM  —  Investment Team page
+     ────────────────────────────────────────────────────────────────
+     TEAM_SECTION_PUBLIC = false  →  only a signed-in board member sees
+     the section (with a "Board preview" banner). Set it to true once
+     every person listed has agreed to appear, then update the privacy
+     policy wording about the team page.
+
+     To edit a person: change their line in TEAM_DATA below.
+       name      display name (check spelling)
+       role      'Director' for directors, '' for members
+       linkedin  profile link (the name links to it)
+       major     e.g. 'Finance'            (blank = not shown)
+       year      e.g. '2028'               (blank = not shown)
+       next      e.g. 'Goldman Sachs, Summer 2027'  (blank = not shown;
+                 revealed when someone taps the card)
+       photo     full image URL, square-ish (blank = silhouette)
+     ════════════════════════════════════════════════════════════════ */
+  const TEAM_SECTION_PUBLIC = false;
+  const TEAM_DATA = {
+    investment: {
+      title: 'Meet the Investment Team',
+      term:  'Fall 2026',
+      people: [
+        { name: 'Nathan Li',           role: 'Director', linkedin: 'https://www.linkedin.com/in/nathanyuxianli/', major: '', year: '', next: '', photo: '' },
+        { name: 'Emily Liu',           role: 'Director', linkedin: 'https://www.linkedin.com/in/emily-liu07/', major: '', year: '', next: '', photo: '' },
+        { name: 'Anjali Guntupalli',   role: '', linkedin: 'https://www.linkedin.com/in/anjaliguntupalli/', major: '', year: '', next: '', photo: '' },
+        { name: 'Ayan Gupta',          role: '', linkedin: 'https://www.linkedin.com/in/ayangupta06/', major: '', year: '', next: '', photo: '' },
+        { name: "Bautista D'Angelo",   role: '', linkedin: 'https://www.linkedin.com/in/bautista-dangelo/', major: '', year: '', next: '', photo: '' },
+        { name: 'Cainan Dimson',       role: '', linkedin: 'https://www.linkedin.com/in/cainan-dimson-bb22743a5/', major: '', year: '', next: '', photo: '' },
+        { name: 'Emma Nowotny',        role: '', linkedin: 'https://www.linkedin.com/in/emmanowotny/', major: '', year: '', next: '', photo: '' },
+        { name: 'Farzad Rafay Hussain', role: '', linkedin: 'https://www.linkedin.com/in/farzad-rafay-hussain/', major: '', year: '', next: '', photo: '' },
+        { name: 'Felipe Motta',        role: '', linkedin: 'https://www.linkedin.com/in/felipe-motta-ut/', major: '', year: '', next: '', photo: '' },
+        { name: 'Linh Tonnu',          role: '', linkedin: 'https://www.linkedin.com/in/linh-tonnu/', major: '', year: '', next: '', photo: '' },
+        { name: 'Lucas Ponce',         role: '', linkedin: 'https://www.linkedin.com/in/ponce-lucas/', major: '', year: '', next: '', photo: '' },
+        { name: 'Matthew Holloway',    role: '', linkedin: 'https://www.linkedin.com/in/matthewbholloway/', major: '', year: '', next: '', photo: '' },
+        { name: 'Neil Kaushik',        role: '', linkedin: 'https://www.linkedin.com/in/neil-kaushik/', major: '', year: '', next: '', photo: '' },
+        { name: 'Nicholas Andrews',    role: '', linkedin: 'https://www.linkedin.com/in/nicholasandrews-ut/', major: '', year: '', next: '', photo: '' },
+        { name: 'Sai Raghav Ganesh',   role: '', linkedin: 'https://www.linkedin.com/in/sai-raghav-ganesh-a2bb112a2/', major: '', year: '', next: '', photo: '' },
+        { name: 'Tanya Mahesh',        role: '', linkedin: 'https://www.linkedin.com/in/tanyamahesh/', major: '', year: '', next: '', photo: '' },
+        { name: 'Veer Dave',           role: '', linkedin: 'https://www.linkedin.com/in/veerdave/', major: '', year: '', next: '', photo: '' },
+        { name: 'Sakshi Garg',         role: '', linkedin: 'https://www.linkedin.com/in/sakshi-garg1/', major: '', year: '', next: '', photo: '' }
+      ]
+    }
+  };
+
+  function teamInjectCss() {
+    if (document.getElementById('tm-css')) return;
+    var st = document.createElement('style'); st.id = 'tm-css';
+    st.textContent = `
+.tm-section{margin-top:72px;padding-top:56px;border-top:1px solid rgba(46,74,46,.14);}
+.tm-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:34px;}
+.tm-title{margin:6px 0 0;font-family:var(--font-display);font-weight:500;font-size:34px;line-height:1.15;color:var(--text-dark);}
+.tm-term{font-size:14px;color:var(--text-muted);}
+.tm-banner{display:inline-block;margin-bottom:22px;padding:8px 14px;border-radius:8px;background:#FFF6DA;border:1px solid #E8D48A;color:#6B5A12;font-size:13px;}
+.tm-grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:26px 14px;}
+.tm-card{display:flex;flex-direction:column;min-width:0;text-align:left;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:default;}
+.tm-card.has-next{cursor:pointer;}
+.tm-photo{width:100%;aspect-ratio:1;border-radius:8px;overflow:hidden;background:var(--green-wash);display:flex;align-items:flex-end;justify-content:center;}
+.tm-photo img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;}
+.tm-name{margin-top:8px;font-size:13px;font-weight:600;line-height:1.25;color:var(--text-dark);text-decoration:none;display:block;}
+a.tm-name:hover{color:var(--green-accent);text-decoration:underline;}
+.tm-sub{margin-top:2px;font-size:12px;line-height:1.3;color:var(--text-muted);}
+.tm-role{color:var(--green-accent);font-weight:600;}
+.tm-next{display:none;margin-top:4px;font-size:12px;font-weight:500;line-height:1.3;color:var(--green-accent);}
+.tm-card.open .tm-next{display:block;}
+.tm-note{margin-top:34px;padding-top:16px;border-top:1px solid rgba(46,74,46,.12);font-size:13px;color:var(--text-muted);line-height:1.7;}
+@media (max-width:900px){.tm-grid{grid-template-columns:repeat(5,minmax(0,1fr));}}
+@media (max-width:560px){.tm-grid{grid-template-columns:repeat(4,minmax(0,1fr));}}
+`;
+    document.head.appendChild(st);
+  }
+
+  function teamCard(p) {
+    var esc = function (x) { return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) { return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]; }); };
+    var photo = p.photo
+      ? '<img loading="lazy" src="' + esc(p.photo) + '" alt="' + esc(p.name) + '">'
+      : '<svg viewBox="0 0 100 100" width="78%" height="78%" aria-hidden="true"><circle cx="50" cy="38" r="17" fill="#B9D3B9"/><path d="M14 100c0-22 15-36 36-36s36 14 36 36z" fill="#B9D3B9"/></svg>';
+    var name = p.linkedin
+      ? '<a class="tm-name" href="' + esc(p.linkedin) + '" target="_blank" rel="noopener noreferrer">' + esc(p.name) + '</a>'
+      : '<span class="tm-name">' + esc(p.name) + '</span>';
+    var detail = [p.major, p.year].filter(Boolean).join(' · ');
+    var sub = (p.role ? '<div class="tm-sub tm-role">' + esc(p.role) + '</div>' : '') + (detail ? '<div class="tm-sub">' + esc(detail) + '</div>' : '');
+    var next = p.next ? '<div class="tm-next">Next: ' + esc(p.next) + '</div>' : '';
+    return '<div class="tm-card' + (p.next ? ' has-next' : '') + '"' + (p.next ? ' onclick="this.classList.toggle(\'open\')"' : '') + '>' +
+      '<div class="tm-photo">' + photo + '</div>' + name + sub + next + '</div>';
+  }
+
+  function teamRender(key) {
+    var d = TEAM_DATA[key];
+    return (TEAM_SECTION_PUBLIC ? '' : '<div class="tm-banner"><strong>Board preview.</strong> Only signed-in board members can see this section right now.</div>') +
+      '<div class="tm-head"><div><div class="section-tag">The people</div><h3 class="tm-title">' + d.title + '</h3></div><div class="tm-term">' + d.term + ' &middot; ' + d.people.length + ' members</div></div>' +
+      '<div class="tm-grid">' + d.people.map(teamCard).join('') + '</div>' +
+      '<div class="tm-note">Tap a photo to see where a member is headed next, and tap a name to open their LinkedIn.</div>';
+  }
+
+  /* Shows the section to a signed-in board member (or to everyone once TEAM_SECTION_PUBLIC is true). */
+  function ufaTeamSync() {
+    var allowed = TEAM_SECTION_PUBLIC || (typeof ufaIsBoard === 'function' && ufaIsBoard());
+    Object.keys(TEAM_DATA).forEach(function (key) {
+      var host = document.getElementById('team-' + key);
+      if (!host) return;
+      if (!allowed) { if (host.dataset.shown) { host.style.display = 'none'; host.innerHTML = ''; host.dataset.shown = ''; } return; }
+      if (host.dataset.shown !== '1') { teamInjectCss(); host.innerHTML = teamRender(key); host.style.display = 'block'; host.dataset.shown = '1'; }
+    });
+  }
+  document.addEventListener('DOMContentLoaded', ufaTeamSync);
+  setInterval(ufaTeamSync, 1500);
 
   const DUES = {
     // Local time, end of day. -05:00 is US Central Daylight Time (CDT).
