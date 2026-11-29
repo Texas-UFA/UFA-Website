@@ -4137,6 +4137,9 @@ button[onclick="pubFlipbookNext()"]:hover {
     <img loading="lazy" src="https://pub-6f59cfb453df44c4b5c1a8373848d609.r2.dev/imgur%20photos/1qDXUl0.jpeg" alt="UFA Consulting Team members">
   </div>
 
+  <!-- MEET THE TEAM (Consulting): filled by ufaTeamSync() from TEAM_DATA.consulting. Board-only until TEAM_SECTION_PUBLIC is true. -->
+  <div id="team-consulting" class="tm-section" style="display:none;"></div>
+
 </div>
 
 
@@ -15067,7 +15070,7 @@ cases: [
 
 { id:"bcase5", d:"medium", src:"Chicago Booth MCG Casebook 2024-25",
     q:"CASE — A German telecom operator, a market leader at home with no current presence in the United Kingdom, is deciding whether to bid in a sealed-bid auction for one of five UK licenses to operate a new generation of mobile networks. One license is reserved specifically for a new entrant; the other four are open to both new entrants and the four established UK operators who already roughly split the market. There's also speculation that the auction could be delayed a few months pending a regulatory review, though the government hasn't confirmed anything.",
-    f:"CLARIFY: How is the auction structured, and does the client have the financial capacity to build a network from scratch? What can be assumed about pricing and customer adoption? — Assume: this is a sealed-bid auction; nobody knows competitors' bids in advance. Licenses run for 5 years. The client has strong balance-sheet capacity to both bid and build the network, but doesn't want to overpay. Ignore time value of money for this analysis; the timing of a possible regulatory delay is unconfirmed and doesn't change the underlying economics of the license itself. STRUCTURE: first determine whether the license is profitable enough over its 5-year life to be worth bidding on at all, then use that profitability to set a ceiling on what the client should be willing to pay. — DATA: roughly 30 million people currently have mobile phones in the UK, expected to grow to 40 million as new services roll out; as a new entrant, the client can expect to capture about one-eighth of the total market, or 5 million customers, each year. Average revenue per customer is expected to rise to £50 a month with the new network. Building the network costs £740 million upfront; running it costs £50 million a year, with another roughly £50 million a year in variable costs that scale gently with customer count. — ANALYSIS: annual revenue is 5 million customers × £50 × 12 months = £3 billion a year, or £15 billion over the 5-year license. Costs are £740 million to build (a one-time cost in year one) plus £50 million a year in running costs and £50 million a year in variable costs over the 5 years, or £250 million and £250 million respectively, for total costs of £1.24 billion. That leaves £13.76 billion in profit over the life of the license, which sets the absolute ceiling on what the client should bid, since paying more than that would guarantee a loss. — RECOMMENDATION: bid for the license, up to but meaningfully below the £13.76 billion breakeven ceiling, to preserve real profit rather than bidding it away entirely. Critically, the client's actual competition for its reserved license is other new entrants, not the four established UK operators, since those operators already have their networks and retail infrastructure in place, making their own fixed costs, and therefore their breakeven bid ceiling, far higher than the client's. The client should not expect to, or need to, outbid the incumbents; it only needs to beat other new entrants competing for the same reserved license. Risks: if the client fails to reach the assumed one-eighth market share, given its disadvantage as a new brand with no existing retail presence, revenue and this whole bid ceiling fall accordingly. Next steps: study how many other new entrants are likely to compete for the reserved license, and stress-test the model at lower assumed market share and price points before finalizing a bid number. — WATCH FOR: candidates who benchmark their bid against what the established incumbents might pay. That comparison is irrelevant, since incumbents aren't bidding for the same reserved license as the client; the relevant competitive set is other new entrants only." },
+    f:"CLARIFY: How is the auction structured, and does the client have the financial capacity to build a network from scratch? What can be assumed about pricing and customer adoption? — Assume: this is a sealed-bid auction; nobody knows competitors' bids in advance. Licenses run for 5 years. The client has strong balance-sheet capacity to both bid and build the network, but doesn't want to overpay. Ignore time value of money for this analysis; the timing of a possible regulatory delay is unconfirmed and doesn't change the underlying economics of the license itself. STRUCTURE: first determine whether the license is profitable enough over its 5-year life to be worth bidding on at all, then use that profitability to set a ceiling on what the client should be willing to pay. — DATA: roughly 30 million people currently have mobile phones in the UK, expected to grow to 40 million as new services roll out; as a new entrant, the client can expect to capture about one-eighth of the total market, or 5 million customers, each year. Average revenue per customer is expected to rise to £50 a month with the new network. Building the network costs £740 million upfront; running it costs £50 million a year, with another roughly £50 million a year in variable costs that scale gently with customer count. — ANALYSIS: annual revenue is 5 million customers × £50 × 12 months = £3 billion a year, or £15 billion over the 5-year license. Costs are £740 million to build (a one-time cost in year one) plus £50 million a year in running costs and £50 million a year in variable costs over the 5 years, or £250 million and £250 million respectively, for total costs of £1.24 billion. That leaves £13.76 billion in profit over the life of the license, which sets the absolute ceiling on what the client should bid, since paying more than that would guarantee a loss. — RECOMMENDATION: bid for the license, up to but meaningfully below the £13.76 billion breakeven ceiling, to preserve real profit rather than bidding it away entirely. Critically, the client's actual competition for its reserved license is other new entrants, not the four established UK operators, since those operators already have their networks and retail infrastructure in place, making their own fixed costs, and therefore their breakeven bid ceiling, far higher than the client's. The client should not expect to, or need to, outbid the incumbents; it only needs to beat other new entrants competing for the same reserved license. Risks: if the client fails to reach the assumed one-eighth market share, given its disadvantage as a new brand with no existing retail presence, revenue and this whole bid ceiling fall accordingly. Next steps: study how many other new entrants are likely to compete for the reserved license, and stress-test the model at lower assumed market share and price points before finalizing a bid number. — WATCH FOR: candidates who benchmark their bid against what the established incumbents might pay. That comparison is irrelevant, since incumbents aren't bidding for the same reserved license as the client; the relevant competitive set is other new entrants only." }
 ]
 
 };
@@ -19450,25 +19453,43 @@ async function toggleVisibility(uiKey, settingKey, turnOn) {
     investment: {
       title: 'Meet the Investment Team',
       term:  'Fall 2026',
+      cols:  8,   // photos per row on desktop
       people: [
-        { name: 'Nathan Li',           role: 'Director', linkedin: 'https://www.linkedin.com/in/nathanyuxianli/', major: '', year: '', next: '', photo: '' },
-        { name: 'Emily Liu',           role: 'Director', linkedin: 'https://www.linkedin.com/in/emily-liu07/', major: '', year: '', next: '', photo: '' },
-        { name: 'Anjali Guntupalli',   role: '', linkedin: 'https://www.linkedin.com/in/anjaliguntupalli/', major: '', year: '', next: '', photo: '' },
-        { name: 'Ayan Gupta',          role: '', linkedin: 'https://www.linkedin.com/in/ayangupta06/', major: '', year: '', next: '', photo: '' },
-        { name: "Bautista D'Angelo",   role: '', linkedin: 'https://www.linkedin.com/in/bautista-dangelo/', major: '', year: '', next: '', photo: '' },
-        { name: 'Cainan Dimson',       role: '', linkedin: 'https://www.linkedin.com/in/cainan-dimson-bb22743a5/', major: '', year: '', next: '', photo: '' },
-        { name: 'Emma Nowotny',        role: '', linkedin: 'https://www.linkedin.com/in/emmanowotny/', major: '', year: '', next: '', photo: '' },
-        { name: 'Farzad Rafay Hussain', role: '', linkedin: 'https://www.linkedin.com/in/farzad-rafay-hussain/', major: '', year: '', next: '', photo: '' },
-        { name: 'Felipe Motta',        role: '', linkedin: 'https://www.linkedin.com/in/felipe-motta-ut/', major: '', year: '', next: '', photo: '' },
-        { name: 'Linh Tonnu',          role: '', linkedin: 'https://www.linkedin.com/in/linh-tonnu/', major: '', year: '', next: '', photo: '' },
-        { name: 'Lucas Ponce',         role: '', linkedin: 'https://www.linkedin.com/in/ponce-lucas/', major: '', year: '', next: '', photo: '' },
-        { name: 'Matthew Holloway',    role: '', linkedin: 'https://www.linkedin.com/in/matthewbholloway/', major: '', year: '', next: '', photo: '' },
-        { name: 'Neil Kaushik',        role: '', linkedin: 'https://www.linkedin.com/in/neil-kaushik/', major: '', year: '', next: '', photo: '' },
-        { name: 'Nicholas Andrews',    role: '', linkedin: 'https://www.linkedin.com/in/nicholasandrews-ut/', major: '', year: '', next: '', photo: '' },
-        { name: 'Sai Raghav Ganesh',   role: '', linkedin: 'https://www.linkedin.com/in/sai-raghav-ganesh-a2bb112a2/', major: '', year: '', next: '', photo: '' },
-        { name: 'Tanya Mahesh',        role: '', linkedin: 'https://www.linkedin.com/in/tanyamahesh/', major: '', year: '', next: '', photo: '' },
-        { name: 'Veer Dave',           role: '', linkedin: 'https://www.linkedin.com/in/veerdave/', major: '', year: '', next: '', photo: '' },
-        { name: 'Sakshi Garg',         role: '', linkedin: 'https://www.linkedin.com/in/sakshi-garg1/', major: '', year: '', next: '', photo: '' }
+        { name: "Anjali Guntupalli", role: '', linkedin: 'https://www.linkedin.com/in/anjaliguntupalli/', major: 'Finance', year: '2030', next: '', photo: '' },
+        { name: "Ayan Gupta", role: '', linkedin: 'https://www.linkedin.com/in/ayangupta06/', major: 'Statistics and Data Science', year: '2029', next: '', photo: '' },
+        { name: "Bautista D\u2019Angelo", role: '', linkedin: 'https://www.linkedin.com/in/bautista-dangelo/', major: 'Economics', year: '2028', next: '', photo: '' },
+        { name: "Cainan Dimson", role: '', linkedin: 'https://www.linkedin.com/in/cainan-dimson-bb22743a5/', major: 'Finance and Government (planned)', year: '2030', next: '', photo: '' },
+        { name: "Emma Nowotny", role: '', linkedin: 'https://www.linkedin.com/in/emmanowotny/', major: 'Finance', year: '2029', next: '', photo: '' },
+        { name: 'Farzad Hussain', role: '', linkedin: 'https://www.linkedin.com/in/farzad-rafay-hussain/', major: 'Finance', year: '2028', next: '', photo: '' },
+        { name: "Felipe Motta", role: '', linkedin: 'https://www.linkedin.com/in/felipe-motta-ut/', major: 'Economics', year: '2029', next: '', photo: '' },
+        { name: "Linh Ton-Nu", role: '', linkedin: 'https://www.linkedin.com/in/linh-tonnu/', major: 'Finance', year: '2029', next: '', photo: '' },
+        { name: "Lucas Ponce", role: '', linkedin: 'https://www.linkedin.com/in/ponce-lucas/', major: 'Finance', year: '2029', next: '', photo: '' },
+        { name: "Matthew Holloway", role: '', linkedin: 'https://www.linkedin.com/in/matthewbholloway/', major: 'Business Honors', year: '2030', next: '', photo: '' },
+        { name: "Neil Kaushik", role: '', linkedin: 'https://www.linkedin.com/in/neil-kaushik/', major: 'Finance', year: '2029', next: '', photo: '' },
+        { name: "Nick Andrews", role: '', linkedin: 'https://www.linkedin.com/in/nicholasandrews-ut/', major: 'Finance', year: '2029', next: '', photo: '' },
+        { name: "Sai Raghav Ganesh", role: '', linkedin: 'https://www.linkedin.com/in/sai-raghav-ganesh-a2bb112a2/', major: 'Finance', year: '2030', next: '', photo: '' },
+        { name: "Tanya Mahesh", role: '', linkedin: 'https://www.linkedin.com/in/tanyamahesh/', major: 'BHP, Finance', year: '2029', next: '', photo: '' },
+        { name: "Veer Dave", role: '', linkedin: 'https://www.linkedin.com/in/veerdave/', major: 'Finance', year: '2030', next: '', photo: '' },
+        { name: "Sakshi Garg", role: '', linkedin: 'https://www.linkedin.com/in/sakshi-garg1/', major: 'Business', year: '2030', next: '', photo: '' }
+      ]
+    },
+    consulting: {
+      title: 'Meet the Consulting Team',
+      term:  'Fall 2026',
+      cols:  6,   // photos per row on desktop
+      people: [
+        { name: "Bradley Hebert", role: '', linkedin: '', major: 'Economics and Government', year: '2029', next: '', photo: '' },
+        { name: "Caroline Cole", role: '', linkedin: '', major: 'Finance', year: '2030', next: '', photo: '' },
+        { name: "Cynthia Sanchez", role: '', linkedin: '', major: 'Finance', year: '2027', next: '', photo: '' },
+        { name: "Darren Jimenez", role: '', linkedin: '', major: 'Economics', year: '2027', next: '', photo: '' },
+        { name: "Davit Hakobyan", role: '', linkedin: '', major: 'Finance, International Relations', year: '2028', next: '', photo: '' },
+        { name: "Enrico Searfoss", role: '', linkedin: '', major: 'Civics Honors, Economics', year: '2029', next: '', photo: '' },
+        { name: "Francisco Fonseca", role: '', linkedin: '', major: 'BHP, Finance', year: '2030', next: '', photo: '' },
+        { name: "Ishaani Kusunam", role: '', linkedin: '', major: 'Finance', year: '2029', next: '', photo: '' },
+        { name: "Juliette Yonezawa", role: '', linkedin: '', major: 'Finance', year: '2029', next: '', photo: '' },
+        { name: "Kasra Kiani", role: '', linkedin: '', major: 'Finance', year: '2029', next: '', photo: '' },
+        { name: "Kevin Smith", role: '', linkedin: '', major: 'CBHP, Finance', year: '2028', next: '', photo: '' },
+        { name: "Supriya Maganti", role: '', linkedin: '', major: 'MIS and Informatics', year: '2029', next: '', photo: '' }
       ]
     }
   };
@@ -19482,7 +19503,7 @@ async function toggleVisibility(uiKey, settingKey, turnOn) {
 .tm-title{margin:6px 0 0;font-family:var(--font-display);font-weight:500;font-size:34px;line-height:1.15;color:var(--text-dark);}
 .tm-term{font-size:14px;color:var(--text-muted);}
 .tm-banner{display:inline-block;margin-bottom:22px;padding:8px 14px;border-radius:8px;background:#FFF6DA;border:1px solid #E8D48A;color:#6B5A12;font-size:13px;}
-.tm-grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:26px 14px;}
+.tm-grid{display:grid;grid-template-columns:repeat(var(--tm-cols,10),minmax(0,1fr));gap:26px 14px;}
 .tm-card{display:flex;flex-direction:column;min-width:0;text-align:left;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:default;}
 .tm-card.has-next{cursor:pointer;}
 .tm-photo{width:100%;aspect-ratio:1;border-radius:8px;overflow:hidden;background:var(--green-wash);display:flex;align-items:flex-end;justify-content:center;}
@@ -19519,7 +19540,7 @@ a.tm-name:hover{color:var(--green-accent);text-decoration:underline;}
     var d = TEAM_DATA[key];
     return (TEAM_SECTION_PUBLIC ? '' : '<div class="tm-banner"><strong>Board preview.</strong> Only signed-in board members can see this section right now.</div>') +
       '<div class="tm-head"><div><div class="section-tag">The people</div><h3 class="tm-title">' + d.title + '</h3></div><div class="tm-term">' + d.term + ' &middot; ' + d.people.length + ' members</div></div>' +
-      '<div class="tm-grid">' + d.people.map(teamCard).join('') + '</div>' +
+      '<div class="tm-grid" style="--tm-cols:' + (d.cols || 10) + '">' + d.people.map(teamCard).join('') + '</div>' +
       '<div class="tm-note">Tap a photo to see where a member is headed next, and tap a name to open their LinkedIn.</div>';
   }
 
