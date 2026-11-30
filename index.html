@@ -19502,7 +19502,7 @@ async function toggleVisibility(uiKey, settingKey, turnOn) {
     consulting: {
       title: 'Meet the Consulting Team',
       term:  'Fall 2026',
-      cols:  6,   // photos per row on desktop
+      cols:  9,   // photos per row on desktop
       directors: [
         { name: "Shreyas Sripurushottam", role: 'Director of Consulting', linkedin: 'https://www.linkedin.com/in/shreyas-sri/', major: 'BHP, Business Analytics', year: '2028', next: '', photo: 'https://pub-6f59cfb453df44c4b5c1a8373848d609.r2.dev/ufa%20board%20headshots/1726811705179.jpeg' },
         { name: "Sam Jung", role: 'Director of Consulting', linkedin: 'https://www.linkedin.com/in/sam-jung-b5ab261ba/', major: 'Finance', year: '2029', next: '', photo: 'https://pub-6f59cfb453df44c4b5c1a8373848d609.r2.dev/ufa%20board%20headshots/1777307808671.png' }
@@ -19537,9 +19537,14 @@ async function toggleVisibility(uiKey, settingKey, turnOn) {
 .tm-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:34px;}
 .tm-title{margin:6px 0 0;font-family:var(--font-display);font-weight:500;font-size:34px;line-height:1.15;color:var(--text-dark);}
 .tm-term{margin-top:8px;font-size:14px;color:var(--text-muted);}
-.tm-dirs{display:flex;gap:18px;}
-.tm-dirs .tm-card{width:112px;}
-@media (max-width:560px){.tm-dirs .tm-card{width:96px;}}
+.tm-head{align-items:center;}
+.tm-dirs{display:flex;gap:20px;}
+.tm-dirs .tm-card{width:144px;}
+.tm-dir .tm-photo{aspect-ratio:4/5;border-radius:12px;box-shadow:0 10px 24px -12px rgba(28,43,28,.45);}
+.tm-dir .tm-name{margin-top:10px;font-size:14px;}
+.tm-dir .tm-sub{font-size:12.5px;margin-top:3px;}
+.tm-dir .tm-role{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-top:4px;}
+@media (max-width:700px){.tm-dirs{width:100%;gap:14px;}.tm-dirs .tm-card{width:calc(50% - 7px);}}
 .tm-banner{display:inline-block;margin-bottom:22px;padding:8px 14px;border-radius:8px;background:#FFF6DA;border:1px solid #E8D48A;color:#6B5A12;font-size:13px;}
 .tm-grid{display:grid;grid-template-columns:repeat(var(--tm-cols,10),minmax(0,1fr));gap:26px 14px;}
 .tm-card{display:flex;flex-direction:column;min-width:0;text-align:left;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:default;}
@@ -19559,7 +19564,7 @@ a.tm-name:hover{color:var(--green-accent);text-decoration:underline;}
     document.head.appendChild(st);
   }
 
-  function teamCard(p) {
+  function teamCard(p, isDir) {
     var esc = function (x) { return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) { return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]; }); };
     var photo = p.photo
       ? '<img loading="lazy" src="' + esc(p.photo) + '" alt="' + esc(p.name) + '">'
@@ -19570,7 +19575,7 @@ a.tm-name:hover{color:var(--green-accent);text-decoration:underline;}
     var detail = [p.major, p.year].filter(Boolean).join(' · ');
     var sub = (p.role ? '<div class="tm-sub tm-role">' + esc(p.role) + '</div>' : '') + (detail ? '<div class="tm-sub">' + esc(detail) + '</div>' : '');
     var next = p.next ? '<div class="tm-next">Next: ' + esc(p.next) + '</div>' : '';
-    return '<div class="tm-card' + (p.next ? ' has-next' : '') + '"' + (p.next ? ' onclick="this.classList.toggle(\'open\')"' : '') + '>' +
+    return '<div class="tm-card' + (isDir ? ' tm-dir' : '') + (p.next ? ' has-next' : '') + '"' + (p.next ? ' onclick="this.classList.toggle(\'open\')"' : '') + '>' +
       '<div class="tm-photo">' + photo + '</div>' + name + sub + next + '</div>';
   }
 
@@ -19578,8 +19583,8 @@ a.tm-name:hover{color:var(--green-accent);text-decoration:underline;}
     var d = TEAM_DATA[key];
     return (TEAM_SECTION_PUBLIC ? '' : '<div class="tm-banner"><strong>Board preview.</strong> Only signed-in board members can see this section right now.</div>') +
       '<div class="tm-head"><div><div class="section-tag">The people</div><h3 class="tm-title">' + d.title + '</h3><div class="tm-term">' + d.term + ' &middot; ' + d.people.length + ' members</div></div>' +
-        (d.directors && d.directors.length ? '<div class="tm-dirs">' + d.directors.map(teamCard).join('') + '</div>' : '') + '</div>' +
-      '<div class="tm-grid" style="--tm-cols:' + (d.cols || 10) + '">' + d.people.map(teamCard).join('') + '</div>' +
+        (d.directors && d.directors.length ? '<div class="tm-dirs">' + d.directors.map(function (p) { return teamCard(p, true); }).join('') + '</div>' : '') + '</div>' +
+      '<div class="tm-grid" style="--tm-cols:' + (d.cols || 10) + '">' + d.people.map(function (p) { return teamCard(p); }).join('') + '</div>' +
       '<div class="tm-note">Tap a photo to see where a member is headed next, and tap a name to open their LinkedIn.</div>';
   }
 
