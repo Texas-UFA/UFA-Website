@@ -19539,8 +19539,8 @@ async function toggleVisibility(uiKey, settingKey, turnOn) {
 .tm-term{margin-top:8px;font-size:14px;color:var(--text-muted);}
 .tm-head{align-items:center;}
 .tm-dirs{display:flex;gap:14px;flex-wrap:wrap;}
-.tm-dirs .tm-dir{flex-direction:row;align-items:center;gap:14px;padding:10px 20px 10px 10px;background:#fff;border:1px solid rgba(46,74,46,.12);border-radius:16px;box-shadow:0 10px 26px -18px rgba(28,43,28,.5);}
-.tm-dirs .tm-dir .tm-photo{width:96px;height:96px;aspect-ratio:auto;flex:none;border-radius:12px;}
+.tm-dirs .tm-dir{flex-direction:row;align-items:center;gap:14px;padding:10px 18px 10px 10px;background:#fff;border:1px solid rgba(46,74,46,.12);border-radius:16px;box-shadow:0 10px 26px -18px rgba(28,43,28,.5);}
+.tm-dirs .tm-dir .tm-photo{width:132px;height:160px;aspect-ratio:auto;flex:none;border-radius:12px;}
 .tm-dir .tm-info{min-width:0;}
 .tm-dir .tm-name{margin-top:0;font-size:15px;}
 .tm-dir .tm-sub{font-size:12.5px;margin-top:2px;}
@@ -19553,15 +19553,21 @@ async function toggleVisibility(uiKey, settingKey, turnOn) {
 .tm-banner{display:inline-block;margin-bottom:22px;padding:8px 14px;border-radius:8px;background:#FFF6DA;border:1px solid #E8D48A;color:#6B5A12;font-size:13px;}
 .tm-grid{display:grid;grid-template-columns:repeat(var(--tm-cols,10),minmax(0,1fr));gap:26px 14px;}
 .tm-card{display:flex;flex-direction:column;min-width:0;text-align:left;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:default;}
-.tm-card.has-next{cursor:pointer;}
 .tm-photo{width:100%;aspect-ratio:1;border-radius:8px;overflow:hidden;background:var(--green-wash);display:flex;align-items:flex-end;justify-content:center;}
-.tm-photo img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;}
+.tm-photo{position:relative;text-decoration:none;}
+.tm-photo img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;filter:grayscale(15%) contrast(105%);transition:filter .35s ease,transform .35s ease;}
+a.tm-photo{cursor:pointer;}
+.tm-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(28,43,28,.62),rgba(28,43,28,0) 60%);opacity:0;transition:opacity .35s ease;pointer-events:none;}
+.tm-card:hover .tm-photo img{filter:none;transform:scale(1.08);}
+.tm-card:hover .tm-photo::after{opacity:1;}
+.tm-card:hover .tm-mono{color:rgba(46,74,46,.8);}
+.tm-ov{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:8px 9px;font-size:11px;font-weight:600;line-height:1.25;color:#fff;text-align:left;opacity:0;transform:translateY(4px);transition:opacity .3s ease,transform .3s ease;pointer-events:none;}
+.tm-card:hover .tm-ov{opacity:1;transform:none;}
+.tm-dirs .tm-ov{font-size:12px;padding:10px;}
 .tm-name{margin-top:8px;font-size:13px;font-weight:600;line-height:1.25;color:var(--text-dark);text-decoration:none;display:block;}
 a.tm-name:hover{color:var(--green-accent);text-decoration:underline;}
 .tm-sub{margin-top:2px;font-size:12px;line-height:1.3;color:var(--text-muted);}
 .tm-role{color:var(--green-accent);font-weight:600;}
-.tm-next{display:none;margin-top:4px;font-size:12px;font-weight:500;line-height:1.3;color:var(--green-accent);}
-.tm-card.open .tm-next{display:block;}
 .tm-note{margin-top:34px;padding-top:16px;border-top:1px solid rgba(46,74,46,.12);font-size:13px;color:var(--text-muted);line-height:1.7;}
 @media (max-width:900px){.tm-grid{grid-template-columns:repeat(5,minmax(0,1fr));}}
 @media (max-width:560px){.tm-grid{grid-template-columns:repeat(4,minmax(0,1fr));}}
@@ -19582,19 +19588,22 @@ a.tm-name:hover{color:var(--green-accent);text-decoration:underline;}
       : '<span class="tm-name">' + esc(p.name) + '</span>';
     var detail = [p.major, p.year].filter(Boolean).join(' · ');
     var sub = (p.role ? '<div class="tm-sub tm-role">' + esc(p.role) + '</div>' : '') + (detail ? '<div class="tm-sub">' + esc(detail) + '</div>' : '');
-    var next = p.next ? '<div class="tm-next">Next: ' + esc(p.next) + '</div>' : '';
-    return '<div class="tm-card' + (isDir ? ' tm-dir' : '') + (p.next ? ' has-next' : '') + '"' + (p.next ? ' onclick="this.classList.toggle(\'open\')"' : '') + '>' +
-      '<div class="tm-photo' + (p.photo ? '' : ' mono m' + (tint % 4)) + '">' + photo + '</div>' +
-      (isDir ? '<div class="tm-info">' + name + sub + next + '</div>' : name + sub + next) + '</div>';
+    var ov = p.next ? '<span class="tm-ov">Next: ' + esc(p.next) + '</span>' : '';
+    var pcls = 'tm-photo' + (p.photo ? '' : ' mono m' + (tint % 4));
+    var pbox = p.linkedin
+      ? '<a class="' + pcls + '" href="' + esc(p.linkedin) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(p.name) + ' on LinkedIn">' + photo + ov + '</a>'
+      : '<div class="' + pcls + '">' + photo + ov + '</div>';
+    return '<div class="tm-card' + (isDir ? ' tm-dir' : '') + '">' + pbox +
+      (isDir ? '<div class="tm-info">' + name + sub + '</div>' : name + sub) + '</div>';
   }
 
   function teamRender(key) {
     var d = TEAM_DATA[key];
     return (TEAM_SECTION_PUBLIC ? '' : '<div class="tm-banner"><strong>Board preview.</strong> Only signed-in board members can see this section right now.</div>') +
-      '<div class="tm-head"><div><div class="section-tag">The people</div><h3 class="tm-title">' + d.title + '</h3><div class="tm-term">' + d.term + ' &middot; ' + d.people.length + ' members</div></div>' +
+      '<div class="tm-head"><div><div class="section-tag">The people</div><h3 class="tm-title">' + d.title + '</h3><div class="tm-term">' + d.term + '</div></div>' +
         (d.directors && d.directors.length ? '<div class="tm-dirs">' + d.directors.map(function (p) { return teamCard(p, true); }).join('') + '</div>' : '') + '</div>' +
-      '<div class="tm-grid" style="--tm-cols:' + (d.cols || 10) + '">' + d.people.map(function (p) { return teamCard(p); }).join('') + '</div>' +
-      '<div class="tm-note">Tap a photo to see where a member is headed next, and tap a name to open their LinkedIn.</div>';
+      '<div class="tm-grid" style="--tm-cols:' + Math.max(1, Math.ceil(d.people.length / 2)) + '">' + d.people.map(function (p) { return teamCard(p); }).join('') + '</div>' +
+      '<div class="tm-note">Hover a photo to see where a member is headed next, and click a photo or name to open their LinkedIn.</div>';
   }
 
   /* Shows the section to a signed-in board member (or to everyone once TEAM_SECTION_PUBLIC is true). */
