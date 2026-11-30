@@ -3866,13 +3866,13 @@ button[onclick="pubFlipbookNext()"]:hover {
 
   <section class="section bg-cream" style="padding-top:32px;padding-bottom:0;">
     <div class="tabs">
-      <button class="tab-btn active" onclick="switchTab('analysts')">Analyst Program</button>
-      <button class="tab-btn" onclick="switchTab('investment')">Investment Team</button>
+      <button class="tab-btn active" onclick="switchTab('investment')">Investment Team</button>
       <button class="tab-btn" onclick="switchTab('consulting')">Consulting Team</button>
+      <button class="tab-btn" onclick="switchTab('analysts')">Analyst Program</button>
     </div>
 
     <!-- ANALYSTS TAB -->
-    <div id="tab-analysts" class="tab-pane active">
+    <div id="tab-analysts" class="tab-pane">
       <div class="two-col tab-two-col" style="margin-bottom:28px;">
         <div>
           <div class="section-tag">No experience required · one round of applications</div>
@@ -3972,7 +3972,7 @@ button[onclick="pubFlipbookNext()"]:hover {
     </div><!-- /tab-analysts -->
 
     <!-- INVESTMENT TAB -->
-    <div id="tab-investment" class="tab-pane">
+    <div id="tab-investment" class="tab-pane active">
       <div class="two-col tab-two-col" style="margin-bottom:28px;">
         <div>
           <div class="section-tag">Experience required · application + interview</div>
@@ -4137,10 +4137,10 @@ button[onclick="pubFlipbookNext()"]:hover {
     <img loading="lazy" src="https://pub-6f59cfb453df44c4b5c1a8373848d609.r2.dev/imgur%20photos/1qDXUl0.jpeg" alt="UFA Consulting Team members">
   </div>
 
+</div>
+
   <!-- MEET THE TEAM (Consulting): filled by ufaTeamSync() from TEAM_DATA.consulting. Board-only until TEAM_SECTION_PUBLIC is true. -->
   <div id="team-consulting" class="tm-section" style="display:none;"></div>
-
-</div>
 
 
 
@@ -5356,38 +5356,38 @@ button[onclick="pubFlipbookNext()"]:hover {
           <!-- Job Boards -->
           <div style="margin-bottom:40px;">
             <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.12em;color:#6B7D6B;margin-bottom:16px;">Job Boards</div>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:640px;">
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;max-width:560px;">
 
               <!-- Recruit McCombs -->
               <a href="https://mccombs-utexas.12twenty.com/login?ReturnUrl=%2Fdashboard" target="_blank" rel="noopener noreferrer"
-                 style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#fff;border:1px solid rgba(46,74,46,0.15);border-radius:10px;padding:28px 20px;text-decoration:none;transition:box-shadow 0.2s,transform 0.2s;"
-                 onmouseover="this.style.boxShadow='0 6px 20px rgba(0,0,0,0.08)';this.style.transform='translateY(-2px)'"
+                 style="display:flex;align-items:center;gap:12px;background:#fff;border:1px solid rgba(46,74,46,0.15);border-radius:10px;padding:10px 14px;text-decoration:none;transition:box-shadow 0.2s,transform 0.2s;"
+                 onmouseover="this.style.boxShadow='0 4px 14px rgba(0,0,0,0.08)';this.style.transform='translateY(-1px)'"
                  onmouseout="this.style.boxShadow='';this.style.transform=''">
-                <div style="width:80px;height:80px;background:#BF5700;border-radius:12px;display:flex;align-items:center;justify-content:center;">
-                  <span style="font-family:'Playfair Display',Georgia,serif;font-size:13px;font-weight:700;color:#fff;letter-spacing:0.04em;text-align:center;line-height:1.3;">Recruit<br>McCombs</span>
+                <div style="width:38px;height:38px;flex:none;background:#BF5700;border-radius:9px;display:flex;align-items:center;justify-content:center;">
+                  <span style="font-family:'Playfair Display',Georgia,serif;font-size:9px;font-weight:700;color:#fff;letter-spacing:0.02em;text-align:center;line-height:1.15;">Recruit<br>McCombs</span>
                 </div>
-                <div style="text-align:center;">
-                  <div style="font-size:14px;font-weight:600;color:#1C2B1C;">Recruit McCombs</div>
-                  <div style="font-size:12px;color:#6B7D6B;margin-top:3px;">McCombs job board</div>
+                <div style="flex:1;min-width:0;">
+                  <div style="font-size:13px;font-weight:600;color:#1C2B1C;">Recruit McCombs</div>
+                  <div style="font-size:11.5px;color:#6B7D6B;margin-top:1px;">McCombs job board</div>
                 </div>
-                <span style="font-size:11px;color:#3D6B3D;font-weight:500;">Open portal &#8594;</span>
+                <span style="font-size:11px;color:#3D6B3D;font-weight:500;white-space:nowrap;">Open &#8594;</span>
               </a>
 
               <!-- Handshake -->
               <a href="https://app.joinhandshake.com/job-search/11144109?page=1&per_page=25" target="_blank" rel="noopener noreferrer"
-                 style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#fff;border:1px solid rgba(46,74,46,0.15);border-radius:10px;padding:28px 20px;text-decoration:none;transition:box-shadow 0.2s,transform 0.2s;"
-                 onmouseover="this.style.boxShadow='0 6px 20px rgba(0,0,0,0.08)';this.style.transform='translateY(-2px)'"
+                 style="display:flex;align-items:center;gap:12px;background:#fff;border:1px solid rgba(46,74,46,0.15);border-radius:10px;padding:10px 14px;text-decoration:none;transition:box-shadow 0.2s,transform 0.2s;"
+                 onmouseover="this.style.boxShadow='0 4px 14px rgba(0,0,0,0.08)';this.style.transform='translateY(-1px)'"
                  onmouseout="this.style.boxShadow='';this.style.transform=''">
-                <div style="width:80px;height:80px;background:#E8427B;border-radius:12px;display:flex;align-items:center;justify-content:center;">
-                  <svg width="40" height="40" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <div style="width:38px;height:38px;flex:none;background:#E8427B;border-radius:9px;display:flex;align-items:center;justify-content:center;">
+                  <svg width="20" height="20" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M24 8C15.16 8 8 15.16 8 24s7.16 16 16 16 16-7.16 16-16S32.84 8 24 8zm0 6c2.21 0 4 1.79 4 4s-1.79 4-4 4-4-1.79-4-4 1.79-4 4-4zm0 22.4c-3.33 0-6.29-1.7-8.06-4.3.04-2.67 5.37-4.14 8.06-4.14 2.68 0 8.02 1.47 8.06 4.14C30.29 34.7 27.33 36.4 24 36.4z" fill="white"/>
                   </svg>
                 </div>
-                <div style="text-align:center;">
-                  <div style="font-size:14px;font-weight:600;color:#1C2B1C;">Handshake</div>
-                  <div style="font-size:12px;color:#6B7D6B;margin-top:3px;">Campus recruiting platform</div>
+                <div style="flex:1;min-width:0;">
+                  <div style="font-size:13px;font-weight:600;color:#1C2B1C;">Handshake</div>
+                  <div style="font-size:11.5px;color:#6B7D6B;margin-top:1px;">Campus recruiting platform</div>
                 </div>
-                <span style="font-size:11px;color:#3D6B3D;font-weight:500;">Browse jobs &#8594;</span>
+                <span style="font-size:11px;color:#3D6B3D;font-weight:500;white-space:nowrap;">Browse &#8594;</span>
               </a>
 
             </div>
@@ -8059,6 +8059,15 @@ function itkInjectCss() {
 .itk-meta small{display:none;font-size:11px;color:#8A988A;text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px;}
 .itk-pill{display:inline-block;border-radius:999px;padding:3px 10px;font:600 11.5px var(--font-body,sans-serif);background:#E8EFE6;color:#2E4A2E;}
 .itk-pill.open{background:#DDF0D8;color:#1F5A1F;}
+.itk-pill.t-pe{background:#E4ECF8;color:#274A86;}
+.itk-pill.t-ib{background:#EBE5F7;color:#4B3394;}
+.itk-pill.t-con{background:#FBE9D8;color:#9A4A0C;}
+.itk-pill.t-vc{background:#DCF1EE;color:#14665C;}
+.itk-pill.t-am{background:#F8E3EA;color:#9A2B52;}
+.itk-pill.t-oth{background:#ECEAE4;color:#5E5E54;}
+.itk-chip[class*="t-"]{border-color:transparent;}
+.itk-chip.t-pe{background:#E4ECF8;color:#274A86;} .itk-chip.t-ib{background:#EBE5F7;color:#4B3394;} .itk-chip.t-con{background:#FBE9D8;color:#9A4A0C;} .itk-chip.t-vc{background:#DCF1EE;color:#14665C;} .itk-chip.t-am{background:#F8E3EA;color:#9A2B52;} .itk-chip.t-oth{background:#ECEAE4;color:#5E5E54;}
+.itk-chip[class*="t-"].on{background:#1C2B1C;color:#fff;}
 .itk-pill.closed{background:#ECEAE4;color:#7A7A70;}
 .itk-btn{display:block;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;box-sizing:border-box;width:100%;font:600 12.5px var(--font-body,sans-serif);background:#1C2B1C;color:#fff;border-radius:8px;padding:8px 14px;text-decoration:none;white-space:nowrap;}
 .itk-btn.ghost{background:#fff;color:#1C2B1C;border:1px solid rgba(46,74,46,.25);}
@@ -8067,6 +8076,15 @@ function itkInjectCss() {
   document.head.appendChild(st);
 }
 
+function itkTypeCls(t) {
+  t = String(t || '').toLowerCase();
+  if (/private equity|^pe$/.test(t)) return 't-pe';
+  if (/bank|^ib$/.test(t)) return 't-ib';
+  if (/consult/.test(t)) return 't-con';
+  if (/venture|^vc$/.test(t)) return 't-vc';
+  if (/asset|hedge|wealth|market|trading|research/.test(t)) return 't-am';
+  return 't-oth';
+}
 function itkDraw() {
   var host = document.getElementById('itk-native');
   if (!host) return;
@@ -8091,7 +8109,7 @@ function itkDraw() {
   var html = '<div class="itk-bar"><input class="itk-search" type="search" placeholder="Search company, role, or location" value="' + ufaEsc(itkState.q) + '" oninput="itkSet(\'q\', this.value)" aria-label="Search internships">' +
     '<label class="itk-toggle"><input type="checkbox" ' + (itkState.openOnly ? 'checked' : '') + ' onchange="itkSet(\'openOnly\', this.checked)"> Open roles only</label></div>' +
     '<div class="itk-chips">' + types.map(function (t) {
-      return '<button type="button" class="itk-chip' + (t === itkState.type ? ' on' : '') + '" onclick="itkSet(\'type\', this.dataset.t)" data-t="' + ufaEsc(t) + '">' + ufaEsc(t) + '</button>';
+      return '<button type="button" class="itk-chip' + (t === 'All' ? '' : ' ' + itkTypeCls(t)) + (t === itkState.type ? ' on' : '') + '" onclick="itkSet(\'type\', this.dataset.t)" data-t="' + ufaEsc(t) + '">' + ufaEsc(t) + '</button>';
     }).join('') + '</div>' +
     '<div class="itk-count">' + shown.length + ' role' + (shown.length === 1 ? '' : 's') + ' &middot; updates automatically from the shared sheet</div>';
   if (!shown.length) html += '<div class="itk-note">No roles match. Try clearing a filter.</div>';
@@ -8103,7 +8121,7 @@ function itkDraw() {
       (/^https?:\/\//i.test(appTxt) ? 'Apply' : /^email\b/i.test(appTxt) ? 'Email to apply' : /\.pdf$/i.test(appTxt) ? 'View posting' : (appTxt ? ufaEsc(appTxt) : 'View')) + ' &#8594;</a>';
     return '<div class="itk-row' + (open ? '' : ' closed') + '">' +
       '<div><div class="itk-co">' + ufaEsc(r.v[iCo] || '') + '</div><div class="itk-role">' + ufaEsc(r.v[iRole] || '') + '</div></div>' +
-      '<div><span class="itk-pill">' + ufaEsc(r.v[iType] || 'Other') + '</span></div>' +
+      '<div><span class="itk-pill ' + itkTypeCls(r.v[iType] || 'Other') + '">' + ufaEsc(r.v[iType] || 'Other') + '</span></div>' +
       '<div class="itk-meta"><small>Location</small>' + ufaEsc(r.v[iLoc] || '-') + '</div>' +
       '<div class="itk-meta"><small>Class</small>' + ufaEsc(r.v[iCls] || '-') + '</div>' +
       '<div class="itk-meta"><small>' + (open ? 'Closes' : 'Status') + '</small>' + (open ? ufaEsc(r.v[iClose] || 'Rolling') : '<span class="itk-pill closed">Closed</span>') + '</div>' +
@@ -19454,9 +19472,17 @@ async function toggleVisibility(uiKey, settingKey, turnOn) {
       title: 'Meet the Investment Team',
       term:  'Fall 2026',
       cols:  8,   // photos per row on desktop
+      directors: [
+        { name: "Nathan Li", role: 'Director of Investment', linkedin: 'https://www.linkedin.com/in/nathanyuxianli/', major: 'BHP, Finance', year: '2028', next: '', photo: 'https://pub-6f59cfb453df44c4b5c1a8373848d609.r2.dev/ufa%20board%20headshots/Headshot.jpg' },
+        { name: "Emily Liu", role: 'Director of Investment', linkedin: 'https://www.linkedin.com/in/emily-liu07/', major: 'BHP, Plan II, Finance', year: '2029', next: '', photo: 'https://pub-6f59cfb453df44c4b5c1a8373848d609.r2.dev/ufa%20board%20headshots/1774587526109.png' }
+      ],
       people: [
+        { name: "Alika Frankovska", role: '', linkedin: 'https://www.linkedin.com/in/alikafrankovska/', major: 'Finance and Economics', year: '2028', next: '', photo: '' },
+        { name: "Arnav Goel", role: '', linkedin: 'https://www.linkedin.com/in/arnav123-goel/', major: 'BHP, Finance', year: '2028', next: '', photo: '' },
         { name: "Bautista D\u2019Angelo", role: '', linkedin: 'https://www.linkedin.com/in/bautista-dangelo/', major: 'Economics', year: '2028', next: '', photo: '' },
+        { name: "Caden Warner", role: '', linkedin: 'https://www.linkedin.com/in/caden-warner/', major: 'BHP, Finance', year: '2028', next: '', photo: '' },
         { name: 'Farzad Hussain', role: '', linkedin: 'https://www.linkedin.com/in/farzad-rafay-hussain/', major: 'Finance', year: '2028', next: '', photo: '' },
+        { name: "Nikhil Parida", role: '', linkedin: 'https://www.linkedin.com/in/nikhilparida/', major: 'BHP, Finance', year: '2028', next: '', photo: '' },
         { name: "Ayan Gupta", role: '', linkedin: 'https://www.linkedin.com/in/ayangupta06/', major: 'Statistics and Data Science', year: '2029', next: '', photo: '' },
         { name: "Emma Nowotny", role: '', linkedin: 'https://www.linkedin.com/in/emmanowotny/', major: 'Finance', year: '2029', next: '', photo: '' },
         { name: "Felipe Motta", role: '', linkedin: 'https://www.linkedin.com/in/felipe-motta-ut/', major: 'Economics', year: '2029', next: '', photo: '' },
@@ -19477,10 +19503,14 @@ async function toggleVisibility(uiKey, settingKey, turnOn) {
       title: 'Meet the Consulting Team',
       term:  'Fall 2026',
       cols:  6,   // photos per row on desktop
+      directors: [
+        { name: "Shreyas Sripurushottam", role: 'Director of Consulting', linkedin: 'https://www.linkedin.com/in/shreyas-sri/', major: 'BHP, Business Analytics', year: '2028', next: '', photo: 'https://pub-6f59cfb453df44c4b5c1a8373848d609.r2.dev/ufa%20board%20headshots/1726811705179.jpeg' },
+        { name: "Sam Jung", role: 'Director of Consulting', linkedin: 'https://www.linkedin.com/in/sam-jung-b5ab261ba/', major: 'Finance', year: '2029', next: '', photo: 'https://pub-6f59cfb453df44c4b5c1a8373848d609.r2.dev/ufa%20board%20headshots/1777307808671.png' }
+      ],
       people: [
         { name: "Cynthia Sanchez", role: '', linkedin: '', major: 'Finance', year: '2027', next: '', photo: '' },
         { name: "Darren Jimenez", role: '', linkedin: '', major: 'Economics', year: '2027', next: '', photo: '' },
-        { name: "Davit Hakobyan", role: '', linkedin: '', major: 'Finance, International Relations', year: '2028', next: '', photo: '' },
+        { name: "Davit Hakobyan", role: '', linkedin: '', major: 'Finance, Intl Relations', year: '2028', next: '', photo: '' },
         { name: "Devin Moye", role: '', linkedin: 'https://www.linkedin.com/in/devinmoye/', major: 'Finance', year: '2028', next: '', photo: '' },
         { name: "Kevin Smith", role: '', linkedin: '', major: 'CBHP, Finance', year: '2028', next: '', photo: '' },
         { name: "Melat Bekele", role: '', linkedin: 'https://www.linkedin.com/in/melatbekele/', major: 'Finance', year: '2028', next: '', photo: '' },
@@ -19506,7 +19536,10 @@ async function toggleVisibility(uiKey, settingKey, turnOn) {
 .tm-section{margin-top:72px;padding-top:56px;border-top:1px solid rgba(46,74,46,.14);}
 .tm-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:34px;}
 .tm-title{margin:6px 0 0;font-family:var(--font-display);font-weight:500;font-size:34px;line-height:1.15;color:var(--text-dark);}
-.tm-term{font-size:14px;color:var(--text-muted);}
+.tm-term{margin-top:8px;font-size:14px;color:var(--text-muted);}
+.tm-dirs{display:flex;gap:18px;}
+.tm-dirs .tm-card{width:112px;}
+@media (max-width:560px){.tm-dirs .tm-card{width:96px;}}
 .tm-banner{display:inline-block;margin-bottom:22px;padding:8px 14px;border-radius:8px;background:#FFF6DA;border:1px solid #E8D48A;color:#6B5A12;font-size:13px;}
 .tm-grid{display:grid;grid-template-columns:repeat(var(--tm-cols,10),minmax(0,1fr));gap:26px 14px;}
 .tm-card{display:flex;flex-direction:column;min-width:0;text-align:left;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:default;}
@@ -19544,7 +19577,8 @@ a.tm-name:hover{color:var(--green-accent);text-decoration:underline;}
   function teamRender(key) {
     var d = TEAM_DATA[key];
     return (TEAM_SECTION_PUBLIC ? '' : '<div class="tm-banner"><strong>Board preview.</strong> Only signed-in board members can see this section right now.</div>') +
-      '<div class="tm-head"><div><div class="section-tag">The people</div><h3 class="tm-title">' + d.title + '</h3></div><div class="tm-term">' + d.term + ' &middot; ' + d.people.length + ' members</div></div>' +
+      '<div class="tm-head"><div><div class="section-tag">The people</div><h3 class="tm-title">' + d.title + '</h3><div class="tm-term">' + d.term + ' &middot; ' + d.people.length + ' members</div></div>' +
+        (d.directors && d.directors.length ? '<div class="tm-dirs">' + d.directors.map(teamCard).join('') + '</div>' : '') + '</div>' +
       '<div class="tm-grid" style="--tm-cols:' + (d.cols || 10) + '">' + d.people.map(teamCard).join('') + '</div>' +
       '<div class="tm-note">Tap a photo to see where a member is headed next, and tap a name to open their LinkedIn.</div>';
   }
@@ -23311,8 +23345,7 @@ function learnGuideFind(slideId) {
 /** The shell: title, search box, and a body that is redrawn as you tap around. */
 function learnGuideShell() {
   return '<div class="fx-sec-head">' +
-      '<div><h3 class="fx-h2">Follow along with Market Watch</h3>' +
-        '<p class="fx-sub">Tap the part of the slide you are looking at. Or search a word you just heard.</p></div>' +
+      '<div><p class="fx-sub" style="margin:0;">Tap the part of the slide you are looking at, or search a word you just heard.</p></div>' +
       '<label class="fx-search">' + fxIcon('search', 17) +
         '<input id="learn-guide-q" type="search" placeholder="Search a term, like &ldquo;dot plot&rdquo;" autocomplete="off" oninput="learnGuideSearch(this.value)" aria-label="Search the Market Watch guide"></label>' +
     '</div>' +
@@ -24278,6 +24311,17 @@ document.addEventListener('click', function (e) {
 .pv-vl b.y{color:#2E5A2E;} .pv-vl b.n{color:#A8453B;}
 .pv-act{display:flex;gap:8px;flex-wrap:wrap;}
 .pv-sm{padding:6px 12px;border:1px solid rgba(46,74,46,0.2);border-radius:6px;background:#fff;font:13px 'DM Sans',sans-serif;color:#3A4A3A;cursor:pointer;} .pv-sm.del{color:#A8453B;}
+.pv-card{padding:16px 20px;margin-bottom:12px;}
+.pv-tick{font-size:24px;}
+.pv-meta{font-size:13px;margin-top:3px;}
+.pv-pill{font-size:12px;padding:4px 10px;}
+.pv-body{margin-top:12px;padding-top:12px;gap:14px;}
+.pv-res{gap:14px;padding:10px 16px;}
+.pv-pie{width:64px;height:64px;}
+.pv-leg{font-size:13px;gap:4px;}
+.pv-pct{font-size:20px;min-width:56px;}
+.pv-voted{font-size:13px;padding:6px 12px;}
+.pv-btn{padding:9px 0;font-size:14px;}
 @media (max-width:700px){ .pv-form{grid-template-columns:1fr;} .pv-card{padding:16px;} .pv-new{padding:20px 18px 22px;} .pv-new-row{flex-direction:column;align-items:stretch;gap:14px;} .pv-new-go{width:100%;} .pv-body{gap:18px;} }
 </style>
 <script>
