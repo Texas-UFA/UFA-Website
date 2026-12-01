@@ -7641,15 +7641,16 @@ button[onclick="pubFlipbookNext()"]:hover {
 .ufa-board-grid { grid-template-columns: 1fr; gap: 18px; }
 @media (min-width: 641px) { .ufa-board-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1300px) { .ufa-board-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-/* Board Hours directory: wide, short cards. Avatar sits beside the name, buttons share one row. */
+/* Board Hours directory: wide, short cards. Avatar sits beside the name, buttons share one row pinned to the bottom. */
+.ufa-board-head { display: flex; flex-direction: column; }
 @media (min-width: 1000px) {
   #board-directory.ufa-board-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-  #board-directory .ufa-board-card { display: grid; grid-template-columns: 52px minmax(0, 1fr); column-gap: 14px; align-content: start; padding: 16px 18px 16px; border-radius: 14px; min-height: 0; }
+  #board-directory .ufa-board-card { display: flex; flex-direction: column; padding: 16px 18px 16px; border-radius: 14px; min-height: 0; }
   #board-directory .ufa-board-card::before { display: none; }
-  #board-directory .ufa-board-avatar { grid-column: 1; grid-row: 1 / span 2; width: 52px; height: 52px; flex: none; margin: 0; font-size: 18px; border-width: 2px; box-shadow: none; border: 1px solid rgba(46,74,46,.15); }
+  #board-directory .ufa-board-head { display: grid; grid-template-columns: 52px minmax(0, 1fr); column-gap: 14px; align-items: center; }
+  #board-directory .ufa-board-avatar { grid-column: 1; grid-row: 1 / span 2; width: 52px; height: 52px; flex: none; margin: 0; font-size: 18px; box-shadow: none; border: 1px solid rgba(46,74,46,.15); }
   #board-directory .ufa-board-name { grid-column: 2; grid-row: 1; align-self: end; font-size: 15.5px; line-height: 1.25; }
   #board-directory .ufa-board-role { grid-column: 2; grid-row: 2; align-self: start; justify-self: start; font-size: 10px; letter-spacing: .05em; padding: 2px 9px; margin: 4px 0 0 0; max-width: 100%; }
-  #board-directory .ufa-board-card > :not(.ufa-board-avatar):not(.ufa-board-name):not(.ufa-board-role) { grid-column: 1 / -1; }
   #board-directory .ufa-board-card > div[style*="line-height:1.6"] { font-size: 12.5px !important; line-height: 1.5 !important; margin-top: 10px !important; }
   #board-directory .ufa-board-avail { font-size: 11.5px; margin-top: 6px; }
   #board-directory .ufa-board-contact { font-size: 12px; margin-top: 8px; line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -16784,9 +16785,9 @@ function renderBoardDirectory() {
     }
 
     return '<div class="ufa-board-card" data-bk-card="' + ufaEsc(p.email) + '">' +
-      avatar +
+      '<div class="ufa-board-head">' + avatar +
       '<div class="ufa-board-name">' + ufaEsc(p.name) + '</div>' +
-      (p.position ? '<div class="ufa-board-role">' + ufaEsc(ufaCanonPosition(p.position)) + '</div>' : '') +
+      (p.position ? '<div class="ufa-board-role">' + ufaEsc(ufaCanonPosition(p.position)) + '</div>' : '') + '</div>' +
       (p.bio ? '<div style="font-size:13px;color:#4A5A4A;line-height:1.6;margin-top:12px;">' + ufaEsc(p.bio) + '</div>' : '') +
       (!BOARD_CALENDAR_ENABLED && p.availability_note ? '<div class="ufa-board-avail">Usually free: ' + ufaEsc(p.availability_note) + '</div>' : '') +
       '<div class="ufa-board-contact">' +
