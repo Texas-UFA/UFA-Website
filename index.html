@@ -5198,7 +5198,7 @@ button[onclick="pubFlipbookNext()"]:hover {
         <!-- ── PROFILE TAB ── -->
         <div id="ptab-content-profile" style="display:none;">
           <div role="heading" aria-level="2" style="font-family:'Playfair Display',Georgia,serif;font-size:22px;font-weight:500;color:#1C2B1C;margin-bottom:24px;">Your Profile</div>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start;">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:stretch;">
 
             <!-- Left column: profile -->
             <div style="background:#fff;border:1px solid rgba(46,74,46,0.12);border-radius:8px;padding:32px;">
@@ -5271,7 +5271,7 @@ button[onclick="pubFlipbookNext()"]:hover {
                   <div id="pw-change-msg" style="display:none;font-size:13px;text-align:center;"></div>
                 </div>
               </div>
-              <div style="background:#fff;border:1px solid rgba(46,74,46,0.12);border-radius:8px;padding:32px;">
+              <div style="background:#fff;border:1px solid rgba(46,74,46,0.12);border-radius:8px;padding:32px;flex:1;">
                 <div role="heading" aria-level="3" style="font-family:'Playfair Display',Georgia,serif;font-size:18px;font-weight:500;color:#1C2B1C;margin-bottom:6px;">Milestones</div>
                 <div style="font-size:13px;color:#6B7D6B;margin-bottom:20px;">Badges earned through your involvement with UFA.</div>
                 <div id="badges-row" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;"></div>
@@ -7641,20 +7641,25 @@ button[onclick="pubFlipbookNext()"]:hover {
 .ufa-board-grid { grid-template-columns: 1fr; gap: 18px; }
 @media (min-width: 641px) { .ufa-board-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1300px) { .ufa-board-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-/* Board Hours directory: compact cards, 6 across (2 rows of 6 for 12 people) on wide screens. */
-@media (min-width: 1100px) {
-  #board-directory.ufa-board-grid, #board-directory .ufa-board-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
-  #board-directory .ufa-board-card { padding: 12px 12px 14px; border-radius: 14px; }
-  #board-directory .ufa-board-card::before { height: 44px; }
-  #board-directory .ufa-board-avatar { width: 48px; height: 48px; flex: 0 0 48px; margin-top: 14px; margin-bottom: 8px; font-size: 17px; border-width: 2px; }
-  #board-directory .ufa-board-name { font-size: 14px; line-height: 1.25; }
-  #board-directory .ufa-board-role { font-size: 9px; letter-spacing: .04em; padding: 2px 8px; margin: 6px 0 0 -8px; }
-  #board-directory .ufa-board-card > div[style*="line-height:1.6"] { font-size: 11.5px !important; line-height: 1.45 !important; margin-top: 8px !important; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
-  #board-directory .ufa-board-avail { font-size: 11px; margin-top: 6px; }
-  #board-directory .ufa-board-contact { font-size: 11px; margin-top: 8px; line-height: 1.5; }
-  #board-directory .ufa-contact-actions { gap: 6px; padding-top: 10px; }
-  #board-directory .ufa-contact-actions .ufa-btn { padding: 7px 8px; font-size: 12.5px; }
-  #board-directory .ufa-contact-actions .ufa-btn-ghost { padding: 5px 4px; font-size: 11px; }
+/* Board Hours directory: wide, short cards. Avatar sits beside the name, buttons share one row. */
+@media (min-width: 1000px) {
+  #board-directory.ufa-board-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  #board-directory .ufa-board-card { display: grid; grid-template-columns: 52px minmax(0, 1fr); column-gap: 14px; align-content: start; padding: 16px 18px 16px; border-radius: 14px; min-height: 0; }
+  #board-directory .ufa-board-card::before { display: none; }
+  #board-directory .ufa-board-avatar { grid-column: 1; grid-row: 1 / span 2; width: 52px; height: 52px; flex: none; margin: 0; font-size: 18px; border-width: 2px; box-shadow: none; border: 1px solid rgba(46,74,46,.15); }
+  #board-directory .ufa-board-name { grid-column: 2; grid-row: 1; align-self: end; font-size: 15.5px; line-height: 1.25; }
+  #board-directory .ufa-board-role { grid-column: 2; grid-row: 2; align-self: start; justify-self: start; font-size: 10px; letter-spacing: .05em; padding: 2px 9px; margin: 4px 0 0 0; max-width: 100%; }
+  #board-directory .ufa-board-card > :not(.ufa-board-avatar):not(.ufa-board-name):not(.ufa-board-role) { grid-column: 1 / -1; }
+  #board-directory .ufa-board-card > div[style*="line-height:1.6"] { font-size: 12.5px !important; line-height: 1.5 !important; margin-top: 10px !important; }
+  #board-directory .ufa-board-avail { font-size: 11.5px; margin-top: 6px; }
+  #board-directory .ufa-board-contact { font-size: 12px; margin-top: 8px; line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #board-directory .ufa-board-contact a { white-space: nowrap; }
+  #board-directory .ufa-contact-actions { flex-wrap: nowrap; gap: 8px; padding-top: 12px; margin-top: auto; }
+  #board-directory .ufa-contact-actions .ufa-btn { flex: 1.5 1 0; padding: 8px 10px; font-size: 13px; }
+  #board-directory .ufa-contact-actions .ufa-btn-ghost { flex: 1 1 0; padding: 7px 6px; font-size: 12px; }
+}
+@media (min-width: 1500px) {
+  #board-directory.ufa-board-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
 /* Board Hours: three-step intro */
@@ -19492,13 +19497,13 @@ async function toggleVisibility(uiKey, settingKey, turnOn) {
         { name: "Emily Liu", role: 'Director of Investment', linkedin: 'https://www.linkedin.com/in/emily-liu07/', major: 'BHP, Plan II, Finance', year: '2029', next: '', photo: 'https://pub-6f59cfb453df44c4b5c1a8373848d609.r2.dev/ufa%20board%20headshots/1774587526109.png' }
       ],
       people: [
-        { name: "Alika Frankovska", role: '', linkedin: 'https://www.linkedin.com/in/alikafrankovska/', major: 'Finance and Economics', year: '2028', next: '', photo: '' },
+        { name: "Alika Frankovska", role: '', linkedin: 'https://www.linkedin.com/in/alikafrankovska/', major: 'Finance, Econ', year: '2028', next: '', photo: '' },
         { name: "Arnav Goel", role: '', linkedin: 'https://www.linkedin.com/in/arnav123-goel/', major: 'BHP, Finance', year: '2028', next: '', photo: '' },
         { name: "Bautista D\u2019Angelo", role: '', linkedin: 'https://www.linkedin.com/in/bautista-dangelo/', major: 'Economics', year: '2028', next: '', photo: '' },
         { name: "Caden Warner", role: '', linkedin: 'https://www.linkedin.com/in/caden-warner/', major: 'BHP, Finance', year: '2028', next: '', photo: '' },
         { name: 'Farzad Hussain', role: '', linkedin: 'https://www.linkedin.com/in/farzad-rafay-hussain/', major: 'Finance', year: '2028', next: '', photo: '' },
         { name: "Nikhil Parida", role: '', linkedin: 'https://www.linkedin.com/in/nikhilparida/', major: 'BHP, Finance', year: '2028', next: '', photo: '' },
-        { name: "Ayan Gupta", role: '', linkedin: 'https://www.linkedin.com/in/ayangupta06/', major: 'Statistics and Data Science', year: '2029', next: '', photo: '' },
+        { name: "Ayan Gupta", role: '', linkedin: 'https://www.linkedin.com/in/ayangupta06/', major: 'Stats, Data Sci', year: '2029', next: '', photo: '' },
         { name: "Emma Nowotny", role: '', linkedin: 'https://www.linkedin.com/in/emmanowotny/', major: 'Finance', year: '2029', next: '', photo: '' },
         { name: "Felipe Motta", role: '', linkedin: 'https://www.linkedin.com/in/felipe-motta-ut/', major: 'Economics', year: '2029', next: '', photo: '' },
         { name: "Linh Ton-Nu", role: '', linkedin: 'https://www.linkedin.com/in/linh-tonnu/', major: 'Finance', year: '2029', next: '', photo: '' },
@@ -19507,7 +19512,7 @@ async function toggleVisibility(uiKey, settingKey, turnOn) {
         { name: "Nick Andrews", role: '', linkedin: 'https://www.linkedin.com/in/nicholasandrews-ut/', major: 'Finance', year: '2029', next: '', photo: '' },
         { name: "Tanya Mahesh", role: '', linkedin: 'https://www.linkedin.com/in/tanyamahesh/', major: 'BHP, Finance', year: '2029', next: '', photo: '' },
         { name: "Anjali Guntupalli", role: '', linkedin: 'https://www.linkedin.com/in/anjaliguntupalli/', major: 'Finance', year: '2030', next: '', photo: '' },
-        { name: "Cainan Dimson", role: '', linkedin: 'https://www.linkedin.com/in/cainan-dimson-bb22743a5/', major: 'Finance and Government', year: '2030', next: '', photo: '' },
+        { name: "Cainan Dimson", role: '', linkedin: 'https://www.linkedin.com/in/cainan-dimson-bb22743a5/', major: 'Finance, Gov', year: '2030', next: '', photo: '' },
         { name: "Matthew Holloway", role: '', linkedin: 'https://www.linkedin.com/in/matthewbholloway/', major: 'BHP', year: '2030', next: '', photo: '' },
         { name: "Sai Raghav Ganesh", role: '', linkedin: 'https://www.linkedin.com/in/sai-raghav-ganesh-a2bb112a2/', major: 'Finance', year: '2030', next: '', photo: '' },
         { name: "Sakshi Garg", role: '', linkedin: 'https://www.linkedin.com/in/sakshi-garg1/', major: 'Undeclared', year: '2030', next: '', photo: '' },
@@ -19525,19 +19530,19 @@ async function toggleVisibility(uiKey, settingKey, turnOn) {
       people: [
         { name: "Cynthia Sanchez", role: '', linkedin: '', major: 'Finance', year: '2027', next: '', photo: '' },
         { name: "Darren Jimenez", role: '', linkedin: '', major: 'Economics', year: '2027', next: '', photo: '' },
-        { name: "Davit Hakobyan", role: '', linkedin: '', major: 'Finance, Intl Relations', year: '2028', next: '', photo: '' },
+        { name: "Davit Hakobyan", role: '', linkedin: '', major: 'Finance, Intl Rel', year: '2028', next: '', photo: '' },
         { name: "Devin Moye", role: '', linkedin: 'https://www.linkedin.com/in/devinmoye/', major: 'Finance', year: '2028', next: '', photo: '' },
         { name: "Kevin Smith", role: '', linkedin: '', major: 'CBHP, Finance', year: '2028', next: '', photo: '' },
         { name: "Melat Bekele", role: '', linkedin: 'https://www.linkedin.com/in/melatbekele/', major: 'Finance', year: '2028', next: '', photo: '' },
-        { name: "Pavlo Denisov", role: '', linkedin: 'https://www.linkedin.com/in/pavlodenisov/', major: 'Finance, Business Analytics', year: '2028', next: '', photo: '' },
+        { name: "Pavlo Denisov", role: '', linkedin: 'https://www.linkedin.com/in/pavlodenisov/', major: 'Finance, Analytics', year: '2028', next: '', photo: '' },
         { name: "Advaith Ganesh", role: '', linkedin: 'https://www.linkedin.com/in/advaith-ganesh-276720282/', major: 'Finance', year: '2029', next: '', photo: '' },
-        { name: "Bradley Hebert", role: '', linkedin: '', major: 'Economics and Government', year: '2029', next: '', photo: '' },
-        { name: "Enrico Searfoss", role: '', linkedin: '', major: 'Civics Honors, Economics', year: '2029', next: '', photo: '' },
+        { name: "Bradley Hebert", role: '', linkedin: '', major: 'Econ, Gov', year: '2029', next: '', photo: '' },
+        { name: "Enrico Searfoss", role: '', linkedin: '', major: 'Civics, Econ', year: '2029', next: '', photo: '' },
         { name: "Ishaani Kusunam", role: '', linkedin: '', major: 'Finance', year: '2029', next: '', photo: '' },
         { name: "Juliette Yonezawa", role: '', linkedin: '', major: 'Finance', year: '2029', next: '', photo: '' },
         { name: "Kasra Kiani", role: '', linkedin: '', major: 'Finance', year: '2029', next: '', photo: '' },
-        { name: "Kiran Mehta", role: '', linkedin: 'https://www.linkedin.com/in/kiranmehta07/', major: 'International Business', year: '2029', next: '', photo: '' },
-        { name: "Supriya Maganti", role: '', linkedin: '', major: 'MIS and Informatics', year: '2029', next: '', photo: '' },
+        { name: "Kiran Mehta", role: '', linkedin: 'https://www.linkedin.com/in/kiranmehta07/', major: 'Intl Business', year: '2029', next: '', photo: '' },
+        { name: "Supriya Maganti", role: '', linkedin: '', major: 'MIS, Info', year: '2029', next: '', photo: '' },
         { name: "Caroline Cole", role: '', linkedin: '', major: 'Finance', year: '2030', next: '', photo: '' },
         { name: "Francisco Fonseca", role: '', linkedin: '', major: 'BHP, Finance', year: '2030', next: '', photo: '' }
       ]
@@ -19566,7 +19571,7 @@ async function toggleVisibility(uiKey, settingKey, turnOn) {
 .tm-photo.m0{background:#E3EEE3;} .tm-photo.m1{background:#E9EFDB;} .tm-photo.m2{background:#DBEBE4;} .tm-photo.m3{background:#EAEEE2;}
 @media (max-width:700px){.tm-dirs{width:100%;}.tm-dirs .tm-dir{flex:1 1 100%;}}
 .tm-banner{display:inline-block;margin-bottom:22px;padding:8px 14px;border-radius:8px;background:#FFF6DA;border:1px solid #E8D48A;color:#6B5A12;font-size:13px;}
-.tm-grid{display:grid;grid-template-columns:repeat(var(--tm-cols,10),minmax(0,1fr));gap:26px 14px;}
+.tm-grid{display:grid;grid-template-columns:repeat(var(--tm-cols,10),minmax(0,1fr));gap:26px 8px;}
 .tm-card{display:flex;flex-direction:column;min-width:0;text-align:left;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:default;}
 .tm-photo{width:100%;aspect-ratio:1;border-radius:8px;overflow:hidden;background:var(--green-wash);display:flex;align-items:flex-end;justify-content:center;}
 .tm-photo{position:relative;text-decoration:none;}
@@ -19582,7 +19587,8 @@ a.tm-photo{cursor:pointer;}
 .tm-dirs .tm-ov{font-size:12px;}
 .tm-name{margin-top:8px;font-size:13px;font-weight:600;line-height:1.25;color:var(--text-dark);text-decoration:none;display:block;}
 a.tm-name:hover{color:var(--green-accent);text-decoration:underline;}
-.tm-sub{margin-top:2px;font-size:12px;line-height:1.3;color:var(--text-muted);}
+.tm-sub{margin-top:2px;font-size:11px;line-height:1.3;color:var(--text-muted);white-space:nowrap;}
+.tm-grid .tm-sub{letter-spacing:-.005em;}
 .tm-role{color:var(--green-accent);font-weight:600;}
 .tm-note{margin-top:34px;padding-top:16px;border-top:1px solid rgba(46,74,46,.12);font-size:13px;color:var(--text-muted);line-height:1.7;}
 @media (max-width:900px){.tm-grid{grid-template-columns:repeat(5,minmax(0,1fr));}}
