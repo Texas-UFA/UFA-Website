@@ -19555,7 +19555,7 @@ async function toggleVisibility(uiKey, settingKey, turnOn) {
 .tm-head{align-items:center;}
 .tm-dirs{display:flex;gap:14px;flex-wrap:wrap;}
 .tm-dirs .tm-dir{flex-direction:row;align-items:center;gap:14px;padding:0;background:none;border:0;border-radius:0;box-shadow:none;}
-.tm-dirs .tm-dir .tm-photo{width:112px;height:136px;aspect-ratio:auto;flex:none;border-radius:12px;}
+.tm-dirs .tm-dir .tm-photo{width:150px;height:182px;aspect-ratio:auto;flex:none;border-radius:12px;}
 .tm-dir .tm-info{min-width:0;}
 .tm-dir .tm-name{margin-top:0;font-size:15px;}
 .tm-dir .tm-sub{font-size:12.5px;margin-top:2px;}
@@ -19574,10 +19574,8 @@ async function toggleVisibility(uiKey, settingKey, turnOn) {
 a.tm-photo{cursor:pointer;}
 .tm-photo{transition:transform .25s ease,box-shadow .25s ease;}
 .tm-grid .tm-photo{width:80%;}
-.tm-photo::after{content:"in";position:absolute;top:7px;right:7px;width:24px;height:24px;border-radius:6px;background:#0A66C2;color:#fff;font:700 13px/24px Arial,sans-serif;text-align:center;opacity:0;transform:scale(.7);transition:opacity .25s ease,transform .25s ease;pointer-events:none;z-index:2;}
 .tm-card:hover .tm-photo{transform:translateY(-4px);box-shadow:0 0 0 2px var(--green-accent),0 14px 24px -14px rgba(28,43,28,.55);}
 .tm-card:hover .tm-photo img{filter:none;transform:scale(1.04);}
-.tm-card:hover .tm-photo::after{opacity:1;transform:none;}
 .tm-card:hover .tm-mono{color:rgba(46,74,46,.8);}
 .tm-ov{position:absolute;left:6px;right:6px;bottom:6px;z-index:1;padding:5px 8px;border-radius:6px;background:rgba(255,255,255,.94);font-size:11px;font-weight:600;line-height:1.25;color:var(--green-dark,#2E4A2E);text-align:left;opacity:0;transform:translateY(4px);transition:opacity .25s ease,transform .25s ease;pointer-events:none;}
 .tm-card:hover .tm-ov{opacity:1;transform:none;}
@@ -19620,7 +19618,7 @@ a.tm-name:hover{color:var(--green-accent);text-decoration:underline;}
     return (TEAM_SECTION_PUBLIC ? '' : '<div class="tm-banner"><strong>Board preview.</strong> Only signed-in board members can see this section right now.</div>') +
       '<div class="tm-head"><div><div class="section-tag">The people</div><h3 class="tm-title">' + d.title + '</h3><div class="tm-term">' + d.term + '</div></div>' +
         (d.directors && d.directors.length ? '<div class="tm-dirs">' + d.directors.map(function (p) { return teamCard(p, true); }).join('') + '</div>' : '') + '</div>' +
-      '<div class="tm-grid" style="--tm-cols:' + Math.max(1, Math.ceil(d.people.length / 2)) + '">' + d.people.map(function (p) { return teamCard(p); }).join('') + '</div>' +
+      '<div class="tm-grid" style="--tm-cols:10">' + d.people.map(function (p) { return teamCard(p); }).join('') + '</div>' +
       '<div class="tm-note">Hover a photo to see where a member is headed next, and click a photo or name to open their LinkedIn.</div>';
   }
 
@@ -21953,6 +21951,27 @@ async function famRevoke(meetupId) {
 .fx-fam-who-head span{display:block;font-size:13px;color:var(--fx-muted);margin-top:2px;}
 .fx-fam-submit{display:flex;align-items:center;gap:18px;flex-wrap:wrap;}
 .fx-fam-submit small{color:var(--fx-muted);font-size:13px;line-height:1.5;max-width:360px;}
+.fx-fam-head{padding:16px 24px;gap:14px;}
+.fx-fam-kicker{font-size:12px;margin-bottom:2px;}
+.fx-fam-name{font-size:clamp(20px,2.3vw,26px);}
+.fx-fam-meta{margin-top:4px;font-size:12.5px;}
+.fx-fam-body{padding:18px 24px 22px;}
+.fx-fam-lead{margin:0 0 14px;gap:10px;}
+.fx-fam-lead p{font-size:13.5px;line-height:1.5;max-width:78ch;}
+.fx-fam-grid{gap:18px;margin-bottom:14px;}
+.fx-fam .fx-drop{min-height:128px;border-radius:14px;}
+.fx-fam .fx-drop-empty{padding:12px;font-size:12.5px;}
+.fx-fam .fx-drop-empty .circ{width:38px;height:38px;}
+.fx-fam .fx-drop-empty b{font-size:14px;margin:8px 0 2px;}
+.fx-fam .fx-field{margin:0 0 10px;}
+.fx-fam .fx-field>span{font-size:12.5px;margin-bottom:4px;}
+.fx-fam .fx-input{padding:8px 12px;font-size:14px;}
+.fx-fam-who{margin:0 0 14px;padding:14px 16px;border-radius:14px;}
+.fx-fam-who-head{margin-bottom:10px;}
+.fx-fam-who-head b{font-size:14.5px;}
+.fx-fam-who-head span{font-size:12px;}
+.fx-fam .fx-picks{gap:8px;}
+.fx-fam .fx-pick-body{font-size:13px;padding:4px 12px 4px 4px;gap:8px;}
 .fx-hist{margin-top:38px;border-top:1px solid var(--fx-line);padding-top:26px;}
 .fx-hist-row{display:flex;align-items:center;gap:16px;padding:14px 0;border-top:1px solid rgba(46,74,46,.08);}
 .fx-hist-row.first{border-top:0;}
@@ -22111,7 +22130,7 @@ async function loadMyFamily() {
           '<div><div class="fx-fam-kicker">Your family</div>' +
             '<h3 class="fx-fam-name">' + ufaEsc(family.name) + '</h3>' +
             '<div class="fx-fam-meta">' + people.length + ' members &middot; <b>+' + FAM_DEFAULT_POINTS + ' pts each</b> per approved meetup &middot; ' + (Math.round(usedPts * 100) / 100) + ' of ' + FAM_YEAR_CAP + ' pts earned this school year</div></div>' +
-          fxAvatarStack(people.map(function (p) { return p.name; }), 6, 46, true) +
+          fxAvatarStack(people.map(function (p) { return p.name; }), 6, 36, true) +
         '</header>' +
         '<div class="fx-fam-body">' +
           '<div class="fx-fam-lead"><span style="margin-top:2px;">' + fxIcon('sparkle', 22) + '</span>' +
@@ -23385,8 +23404,9 @@ function learnGuideFind(slideId) {
 
 /** The shell: title, search box, and a body that is redrawn as you tap around. */
 function learnGuideShell() {
-  return '<div class="fx-sec-head">' +
-      '<div><p class="fx-sub" style="margin:0;">Tap the part of the slide you are looking at, or search a word you just heard.</p></div>' +
+  return '<p class="fx-sub fx-learn-hint">Tap the part of the slide you are looking at, or search a word you just heard.</p>' +
+    '<div class="fx-sec-head fx-learn-bar">' +
+      '<div id="learn-guide-tabs"></div>' +
       '<label class="fx-search">' + fxIcon('search', 17) +
         '<input id="learn-guide-q" type="search" placeholder="Search a term, like &ldquo;dot plot&rdquo;" autocomplete="off" oninput="learnGuideSearch(this.value)" aria-label="Search the Market Watch guide"></label>' +
     '</div>' +
@@ -23436,6 +23456,7 @@ function learnGuideDraw() {
         });
       });
     });
+    var th = document.getElementById('learn-guide-tabs'); if (th && !th.innerHTML) th.innerHTML = '<div class="fx-seg" role="tablist" aria-label="Which slide">' + GUIDE.map(function (s2) { return '<button role="tab" aria-selected="false" data-s="' + s2.id + '" onclick="learnGuideSelect(this.dataset.s)">' + ufaEsc(s2.title) + '</button>'; }).join('') + '</div>';
     body.innerHTML = '<div class="fx-terms fx-results">' +
       '<div class="fx-terms-head"><h4 class="fx-h3">' + hits.length + ' result' + (hits.length === 1 ? '' : 's') + ' for &ldquo;' + ufaEsc(learnGuide.q.trim()) + '&rdquo;</h4></div>' +
       (hits.length ? '<dl>' + hits.slice(0, 40).map(function (h) {
@@ -23472,6 +23493,8 @@ function learnGuideDraw() {
       (phone && isOn ? termsPanel : '');
   }).join('');
 
+  var tabHost = document.getElementById('learn-guide-tabs');
+  if (tabHost) { tabHost.innerHTML = tabs; tabs = ''; }
   body.innerHTML = tabs + '<div class="fx-gd">' +
     '<div class="fx-slide s-' + slide.id + '"><div class="fx-slide-top"><span>' + ufaEsc(slide.heading) + '</span><em>' + ufaEsc(slide.sub) + '</em></div><div class="fx-slide-grid">' + tiles + '</div></div>' +
     (phone ? '' : termsPanel) + '</div>';
@@ -23554,7 +23577,10 @@ function learnAskFromSearch() {
 .fx-search{display:flex;align-items:center;gap:8px;border:1.5px solid rgba(46,74,46,.2);background:#fff;border-radius:12px;padding:0 14px;min-width:min(100%,320px);color:var(--fx-muted);transition:border-color .15s,box-shadow .15s;}
 .fx-search:focus-within{border-color:var(--fx-leaf);box-shadow:0 0 0 4px rgba(61,107,61,.13);}
 .fx-search input{border:0;outline:none;padding:12px 0;font:400 15px var(--font-body,sans-serif);width:100%;background:transparent;color:var(--fx-ink);}
-.fx-seg{display:inline-flex;flex-wrap:wrap;gap:2px;background:var(--fx-sand);border-radius:14px;padding:4px;margin:0 0 20px;}
+.fx-seg{display:inline-flex;flex-wrap:wrap;gap:2px;background:var(--fx-sand);border-radius:14px;padding:4px;margin:0;}
+.fx-learn-hint{margin:0 0 14px;font-size:15px;}
+.fx-learn-bar{align-items:center;margin-bottom:22px;}
+.fx-learn-bar .fx-search{flex:0 1 340px;}
 .fx-seg button{border:0;background:transparent;padding:9px 16px;border-radius:10px;font:500 14px var(--font-body,sans-serif);color:#556655;cursor:pointer;transition:background .15s,color .15s;}
 .fx-seg button:hover{color:var(--fx-ink);}
 .fx-seg button[aria-selected=true]{background:#fff;color:var(--fx-ink);box-shadow:0 1px 3px rgba(28,43,28,.15);}
