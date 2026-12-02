@@ -1460,7 +1460,7 @@ align-items: flex-end;
     display: flex;
     align-items: flex-end;
     justify-content: flex-start;
-    background-position: center 55%;
+    background-position: center 42%;
     filter: brightness(1.15);
     background-size: cover;
     background-repeat: no-repeat;
@@ -1886,12 +1886,17 @@ align-items: flex-end;
   /* Footer */
   .footer-top {
     grid-template-columns: 1fr 1fr;
-    gap: 32px 24px;
+    gap: 28px 24px;
   }
-  .footer-sponsor { grid-column: 1 / -1; }
-  .footer-brand {
-    display: none;
-  }
+  /* Brand + social row on top, then Navigation | Resources, then Apply | Supported by,
+     so no column sits alone with dead space beside it. */
+  .footer-brand { grid-column: 1 / -1; }
+  .footer-brand .footer-tagline { display: none; }
+  .footer-brand .footer-logo-text { margin-bottom: 0; }
+  .footer-sponsor { grid-column: auto; }
+  .footer-sponsor .sponsor-logo-link { padding: 10px 14px; }
+  .footer-sponsor .sponsor-logo-link img,
+  .footer-sponsor .sponsor-logo-link img.is-trimmed { height: 48px; }
   .footer-bottom {
     flex-direction: column;
     gap: 12px;
@@ -3212,6 +3217,10 @@ footer { padding-bottom: 32px; }
 }
 .pub-flipbook-page.--left  .pub-flipbook-page-inner { padding-right: 9px; background: transparent; }
 .pub-flipbook-page.--right .pub-flipbook-page-inner { padding-left: 9px;  background: transparent; }
+@media (max-width: 768px) {
+  .pub-flipbook-page.--left .pub-flipbook-page-inner,
+  .pub-flipbook-page.--right .pub-flipbook-page-inner { padding-left: 0; padding-right: 0; }
+}
 .pub-flipbook-page.--left  .pub-flipbook-page-inner img,
 .pub-flipbook-page.--right .pub-flipbook-page-inner img { background: #fff; }
 
@@ -3473,14 +3482,6 @@ button[onclick="pubFlipbookNext()"]:hover {
 .contact-form-area { display: flex; flex-direction: column; }
 .contact-form-area .form-group:has(#contact-message) { flex: 1; display: flex; flex-direction: column; }
 .contact-form-area #contact-message { flex: 1; min-height: 120px; resize: none; }
-.join-end { margin: 56px auto 0; max-width: 960px; padding: 36px 44px; background: var(--green-dark); color: #fff; border-radius: 14px; display: flex; align-items: center; justify-content: space-between; gap: 28px; flex-wrap: wrap; background-image: linear-gradient(120deg, rgba(79,138,79,.22), rgba(79,138,79,0) 60%); }
-.join-end-title { font-family: var(--font-display); font-size: 26px; font-weight: 500; line-height: 1.2; margin-bottom: 8px; }
-.join-end-text p { font-size: 15px; line-height: 1.55; color: rgba(255,255,255,.78); max-width: 46ch; margin: 0; }
-.join-end-actions { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
-.join-end-btn { background: #fff; color: var(--green-dark); font-weight: 600; font-size: 15px; padding: 13px 26px; border-radius: 8px; text-decoration: none; transition: transform .15s ease, box-shadow .15s ease; }
-.join-end-btn:hover { transform: translateY(-1px); box-shadow: 0 10px 22px -12px rgba(0,0,0,.6); }
-.join-end-link { color: rgba(255,255,255,.85); font-size: 14.5px; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.35); padding-bottom: 2px; }
-.join-end-link:hover { color: #fff; border-bottom-color: #fff; }
 
 @media (max-width: 768px) {
   /* Centre the About page CTA — left-aligned it looked stranded once the
@@ -3504,9 +3505,6 @@ button[onclick="pubFlipbookNext()"]:hover {
 
 
   .insta-card { max-width: 290px; margin: 0 auto; width: 100%; }
-  .join-end { flex-direction: column !important; align-items: flex-start !important; padding: 28px 24px !important; }
-  .join-end-actions { width: 100%; }
-  .join-end-btn { flex: 1; text-align: center; }
 
   /* "Learn our story" — the mission-band CTA on the home page was the
      one solo button left as a content-width pill; every other solo CTA
@@ -3675,7 +3673,7 @@ button[onclick="pubFlipbookNext()"]:hover {
     <p class="section-subtitle">Two tracks in three programs designed to build technical knowledge, practice real skills, and prepare you for the career path that excites you.</p>
     <div class="teams-grid">
       <a href="/teams" onclick="goToTeam('analysts');return false;" class="team-card reveal">
-        <div class="team-card-img">
+        <div class="team-card-img analyst-card-img">
 <img loading="lazy" src="https://cdn.texasufa.org/photos/teams-card-analyst.jpg" alt="UFA Analyst Program members in a lecture session" class="img-frame-analyst">
 </div>
         <div class="team-card-body">
@@ -3697,7 +3695,7 @@ button[onclick="pubFlipbookNext()"]:hover {
         </div>
       </a>
       <a href="/teams" onclick="goToTeam('consulting');return false;" class="team-card reveal">
-        <div class="team-card-img">
+        <div class="team-card-img consulting-card-img">
 <img loading="lazy" src="https://cdn.texasufa.org/photos/teams-card-consulting.jpg" alt="UFA Consulting Team members" class="img-frame-consulting">
 </div>
         <div class="team-card-body">
@@ -3773,7 +3771,7 @@ button[onclick="pubFlipbookNext()"]:hover {
       </div>
       <div>
         <div style="overflow:hidden; border-radius:8px; max-height:380px;">
-          <img loading="lazy" src="https://cdn.texasufa.org/photos/home-board-dinner.jpg"
+          <img loading="lazy" src="https://cdn.texasufa.org/photos/home-board-dinner-2.jpg"
   alt="UFA Board dinner" class="about-dinner-photo" style="width:100%; height:100%; object-fit:cover; object-position:center 100%; display:block;">
         </div>
       </div>
@@ -4192,8 +4190,8 @@ button[onclick="pubFlipbookNext()"]:hover {
         <div class="membership-title">General Membership</div>
         <p class="membership-desc">Attend weekly Wednesday speaker meetings on the 5th floor of McCombs, access networking events, and get access to the full UFA community. Open to all UT students at any time, no application required.</p>
         <div class="membership-price" id="dues-price-year">$85 / year</div>
-        <div class="membership-price-note" id="dues-price-sem" style="margin-bottom:14px;">or $55 per semester</div>
-        <div style="font-size:12px;color:var(--text-muted);margin-bottom:20px;line-height:1.6;">
+        <div class="membership-price-note" id="dues-price-sem" style="margin-bottom:10px;">or $55 per semester</div>
+        <div style="font-size:12px;color:var(--text-muted);margin-bottom:14px;line-height:1.55;">
           Include your <strong>full name and UT EID</strong> in the Venmo note so we can match your payment to your account.
         </div>
         <div class="membership-actions">
@@ -4349,16 +4347,6 @@ button[onclick="pubFlipbookNext()"]:hover {
     </div><!-- /faq-grid -->
       
 
-    <div class="reveal join-end">
-      <div class="join-end-text">
-        <div class="join-end-title">Ready to be part of UFA?</div>
-        <p>Sign up for General Membership on Engage, then come to our weekly meeting on Wednesdays, 5&ndash;6 PM.</p>
-      </div>
-      <div class="join-end-actions">
-        <a href="https://utexas.campuslabs.com/engage/organization/texasufa" target="_blank" rel="noopener noreferrer" class="join-end-btn">Join on Engage</a>
-        <a href="/contact" onclick="showPage('contact');return false;" class="join-end-link">Or contact us &rarr;</a>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -5177,14 +5165,21 @@ button[onclick="pubFlipbookNext()"]:hover {
         <div id="ptab-content-leaderboard" style="display:none;">
           <div role="heading" aria-level="2" style="font-family:'Playfair Display',Georgia,serif;font-size:22px;font-weight:500;color:#1C2B1C;margin-bottom:4px;">Leaderboard</div>
           <div id="leaderboard-subtitle" style="font-size:13px;color:#6B7D6B;margin-bottom:16px;">Top members by points this semester</div>
-          <div style="display:flex;align-items:center;gap:10px;margin-bottom:24px;flex-wrap:wrap;">
-            <span style="font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:#6B7D6B;">Points from</span>
-            <div id="leaderboard-event-chips" role="group" aria-label="Filter points by event type" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+          <!-- Filters: board only (renderLeaderboard shows this block for board members and hides it for everyone else) -->
+          <div id="leaderboard-filters" style="display:none;margin-bottom:24px;">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap;">
+              <span style="font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:#6B7D6B;min-width:84px;">Points from</span>
+              <div id="leaderboard-event-chips" role="group" aria-label="Filter points by event type" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+              <span style="font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:#6B7D6B;min-width:84px;">Member role</span>
+              <div id="leaderboard-role-chips" role="group" aria-label="Filter members by role" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+            </div>
           </div>
           <div id="lb-family-cup" style="display:none;margin-bottom:28px;"></div>
           <div id="leaderboard-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:24px;">
             <div>
-              <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:#6B7D6B;margin-bottom:12px;">All Members</div>
+              <div id="leaderboard-all-label" style="font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:#6B7D6B;margin-bottom:12px;">All Members</div>
               <div id="leaderboard-all" style="background:#fff;border:1px solid rgba(46,74,46,0.12);border-radius:8px;overflow:hidden;"></div>
             </div>
             <div>
@@ -8562,6 +8557,8 @@ function renderBadges(attended) {
 
 // ── Leaderboard ──
 var LB_EVENT_FILTER = [];    // event types selected on the leaderboard (empty = every event)
+var LB_ROLE_FILTER = [];     // member roles selected on the leaderboard (board only; empty = every role)
+var LB_ROLE_LIST = [];       // roles currently shown as chips
 var LB_TYPE_LIST = [];       // event types currently shown as chips
 var LB_CACHE = null;         // last fetched {att, members}, so changing the filter doesn't refetch
 // Rows from before the Analyst/General split are tagged "Meeting" (or empty);
@@ -8626,16 +8623,43 @@ async function renderLeaderboard(useCache) {
   });
   LB_TYPE_LIST = typeList;
   LB_EVENT_FILTER = LB_EVENT_FILTER.filter(function(t) { return typeSeen[t]; });
-  var chipBox = document.getElementById('leaderboard-event-chips');
-  if (chipBox) {
-    function chipHtml(label, idx, on) {
-      return '<button type="button" onclick="onLeaderboardEventToggle(' + idx + ')" aria-pressed="' + (on ? 'true' : 'false') + '" '
-        + 'style="font-family:\'DM Sans\',sans-serif;font-size:13px;font-weight:500;padding:6px 12px;border-radius:999px;cursor:pointer;'
-        + (on ? 'background:#3D6B3D;color:#fff;border:1px solid #3D6B3D;' : 'background:#fff;color:#3A4A3A;border:1px solid rgba(46,74,46,0.25);') + '">'
-        + ufaEsc(label) + '</button>';
+  // Filters are a board tool: everyone else always sees the unfiltered board.
+  var lbBoard = ufaIsBoard();
+  var filtersBox = document.getElementById('leaderboard-filters');
+  if (filtersBox) filtersBox.style.display = lbBoard ? '' : 'none';
+  if (!lbBoard) { LB_EVENT_FILTER = []; LB_ROLE_FILTER = []; }
+
+  // Roles (Board and President share one "Board" chip, matching the tier grouping).
+  var ROLE_ORDER = ['General Member', 'Analyst', 'Investment Associate', 'Consulting Associate', 'Board'];
+  var roleSeen = {};
+  allMembers.forEach(function(m) { roleSeen[lbTierKey(m.role, BOARD_TIER_ROLES)] = true; });
+  var roleList = Object.keys(roleSeen).sort(function(a, b) {
+    var ia = ROLE_ORDER.indexOf(a), ib = ROLE_ORDER.indexOf(b);
+    if (ia === -1 && ib === -1) return a.localeCompare(b);
+    if (ia === -1) return 1;
+    if (ib === -1) return -1;
+    return ia - ib;
+  });
+  LB_ROLE_LIST = roleList;
+  LB_ROLE_FILTER = LB_ROLE_FILTER.filter(function(r) { return roleSeen[r]; });
+
+  function chipHtml(label, idx, on, handler) {
+    return '<button type="button" onclick="' + handler + '(' + idx + ')" aria-pressed="' + (on ? 'true' : 'false') + '" '
+      + 'style="font-family:\'DM Sans\',sans-serif;font-size:13px;font-weight:500;padding:6px 12px;border-radius:999px;cursor:pointer;'
+      + (on ? 'background:#3D6B3D;color:#fff;border:1px solid #3D6B3D;' : 'background:#fff;color:#3A4A3A;border:1px solid rgba(46,74,46,0.25);') + '">'
+      + ufaEsc(label) + '</button>';
+  }
+  if (lbBoard) {
+    var chipBox = document.getElementById('leaderboard-event-chips');
+    if (chipBox) {
+      chipBox.innerHTML = chipHtml('All events', -1, LB_EVENT_FILTER.length === 0, 'onLeaderboardEventToggle')
+        + typeList.map(function(t, i) { return chipHtml(t, i, LB_EVENT_FILTER.indexOf(t) !== -1, 'onLeaderboardEventToggle'); }).join('');
     }
-    chipBox.innerHTML = chipHtml('All events', -1, LB_EVENT_FILTER.length === 0)
-      + typeList.map(function(t, i) { return chipHtml(t, i, LB_EVENT_FILTER.indexOf(t) !== -1); }).join('');
+    var roleBox = document.getElementById('leaderboard-role-chips');
+    if (roleBox) {
+      roleBox.innerHTML = chipHtml('All roles', -1, LB_ROLE_FILTER.length === 0, 'onLeaderboardRoleToggle')
+        + roleList.map(function(r, i) { return chipHtml(r, i, LB_ROLE_FILTER.indexOf(r) !== -1, 'onLeaderboardRoleToggle'); }).join('');
+    }
   }
   var subEl = document.getElementById('leaderboard-subtitle');
   if (subEl) subEl.textContent = LB_EVENT_FILTER.length === 0
@@ -8742,7 +8766,12 @@ async function renderLeaderboard(useCache) {
     if (el && el._render) el._render(10);
   };
 
-  renderList(ranked, 'leaderboard-all');
+  var shownRanked = LB_ROLE_FILTER.length
+    ? ranked.filter(function(m){ return LB_ROLE_FILTER.indexOf(lbTierKey(m.role, BOARD_TIER_ROLES)) !== -1; })
+    : ranked;
+  var allLabel = document.getElementById('leaderboard-all-label');
+  if (allLabel) allLabel.textContent = LB_ROLE_FILTER.length ? 'Members (' + LB_ROLE_FILTER.join(', ') + ')' : 'All Members';
+  renderList(shownRanked, 'leaderboard-all');
   var tierMembers = ranked.filter(function(m){
     return lbTierKey(m.role, BOARD_TIER_ROLES) === effectiveTier;
   });
@@ -8824,7 +8853,20 @@ function lbFamilyDraw() {
     '</div>';
 }
 
+function onLeaderboardRoleToggle(idx) {
+  if (!ufaIsBoard()) return;
+  if (idx < 0) {
+    LB_ROLE_FILTER = []; // "All roles" clears the selection
+  } else {
+    var r = LB_ROLE_LIST[idx];
+    var pos = LB_ROLE_FILTER.indexOf(r);
+    if (pos === -1) LB_ROLE_FILTER.push(r); else LB_ROLE_FILTER.splice(pos, 1);
+    if (LB_ROLE_FILTER.length === LB_ROLE_LIST.length) LB_ROLE_FILTER = [];
+  }
+  renderLeaderboard(true);
+}
 function onLeaderboardEventToggle(idx) {
+  if (!ufaIsBoard()) return;
   if (idx < 0) {
     LB_EVENT_FILTER = []; // "All events" clears the selection
   } else {
@@ -19613,7 +19655,7 @@ async function toggleVisibility(uiKey, settingKey, turnOn) {
         { name: "Anjali Guntupalli", role: '', linkedin: 'https://www.linkedin.com/in/anjaliguntupalli/', major: 'Finance', year: '2030', next: '', photo: 'https://cdn.texasufa.org/headshots/members/anjali-guntupalli.jpg' },
         { name: "Cainan Dimson", role: '', linkedin: 'https://www.linkedin.com/in/cainan-dimson-bb22743a5/', major: 'Finance, Gov', year: '2030', next: '', photo: 'https://cdn.texasufa.org/headshots/members/cainan-dimson.jpg' },
         { name: "Matthew Holloway", role: '', linkedin: 'https://www.linkedin.com/in/matthewbholloway/', major: 'BHP', year: '2030', next: '', photo: 'https://cdn.texasufa.org/headshots/members/matthew-holloway.jpg' },
-        { name: "Sai Raghav Ganesh", role: '', linkedin: 'https://www.linkedin.com/in/sai-raghav-ganesh-a2bb112a2/', major: 'Finance', year: '2030', next: '', photo: 'https://cdn.texasufa.org/headshots/members/sai-raghav-ganesh.jpg' },
+        { name: "Sai Ganesh", role: '', linkedin: 'https://www.linkedin.com/in/sai-raghav-ganesh-a2bb112a2/', major: 'Finance', year: '2030', next: '', photo: 'https://cdn.texasufa.org/headshots/members/sai-raghav-ganesh.jpg' },
         { name: "Sakshi Garg", role: '', linkedin: 'https://www.linkedin.com/in/sakshi-garg1/', major: 'Undeclared', year: '2030', next: '', photo: 'https://cdn.texasufa.org/headshots/members/sakshi-garg.jpg' },
         { name: "Veer Dave", role: '', linkedin: 'https://www.linkedin.com/in/veerdave/', major: 'Finance', year: '2030', next: '', photo: 'https://cdn.texasufa.org/headshots/members/veer-dave.jpg' }
       ]
@@ -19668,7 +19710,7 @@ async function toggleVisibility(uiKey, settingKey, turnOn) {
 .tm-mono{font-family:var(--font-display);font-weight:500;font-size:34cqw;letter-spacing:.02em;color:rgba(46,74,46,.55);align-self:center;}
 .tm-photo.mono{align-items:center;}
 .tm-photo.m0{background:#E3EEE3;} .tm-photo.m1{background:#E9EFDB;} .tm-photo.m2{background:#DBEBE4;} .tm-photo.m3{background:#EAEEE2;}
-@media (max-width:700px){.tm-dirs{width:100%;}.tm-dirs .tm-dir{flex:1 1 100%;}}
+@media (max-width:700px){.tm-dirs{width:100%;flex-wrap:nowrap;gap:12px;}.tm-dirs .tm-dir{flex:1 1 0;min-width:0;flex-direction:column;align-items:flex-start;gap:10px;}.tm-dirs .tm-dir .tm-photo{width:100%;height:auto;aspect-ratio:4/5;}.tm-dirs .tm-sub{white-space:normal;}}
 .tm-banner{display:inline-block;margin-bottom:22px;padding:8px 14px;border-radius:8px;background:#FFF6DA;border:1px solid #E8D48A;color:#6B5A12;font-size:13px;}
 .tm-grid{display:grid;grid-template-columns:repeat(var(--tm-cols,10),minmax(0,1fr));gap:26px 8px;}
 .tm-card{display:flex;flex-direction:column;min-width:0;text-align:left;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:default;}
@@ -19687,11 +19729,11 @@ a.tm-photo{cursor:pointer;}
 .tm-name{margin-top:8px;font-size:13px;font-weight:600;line-height:1.25;color:var(--text-dark);text-decoration:none;display:block;}
 a.tm-name:hover{color:var(--green-accent);text-decoration:underline;}
 .tm-sub{margin-top:2px;font-size:11px;line-height:1.3;color:var(--text-muted);white-space:nowrap;}
-.tm-grid .tm-sub{letter-spacing:-.005em;}
+.tm-grid .tm-sub{letter-spacing:-.005em;white-space:normal;}
 .tm-role{color:var(--green-accent);font-weight:600;}
 .tm-note{margin-top:34px;padding-top:16px;border-top:1px solid rgba(46,74,46,.12);font-size:13px;color:var(--text-muted);line-height:1.7;}
 @media (max-width:900px){.tm-grid{grid-template-columns:repeat(5,minmax(0,1fr));}}
-@media (max-width:560px){.tm-grid{grid-template-columns:repeat(4,minmax(0,1fr));}}
+@media (max-width:560px){.tm-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 12px;}.tm-grid .tm-photo{width:100%;}.tm-grid .tm-name{font-size:13px;}}
 `;
     document.head.appendChild(st);
   }
@@ -19723,7 +19765,7 @@ a.tm-name:hover{color:var(--green-accent);text-decoration:underline;}
     return (TEAM_SECTION_PUBLIC ? '' : '<div class="tm-banner"><strong>Board preview.</strong> Only signed-in board members can see this section right now.</div>') +
       '<div class="tm-head"><div><div class="section-tag">The people</div><h3 class="tm-title">' + d.title + '</h3><div class="tm-term">' + d.term + '</div></div>' +
         (d.directors && d.directors.length ? '<div class="tm-dirs">' + d.directors.map(function (p) { return teamCard(p, true); }).join('') + '</div>' : '') + '</div>' +
-      '<div class="tm-grid" style="--tm-cols:10">' + d.people.map(function (p) { return teamCard(p); }).join('') + '</div>' +
+      '<div class="tm-grid" style="--tm-cols:' + Math.ceil(d.people.length / Math.ceil(d.people.length / 10)) + '">' + d.people.map(function (p) { return teamCard(p); }).join('') + '</div>' +
       '<div class="tm-note">Hover a photo to see where a member is headed next, and click a photo or name to open their LinkedIn.</div>';
   }
 
@@ -20806,9 +20848,25 @@ setTimeout(() => {
         wrapEl.style.aspectRatio = String(onePage ? pageAspect : pageAspect * 2);
       }
       sizePubFlipStage();
+      // Resizing or rotating can leave the book blank (the stage changes shape
+      // between one-page and two-page mode while pages are mid-layout), so after
+      // the resize settles, rebuild the layout, return to the page being read and
+      // re-assign the nearby page images so the browser repaints them.
+      let pubResizeTimer = null;
       window.addEventListener('resize', function () {
         sizePubFlipStage();
-        if (pubFlipbookInstance) pubFlipbookInstance.update();
+        clearTimeout(pubResizeTimer);
+        pubResizeTimer = setTimeout(function () {
+          if (!pubFlipbookInstance) return;
+          const cur = pubFlipbookInstance.getCurrentPageIndex();
+          pubFlipbookInstance.update();
+          pubFlipbookInstance.turnToPage(cur);
+          const imgs = document.querySelectorAll('#pub-flipbook .pub-flipbook-page-inner img');
+          for (let k = Math.max(0, cur - 2); k <= Math.min(imgs.length - 1, cur + 2); k++) {
+            const u = imgs[k].src;
+            if (u && u.indexOf('blob:') === 0) { imgs[k].src = ''; imgs[k].src = u; }
+          }
+        }, 200);
       });
 
       pubFlipbookInstance = new St.PageFlip(bookEl, {
@@ -21401,11 +21459,13 @@ setTimeout(() => {
     ['.team-photo-tall.analyst-comp-photo',       0.78, '98%', false, 1.02],
     ['.team-photo-tall:not(.analyst-comp-photo)', 0.82, '45%', false, 1.00],
     ['.consult-split-photo',                      0.80, '44%', false, 1.15],
-    ['.team-card-img',                            0.90, '45%', false, 1.00],
+    ['.team-card-img:not(.analyst-card-img):not(.consulting-card-img)', 0.90, '45%', false, 1.00],
+    ['.team-card-img.consulting-card-img',        0.86, '100%', false, 1.00],
+    ['.team-card-img.analyst-card-img',           0.62, '100%', false, 1.00],
     ['.why-photo',                                .80, '48%', false, 1.85],
     ['.iv-social-photo-frame',                    0.83, '18%', false, 1.30],
     ['.invest-header-photo',                      0.84, '40%', true,  1.00],
-    ['.about-dinner-photo',                       0.84, '55%', true,  1.20]
+    ['.about-dinner-photo',                       0.84, '55%', true,  1.00]
   ];
 
   function apply() {
@@ -25597,6 +25657,28 @@ async function fdRemove(id) {
   #resources-grid .res-desc, #resources-grid .res-act { display: none; }
   #resources-grid .res-foot { flex: none; margin: 0; padding: 0; }
   #resources-grid .res-tag { font-size: 11px; padding: 3px 9px; }
+}
+</style>
+<style>
+/* ── Screenshot fixes (keep last so they win) ── */
+/* Join page: smaller membership cards on desktop */
+@media (min-width: 769px) {
+  .membership-grid { gap: 18px; }
+  .membership-card { padding: 24px 26px; }
+  .membership-title { font-size: 20px; margin-bottom: 8px; }
+  .membership-desc { font-size: 13.5px; line-height: 1.6; margin-bottom: 14px; }
+  .membership-price { font-size: 19px; }
+  .membership-card .btn-primary { padding: 11px 22px !important; font-size: 14px; }
+  .membership-card .btn-venmo { padding: 11px 18px; font-size: 14px; }
+}
+/* About page dinner photo: no zoom, framed so heads sit in the upper third */
+@media (min-width: 769px) {
+  .about-dinner-photo { transform: none !important; object-position: center 56% !important; }
+}
+/* Home hero on phones: taller, so the group's faces sit above the headline */
+@media (max-width: 768px) {
+  .hero { min-height: 166vw !important; }
+  .hero-img { background-position: 48% 50% !important; }
 }
 </style>
 
