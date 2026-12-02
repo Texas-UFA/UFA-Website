@@ -1886,17 +1886,12 @@ align-items: flex-end;
   /* Footer */
   .footer-top {
     grid-template-columns: 1fr 1fr;
-    gap: 28px 24px;
+    gap: 32px 24px;
   }
-  /* Brand + social row on top, then Navigation | Resources, then Apply | Supported by,
-     so no column sits alone with dead space beside it. */
-  .footer-brand { grid-column: 1 / -1; }
-  .footer-brand .footer-tagline { display: none; }
-  .footer-brand .footer-logo-text { margin-bottom: 0; }
-  .footer-sponsor { grid-column: auto; }
-  .footer-sponsor .sponsor-logo-link { padding: 10px 14px; }
-  .footer-sponsor .sponsor-logo-link img,
-  .footer-sponsor .sponsor-logo-link img.is-trimmed { height: 48px; }
+  .footer-sponsor { grid-column: 1 / -1; }
+  .footer-brand {
+    display: none;
+  }
   .footer-bottom {
     flex-direction: column;
     gap: 12px;
@@ -3217,10 +3212,6 @@ footer { padding-bottom: 32px; }
 }
 .pub-flipbook-page.--left  .pub-flipbook-page-inner { padding-right: 9px; background: transparent; }
 .pub-flipbook-page.--right .pub-flipbook-page-inner { padding-left: 9px;  background: transparent; }
-@media (max-width: 768px) {
-  .pub-flipbook-page.--left .pub-flipbook-page-inner,
-  .pub-flipbook-page.--right .pub-flipbook-page-inner { padding-left: 0; padding-right: 0; }
-}
 .pub-flipbook-page.--left  .pub-flipbook-page-inner img,
 .pub-flipbook-page.--right .pub-flipbook-page-inner img { background: #fff; }
 
@@ -3482,6 +3473,14 @@ button[onclick="pubFlipbookNext()"]:hover {
 .contact-form-area { display: flex; flex-direction: column; }
 .contact-form-area .form-group:has(#contact-message) { flex: 1; display: flex; flex-direction: column; }
 .contact-form-area #contact-message { flex: 1; min-height: 120px; resize: none; }
+.join-end { margin: 56px auto 0; max-width: 960px; padding: 36px 44px; background: var(--green-dark); color: #fff; border-radius: 14px; display: flex; align-items: center; justify-content: space-between; gap: 28px; flex-wrap: wrap; background-image: linear-gradient(120deg, rgba(79,138,79,.22), rgba(79,138,79,0) 60%); }
+.join-end-title { font-family: var(--font-display); font-size: 26px; font-weight: 500; line-height: 1.2; margin-bottom: 8px; }
+.join-end-text p { font-size: 15px; line-height: 1.55; color: rgba(255,255,255,.78); max-width: 46ch; margin: 0; }
+.join-end-actions { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+.join-end-btn { background: #fff; color: var(--green-dark); font-weight: 600; font-size: 15px; padding: 13px 26px; border-radius: 8px; text-decoration: none; transition: transform .15s ease, box-shadow .15s ease; }
+.join-end-btn:hover { transform: translateY(-1px); box-shadow: 0 10px 22px -12px rgba(0,0,0,.6); }
+.join-end-link { color: rgba(255,255,255,.85); font-size: 14.5px; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.35); padding-bottom: 2px; }
+.join-end-link:hover { color: #fff; border-bottom-color: #fff; }
 
 @media (max-width: 768px) {
   /* Centre the About page CTA — left-aligned it looked stranded once the
@@ -3505,6 +3504,9 @@ button[onclick="pubFlipbookNext()"]:hover {
 
 
   .insta-card { max-width: 290px; margin: 0 auto; width: 100%; }
+  .join-end { flex-direction: column !important; align-items: flex-start !important; padding: 28px 24px !important; }
+  .join-end-actions { width: 100%; }
+  .join-end-btn { flex: 1; text-align: center; }
 
   /* "Learn our story" — the mission-band CTA on the home page was the
      one solo button left as a content-width pill; every other solo CTA
@@ -3673,7 +3675,7 @@ button[onclick="pubFlipbookNext()"]:hover {
     <p class="section-subtitle">Two tracks in three programs designed to build technical knowledge, practice real skills, and prepare you for the career path that excites you.</p>
     <div class="teams-grid">
       <a href="/teams" onclick="goToTeam('analysts');return false;" class="team-card reveal">
-        <div class="team-card-img analyst-card-img">
+        <div class="team-card-img">
 <img loading="lazy" src="https://cdn.texasufa.org/photos/teams-card-analyst.jpg" alt="UFA Analyst Program members in a lecture session" class="img-frame-analyst">
 </div>
         <div class="team-card-body">
@@ -3771,7 +3773,7 @@ button[onclick="pubFlipbookNext()"]:hover {
       </div>
       <div>
         <div style="overflow:hidden; border-radius:8px; max-height:380px;">
-          <img loading="lazy" src="https://cdn.texasufa.org/photos/home-board-dinner-2.jpg"
+          <img loading="lazy" src="https://cdn.texasufa.org/photos/home-board-dinner.jpg"
   alt="UFA Board dinner" class="about-dinner-photo" style="width:100%; height:100%; object-fit:cover; object-position:center 100%; display:block;">
         </div>
       </div>
@@ -4347,6 +4349,16 @@ button[onclick="pubFlipbookNext()"]:hover {
     </div><!-- /faq-grid -->
       
 
+    <div class="reveal join-end">
+      <div class="join-end-text">
+        <div class="join-end-title">Ready to be part of UFA?</div>
+        <p>Sign up for General Membership on Engage, then come to our weekly meeting on Wednesdays, 5&ndash;6 PM.</p>
+      </div>
+      <div class="join-end-actions">
+        <a href="https://utexas.campuslabs.com/engage/organization/texasufa" target="_blank" rel="noopener noreferrer" class="join-end-btn">Join on Engage</a>
+        <a href="/contact" onclick="showPage('contact');return false;" class="join-end-link">Or contact us &rarr;</a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -5164,7 +5176,11 @@ button[onclick="pubFlipbookNext()"]:hover {
         <!-- ── LEADERBOARD TAB ── -->
         <div id="ptab-content-leaderboard" style="display:none;">
           <div role="heading" aria-level="2" style="font-family:'Playfair Display',Georgia,serif;font-size:22px;font-weight:500;color:#1C2B1C;margin-bottom:4px;">Leaderboard</div>
-          <div style="font-size:13px;color:#6B7D6B;margin-bottom:24px;">Top members by points this semester</div>
+          <div id="leaderboard-subtitle" style="font-size:13px;color:#6B7D6B;margin-bottom:16px;">Top members by points this semester</div>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:24px;flex-wrap:wrap;">
+            <span style="font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:#6B7D6B;">Points from</span>
+            <div id="leaderboard-event-chips" role="group" aria-label="Filter points by event type" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+          </div>
           <div id="lb-family-cup" style="display:none;margin-bottom:28px;"></div>
           <div id="leaderboard-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:24px;">
             <div>
@@ -8545,6 +8561,15 @@ function renderBadges(attended) {
 }
 
 // ── Leaderboard ──
+var LB_EVENT_FILTER = [];    // event types selected on the leaderboard (empty = every event)
+var LB_TYPE_LIST = [];       // event types currently shown as chips
+var LB_CACHE = null;         // last fetched {att, members}, so changing the filter doesn't refetch
+// Rows from before the Analyst/General split are tagged "Meeting" (or empty);
+// count them as General Meetings, same as the Overview stats do.
+function lbEventKey(r) {
+  var t = r && r.event_type;
+  return (!t || t === 'Meeting') ? 'General Meeting' : t;
+}
 var LB_SELECTED_TIER = null; // board's chosen tier override, persists across re-renders
 
 function lbTierKey(role, BOARD_TIER_ROLES) {
@@ -8552,7 +8577,23 @@ function lbTierKey(role, BOARD_TIER_ROLES) {
   return BOARD_TIER_ROLES.indexOf(r) !== -1 ? 'Board' : r;
 }
 
-async function renderLeaderboard() {
+// Supabase/PostgREST caps every request at 1,000 rows. Anything that reads the
+// whole attendance table (leaderboard, roster, analytics) must page through it
+// or the newest rows are silently dropped. Returns the same {data, error} shape
+// as a normal query so call sites barely change. The id tiebreak keeps paging stable.
+async function ufaFetchAll(build) {
+  var all = [], from = 0, step = 1000;
+  for (var i = 0; i < 50; i++) {
+    var r = await build().order('id', { ascending: true }).range(from, from + step - 1);
+    if (r.error) { console.error('ufaFetchAll', r.error); return { data: all, error: r.error }; }
+    all = all.concat(r.data || []);
+    if (!r.data || r.data.length < step) break;
+    from += step;
+  }
+  return { data: all, error: null };
+}
+
+async function renderLeaderboard(useCache) {
   var role = (currentMember && currentMember.role) ? currentMember.role : '';
   // President and Board are one tier for leaderboard purposes — the
   // President shouldn't be alone in a tier of one just because their role
@@ -8560,13 +8601,53 @@ async function renderLeaderboard() {
   var BOARD_TIER_ROLES = ['Board', 'President'];
   var myTierKey = lbTierKey(role, BOARD_TIER_ROLES);
 
-  var r1 = await sb.from('attendance').select('email, points, event_type');
-  var r2 = await sb.from('members').select('email, name, role, status');
-  var allAttendance = r1.data || [];
-  var allMembers    = (r2.data || []).filter(function(m){ return m.status !== 'pending'; });
+  var allAttendance, allMembers;
+  if (useCache && LB_CACHE) {
+    allAttendance = LB_CACHE.att;
+    allMembers    = LB_CACHE.members;
+  } else {
+    var r1 = await ufaFetchAll(function () { return sb.from('attendance').select('email, points, event_type'); });
+    var r2 = await sb.from('members').select('email, name, role, status');
+    allAttendance = r1.data || [];
+    allMembers    = (r2.data || []).filter(function(m){ return m.status !== 'pending'; });
+    LB_CACHE = { att: allAttendance, members: allMembers };
+  }
 
+  // Build the "Points from" dropdown from the event types that actually exist.
+  var ORDER = ['General Meeting', 'Analyst Meeting', 'Social', 'Board Hours', 'Mock Interview', 'Family'];
+  var typeSeen = {};
+  allAttendance.forEach(function(r) { typeSeen[lbEventKey(r)] = true; });
+  var typeList = Object.keys(typeSeen).sort(function(a, b) {
+    var ia = ORDER.indexOf(a), ib = ORDER.indexOf(b);
+    if (ia === -1 && ib === -1) return a.localeCompare(b);
+    if (ia === -1) return 1;
+    if (ib === -1) return -1;
+    return ia - ib;
+  });
+  LB_TYPE_LIST = typeList;
+  LB_EVENT_FILTER = LB_EVENT_FILTER.filter(function(t) { return typeSeen[t]; });
+  var chipBox = document.getElementById('leaderboard-event-chips');
+  if (chipBox) {
+    function chipHtml(label, idx, on) {
+      return '<button type="button" onclick="onLeaderboardEventToggle(' + idx + ')" aria-pressed="' + (on ? 'true' : 'false') + '" '
+        + 'style="font-family:\'DM Sans\',sans-serif;font-size:13px;font-weight:500;padding:6px 12px;border-radius:999px;cursor:pointer;'
+        + (on ? 'background:#3D6B3D;color:#fff;border:1px solid #3D6B3D;' : 'background:#fff;color:#3A4A3A;border:1px solid rgba(46,74,46,0.25);') + '">'
+        + ufaEsc(label) + '</button>';
+    }
+    chipBox.innerHTML = chipHtml('All events', -1, LB_EVENT_FILTER.length === 0)
+      + typeList.map(function(t, i) { return chipHtml(t, i, LB_EVENT_FILTER.indexOf(t) !== -1); }).join('');
+  }
+  var subEl = document.getElementById('leaderboard-subtitle');
+  if (subEl) subEl.textContent = LB_EVENT_FILTER.length === 0
+    ? 'Top members by points this semester'
+    : 'Top members by ' + (LB_EVENT_FILTER.length <= 3 ? LB_EVENT_FILTER.join(' + ') : LB_EVENT_FILTER.length + ' event types') + ' points this semester';
+
+  // Only rows matching the chosen event type count toward the totals.
   var pointsMap = {};
-  allAttendance.forEach(function(r) { pointsMap[r.email] = (pointsMap[r.email]||0) + (r.points||1); });
+  allAttendance.forEach(function(r) {
+    if (LB_EVENT_FILTER.length && LB_EVENT_FILTER.indexOf(lbEventKey(r)) === -1) return;
+    pointsMap[r.email] = (pointsMap[r.email]||0) + (r.points||1);
+  });
 
   var ranked = allMembers.map(function(m) {
     return Object.assign({}, m, { points: pointsMap[m.email] || 0 });
@@ -8601,7 +8682,7 @@ async function renderLeaderboard() {
   document.getElementById('leaderboard-tier-label').textContent = effectiveTier || 'Your Tier';
 
   function buildRow(m, i, isMe) {
-    var medal = i<3?'<span class="ufa-medal ufa-medal-'+(i+1)+'">'+(i+1)+'</span>':'<span style="font-size:13px;color:#6B7D6B;font-weight:600;">'+(i+1)+'</span>';
+    var medal = (i<3 && m.points>0)?'<span class="ufa-medal ufa-medal-'+(i+1)+'">'+(i+1)+'</span>':'<span style="font-size:13px;color:#6B7D6B;font-weight:600;">'+(i+1)+'</span>';
     return '<div style="padding:12px 16px;border-bottom:1px solid rgba(46,74,46,0.08);display:flex;align-items:center;gap:12px;'+(isMe?'background:#EEF5EE;':'')+'">'
       +'<div style="width:28px;text-align:center;font-size:16px;">'+medal+'</div>'
       +'<div style="flex:1;">'
@@ -8743,6 +8824,18 @@ function lbFamilyDraw() {
     '</div>';
 }
 
+function onLeaderboardEventToggle(idx) {
+  if (idx < 0) {
+    LB_EVENT_FILTER = []; // "All events" clears the selection
+  } else {
+    var t = LB_TYPE_LIST[idx];
+    var pos = LB_EVENT_FILTER.indexOf(t);
+    if (pos === -1) LB_EVENT_FILTER.push(t); else LB_EVENT_FILTER.splice(pos, 1);
+    // Picking every type is the same as picking none
+    if (LB_EVENT_FILTER.length === LB_TYPE_LIST.length) LB_EVENT_FILTER = [];
+  }
+  renderLeaderboard(true); // reuse the data already loaded
+}
 function onLeaderboardTierPick(val) {
   LB_SELECTED_TIER = val;
   renderLeaderboard();
@@ -9677,7 +9770,7 @@ async function loadRoster() {
   if (cycleInput) cycleInput.value = currentCycle === 'this semester' ? '' : currentCycle;
 
   var r1 = await sb.from('members').select('*').order('name',{ascending:true});
-  var r2 = await sb.from('attendance').select('email, points');
+  var r2 = await ufaFetchAll(function () { return sb.from('attendance').select('email, points'); });
   // Only members already accepted into the portal belong on the roster.
   // Brand-new signups still awaiting approval (status 'pending') are handled
   // in the Approvals tab -- listing them here too was confusing.
@@ -9816,7 +9909,7 @@ var attendanceManualOptions = {}; // dropdown value -> {code_used, meeting_name,
 var attendanceManualCats = {};    // event type -> <option> html for step 2
 
 async function loadAdminAttendance() {
-  var r1 = await sb.from('attendance').select('*').order('meeting_date', { ascending: false });
+  var r1 = await ufaFetchAll(function () { return sb.from('attendance').select('*').order('meeting_date', { ascending: false }); });
   var r2 = await sb.from('members').select('email,name,role').order('name', { ascending: true });
   var r3 = await sb.from('sessions').select('*').order('meeting_date', { ascending: false });
   var r4 = await sb.from('family_members').select('family_id,email');
@@ -10137,7 +10230,7 @@ async function deleteAttendanceRecord(id) {
 // ── Admin: Analytics ──
 async function loadAnalytics() {
   var r1 = await sb.from('members').select('email,role');
-  var r2 = await sb.from('attendance').select('*');
+  var r2 = await ufaFetchAll(function () { return sb.from('attendance').select('*'); });
   var r3 = await sb.from('sessions').select('*');
   var members     = r1.data || [];
   var allAtt      = r2.data || [];
@@ -19575,7 +19668,7 @@ async function toggleVisibility(uiKey, settingKey, turnOn) {
 .tm-mono{font-family:var(--font-display);font-weight:500;font-size:34cqw;letter-spacing:.02em;color:rgba(46,74,46,.55);align-self:center;}
 .tm-photo.mono{align-items:center;}
 .tm-photo.m0{background:#E3EEE3;} .tm-photo.m1{background:#E9EFDB;} .tm-photo.m2{background:#DBEBE4;} .tm-photo.m3{background:#EAEEE2;}
-@media (max-width:700px){.tm-dirs{width:100%;flex-wrap:nowrap;gap:12px;}.tm-dirs .tm-dir{flex:1 1 0;min-width:0;flex-direction:column;align-items:flex-start;gap:10px;}.tm-dirs .tm-dir .tm-photo{width:100%;height:auto;aspect-ratio:4/5;}.tm-dirs .tm-sub{white-space:normal;}}
+@media (max-width:700px){.tm-dirs{width:100%;}.tm-dirs .tm-dir{flex:1 1 100%;}}
 .tm-banner{display:inline-block;margin-bottom:22px;padding:8px 14px;border-radius:8px;background:#FFF6DA;border:1px solid #E8D48A;color:#6B5A12;font-size:13px;}
 .tm-grid{display:grid;grid-template-columns:repeat(var(--tm-cols,10),minmax(0,1fr));gap:26px 8px;}
 .tm-card{display:flex;flex-direction:column;min-width:0;text-align:left;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:default;}
@@ -19630,7 +19723,7 @@ a.tm-name:hover{color:var(--green-accent);text-decoration:underline;}
     return (TEAM_SECTION_PUBLIC ? '' : '<div class="tm-banner"><strong>Board preview.</strong> Only signed-in board members can see this section right now.</div>') +
       '<div class="tm-head"><div><div class="section-tag">The people</div><h3 class="tm-title">' + d.title + '</h3><div class="tm-term">' + d.term + '</div></div>' +
         (d.directors && d.directors.length ? '<div class="tm-dirs">' + d.directors.map(function (p) { return teamCard(p, true); }).join('') + '</div>' : '') + '</div>' +
-      '<div class="tm-grid" style="--tm-cols:' + Math.ceil(d.people.length / Math.ceil(d.people.length / 10)) + '">' + d.people.map(function (p) { return teamCard(p); }).join('') + '</div>' +
+      '<div class="tm-grid" style="--tm-cols:10">' + d.people.map(function (p) { return teamCard(p); }).join('') + '</div>' +
       '<div class="tm-note">Hover a photo to see where a member is headed next, and click a photo or name to open their LinkedIn.</div>';
   }
 
@@ -20713,25 +20806,9 @@ setTimeout(() => {
         wrapEl.style.aspectRatio = String(onePage ? pageAspect : pageAspect * 2);
       }
       sizePubFlipStage();
-      // Resizing or rotating can leave the book blank (the stage changes shape
-      // between one-page and two-page mode while pages are mid-layout), so after
-      // the resize settles, rebuild the layout, return to the page being read and
-      // re-assign the nearby page images so the browser repaints them.
-      let pubResizeTimer = null;
       window.addEventListener('resize', function () {
         sizePubFlipStage();
-        clearTimeout(pubResizeTimer);
-        pubResizeTimer = setTimeout(function () {
-          if (!pubFlipbookInstance) return;
-          const cur = pubFlipbookInstance.getCurrentPageIndex();
-          pubFlipbookInstance.update();
-          pubFlipbookInstance.turnToPage(cur);
-          const imgs = document.querySelectorAll('#pub-flipbook .pub-flipbook-page-inner img');
-          for (let k = Math.max(0, cur - 2); k <= Math.min(imgs.length - 1, cur + 2); k++) {
-            const u = imgs[k].src;
-            if (u && u.indexOf('blob:') === 0) { imgs[k].src = ''; imgs[k].src = u; }
-          }
-        }, 200);
+        if (pubFlipbookInstance) pubFlipbookInstance.update();
       });
 
       pubFlipbookInstance = new St.PageFlip(bookEl, {
@@ -21324,8 +21401,7 @@ setTimeout(() => {
     ['.team-photo-tall.analyst-comp-photo',       0.78, '98%', false, 1.02],
     ['.team-photo-tall:not(.analyst-comp-photo)', 0.82, '45%', false, 1.00],
     ['.consult-split-photo',                      0.80, '44%', false, 1.15],
-    ['.team-card-img:not(.analyst-card-img)',     0.90, '45%', false, 1.00],
-    ['.team-card-img.analyst-card-img',           0.62, '100%', false, 1.00],
+    ['.team-card-img',                            0.90, '45%', false, 1.00],
     ['.why-photo',                                .80, '48%', false, 1.85],
     ['.iv-social-photo-frame',                    0.83, '18%', false, 1.30],
     ['.invest-header-photo',                      0.84, '40%', true,  1.00],
