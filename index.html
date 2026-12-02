@@ -3468,6 +3468,19 @@ button[onclick="pubFlipbookNext()"]:hover {
 /* Inputs default to --cream, which now reads muddy against the wash at the top
    of the card. White keeps them crisp; focus already swaps to white anyway. */
 .contact-form-area .form-input { background: var(--white); }
+/* Form card matches the height of the details column; the message box absorbs the extra room. */
+.contact-grid { align-items: stretch; }
+.contact-form-area { display: flex; flex-direction: column; }
+.contact-form-area .form-group:has(#contact-message) { flex: 1; display: flex; flex-direction: column; }
+.contact-form-area #contact-message { flex: 1; min-height: 120px; resize: none; }
+.join-end { margin: 56px auto 0; max-width: 960px; padding: 36px 44px; background: var(--green-dark); color: #fff; border-radius: 14px; display: flex; align-items: center; justify-content: space-between; gap: 28px; flex-wrap: wrap; background-image: linear-gradient(120deg, rgba(79,138,79,.22), rgba(79,138,79,0) 60%); }
+.join-end-title { font-family: var(--font-display); font-size: 26px; font-weight: 500; line-height: 1.2; margin-bottom: 8px; }
+.join-end-text p { font-size: 15px; line-height: 1.55; color: rgba(255,255,255,.78); max-width: 46ch; margin: 0; }
+.join-end-actions { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+.join-end-btn { background: #fff; color: var(--green-dark); font-weight: 600; font-size: 15px; padding: 13px 26px; border-radius: 8px; text-decoration: none; transition: transform .15s ease, box-shadow .15s ease; }
+.join-end-btn:hover { transform: translateY(-1px); box-shadow: 0 10px 22px -12px rgba(0,0,0,.6); }
+.join-end-link { color: rgba(255,255,255,.85); font-size: 14.5px; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.35); padding-bottom: 2px; }
+.join-end-link:hover { color: #fff; border-bottom-color: #fff; }
 
 @media (max-width: 768px) {
   /* Centre the About page CTA — left-aligned it looked stranded once the
@@ -3491,8 +3504,9 @@ button[onclick="pubFlipbookNext()"]:hover {
 
 
   .insta-card { max-width: 290px; margin: 0 auto; width: 100%; }
-  .faq-cta-card { flex-direction: column !important; align-items: stretch !important; text-align: left !important; }
-  .faq-cta-card .btn-primary { width: 100%; text-align: center; }
+  .join-end { flex-direction: column !important; align-items: flex-start !important; padding: 28px 24px !important; }
+  .join-end-actions { width: 100%; }
+  .join-end-btn { flex: 1; text-align: center; }
 
   /* "Learn our story" — the mission-band CTA on the home page was the
      one solo button left as a content-width pill; every other solo CTA
@@ -4335,12 +4349,15 @@ button[onclick="pubFlipbookNext()"]:hover {
     </div><!-- /faq-grid -->
       
 
-    <div class="reveal faq-cta-card" style="margin:40px auto 0;max-width:720px;padding:28px 32px;background:var(--green-wash);border-radius:8px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;">
-      <div>
-        <div style="font-family:var(--font-display);font-size:18px;font-weight:500;margin-bottom:6px;">Still have questions?</div>
-        <p style="font-size:14px;color:var(--text-muted);">Reach out directly: we're happy to chat.</p>
+    <div class="reveal join-end">
+      <div class="join-end-text">
+        <div class="join-end-title">Ready to be part of UFA?</div>
+        <p>Sign up for General Membership on Engage, then come to our weekly meeting on Wednesdays, 5&ndash;6 PM.</p>
       </div>
-      <a href="/contact" onclick="showPage('contact');return false;" class="btn-primary">Contact us</a>
+      <div class="join-end-actions">
+        <a href="https://utexas.campuslabs.com/engage/organization/texasufa" target="_blank" rel="noopener noreferrer" class="join-end-btn">Join on Engage</a>
+        <a href="/contact" onclick="showPage('contact');return false;" class="join-end-link">Or contact us &rarr;</a>
+      </div>
     </div>
   </div>
 </section>
@@ -20689,7 +20706,6 @@ setTimeout(() => {
 
       const pdf = await pdfjsLib.getDocument(PUB_PDF_URL).promise;
       const totalPages = pdf.numPages;
-      const pageImages = [];
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
       // Derive the book's proportions from the PDF itself. Previously these
@@ -20699,19 +20715,6 @@ setTimeout(() => {
       const pageAspect = firstViewport.width / firstViewport.height;
       const BOOK_H = 700;
       const BOOK_W = Math.round(BOOK_H * pageAspect);
-
-      for (let pageNum = 1; pageNum <= totalPages; pageNum++) {
-        loadingEl.textContent = `Loading page ${pageNum} of ${totalPages}…`;
-        const page = await pdf.getPage(pageNum);
-        const baseViewport = page.getViewport({ scale: 1 });
-        const renderScale = (900 * dpr) / baseViewport.width;
-        const viewport = page.getViewport({ scale: renderScale });
-        const canvas = document.createElement('canvas');
-        canvas.width = viewport.width;
-        canvas.height = viewport.height;
-        await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
-        pageImages.push(canvas.toDataURL('image/jpeg', 0.92));
-      }
 
       // Shape the stage to the PDF's own page ratio BEFORE StPageFlip is built:
       // it measures its container once at construction, so doing this afterwards
@@ -20745,19 +20748,73 @@ setTimeout(() => {
         mobileScrollSupport: true,
         usePortrait: true
       });
-      pageImages.forEach(src => {
+      // Pages are rendered on demand (a window around the page being read) and
+      // handed to the browser as lightweight blob URLs. Rendering all 66 pages
+      // up front as 1800px data-URL JPEGs used up hundreds of MB, which made the
+      // whole tab (and browser) crawl and left the book blank for a long time.
+      const PAGE_BLANK = 'data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==';
+      const pageImgs = [];
+      const pageUrls = new Array(totalPages).fill(null);
+      const pageQueued = new Set();
+      let renderRunning = false;
+      let currentIdx = 0;
+      const RENDER_AHEAD = 6;
+      const KEEP_RANGE = 14;
+      for (let i = 0; i < totalPages; i++) {
         const pageDiv = document.createElement('div');
         pageDiv.className = 'pub-flipbook-page';
         pageDiv.setAttribute('data-density', 'hard');
         const inner = document.createElement('div');
         inner.className = 'pub-flipbook-page-inner';
         const img = document.createElement('img');
-        img.src = src;
+        img.src = PAGE_BLANK;
+        img.decoding = 'async';
         img.style.cssText = 'width:100%;height:100%;object-fit:contain;display:block;';
         inner.appendChild(img);
         pageDiv.appendChild(inner);
         bookEl.appendChild(pageDiv);
-      });
+        pageImgs.push(img);
+      }
+      async function renderOnePage(i) {
+        const page = await pdf.getPage(i + 1);
+        const baseViewport = page.getViewport({ scale: 1 });
+        const viewport = page.getViewport({ scale: (1000 * Math.min(dpr, 1.5)) / baseViewport.width });
+        const canvas = document.createElement('canvas');
+        canvas.width = viewport.width;
+        canvas.height = viewport.height;
+        await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
+        const blob = await new Promise(function (res) { canvas.toBlob(res, 'image/jpeg', 0.85); });
+        canvas.width = 0; canvas.height = 0;
+        page.cleanup();
+        if (!blob) return;
+        pageUrls[i] = URL.createObjectURL(blob);
+        pageImgs[i].src = pageUrls[i];
+      }
+      async function drainRenderQueue() {
+        if (renderRunning) return;
+        renderRunning = true;
+        try {
+          while (pageQueued.size) {
+            let best = -1, bestD = Infinity;
+            pageQueued.forEach(function (i) { const d = Math.abs(i - currentIdx); if (d < bestD) { bestD = d; best = i; } });
+            pageQueued.delete(best);
+            if (bestD <= KEEP_RANGE && !pageUrls[best]) { try { await renderOnePage(best); } catch (e) { console.warn('page render failed', best, e); } }
+          }
+        } finally { renderRunning = false; }
+      }
+      function ensurePagesAround(idx) {
+        currentIdx = idx;
+        for (let d = 0; d <= RENDER_AHEAD; d++) {
+          [idx + d, idx - d].forEach(function (i) { if (i >= 0 && i < totalPages && !pageUrls[i]) pageQueued.add(i); });
+        }
+        for (let i = 0; i < totalPages; i++) {
+          if (pageUrls[i] && Math.abs(i - idx) > KEEP_RANGE) { URL.revokeObjectURL(pageUrls[i]); pageUrls[i] = null; pageImgs[i].src = PAGE_BLANK; }
+        }
+        drainRenderQueue();
+      }
+      // Paint the first spread before showing the book so it never opens blank.
+      await renderOnePage(0);
+      if (totalPages > 1) await renderOnePage(1);
       pubFlipbookInstance.loadFromHTML(bookEl.querySelectorAll('.pub-flipbook-page'));
 
       // The old JS height-lock that used to live here is gone. The stage is
@@ -20773,6 +20830,7 @@ setTimeout(() => {
 
       const updatePageNum = () => {
         const currentPage = pubFlipbookInstance.getCurrentPageIndex() + 1;
+        ensurePagesAround(currentPage - 1);
         const el = document.getElementById('pub-flipbook-pagenum');
         if (el) el.textContent = `Page ${currentPage} of ${totalPages}`;
         if (pageInputEl) pageInputEl.value = currentPage;
