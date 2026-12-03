@@ -4114,7 +4114,7 @@ button[onclick="pubFlipbookNext()"]:hover {
         <a href="/contact" onclick="showPage('contact');return false;" class="btn-outline work-with-us-btn" style="color:var(--green-dark);border-color:var(--green-accent);text-align:center;">Work with us</a>
       </div>
     </div>
-    <img loading="lazy" src="https://cdn.texasufa.org/photos/consulting-header.jpg" 
+    <img loading="lazy" src="https://cdn.texasufa.org/photos/consulting-header.jpg" class="consult-header-photo"
          alt="UFA Consulting Team" 
          style="width:100%; max-height:400px; object-fit:cover; object-position:center 40%; border-radius:12px;">
   </div>
@@ -21476,14 +21476,14 @@ setTimeout(() => {
     ['.mission-band-img',                         .85, '38%', false, 1.42],
     ['.team-photo-tall.analyst-comp-photo',       0.78, '98%', false, 1.02],
     ['.team-photo-tall:not(.analyst-comp-photo)', 0.82, '45%', false, 1.00],
-    ['.consult-split-photo',                      0.80, '85%', false, 1.15],
+    ['.consult-split-photo',                      0.80, '60%', false, 1.15],
     ['.team-card-img:not(.analyst-card-img):not(.consulting-card-img)', 0.90, '45%', false, 1.00],
     ['.team-card-img.consulting-card-img',        0.86, '100%', false, 1.00],
     ['.team-card-img.analyst-card-img',           0.62, '100%', false, 1.00],
     ['.why-photo',                                .80, '48%', false, 1.85],
     ['.iv-social-photo-frame',                    0.83, '60%', false, 1.30],
     ['.invest-header-photo',                      0.84, '40%', true,  1.00],
-    ['.about-dinner-photo',                       0.84, '88%', true,  1.30]
+    ['.about-dinner-photo',                       0.84, '88%', true,  1.18]
   ];
 
   function apply() {
@@ -25694,12 +25694,24 @@ async function fdRemove(id) {
   .about-dinner-frame { height: 380px; max-height: 380px; }
   .team-photo-tall.analyst-comp-photo { height: 340px !important; }
   .team-photo-tall.analyst-comp-photo img { object-position: center 100% !important; }
-  .about-dinner-photo { transform: none !important; height: 100% !important; width: 100% !important; object-fit: cover !important; object-position: center 48% !important; }
+  .about-dinner-photo { transform: none !important; height: 100% !important; width: 100% !important; object-fit: cover !important; object-position: center 72% !important; }
 }
 /* Home hero on phones: taller, so the group's faces sit above the headline */
 @media (max-width: 768px) {
-  .hero { min-height: 166vw !important; }
-  .hero-img { background-size: auto 112% !important; background-position: 48% 100% !important; }
+  .hero { min-height: 0 !important; height: auto !important; padding-top: 0 !important; background: #161f18 !important; }
+  .hero-img {
+    top: 0 !important; bottom: auto !important; height: 92vw !important;
+    background-image: url('https://cdn.texasufa.org/heroes/home-wide-3.jpg') !important;
+    background-size: auto 100% !important; background-position: 50% 0 !important;
+    background-repeat: no-repeat !important;
+  }
+  .hero-overlay {
+    top: 0 !important; bottom: auto !important; height: 92vw !important;
+    background: linear-gradient(to bottom, rgba(22,31,24,0) 55%, rgba(22,31,24,.88) 82%, rgba(22,31,24,1) 100%) !important;
+  }
+  .hero-content { margin-top: 78vw !important; padding-top: 0 !important; }
+  /* Consulting header photo: trim a little of the empty space above the heads */
+  .consult-header-photo { width: 100% !important; height: auto !important; max-height: none !important; aspect-ratio: 1.62 / 1 !important; object-fit: cover !important; object-position: center 100% !important; }
 }
 </style>
 
