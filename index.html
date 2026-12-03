@@ -3080,8 +3080,8 @@ footer { padding-bottom: 32px; }
      frame rather than pushing the people out of it. The .reveal/.visible
      selectors are needed because `.reveal.visible { transform: none }`
      outranks a plain element rule and would cancel this. */
-  transform: scale(1.45);
-  transform-origin: center 34%;
+  transform: scale(1.22);
+  transform-origin: center 40%;
 }
 
 /* ── CONSULTING BULLETS ──
@@ -3888,11 +3888,11 @@ button[onclick="pubFlipbookNext()"]:hover {
       <div class="two-col tab-two-col" style="margin-bottom:28px;">
         <div>
           <div class="section-tag">No experience required · one round of applications</div>
-           <div class="iv-open-note iv-open-note--closed">Applications closed — reopening <span data-reopen-term>spring 2027</span></div>
+           <div class="iv-open-note iv-open-note--closed" data-app-note="analyst">Applications closed — reopening <span data-reopen-term>spring 2027</span></div>
           <h2 class="section-title">Analyst Program</h2>
           <p style="font-size:16px;color:var(--text-mid);line-height:1.8;margin-bottom:20px;">The Analyst Program is designed for underclassmen and new members with no prior finance experience. In addition to the General Member meeting, analysts meet weekly for dedicated training sessions to build the skills needed to succeed in UFA and beyond.</p>
           <p style="font-size:16px;color:var(--text-mid);line-height:1.8;margin-bottom:32px;">Each week, our Directors of Investments and Consulting lead sessions covering accounting, valuation, financial modeling, and market analysis: everything you need to hit the ground running in UFA and in recruiting.</p>
-          <div class="team-btn-group"><span class="btn-primary reveal" style="text-align:center;opacity:0.55;cursor:default;pointer-events:none;">Applications closed — reopening <span data-reopen-term>spring 2027</span></span></div>
+          <div class="team-btn-group"><span class="btn-primary reveal app-closed-btn" data-app-btn="analyst" style="text-align:center;cursor:default;pointer-events:none;">Applications closed — reopening <span data-reopen-term>spring 2027</span></span></div>
         </div>
          <div class="team-photo-tall analyst-comp-photo" style="border-radius:12px; overflow:hidden; height:400px;">
   <img loading="lazy" src="https://cdn.texasufa.org/photos/analyst-case-competition.jpg" 
@@ -3988,12 +3988,12 @@ button[onclick="pubFlipbookNext()"]:hover {
       <div class="two-col tab-two-col" style="margin-bottom:28px;">
         <div>
           <div class="section-tag">Experience required · application + interview</div>
-          <div class="iv-open-note iv-open-note--closed">Applications closed — reopening <span data-reopen-term>spring 2027</span></div>
+          <div class="iv-open-note iv-open-note--closed" data-app-note="investment">Applications closed — reopening <span data-reopen-term>spring 2027</span></div>
           <h2 class="section-title">Investment Team</h2>
           <p style="font-size:16px;color:var(--text-mid);line-height:1.8;margin-bottom:16px;">The Investment Team is where serious finance preparation meets a tight-knit community. You'll build the technical skills recruiters want and the relationships that last long after graduation.</p>
           <p style="font-size:16px;color:var(--text-mid);line-height:1.8;margin-bottom:32px;">The technical training is rigorous. But ask any Investment Team member what they remember most, and they'll tell you it's the people.</p>
           <div class="team-btn-group" style="display:flex;gap:12px;flex-wrap:wrap;">
-          <span class="btn-primary reveal" style="text-align:center;opacity:0.55;cursor:default;pointer-events:none;">Applications closed — reopening <span data-reopen-term>spring 2027</span></span>
+          <span class="btn-primary reveal app-closed-btn" data-app-btn="investment" style="text-align:center;cursor:default;pointer-events:none;">Applications closed — reopening <span data-reopen-term>spring 2027</span></span>
           <a href="/contact" onclick="showPage('contact');return false;" class="btn-outline work-with-us-btn" style="color:var(--green-dark);border-color:var(--green-accent);text-align:center;">Work with us</a>
           </div>
         </div>
@@ -4101,7 +4101,7 @@ button[onclick="pubFlipbookNext()"]:hover {
       <div class="two-col tab-two-col" style="margin-bottom:28px;">
         <div>
           <div class="section-tag">Experience required · application + interview</div>
-          <div class="iv-open-note iv-open-note--closed">Applications closed — reopening <span data-reopen-term>spring 2027</span></div>
+          <div class="iv-open-note iv-open-note--closed" data-app-note="consulting">Applications closed — reopening <span data-reopen-term>spring 2027</span></div>
       <h2 class="section-title">Consulting Team</h2>
       <p style="font-size:16px;color:var(--text-mid);line-height:1.8;margin-bottom:16px;">
         UFA's Consulting Team members tackle real business problems, build client-ready deliverables, and develop the structured thinking that top firms look for.
@@ -4110,13 +4110,13 @@ button[onclick="pubFlipbookNext()"]:hover {
         Outside the casework, you'll find a group that loves to spend time together.
       </p>
       <div class="team-btn-group" style="display:flex;gap:12px;flex-wrap:wrap;">
-        <span class="btn-primary reveal" style="text-align:center;opacity:0.55;cursor:default;pointer-events:none;">Applications closed — reopening <span data-reopen-term>spring 2027</span></span>
+        <span class="btn-primary reveal app-closed-btn" data-app-btn="consulting" style="text-align:center;cursor:default;pointer-events:none;">Applications closed — reopening <span data-reopen-term>spring 2027</span></span>
         <a href="/contact" onclick="showPage('contact');return false;" class="btn-outline work-with-us-btn" style="color:var(--green-dark);border-color:var(--green-accent);text-align:center;">Work with us</a>
       </div>
     </div>
     <img loading="lazy" src="https://cdn.texasufa.org/photos/consulting-header.jpg" class="consult-header-photo"
          alt="UFA Consulting Team" 
-         style="width:100%; max-height:400px; object-fit:cover; object-position:center 40%; border-radius:12px;">
+         style="width:100%; max-height:400px; object-fit:cover; object-position:center 12%; border-radius:12px;">
   </div>
 
 <div class="consult-split reveal">
@@ -4203,23 +4203,23 @@ button[onclick="pubFlipbookNext()"]:hover {
         </div>
       </div>
       <div class="membership-card">
-        <div class="membership-badge closed">Reopens <span data-reopen-term>spring 2027</span></div>
+        <div class="membership-badge closed" data-app-badge="analyst">Reopens <span data-reopen-term>spring 2027</span></div>
         <div class="membership-title">Analyst</div>
         <p class="membership-desc">An introductory program covering finance fundamentals, stock pitches, and market discussions. Welcoming of all UT students with no experience required. Applications open each fall and spring semester.</p>
         <div class="membership-price">$30 / semester (in addition to GM)</div>
-        <a href="https://www.instagram.com/texasufa/" target="_blank" rel="noopener noreferrer" class="btn-primary">Follow @texasufa for updates</a>
+        <a href="https://www.instagram.com/texasufa/" target="_blank" rel="noopener noreferrer" class="btn-primary" data-app-card-btn="analyst">Follow @texasufa for updates</a>
       </div>
       <div class="membership-card">
-        <div class="membership-badge closed">Reopens <span data-reopen-term>spring 2027</span></div>
+        <div class="membership-badge closed" data-app-badge="investment">Reopens <span data-reopen-term>spring 2027</span></div>
         <div class="membership-title">Investment Team</div>
         <p class="membership-desc">A selective, application-based track with deep technical training, one-on-one mentorship, and strong recruiting outcomes. Applications open each fall and spring semester.</p>
-        <a href="https://www.instagram.com/texasufa/" target="_blank" rel="noopener noreferrer" class="btn-primary">Follow @texasufa for updates</a>
+        <a href="https://www.instagram.com/texasufa/" target="_blank" rel="noopener noreferrer" class="btn-primary" data-app-card-btn="investment">Follow @texasufa for updates</a>
       </div>
        <div class="membership-card">
-        <div class="membership-badge closed">Reopens <span data-reopen-term>spring 2027</span></div>
+        <div class="membership-badge closed" data-app-badge="consulting">Reopens <span data-reopen-term>spring 2027</span></div>
         <div class="membership-title">Consulting Team</div>
         <p class="membership-desc">A selective, application-based track focused on real client engagements, case-study training, and developing the structured thinking top firms look for. Applications open each fall and spring semester.</p>
-        <a href="https://www.instagram.com/texasufa/" target="_blank" rel="noopener noreferrer" class="btn-primary">Follow @texasufa for updates</a>
+        <a href="https://www.instagram.com/texasufa/" target="_blank" rel="noopener noreferrer" class="btn-primary" data-app-card-btn="consulting">Follow @texasufa for updates</a>
       </div>
     </div>
   </section>
@@ -5813,6 +5813,7 @@ button[onclick="pubFlipbookNext()"]:hover {
             <button onclick="switchAdminTab('engagement')" class="admin-tab" id="atab-engagement">Engagement</button>
             <button onclick="switchAdminTab('pitches')" class="admin-tab" id="atab-pitches">GM Pitches</button>
             <button onclick="switchAdminTab('activity')" class="admin-tab" id="atab-activity">Activity</button>
+            <button onclick="switchAdminTab('settings')" class="admin-tab" id="atab-settings">Site Settings</button>
             <button onclick="switchAdminTab('families')" class="admin-tab" id="atab-families">Families <span id="fam-badge" style="display:none;background:#c0392b;color:#fff;font-size:10px;font-weight:700;padding:1px 6px;border-radius:10px;margin-left:4px;">0</span></button>
           </div>
 
@@ -6176,6 +6177,7 @@ button[onclick="pubFlipbookNext()"]:hover {
             <div id="fam-admin-body"><div class="ufa-skel-list" role="status" aria-label="Loading"><i></i><i></i><i></i></div></div>
           </div>
 
+          <div id="atab-content-settings" style="display:none;"><div id="settings-body"></div></div>
           <div id="atab-content-pitches" style="display:none;"><div id="pitch-admin-body"></div></div>
           <div id="atab-content-activity" style="display:none;"><div id="activity-body"></div></div>
 
@@ -8348,7 +8350,7 @@ async function downloadResource(filename, type) {
 }
 
 function switchAdminTab(tab) {
-  ['sessions','roster','attendance','analytics','announce','approvals','resumes','boardhours','engagement','families','pitches','activity'].forEach(t => {
+  ['sessions','roster','attendance','analytics','announce','approvals','resumes','boardhours','engagement','families','settings','pitches','activity'].forEach(t => {
     const btn = document.getElementById('atab-' + t);
     const content = document.getElementById('atab-content-' + t);
     if (btn) btn.classList.toggle('active', t === tab);
@@ -9746,12 +9748,12 @@ async function loadApprovals() {
   if (data.length === 0) { list.innerHTML = '<div style="padding:28px;font-size:13px;color:#6B7D6B;text-align:center;">No pending approvals. All caught up ✓</div>'; return; }
 
   var apvHead = `<div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:12px 20px;border-bottom:1px solid rgba(46,74,46,0.1);background:#FAF8F3;">
-      <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:#3A4A3A;cursor:pointer;"><input type="checkbox" id="apv-all" onchange="apvToggleAll(this.checked)"> Select all</label>
+      <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:#3A4A3A;cursor:pointer;"><input type="checkbox" id="apv-all" onchange="apvToggleAll(this.checked)" style="margin:0;flex:none;width:18px;height:18px;"> Select all</label>
       <button id="apv-bulk" onclick="approveSelected()" disabled style="background:#1C2B1C;color:#fff;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;padding:7px 16px;border-radius:4px;border:none;cursor:pointer;opacity:.45;">Approve selected</button>
     </div>`;
   list.innerHTML = apvHead + data.map(m => `
     <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid rgba(46,74,46,0.08);flex-wrap:wrap;gap:10px;">
-      <label style="display:flex;align-items:flex-start;gap:12px;cursor:pointer;min-width:0;"><input type="checkbox" class="apv-chk" value="${m.email}" onchange="apvSync()" style="margin-top:3px;">
+      <label style="display:flex;align-items:center;gap:14px;cursor:pointer;min-width:0;"><input type="checkbox" class="apv-chk" value="${m.email}" onchange="apvSync()" style="margin:0;flex:none;width:18px;height:18px;">
       <div>
         <div style="font-size:14px;font-weight:500;color:#1C2B1C;">${m.name || '—'}</div>
         <div style="font-size:12px;color:#6B7D6B;margin-top:2px;">${m.email}${m.phone ? ' · ' + m.phone : ''} · ${m.role || '—'} · ${m.major || '—'} · Class of ${m.grad_year || '—'}</div>
@@ -20703,7 +20705,7 @@ async function portalSignup() {
   // Insert into members table with status = pending
   var memberRow = {
     email, name, eid, role, major, grad_year: gradYear, phone,
-    semester: 'Fall 2026', status: 'pending'
+    semester: (typeof ufaCurrentTerm === 'function' ? ufaCurrentTerm() : 'Fall 2026'), status: 'pending'
   };
   var memberIns = await sb.from('members').insert(memberRow);
   if (memberIns.error && /phone/i.test(memberIns.error.message || '')) {
@@ -26209,6 +26211,43 @@ async function fdRemove(id) {
 })();
 </script>
 <style id="ufa-fixes-dec3">
+
+/* ── Round 5 ── */
+.set-ghost { background: #fff !important; color: #1C2B1C !important; border: 1px solid rgba(46,74,46,0.3) !important; }
+.set-ghost:hover { background: #F1F4EF !important; }
+#atab-content-roster > .ufa-card:first-child { display: none; }
+.pillar-title { line-height: 1.25; }
+.app-closed-btn { background: #D9D7D0 !important; color: #6A6A62 !important; opacity: 1 !important; border-color: #D9D7D0 !important; }
+/* Learn: just the title and the two slide tabs */
+#ptab-content-learn .ufa-pane-sub, #learn-body .fx-learn-hint { display: none !important; }
+#ptab-content-learn .ufa-pane-head { border-bottom: 0 !important; padding-bottom: 0 !important; margin-bottom: 14px !important; }
+@media (max-width: 768px) {
+  .pillar-card { padding: 24px 22px !important; }
+  .pillar-title { font-size: 22px; margin-bottom: 8px; }
+  /* Home hero: pull the headline and buttons up, faces stay in view */
+  .hero-img { height: 84vw !important; }
+  .hero-overlay { height: 84vw !important; }
+  .hero-content { margin-top: 66vw !important; }
+  .hero h1 { margin-bottom: 8px !important; }
+  /* Recruiting job cards */
+  .itk-row { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 12px 10px !important; padding: 14px !important; align-items: start; }
+  .itk-row > div:nth-child(1) { grid-column: 1 / 3 !important; }
+  .itk-row > div:nth-child(2) { grid-column: 3 / 4 !important; justify-self: end; }
+  .itk-row > div:nth-child(6) { grid-column: 1 / -1 !important; }
+  .itk-row .itk-meta { font-size: 13px; font-weight: 500; padding-top: 10px; border-top: 1px solid rgba(46,74,46,.1); }
+  .itk-row .itk-meta small { font-size: 10px; margin-bottom: 1px; }
+  .itk-btn { padding: 8px 12px; }
+  /* Board Hours cards: smaller */
+  #board-directory .ufa-board-card { padding: 12px 12px 12px !important; border-radius: 12px; }
+  #board-directory .ufa-board-card::before { height: 34px !important; }
+  #board-directory .ufa-board-avatar { width: 40px !important; height: 40px !important; min-height: 40px !important; flex: 0 0 40px !important; margin: 6px 0 6px !important; font-size: 14px !important; border-width: 2px !important; }
+  #board-directory .ufa-board-name { font-size: 14px !important; }
+  #board-directory .ufa-board-role { font-size: 9.5px !important; padding: 3px 8px !important; margin-top: 4px !important; }
+  #board-directory .ufa-board-card > div[style*="line-height:1.6"] { font-size: 11.5px !important; line-height: 1.45 !important; margin-top: 8px !important; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  #board-directory .ufa-board-contact { display: none !important; }
+  #portal-dashboard #board-directory .ufa-board-card .ufa-btn, #portal-dashboard #board-directory .ufa-board-card .ufa-btn-ghost { min-height: 28px !important; padding: 4px 8px !important; font-size: 11.5px !important; }
+  #portal-dashboard #board-directory .ufa-contact-actions { gap: 5px !important; padding-top: 8px !important; }
+}
 /* FAQ: no grey box or shadow behind the question when it is tapped, focused or open */
 .faq-q, .faq-q:hover, .faq-q:focus, .faq-q:focus-visible, .faq-q:active,
 .faq-item.open .faq-q, .faq-item.open .faq-q:hover { background: transparent !important; box-shadow: none !important; outline: none; -webkit-tap-highlight-color: transparent; }
@@ -26409,6 +26448,402 @@ function ufaMockContinue(id) {
   if (typeof origSw === 'function') window.switchPortalTab = function (tab) { var r = origSw.apply(this, arguments); if (tab === 'overview') ufaOverviewNext(); return r; };
   var origUS = window.updateStats;
   if (typeof origUS === 'function') window.updateStats = function () { var r = origUS.apply(this, arguments); ufaOverviewNext(); return r; };
+})();
+
+/* ═══════════════════════════════════════════════════════════════════
+   SITE SETTINGS  (Admin → Site Settings)
+   Everything that changes from term to term lives in one app_settings
+   row (key "site_config"), so a new board never edits code:
+     term        current term (calendar automatic, or typed override)
+     termStart   when the live term began (see "Close term")
+     terms       closed terms, newest last
+     apps        per team: open flag, application link, reopening term
+     dues        amounts, early deadline, Venmo handle
+     stats       the three home page numbers
+     board       the public Executive Board cards
+   Missing values fall back to what is written in the page, so the site
+   keeps working if this row is empty or cannot be read.
+   ═══════════════════════════════════════════════════════════════════ */
+var UFA_CFG = {};
+var UFA_CFG_KEY = 'ufa_site_cfg_v1';
+var UFA_TERMQ = { att: false, ses: false, ready: null };
+var UFA_TEAMS = [['analyst', 'Analyst'], ['investment', 'Investment Team'], ['consulting', 'Consulting Team']];
+
+function ufaAutoTerm(d) { d = d || new Date(); return (d.getMonth() < 6 ? 'Spring ' : 'Fall ') + d.getFullYear(); }
+function ufaNextTerm(d) { d = d || new Date(); return d.getMonth() < 6 ? 'fall ' + d.getFullYear() : 'spring ' + (d.getFullYear() + 1); }
+function ufaCurrentTerm() { var t = UFA_CFG.term; return (t && t.auto === false && t.value) ? t.value : ufaAutoTerm(); }
+
+try { var _c = localStorage.getItem(UFA_CFG_KEY); if (_c) UFA_CFG = JSON.parse(_c) || {}; } catch (e) {}
+
+async function ufaLoadSiteConfig() {
+  try {
+    var r = await sb.from('app_settings').select('value').eq('key', 'site_config').maybeSingle();
+    if (r && r.data && r.data.value && typeof r.data.value === 'object') {
+      UFA_CFG = r.data.value;
+      try { localStorage.setItem(UFA_CFG_KEY, JSON.stringify(UFA_CFG)); } catch (e) {}
+    }
+  } catch (e) {}
+  return UFA_CFG;
+}
+async function ufaSaveSiteConfig(mutator) {
+  var fresh = await ufaLoadSiteConfig();
+  var next = JSON.parse(JSON.stringify(fresh || {}));
+  mutator(next);
+  var r = await ufaSetSetting('site_config', next);
+  if (r && r.error) throw r.error;
+  UFA_CFG = next;
+  try { localStorage.setItem(UFA_CFG_KEY, JSON.stringify(next)); } catch (e) {}
+  ufaApplySiteConfig();
+  return next;
+}
+
+/* ── Public pages ── */
+function ufaApplySiteConfig() {
+  try {
+    var c = UFA_CFG || {}, apps = c.apps || {};
+    UFA_TEAMS.forEach(function (tm) {
+      var t = tm[0], a = apps[t] || {};
+      var open = !!(a.open && /^https?:\/\//i.test(a.link || ''));
+      var reopen = (a.reopen || '').trim() || ufaNextTerm();
+      var note = document.querySelector('[data-app-note="' + t + '"]');
+      if (note) {
+        note.className = 'iv-open-note' + (open ? '' : ' iv-open-note--closed');
+        note.innerHTML = open ? 'Applications are open now' : 'Applications closed — reopening <span data-reopen-term>' + ufaEsc(reopen) + '</span>';
+      }
+      var btn = document.querySelector('[data-app-btn="' + t + '"]');
+      if (btn) {
+        var nb = document.createElement(open ? 'a' : 'span');
+        nb.setAttribute('data-app-btn', t);
+        nb.style.textAlign = 'center';
+        if (open) { nb.className = 'btn-primary'; nb.href = a.link; nb.target = '_blank'; nb.rel = 'noopener noreferrer'; nb.textContent = 'Apply now →'; }
+        else { nb.className = 'btn-primary reveal visible app-closed-btn'; nb.style.cursor = 'default'; nb.style.pointerEvents = 'none'; nb.innerHTML = 'Applications closed — reopening <span data-reopen-term>' + ufaEsc(reopen) + '</span>'; }
+        btn.replaceWith(nb);
+      }
+      var badge = document.querySelector('[data-app-badge="' + t + '"]');
+      if (badge) {
+        badge.className = 'membership-badge ' + (open ? 'open' : 'closed');
+        badge.innerHTML = open ? 'Applications open' : 'Reopens <span data-reopen-term>' + ufaEsc(reopen) + '</span>';
+      }
+      var cb = document.querySelector('[data-app-card-btn="' + t + '"]');
+      if (cb) {
+        cb.href = open ? a.link : 'https://www.instagram.com/texasufa/';
+        cb.textContent = open ? 'Apply now' : 'Follow @texasufa for updates';
+      }
+    });
+
+    var d = c.dues;
+    if (d && typeof DUES !== 'undefined') {
+      if (+d.earlyYear) DUES.early.year = +d.earlyYear;
+      if (+d.earlySem) DUES.early.semester = +d.earlySem;
+      if (+d.regYear) DUES.regular.year = +d.regYear;
+      if (+d.regSem) DUES.regular.semester = +d.regSem;
+      if (d.deadline && /^\d{4}-\d{2}-\d{2}$/.test(d.deadline)) {
+        var p = d.deadline.split('-'), dd = new Date(+p[0], +p[1] - 1, +p[2], 23, 59, 59);
+        DUES.deadline = dd.toISOString();
+        DUES.deadlineShort = dd.toLocaleDateString('en-US', { month: 'long', day: 'numeric' });
+        DUES.deadlineLong = dd.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+      }
+      if (typeof renderDuesPricing === 'function') renderDuesPricing();
+      if (d.venmo) {
+        var h = String(d.venmo).replace(/^@/, '').replace(/[^A-Za-z0-9_-]/g, '');
+        if (h) document.querySelectorAll('a[href*="venmo.com/u/"]').forEach(function (a) {
+          a.href = 'https://venmo.com/u/' + h;
+          var w = document.createTreeWalker(a, NodeFilter.SHOW_TEXT), n;
+          while ((n = w.nextNode())) n.nodeValue = n.nodeValue.replace(/@[A-Za-z0-9_-]+/, '@' + h);
+        });
+      }
+    }
+
+    var st = c.stats;
+    if (st) {
+      var els = document.querySelectorAll('.stat-num[data-target]');
+      [st.members, st.firms, st.speakers].forEach(function (v, i) {
+        var m = /^\s*(\d+)\s*(\D*)$/.exec(v || ''), el = els[i];
+        if (!m || !el) return;
+        el.setAttribute('data-target', m[1]); el.setAttribute('data-suffix', m[2]); el.textContent = m[1] + m[2];
+      });
+    }
+
+    if (Array.isArray(c.board) && c.board.length) {
+      var grid = document.querySelector('#page-about .board-grid');
+      if (grid) grid.innerHTML = c.board.map(function (b) {
+        var li = /^https?:\/\//i.test(b.linkedin || '') ? b.linkedin : '';
+        var ph = b.photo ? '<img loading="lazy" src="' + ufaEsc(b.photo) + '" alt="' + ufaEsc(b.name) + '" onerror="this.style.display=\'none\'">' : '';
+        var photo = li ? '<a href="' + ufaEsc(li) + '" target="_blank" rel="noopener noreferrer" class="board-photo-link" tabindex="-1" aria-hidden="true">' + ph + '</a>' : ph;
+        var icon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>';
+        var name = li ? '<a class="board-name" href="' + ufaEsc(li) + '" target="_blank" rel="noopener noreferrer">' + icon + '<span>' + ufaEsc(b.name) + '</span></a>' : '<span class="board-name"><span>' + ufaEsc(b.name) + '</span></span>';
+        return '<div class="board-card reveal visible"><div class="board-photo">' + photo + '</div>' + name + '<div class="board-role">' + ufaEsc(b.title || '') + '</div></div>';
+      }).join('');
+    }
+  } catch (e) { console.error('apply site config', e); }
+}
+document.addEventListener('DOMContentLoaded', function () { ufaApplySiteConfig(); ufaLoadSiteConfig().then(ufaApplySiteConfig); });
+if (document.readyState !== 'loading') { ufaApplySiteConfig(); ufaLoadSiteConfig().then(ufaApplySiteConfig); }
+
+/* ── Portal: term name, and the "current term only" filter ── */
+(function () {
+  var origCycle = window.loadCurrentCycle;
+  window.loadCurrentCycle = async function () {
+    await ufaLoadSiteConfig();
+    if (!UFA_CFG.term) {                       // never configured: keep an old typed cycle if there is one
+      var legacy = await ufaGetSetting('recruiting_cycle');
+      if (legacy && legacy.cycle) { currentCycle = legacy.cycle; return currentCycle; }
+    }
+    currentCycle = ufaCurrentTerm();
+    return currentCycle;
+  };
+  var rawFrom = sb.from.bind(sb);
+  sb.__rawFrom = rawFrom;
+  sb.from = function (table) {
+    var q = rawFrom(table);
+    var on = (table === 'attendance' && UFA_TERMQ.att) || (table === 'sessions' && UFA_TERMQ.ses);
+    if (on && UFA_CFG.termStart && !window.UFA_SEE_ALL_TERMS) {
+      var os = q.select.bind(q);
+      q.select = function () { return os.apply(q, arguments).gte('created_at', UFA_CFG.termStart); };
+    }
+    return q;
+  };
+  var origDash = window.showDashboard;
+  window.showDashboard = async function () {
+    if (!UFA_TERMQ.ready) UFA_TERMQ.ready = (async function () {
+      await ufaLoadSiteConfig();
+      try { var a = await rawFrom('attendance').select('created_at').limit(1); UFA_TERMQ.att = !a.error; } catch (e) {}
+      try { var s = await rawFrom('sessions').select('created_at').limit(1); UFA_TERMQ.ses = !s.error; } catch (e) {}
+    })();
+    try { await UFA_TERMQ.ready; } catch (e) {}
+    return origDash.apply(this, arguments);
+  };
+})();
+
+/* ── Admin: Site Settings tab ── */
+function ufaSetField(id, label, value, extra) {
+  return '<label style="display:flex;flex-direction:column;gap:5px;min-width:0;flex:1 1 ' + ((extra && extra.w) || 160) + 'px;"><span class="ufa-label" style="margin:0;">' + label + '</span>' +
+    '<input id="' + id + '" class="ufa-input" type="' + ((extra && extra.type) || 'text') + '" value="' + ufaEsc(value == null ? '' : value) + '"' + ((extra && extra.ph) ? ' placeholder="' + ufaEsc(extra.ph) + '"' : '') + ' style="width:100%;"></label>';
+}
+function ufaSetCard(title, sub, body, alertId, saveFn, btn) {
+  return '<div class="ufa-card" style="margin-bottom:16px;"><div class="ufa-label" style="margin-bottom:2px;">' + title + '</div>' +
+    '<div style="font-size:12.5px;color:#6B7D6B;margin-bottom:14px;line-height:1.55;">' + sub + '</div>' + body +
+    (saveFn ? '<div style="display:flex;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap;"><button class="ufa-btn" onclick="' + saveFn + '">' + (btn || 'Save') + '</button><span id="' + alertId + '" style="display:none;font-size:12px;"></span></div>' : '<div id="' + alertId + '" style="display:none;font-size:12px;margin-top:10px;"></div>') + '</div>';
+}
+var UFA_BOARD_DRAFT = null;
+
+async function ufaRenderSettings() {
+  var host = document.getElementById('settings-body'); if (!host) return;
+  host.innerHTML = '<div class="ufa-skel-list" role="status"><i></i><i></i><i></i></div>';
+  await ufaLoadSiteConfig();
+  if (!UFA_TERMQ.ready) { try { var a = await sb.__rawFrom('attendance').select('created_at').limit(1); UFA_TERMQ.att = !a.error; } catch (e) {} }
+  var c = UFA_CFG, apps = c.apps || {}, d = c.dues || {}, st = c.stats || {}, t = c.term || { auto: true, value: '' };
+  var du = (typeof DUES !== 'undefined') ? DUES : { early: {}, regular: {}, deadline: '' };
+  var dl = d.deadline || (du.deadline ? String(du.deadline).slice(0, 10) : '');
+  var h = '<div class="ufa-pane-sub" style="margin-bottom:16px;">Everything that changes each term lives here, so no code edits are ever needed. Each section saves on its own and the public pages update right away.</div>';
+
+  h += ufaSetCard('Current term', 'Used for the term label on profiles and new sign-ups. Automatic follows the calendar: January through June is Spring, July through December is Fall.',
+    '<label style="display:flex;align-items:center;gap:10px;font-size:14px;margin-bottom:12px;"><input type="checkbox" id="set-term-auto" ' + (t.auto === false ? '' : 'checked') + ' onchange="document.getElementById(\'set-term-val\').disabled=this.checked" style="width:18px;height:18px;margin:0;"> Follow the calendar automatically (now: <strong>' + ufaAutoTerm() + '</strong>)</label>' +
+    '<div style="max-width:260px;">' + ufaSetField('set-term-val', 'Manual term name', t.value || '', { ph: 'Fall 2026', w: 200 }) + '</div>', 'set-alert-term', 'ufaSaveTermSet()');
+  if (t.auto !== false) setTimeout(function () { var i = document.getElementById('set-term-val'); if (i) i.disabled = true; }, 0);
+
+  var appBody = '<div style="display:grid;gap:14px;">' + UFA_TEAMS.map(function (tm) {
+    var a = apps[tm[0]] || {};
+    return '<div style="border:1px solid rgba(46,74,46,0.12);border-radius:10px;padding:14px;">' +
+      '<label style="display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;margin-bottom:10px;"><input type="checkbox" id="set-app-' + tm[0] + '-open" ' + (a.open ? 'checked' : '') + ' style="width:18px;height:18px;margin:0;"> ' + tm[1] + ' applications are open</label>' +
+      '<div style="display:flex;gap:12px;flex-wrap:wrap;">' + ufaSetField('set-app-' + tm[0] + '-link', 'Application form link', a.link || '', { ph: 'https://forms.gle/...', w: 280 }) +
+      ufaSetField('set-app-' + tm[0] + '-reopen', 'Reopening term (shown while closed)', a.reopen || '', { ph: ufaNextTerm(), w: 180 }) + '</div></div>';
+  }).join('') + '</div>';
+  h += ufaSetCard('Team applications', 'Paste each team\'s form link and tick Open. The Join page cards, team pages, and every button switch over on their own. Leave a team unticked and it shows as closed with a grey button. The reopening term defaults to the next term if left blank.', appBody, 'set-alert-apps', 'ufaSaveAppsSet()');
+
+  h += ufaSetCard('Dues and Venmo', 'Feeds the Join page, FAQ, home hero, and Why UFA band. After the early deadline passes the site switches to regular prices by itself.',
+    '<div style="display:flex;gap:12px;flex-wrap:wrap;">' +
+    ufaSetField('set-d-ey', 'Early, year ($)', d.earlyYear || du.early.year, { type: 'number', w: 110 }) + ufaSetField('set-d-es', 'Early, semester ($)', d.earlySem || du.early.semester, { type: 'number', w: 110 }) +
+    ufaSetField('set-d-ry', 'Regular, year ($)', d.regYear || du.regular.year, { type: 'number', w: 110 }) + ufaSetField('set-d-rs', 'Regular, semester ($)', d.regSem || du.regular.semester, { type: 'number', w: 110 }) +
+    ufaSetField('set-d-dl', 'Early deadline', dl, { type: 'date', w: 150 }) + ufaSetField('set-d-vm', 'Venmo handle', d.venmo || 'UT-UFA', { w: 150 }) + '</div>', 'set-alert-dues', 'ufaSaveDuesSet()');
+
+  h += ufaSetCard('Home page numbers', 'The three figures in the strip under the hero. Type them like 300+ or 12.', '<div style="display:flex;gap:12px;flex-wrap:wrap;">' +
+    ufaSetField('set-s-m', 'Active members', st.members || '300+', { w: 130 }) + ufaSetField('set-s-f', 'Placement firms', st.firms || '50+', { w: 130 }) + ufaSetField('set-s-s', 'Speakers per semester', st.speakers || '12+', { w: 130 }) + '</div>', 'set-alert-stats', 'ufaSaveStatsSet()');
+
+  if (!UFA_BOARD_DRAFT) UFA_BOARD_DRAFT = (Array.isArray(c.board) && c.board.length ? c.board : ufaBoardFromPage()).map(function (b) { return Object.assign({}, b); });
+  h += ufaSetCard('Executive board page', 'The public Board page. Edit names and titles, paste a LinkedIn link, and either paste a photo link or press Upload. Use the arrows to reorder. Nothing changes publicly until you press Save.', '<div id="set-board-rows"></div>' +
+    '<div style="margin-top:10px;"><button class="ufa-btn set-ghost" type="button" onclick="ufaBoardAdd()">Add a person</button></div>', 'set-alert-board', 'ufaSaveBoardSet()');
+
+  h += '<div id="set-archive"></div>';
+  host.innerHTML = h;
+  ufaBoardDraw();
+  ufaRenderArchive();
+}
+function ufaBoardFromPage() {
+  return Array.prototype.map.call(document.querySelectorAll('#page-about .board-grid .board-card'), function (el) {
+    var im = el.querySelector('img'), a = el.querySelector('a.board-name'), n = el.querySelector('.board-name span'), r = el.querySelector('.board-role');
+    return { name: n ? n.textContent.trim() : '', title: r ? r.textContent.trim() : '', linkedin: a ? a.getAttribute('href') : '', photo: im ? im.getAttribute('src') : '' };
+  });
+}
+function ufaBoardDraw() {
+  var host = document.getElementById('set-board-rows'); if (!host) return;
+  host.innerHTML = UFA_BOARD_DRAFT.map(function (b, i) {
+    return '<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;padding:12px 0;border-top:1px solid rgba(46,74,46,0.1);">' +
+      (b.photo ? '<img src="' + ufaEsc(b.photo) + '" alt="" style="width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none;background:#E8EEE8;" onerror="this.style.visibility=\'hidden\'">' : '<div style="width:44px;height:44px;border-radius:50%;background:#E8EEE8;flex:none;"></div>') +
+      ufaSetField('bd-n-' + i, 'Name', b.name, { w: 140 }).replace('<input ', '<input oninput="UFA_BOARD_DRAFT[' + i + '].name=this.value" ') +
+      ufaSetField('bd-t-' + i, 'Title', b.title, { w: 140 }).replace('<input ', '<input oninput="UFA_BOARD_DRAFT[' + i + '].title=this.value" ') +
+      ufaSetField('bd-l-' + i, 'LinkedIn link', b.linkedin, { w: 180 }).replace('<input ', '<input oninput="UFA_BOARD_DRAFT[' + i + '].linkedin=this.value" ') +
+      ufaSetField('bd-p-' + i, 'Photo link', b.photo, { w: 180 }).replace('<input ', '<input oninput="UFA_BOARD_DRAFT[' + i + '].photo=this.value" ') +
+      '<div style="display:flex;gap:6px;flex:none;"><label class="ufa-btn set-ghost" style="cursor:pointer;margin:0;">Upload<input type="file" accept="image/*" style="display:none;" onchange="ufaBoardUpload(' + i + ',this)"></label>' +
+      '<button type="button" class="ufa-btn set-ghost" onclick="ufaBoardMove(' + i + ',-1)" aria-label="Move up">&uarr;</button><button type="button" class="ufa-btn set-ghost" onclick="ufaBoardMove(' + i + ',1)" aria-label="Move down">&darr;</button>' +
+      '<button type="button" class="ufa-btn set-ghost" onclick="ufaBoardRemove(' + i + ')">Remove</button></div></div>';
+  }).join('');
+}
+function ufaBoardAdd() { UFA_BOARD_DRAFT.push({ name: '', title: '', linkedin: '', photo: '' }); ufaBoardDraw(); }
+function ufaBoardMove(i, d) { var j = i + d; if (j < 0 || j >= UFA_BOARD_DRAFT.length) return; var t = UFA_BOARD_DRAFT[i]; UFA_BOARD_DRAFT[i] = UFA_BOARD_DRAFT[j]; UFA_BOARD_DRAFT[j] = t; ufaBoardDraw(); }
+async function ufaBoardRemove(i) { if (!await ufaConfirm('Remove ' + (UFA_BOARD_DRAFT[i].name || 'this person') + ' from the draft? Nothing goes public until you press Save.')) return; UFA_BOARD_DRAFT.splice(i, 1); ufaBoardDraw(); }
+async function ufaBoardUpload(i, input) {
+  var f = input.files && input.files[0]; if (!f) return;
+  try {
+    var ext = (f.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '');
+    var slug = (UFA_BOARD_DRAFT[i].name || 'board').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'board';
+    var path = 'board/' + slug + '-' + Date.now() + '.' + ext;
+    var up = await sb.storage.from('site-photos').upload(path, f, { upsert: true, contentType: f.type });
+    if (up.error) throw up.error;
+    UFA_BOARD_DRAFT[i].photo = sb.storage.from('site-photos').getPublicUrl(path).data.publicUrl;
+    ufaBoardDraw();
+    ufaAlert('set-alert-board', 'ok', 'Photo uploaded. Press Save to publish.');
+  } catch (e) { ufaAlert('set-alert-board', 'err', 'Upload failed (' + (e.message || e) + '). Paste a photo link instead, or run the Site Settings SQL once to create the photo bucket.'); }
+}
+async function ufaSaveGeneric(alertId, mut, okMsg) {
+  try { await ufaSaveSiteConfig(mut); ufaAlert(alertId, 'ok', okMsg || 'Saved. The site is updated.'); }
+  catch (e) { ufaAlert(alertId, 'err', 'Could not save: ' + (e.message || e) + '. Run the Site Settings SQL once in Supabase.'); }
+}
+function ufaV(id) { var e = document.getElementById(id); return e ? e.value.trim() : ''; }
+function ufaSaveTermSet() {
+  var auto = document.getElementById('set-term-auto').checked, v = ufaV('set-term-val');
+  if (!auto && !v) { ufaAlert('set-alert-term', 'err', 'Type a term like "Fall 2026" or tick the automatic box.'); return; }
+  ufaSaveGeneric('set-alert-term', function (c) { c.term = { auto: auto, value: v }; }).then(function () { currentCycle = ufaCurrentTerm(); var w = document.getElementById('portal-welcome-team'); if (w && currentMember) w.textContent = (currentMember.role || '') + ' - ' + currentCycle; });
+}
+function ufaSaveAppsSet() {
+  for (var i = 0; i < UFA_TEAMS.length; i++) {
+    var t = UFA_TEAMS[i][0];
+    if (document.getElementById('set-app-' + t + '-open').checked && !/^https?:\/\//i.test(ufaV('set-app-' + t + '-link'))) { ufaAlert('set-alert-apps', 'err', UFA_TEAMS[i][1] + ' is marked open but has no link starting with https://.'); return; }
+  }
+  ufaSaveGeneric('set-alert-apps', function (c) {
+    c.apps = c.apps || {};
+    UFA_TEAMS.forEach(function (tm) { var t = tm[0]; c.apps[t] = { open: document.getElementById('set-app-' + t + '-open').checked, link: ufaV('set-app-' + t + '-link'), reopen: ufaV('set-app-' + t + '-reopen') }; });
+  });
+}
+function ufaSaveDuesSet() {
+  ufaSaveGeneric('set-alert-dues', function (c) { c.dues = { earlyYear: ufaV('set-d-ey'), earlySem: ufaV('set-d-es'), regYear: ufaV('set-d-ry'), regSem: ufaV('set-d-rs'), deadline: ufaV('set-d-dl'), venmo: ufaV('set-d-vm') }; });
+}
+function ufaSaveStatsSet() {
+  ufaSaveGeneric('set-alert-stats', function (c) { c.stats = { members: ufaV('set-s-m'), firms: ufaV('set-s-f'), speakers: ufaV('set-s-s') }; });
+}
+function ufaSaveBoardSet() {
+  var rows = UFA_BOARD_DRAFT.filter(function (b) { return (b.name || '').trim(); });
+  if (!rows.length) { ufaAlert('set-alert-board', 'err', 'Add at least one person first.'); return; }
+  ufaSaveGeneric('set-alert-board', function (c) { c.board = rows; }, 'Saved. The public Board page is updated.');
+}
+
+/* ── Archive: close the term, keep everything ── */
+function ufaRenderArchive() {
+  var host = document.getElementById('set-archive'); if (!host) return;
+  var c = UFA_CFG, terms = c.terms || [];
+  var ok = UFA_TERMQ.att;
+  var since = c.termStart ? new Date(c.termStart).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : 'the beginning';
+  var body = '<div style="font-size:14px;margin-bottom:12px;line-height:1.6;">Live term: <strong>' + ufaEsc(ufaCurrentTerm()) + '</strong>, counting attendance since <strong>' + since + '</strong>.' +
+    (ok ? '' : '<div style="color:#8b2e2e;margin-top:6px;">Archiving is switched off because the attendance table has no created_at column. Add one (see the Site Settings SQL) and reload.</div>') + '</div>' +
+    '<div style="display:flex;gap:10px;flex-wrap:wrap;"><button class="ufa-btn" ' + (ok ? '' : 'disabled') + ' onclick="ufaCloseTerm()">Close term</button>' +
+    (terms.length ? '<button class="ufa-btn set-ghost" onclick="ufaUndoClose()">Undo last close</button>' : '') + '</div>' +
+    '<div id="set-alert-arch" style="display:none;font-size:12px;margin-top:10px;"></div>';
+  if (terms.length) body += '<div class="ufa-label" style="margin:18px 0 8px;">Past terms</div>' + terms.slice().reverse().map(function (t, k) {
+    var i = terms.length - 1 - k;
+    return '<div style="display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid rgba(46,74,46,0.1);flex-wrap:wrap;"><div style="flex:1;min-width:160px;"><strong>' + ufaEsc(t.name) + '</strong><div style="font-size:12px;color:#6B7D6B;">' + (t.start ? new Date(t.start).toLocaleDateString() : 'beginning') + ' to ' + new Date(t.end).toLocaleDateString() + '</div></div>' +
+      '<button class="ufa-btn set-ghost" onclick="ufaViewTerm(' + i + ')">View standings</button><button class="ufa-btn set-ghost" onclick="ufaTermCsv(' + i + ')">Download CSV</button></div>';
+  }).join('') + '<div id="set-term-view"></div>';
+  host.innerHTML = ufaSetCard('Close term and archive', 'At the end of a term, press Close term. Points, attendance, and events reset to zero for the new term, but nothing is deleted: closed terms stay viewable and downloadable below, and you can undo a close. Mock interview history, resumes, and member accounts carry over.', body, 'set-alert-arch2', null);
+}
+async function ufaCloseTerm() {
+  var name = ufaCurrentTerm();
+  if (!await ufaConfirm('Close ' + name + '? Everyone\'s points and the attendance, sessions, and leaderboard views start fresh for the new term. Nothing is deleted and you can undo this.', 'Close term')) return;
+  try {
+    var now = new Date().toISOString();
+    await ufaSaveSiteConfig(function (c) {
+      c.terms = c.terms || [];
+      c.terms.push({ name: name, start: c.termStart || null, end: now });
+      c.termStart = now;
+      if (c.term && c.term.auto === false) c.term = { auto: true, value: '' };   // new term follows the calendar again
+    });
+    currentCycle = ufaCurrentTerm();
+    ufaRenderSettings();
+    setTimeout(function () { ufaAlert('set-alert-arch', 'ok', name + ' is archived. The new term starts now.'); }, 300);
+  } catch (e) { ufaAlert('set-alert-arch', 'err', 'Could not close the term: ' + (e.message || e)); }
+}
+async function ufaUndoClose() {
+  var t = (UFA_CFG.terms || []).slice(-1)[0]; if (!t) return;
+  if (!await ufaConfirm('Undo the close of ' + t.name + '? Its attendance counts toward the live term again.', 'Undo')) return;
+  try { await ufaSaveSiteConfig(function (c) { var last = c.terms.pop(); c.termStart = last.start || null; }); ufaRenderSettings(); }
+  catch (e) { ufaAlert('set-alert-arch', 'err', 'Could not undo: ' + (e.message || e)); }
+}
+async function ufaTermRows(i) {
+  var t = UFA_CFG.terms[i], raw = sb.__rawFrom;
+  var rows = await ufaFetchAll(function () {
+    var q = raw('attendance').select('email, points, meeting_name, event_type, meeting_date, created_at').lt('created_at', t.end);
+    return t.start ? q.gte('created_at', t.start) : q;
+  });
+  return { t: t, rows: rows };
+}
+async function ufaViewTerm(i) {
+  var host = document.getElementById('set-term-view'); host.innerHTML = '<div style="padding:12px 0;font-size:13px;color:#6B7D6B;">Loading…</div>';
+  try {
+    var r = await ufaTermRows(i), by = {}, ev = {};
+    r.rows.forEach(function (x) { by[x.email] = (by[x.email] || 0) + (+x.points || 0); ev[x.meeting_name || '-'] = 1; });
+    var names = {}; var m = await sb.__rawFrom('members').select('email, name'); (m.data || []).forEach(function (x) { names[(x.email || '').toLowerCase()] = x.name; });
+    var list = Object.keys(by).sort(function (a, b) { return by[b] - by[a]; }).slice(0, 60);
+    host.innerHTML = '<div style="margin-top:14px;font-size:13px;color:#3A4A3A;">' + ufaEsc(r.t.name) + ': ' + Object.keys(by).length + ' members, ' + Object.keys(ev).length + ' events, ' + r.rows.length + ' check-ins. Top ' + list.length + ' by points:</div>' +
+      '<div style="margin-top:8px;max-height:320px;overflow:auto;border:1px solid rgba(46,74,46,0.12);border-radius:10px;">' + list.map(function (e, k) {
+        return '<div style="display:flex;justify-content:space-between;padding:8px 14px;font-size:13px;border-top:' + (k ? '1px solid rgba(46,74,46,0.08)' : '0') + ';"><span>' + (k + 1) + '. ' + ufaEsc(names[(e || '').toLowerCase()] || e) + '</span><strong>' + (Math.round(by[e] * 10) / 10) + '</strong></div>';
+      }).join('') + '</div>';
+  } catch (e) { host.innerHTML = '<div style="color:#8b2e2e;font-size:13px;margin-top:10px;">Could not load: ' + ufaEsc(e.message || String(e)) + '</div>'; }
+}
+async function ufaTermCsv(i) {
+  try {
+    var r = await ufaTermRows(i);
+    var q = function (v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; };
+    var csv = ['email,points,meeting_name,event_type,meeting_date,created_at'].concat(r.rows.map(function (x) { return [x.email, x.points, x.meeting_name, x.event_type, x.meeting_date, x.created_at].map(q).join(','); })).join('\n');
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'ufa-' + r.t.name.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-attendance.csv'; document.body.appendChild(a); a.click(); a.remove();
+  } catch (e) { ufaAlert('set-alert-arch', 'err', 'Could not build the file: ' + (e.message || e)); }
+}
+(function () {
+  var o = window.switchAdminTab;
+  window.switchAdminTab = function (t) { var r = o.apply(this, arguments); if (t === 'settings') ufaRenderSettings(); return r; };
+})();
+
+/* ── Mock Interview: stop counting when nobody is there ── */
+var UFA_IDLE = { grace: 180000, limit: 420000, last: Date.now(), lost: 0, on: false, timer: null };
+function ufaIdleTouch() {
+  if (!UFA_IDLE.on) return;
+  var now = Date.now(), gap = now - UFA_IDLE.last;
+  if (gap > UFA_IDLE.grace) UFA_IDLE.lost += gap - UFA_IDLE.grace;
+  UFA_IDLE.last = now;
+}
+['pointerdown', 'keydown', 'touchstart', 'wheel', 'scroll'].forEach(function (ev) { document.addEventListener(ev, ufaIdleTouch, { passive: true, capture: true }); });
+(function () {
+  var os = window.startMock, oe = window.endMock;
+  window.startMock = function () {
+    var r = os.apply(this, arguments);
+    UFA_IDLE.last = Date.now(); UFA_IDLE.lost = 0; UFA_IDLE.on = true;
+    clearInterval(UFA_IDLE.timer);
+    UFA_IDLE.timer = setInterval(function () {
+      if (!UFA_IDLE.on) return;
+      if (Date.now() - UFA_IDLE.last > UFA_IDLE.limit) { window.endMock(true, true); }
+    }, 15000);
+    return r;
+  };
+  window.endMock = function (early, idle) {
+    if (UFA_IDLE.on) {
+      var now = Date.now();
+      var tail = now - UFA_IDLE.last; if (tail > UFA_IDLE.grace) UFA_IDLE.lost += tail - UFA_IDLE.grace;
+      var active = Math.max(30000, (now - MOCK.startedAt) - UFA_IDLE.lost);
+      MOCK.startedAt = now - Math.min(active, 2 * 3600000);        // one session never counts more than 2 hours
+      UFA_IDLE.on = false; clearInterval(UFA_IDLE.timer);
+    }
+    var r = oe.call(this, early);
+    if (idle) setTimeout(function () { try { var el = document.getElementById('mock-done-stats'); if (el) el.insertAdjacentHTML('beforeend', ' This session ended on its own after several minutes without activity, and the idle time was not counted.'); } catch (e) {} }, 800);
+    return r;
+  };
 })();
 </script>
 </body>
