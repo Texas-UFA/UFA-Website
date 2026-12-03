@@ -5838,6 +5838,8 @@ button[onclick="pubFlipbookNext()"]:hover {
                   <label style="font-size:12px;font-weight:500;color:#3A4A3A;display:block;margin-bottom:4px;">Event Type</label>
                   <select id="new-type" style="width:100%;padding:9px 12px;border:1px solid rgba(46,74,46,0.2);border-radius:4px;font-family:'DM Sans',sans-serif;font-size:14px;background:#F7F4EE;box-sizing:border-box;">
                     <option value="Analyst Meeting">Analyst Meeting</option>
+                    <option value="Investment Meeting">Investment Meeting</option>
+                    <option value="Consulting Meeting">Consulting Meeting</option>
                     <option value="General Meeting">General Meeting</option>
                     <option value="Social">Social</option>
                     <option value="Speaker">Speaker</option>
@@ -5938,6 +5940,8 @@ button[onclick="pubFlipbookNext()"]:hover {
                     <label style="font-size:12px;font-weight:500;color:#3A4A3A;display:block;margin-bottom:4px;">Event type</label>
                     <select id="manual-att-type" style="width:100%;padding:9px 12px;border:1px solid rgba(46,74,46,0.2);border-radius:4px;font-family:'DM Sans',sans-serif;font-size:14px;background:#F7F4EE;box-sizing:border-box;">
                       <option value="Analyst Meeting">Analyst Meeting</option>
+                    <option value="Investment Meeting">Investment Meeting</option>
+                    <option value="Consulting Meeting">Consulting Meeting</option>
                       <option value="General Meeting">General Meeting</option>
                       <option value="Social">Social</option>
                       <option value="Speaker">Speaker</option>
@@ -7923,6 +7927,8 @@ let allRosterData = [];
 const TYPE_COLORS = {
   'Meeting':           { bg: '#e6f4e6', color: '#2e6b2e' },
   'Analyst Meeting':   { bg: '#e6f4e6', color: '#2e6b2e' },
+  'Investment Meeting': { bg: '#e9eefb', color: '#2c4a8c' },
+  'Consulting Meeting': { bg: '#fbefe3', color: '#8a5320' },
   'General Meeting':   { bg: '#eaf6fb', color: '#1e6b7a' },
   'Social':            { bg: '#e6eef9', color: '#1e4a8a' },
   'Community Service': { bg: '#fdf0e6', color: '#8a4a1e' },
@@ -7940,7 +7946,7 @@ const TYPE_COLORS = {
  *  of meeting-like type names everywhere. */
 function ufaIsMeetingType(t) {
   t = t || 'Meeting';
-  return t === 'Meeting' || t === 'Analyst Meeting' || t === 'General Meeting';
+  return t === 'Meeting' || t === 'Analyst Meeting' || t === 'General Meeting' || t === 'Investment Meeting' || t === 'Consulting Meeting';
 }
 
 
@@ -8611,7 +8617,7 @@ async function renderLeaderboard(useCache) {
   }
 
   // Build the "Points from" dropdown from the event types that actually exist.
-  var ORDER = ['General Meeting', 'Analyst Meeting', 'Social', 'Board Hours', 'Mock Interview', 'Family'];
+  var ORDER = ['General Meeting', 'Analyst Meeting', 'Investment Meeting', 'Consulting Meeting', 'Social', 'Board Hours', 'Mock Interview', 'Family'];
   var typeSeen = {};
   allAttendance.forEach(function(r) { typeSeen[lbEventKey(r)] = true; });
   var typeList = Object.keys(typeSeen).sort(function(a, b) {
@@ -8742,7 +8748,7 @@ async function renderLeaderboard(useCache) {
       var moreBtn = '';
       if (members.length > count) {
         moreBtn = '<button onclick="expandList(\''+containerId+'\','+members.length+')" style="width:100%;padding:11px;background:none;border:none;border-top:1px solid rgba(46,74,46,0.08);font-family:\'DM Sans\',sans-serif;font-size:13px;font-weight:500;color:#3D6B3D;cursor:pointer;">Show all '+members.length+' members ↓</button>';
-      } else if (count > 10) {
+      } else if (count > 5) {
         moreBtn = '<button onclick="collapseList(\''+containerId+'\')" style="width:100%;padding:11px;background:none;border:none;border-top:1px solid rgba(46,74,46,0.08);font-family:\'DM Sans\',sans-serif;font-size:13px;font-weight:500;color:#6B7D6B;cursor:pointer;">Show less ↑</button>';
       }
 
@@ -8752,7 +8758,7 @@ async function renderLeaderboard(useCache) {
     // Store full list on element for expand/collapse
     el._members  = members;
     el._myEmail  = myEmail;
-    render(10);
+    render(5);
 
     el._render = render;
   }
@@ -8763,7 +8769,7 @@ async function renderLeaderboard(useCache) {
   };
   window.collapseList = function(containerId) {
     var el = document.getElementById(containerId);
-    if (el && el._render) el._render(10);
+    if (el && el._render) el._render(5);
   };
 
   var shownRanked = LB_ROLE_FILTER.length
@@ -8988,6 +8994,24 @@ function ufaCanSeeAnalystEvents() {
   var role = (currentMember && currentMember.role) || '';
   return role === 'Analyst' || role === 'Board' || role === 'President';
 }
+/* Team meetings: each team's own meetings are visible to that team and the board. */
+function ufaEventTeam(sess) {
+  var t = (sess.event_type || '') + ' ' + (sess.meeting_name || '');
+  if (/investment (team )?meeting/i.test(t)) return 'investment';
+  if (/consulting (team )?meeting/i.test(t)) return 'consulting';
+  if (/analyst/i.test(t)) return 'analyst';
+  return '';
+}
+function ufaCanSeeEvent(sess) {
+  var team = ufaEventTeam(sess);
+  if (!team) return true;
+  var role = (currentMember && currentMember.role) || '';
+  if (role === 'Board' || role === 'President' || (typeof ufaIsBoard === 'function' && ufaIsBoard())) return true;
+  if (team === 'analyst') return ufaCanSeeAnalystEvents();
+  if (team === 'investment') return /^Investment Associate/.test(role);
+  if (team === 'consulting') return /^Consulting Associate/.test(role);
+  return false;
+}
 
 async function renderUpcoming() {
   var upcomingBox = document.getElementById('upcoming-events-list');
@@ -8995,7 +9019,7 @@ async function renderUpcoming() {
   var res = await sb.from('sessions').select('*');
   var sessions = res.data || [];
   // Analyst meetings (and their slides) are only visible to Analysts and the board
-  if (!ufaCanSeeAnalystEvents()) sessions = sessions.filter(function (x) { return !ufaIsAnalystEvent(x); });
+  sessions = sessions.filter(ufaCanSeeEvent);
   if (!sessions.length) {
     upcomingBox.innerHTML = '<div style="padding:20px;background:#EEF5EE;font-size:13px;color:#6B7D6B;text-align:center;">No events scheduled yet.</div>';
     if (pastBox) pastBox.innerHTML = '<div style="padding:20px;background:#EEF5EE;font-size:13px;color:#6B7D6B;text-align:center;">Nothing here yet.</div>';
@@ -9647,7 +9671,7 @@ async function editPoints(code, currentPoints) {
 /* Edit a session after the fact: name, date, type and points in one form.
    Check-ins copy these values when someone checks in, so the same change is pushed to
    this session's attendance rows (matched by code, plus older rows with no code). */
-var UFA_EDIT_TYPES = ['Analyst Meeting', 'General Meeting', 'Social', 'Speaker', 'Workshop', 'Community Service'];
+var UFA_EDIT_TYPES = ['Analyst Meeting', 'Investment Meeting', 'Consulting Meeting', 'General Meeting', 'Social', 'Speaker', 'Workshop', 'Community Service'];
 var UFA_MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 
 function ufaInputToDate(v) {
@@ -10019,9 +10043,11 @@ async function loadAdminAttendance() {
     // Every event, in groups, newest first. Sessions come from the sessions table; anything else
     // (socials, family meetups, board hours, mock interviews) comes from existing attendance.
     attendanceManualOptions = {};
-    var GROUP_ORDER = ['General Meetings', 'Analyst Meetings', 'Socials', 'Family Meetups', 'Board Hours and Mock Interviews', 'Other'];
+    var GROUP_ORDER = ['General Meetings', 'Analyst Meetings', 'Investment Meetings', 'Consulting Meetings', 'Socials', 'Family Meetups', 'Board Hours and Mock Interviews', 'Other'];
     function catOf(type, name) {
       var t = String(type || '').toLowerCase(), n = String(name || '').toLowerCase();
+      if (/investment meeting/.test(t) || /investment meeting/.test(n)) return 'Investment Meetings';
+      if (/consulting meeting/.test(t) || /consulting meeting/.test(n)) return 'Consulting Meetings';
       if (/analyst/.test(t) || /analyst/.test(n)) return 'Analyst Meetings';
       if (/board hours|mock interview/.test(t) || /^board hours|^mock interview/.test(n)) return 'Board Hours and Mock Interviews';
       if (/family/.test(t) || /family/.test(n)) return 'Family Meetups';
@@ -10275,7 +10301,7 @@ async function editAttendanceRecord(id) {
   if (newName === null) return;
   var newDate = await ufaPrompt('Date:', r.meeting_date);
   if (newDate === null) return;
-  var newType = await ufaPrompt('Event type (Analyst Meeting/General Meeting/Social/Speaker/Workshop/Community Service):', r.event_type||'Meeting');
+  var newType = await ufaPrompt('Event type (Analyst Meeting, Investment Meeting, Consulting Meeting, General Meeting, Social/Speaker/Workshop/Community Service):', r.event_type||'Meeting');
   if (newType === null) return;
   var newPointsRaw = await ufaPrompt('Points:', r.points||1);
   if (newPointsRaw === null) return;
@@ -23088,7 +23114,7 @@ async function ufaFinishMockSession(secs, answered) {
    being used. Mock data comes from `mock_sessions`; board data from
    `bookings`. Question-level data is anonymous. Needs mock-engagement.sql so the board can read sessions.
    ════════════════════════════════════════════════════════════════ */
-var ENG = { range: 30, q: '', sort: 'sec', dir: -1, idle: false, open: {} };
+var ENG = { range: 30, q: '', sort: 'sec', dir: -1, idle: false, open: {}, all: false };
 var ENG_ROWS = [], ENG_IDLE = [];
 
 function engEnsureCss() {
@@ -23198,14 +23224,16 @@ function engRenderPeople() {
   function th(label, k, right) {
     return '<th class="' + (right ? 'r ' : '') + (ENG.sort === k ? 'on' : '') + '" onclick="engSortBy(\'' + k + '\')">' + label + (ENG.sort === k ? (ENG.dir === 1 ? ' \u2191' : ' \u2193') : '') + '</th>';
   }
+  var cap = (ENG.all || q) ? 200 : 5;
   host.innerHTML = '<div class="eng-tablewrap"><table class="eng-table"><thead><tr>' +
     th('Member', 'name') + th('Sessions', 'sessions', 1) + th('Practice time', 'sec', 1) + th('Questions', 'worked', 1) + th('Last practiced', 'last', 1) + th('Board hours', 'hours', 1) +
-    '</tr></thead><tbody>' + rows.slice(0, 200).map(function (r) {
+    '</tr></thead><tbody>' + rows.slice(0, cap).map(function (r) {
       var open = !!ENG.open[r.email];
       return '<tr class="eng-mrow" data-e="' + ufaEsc(r.email) + '" onclick="engToggleRow(this.getAttribute(\'data-e\'))"><td><b>' + (open ? '\u25be ' : '\u25b8 ') + ufaEsc(r.name) + '</b></td><td class="r">' + (r.sessions || '—') + '</td><td class="r">' + engFmtDur(r.sec) + '</td>' +
         '<td class="r">' + (r.worked || '—') + '</td><td class="r">' + (r.last ? ufaDate(new Date(r.last).toISOString()) : '—') + '</td><td class="r">' + (r.hours || '—') + '</td></tr>' + (open ? engDetailRow(r) : '');
     }).join('') + '</tbody></table></div>' +
-    '<div class="eng-note" style="margin:10px 0 0;">Showing ' + Math.min(rows.length, 200) + ' of ' + rows.length + '. Click a column heading to sort, or a member to see what they are working on.</div>';
+    (rows.length > 5 && !q ? '<button type="button" class="ufa-exp-btn" style="border:1px solid rgba(46,74,46,0.14);border-radius:8px;margin-top:10px;" onclick="ENG.all=!ENG.all;engRenderPeople()">' + (ENG.all ? 'Show top 5 only' : 'Show all ' + rows.length + ' members') + '</button>' : '') +
+    '<div class="eng-note" style="margin:10px 0 0;">Showing ' + Math.min(rows.length, cap) + ' of ' + rows.length + '. Click a column heading to sort, or a member to see what they are working on.</div>';
 }
 
 function engToggleRow(email) { ENG.open[email] = !ENG.open[email]; engRenderPeople(); }
@@ -26212,6 +26240,42 @@ async function fdRemove(id) {
 </script>
 <style id="ufa-fixes-dec3">
 
+/* ── Round 6 ── */
+a[data-app-card-btn]:not(.is-open) { background: #D9D7D0 !important; color: #3F3F3A !important; border-color: #D9D7D0 !important; }
+a[data-app-card-btn]:not(.is-open):hover { background: #CDCBC3 !important; }
+.admin-tab-nav { display: flex !important; flex-wrap: nowrap !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.admin-tab-nav::-webkit-scrollbar { display: none; }
+.admin-tab-nav .admin-tab { flex: 0 0 auto !important; white-space: nowrap; }
+#leaderboard-filters > div { flex-wrap: nowrap !important; min-width: 0; }
+#leaderboard-event-chips, #leaderboard-role-chips { flex-wrap: nowrap !important; overflow-x: auto; scrollbar-width: none; min-width: 0; flex: 1 1 auto; padding-bottom: 2px; -webkit-overflow-scrolling: touch; }
+#leaderboard-event-chips::-webkit-scrollbar, #leaderboard-role-chips::-webkit-scrollbar { display: none; }
+#leaderboard-event-chips > *, #leaderboard-role-chips > * { flex: 0 0 auto; white-space: nowrap; }
+@media (max-width: 640px) {
+  #leaderboard-filters > div { flex-direction: column; align-items: flex-start !important; gap: 6px !important; }
+  #leaderboard-event-chips, #leaderboard-role-chips { width: 100%; flex: none; }
+}
+#atab-content-analytics > div[style*="grid-template-columns:1fr 1fr"] > div { display: flex; flex-direction: column; }
+#atab-content-analytics > div[style*="grid-template-columns:1fr 1fr"] > div > div:last-child { flex: 1; }
+.ufa-exp-hide { display: none !important; }
+.ufa-exp-btn { display: block; width: 100%; padding: 11px; background: #F6F8F5; border: 0; border-top: 1px solid rgba(46,74,46,0.1); color: #3D6B3D; font: 500 13px 'DM Sans', sans-serif; cursor: pointer; text-align: center; }
+.ufa-exp-btn:hover { background: #EDF2EA; }
+#page-why-ufa section > div[style*="grid-template-columns:1fr 1fr"] > div:last-child { border-bottom: 1px solid var(--border); }
+@media (max-width: 768px) {
+  #page-why-ufa section > div[style*="grid-template-columns:1fr 1fr"] > div { border-bottom: 1px solid var(--border) !important; }
+  html body .hero .hero-img, html body .hero .hero-overlay { height: 76vw !important; }
+  html body .hero .hero-content { margin-top: 56vw !important; padding-bottom: 28px !important; }
+  html body .hero .hero-content .hero-top { padding-top: 0 !important; }
+  html body .hero h1 { font-size: 28px !important; line-height: 1.18 !important; margin: 0 0 6px !important; }
+  html body .hero .hero-sub { margin: 14px 0 0 !important; }
+  html body .hero .hero-btns { margin-top: 2px !important; gap: 10px !important; }
+  .mission-band { gap: 0 !important; padding-top: 24px !important; }
+  .mission-band > div:nth-child(2) { padding-top: 16px !important; }
+  #page-teams .iv-row { padding-top: 24px !important; }
+  #page-teams .iv-row > div:first-child { padding-top: 0 !important; margin-top: 0 !important; }
+  #page-join section p[style*="margin-bottom:56px"] { margin-bottom: 20px !important; }
+  #page-join .recruit-timeline { padding-top: 0 !important; }
+}
+
 /* ── Round 5 ── */
 .set-ghost { background: #fff !important; color: #1C2B1C !important; border: 1px solid rgba(46,74,46,0.3) !important; }
 .set-ghost:hover { background: #F1F4EF !important; }
@@ -26304,7 +26368,6 @@ async function fdRemove(id) {
 /* Portal: compact header band on every tab except Overview */
 #ufa-portal-wrap.ufa-shell-on #portal-dashboard[data-ptab]:not([data-ptab="overview"]) > div:nth-child(2) { padding: 14px 44px !important; }
 #ufa-portal-wrap.ufa-shell-on #portal-dashboard[data-ptab]:not([data-ptab="overview"]) > div:nth-child(2) > div:first-child > div:first-child > div:not(#portal-welcome-name) { display: none !important; }
-#ufa-portal-wrap.ufa-shell-on #portal-dashboard[data-ptab]:not([data-ptab="overview"]) #portal-welcome-name { font-size: 22px !important; }
 @media (max-width: 900px) { #ufa-portal-wrap.ufa-shell-on #portal-dashboard[data-ptab]:not([data-ptab="overview"]) > div:nth-child(2) { padding: 12px 18px !important; } }
 
 /* Overview: three stat cards when the analyst card does not apply */
@@ -26333,7 +26396,12 @@ async function fdRemove(id) {
       try {
         var card = document.getElementById('stat-analyst-meetings').parentElement, grid = card.parentElement;
         var role = (typeof currentMember !== 'undefined' && currentMember && currentMember.role) || '';
-        var hide = !/analyst/i.test(role) && !(typeof ufaIsBoard === 'function' && ufaIsBoard());
+        var isBoard = typeof ufaIsBoard === 'function' && ufaIsBoard();
+        var team = /^Investment Associate/.test(role) ? 'Investment' : /^Consulting Associate/.test(role) ? 'Consulting' : 'Analyst';
+        var hide = !isBoard && !/analyst/i.test(role) && team === 'Analyst';
+        var rec = (arguments[0] || []).filter(function (x) { return x.event_type === team + ' Meeting'; }).length;
+        var lab = card.firstElementChild; if (lab) lab.textContent = team + ' Meetings';
+        document.getElementById('stat-analyst-meetings').textContent = rec;
         card.style.display = hide ? 'none' : '';
         grid.classList.toggle('ov-stats-3', hide);
       } catch (e) {}
@@ -26368,7 +26436,7 @@ async function ufaOverviewNext() {
     }
     var res = await sb.from('sessions').select('*');
     var rows = res.data || [];
-    if (typeof ufaCanSeeAnalystEvents === 'function' && !ufaCanSeeAnalystEvents()) rows = rows.filter(function (x) { return !ufaIsAnalystEvent(x); });
+    if (typeof ufaCanSeeEvent === 'function') rows = rows.filter(ufaCanSeeEvent);
     var today = new Date(); today.setHours(0, 0, 0, 0);
     var best = null;
     rows.forEach(function (x) {
@@ -26526,6 +26594,7 @@ function ufaApplySiteConfig() {
       }
       var cb = document.querySelector('[data-app-card-btn="' + t + '"]');
       if (cb) {
+        cb.classList.toggle('is-open', open);
         cb.href = open ? a.link : 'https://www.instagram.com/texasufa/';
         cb.textContent = open ? 'Apply now' : 'Follow @texasufa for updates';
       }
@@ -26809,6 +26878,37 @@ async function ufaTermCsv(i) {
 (function () {
   var o = window.switchAdminTab;
   window.switchAdminTab = function (t) { var r = o.apply(this, arguments); if (t === 'settings') ufaRenderSettings(); return r; };
+})();
+
+
+/* ── Expandable lists: show a few rows, click to see the rest ──
+   To add another long list, add one line to UFA_EXP_LISTS: [element id, rows to show, what to call them]. */
+var UFA_EXP = { open: {} };
+var UFA_EXP_LISTS = [['analytics-by-event', 6, 'events'], ['analytics-by-role', 6, 'roles'], ['past-events-list', 6, 'events'], ['act-list', 8, 'changes']];
+function ufaApplyExpand() {
+  UFA_EXP_LISTS.forEach(function (c) {
+    var host = document.getElementById(c[0]); if (!host) return;
+    var kids = Array.prototype.filter.call(host.children, function (k) { return !k.classList.contains('ufa-exp-btn'); });
+    var btn = host.querySelector(':scope > .ufa-exp-btn');
+    var open = !!UFA_EXP.open[c[0]], many = kids.length > c[1] + 1;
+    kids.forEach(function (k, i) {
+      var hide = many && !open && i >= c[1];
+      if (k.classList.contains('ufa-exp-hide') !== hide) k.classList.toggle('ufa-exp-hide', hide);
+    });
+    if (!many) { if (btn) btn.remove(); return; }
+    var text = open ? 'Show fewer' : 'Show all ' + kids.length + ' ' + c[2];
+    if (!btn) { btn = document.createElement('button'); btn.type = 'button'; btn.className = 'ufa-exp-btn'; btn.addEventListener('click', function () { UFA_EXP.open[c[0]] = !UFA_EXP.open[c[0]]; ufaApplyExpand(); }); host.appendChild(btn); }
+    if (btn.textContent !== text) btn.textContent = text;
+  });
+}
+(function () {
+  var t = null;
+  new MutationObserver(function () { clearTimeout(t); t = setTimeout(ufaApplyExpand, 40); }).observe(document.body, { childList: true, subtree: true });
+  var o = window.switchAdminTab; if (typeof o === 'function') window.switchAdminTab = function (tab) {
+    var r = o.apply(this, arguments);
+    setTimeout(function () { var b = document.getElementById('atab-' + tab), nav = b && b.parentElement; if (nav) nav.scrollTo({ left: b.offsetLeft - nav.clientWidth / 2 + b.clientWidth / 2, behavior: 'smooth' }); }, 30);
+    return r;
+  };
 })();
 
 /* ── Mock Interview: stop counting when nobody is there ── */
