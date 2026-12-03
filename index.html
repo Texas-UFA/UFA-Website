@@ -19738,7 +19738,7 @@ a.tm-name:hover{color:var(--green-accent);text-decoration:underline;}
     document.head.appendChild(st);
   }
 
-  function teamCard(p, isDir) {
+  function teamCard(p, isDir, team) {
     var esc = function (x) { return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) { return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]; }); };
     var parts = String(p.name || '').replace(/\(.*?\)/g, '').trim().split(/\s+/);
     var initials = ((parts[0] || '').charAt(0) + (parts.length > 1 ? parts[parts.length - 1].charAt(0) : '')).toUpperCase();
@@ -19753,10 +19753,12 @@ a.tm-name:hover{color:var(--green-accent);text-decoration:underline;}
     var sub = (p.role ? '<div class="tm-sub tm-role">' + esc(p.role) + '</div>' : '') + (detail ? '<div class="tm-sub">' + esc(detail) + '</div>' : '');
     var ov = p.next ? '<span class="tm-ov">Next: ' + esc(p.next) + '</span>' : '';
     var pcls = 'tm-photo' + (p.photo ? '' : ' mono m' + (tint % 4));
+    var plus = '<span class="bio-plus" aria-hidden="true">+</span>';
+    var bioId = ufaBioRegister(p, isDir ? 'director' : (team || 'member'));
     var pbox = p.linkedin
-      ? '<a class="' + pcls + '" href="' + esc(p.linkedin) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(p.name) + ' on LinkedIn">' + photo + ov + '</a>'
-      : '<div class="' + pcls + '">' + photo + ov + '</div>';
-    return '<div class="tm-card' + (isDir ? ' tm-dir' : '') + '">' + pbox +
+      ? '<a class="' + pcls + '" href="' + esc(p.linkedin) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(p.name) + ' on LinkedIn">' + photo + ov + plus + '</a>'
+      : '<div class="' + pcls + '">' + photo + ov + plus + '</div>';
+    return '<div class="tm-card' + (isDir ? ' tm-dir' : '') + '" data-bio="' + esc(bioId) + '">' + pbox +
       (isDir ? '<div class="tm-info">' + name + sub + '</div>' : name + sub) + '</div>';
   }
 
@@ -19764,9 +19766,9 @@ a.tm-name:hover{color:var(--green-accent);text-decoration:underline;}
     var d = TEAM_DATA[key];
     return (TEAM_SECTION_PUBLIC ? '' : '<div class="tm-banner"><strong>Board preview.</strong> Only signed-in board members can see this section right now.</div>') +
       '<div class="tm-head"><div><div class="section-tag">The people</div><h3 class="tm-title">' + d.title + '</h3><div class="tm-term">' + d.term + '</div></div>' +
-        (d.directors && d.directors.length ? '<div class="tm-dirs">' + d.directors.map(function (p) { return teamCard(p, true); }).join('') + '</div>' : '') + '</div>' +
-      '<div class="tm-grid" style="--tm-cols:' + Math.ceil(d.people.length / Math.ceil(d.people.length / 10)) + '">' + d.people.map(function (p) { return teamCard(p); }).join('') + '</div>' +
-      '<div class="tm-note">Hover a photo to see where a member is headed next, and click a photo or name to open their LinkedIn.</div>';
+        (d.directors && d.directors.length ? '<div class="tm-dirs">' + d.directors.map(function (p) { return teamCard(p, true, key); }).join('') + '</div>' : '') + '</div>' +
+      '<div class="tm-grid" style="--tm-cols:' + Math.ceil(d.people.length / Math.ceil(d.people.length / 10)) + '">' + d.people.map(function (p) { return teamCard(p, false, key); }).join('') + '</div>' +
+      '<div class="tm-note">Click a photo or name to read a short bio and open their LinkedIn.</div>';
   }
 
   /* Shows the section to a signed-in board member (or to everyone once TEAM_SECTION_PUBLIC is true). */
@@ -19781,6 +19783,178 @@ a.tm-name:hover{color:var(--green-accent);text-decoration:underline;}
   }
   document.addEventListener('DOMContentLoaded', ufaTeamSync);
   setInterval(ufaTeamSync, 1500);
+
+  /* ════════════════════════════════════════════════════════════════
+     MEMBER BIOS  (board-only preview)
+     ────────────────────────────────────────────────────────────────
+     Clicking a card opens a bio panel with a "View LinkedIn" button.
+     Only signed-in board members get this; everyone else still goes
+     straight to LinkedIn. Until real bios are supplied, every card
+     shows SAMPLE text generated from the person's name (and labelled
+     as such in the panel).
+
+     To add a real bio later: put  bio: '...'  (and optionally
+     hometown: '...') on that person's line in TEAM_DATA. Anyone with
+     a real bio loses the "Sample" label automatically. Executive
+     board people who are also listed in TEAM_DATA pick it up from there;
+     for anyone else add them to UFA_EXTRA_BIOS below.
+     ════════════════════════════════════════════════════════════════ */
+  const UFA_EXTRA_BIOS = {
+    // 'grace miller': { bio: '...', hometown: '...', major: '...', year: '2028' },
+  };
+  const UFA_PEOPLE = {};
+  function ufaNormName(n) { return String(n || '').toLowerCase().replace(/\(.*?\)/g, ' ').replace(/[^a-z\s]/g, '').replace(/\s+/g, ' ').trim(); }
+  function ufaBioHash(str) { var h = 7; for (var i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) >>> 0; return h; }
+  function ufaBioRegister(p, kind) {
+    var id = ufaNormName(p.name).replace(/\s/g, '-') + '|' + kind;
+    UFA_PEOPLE[id] = Object.assign({}, p, { kind: kind });
+    return id;
+  }
+  function ufaBioIndex() {
+    var idx = {};
+    Object.keys(TEAM_DATA).forEach(function (k) {
+      var d = TEAM_DATA[k];
+      (d.directors || []).concat(d.people || []).forEach(function (p) { var n = ufaNormName(p.name); if (!idx[n]) idx[n] = p; });
+    });
+    return idx;
+  }
+  function ufaFakeBio(p) {
+    var name = String(p.name || '').replace(/\(.*?\)/g, '').trim();
+    var first = name.split(/\s+/)[0] || 'This member';
+    var h = ufaBioHash(ufaNormName(p.name));
+    var pick = function (arr, salt) { return arr[ufaBioHash(ufaNormName(p.name) + '#' + (salt || 0)) % arr.length]; };
+    var cities = ['Dallas', 'Houston', 'Austin', 'San Antonio', 'Plano', 'Frisco', 'The Woodlands', 'Southlake', 'Fort Worth', 'Katy', 'El Paso', 'Atlanta', 'Chicago', 'Denver'];
+    var sectors = ['TMT', 'healthcare', 'energy', 'financials', 'consumer', 'industrials'];
+    var interests = ['equity research', 'private equity', 'investment banking', 'asset management', 'consulting', 'venture capital'];
+    var fun = ['plays intramural soccer', 'is always up for debating the best taco spot on the Drag', 'hikes the Barton Creek Greenbelt on weekends', 'is working through a long reading list of business history', 'runs the occasional 5K around Lady Bird Lake', 'tries every new coffee shop near campus', 'plays club tennis', 'cooks for friends most Sundays'];
+    var majors = ['Finance', 'Economics', 'Accounting', 'BHP, Finance', 'Statistics', 'Finance, Econ'];
+    var years = ['2027', '2028', '2029', '2030'];
+    var major = p.major || pick(majors, 1);
+    var year = p.year || pick(years, 2);
+    var kind = p.kind || 'member', role = p.role || '';
+    var s1;
+    if (p.exec) s1 = first + ' serves as ' + p.exec + ' and works with the rest of the board to keep UFA’s events, recruiting, and member programming running smoothly.';
+    else if (kind === 'director') s1 = first + ' serves as ' + (role || 'a Director') + ', leading weekly sessions and coaching newer members through their first pitches.';
+    else if (kind === 'consulting') s1 = first + ' works on client-style casework with the Consulting Team and likes turning messy problems into clear recommendations.';
+    else if (kind === 'analyst') s1 = first + ' is part of the Analyst Program, building skills in accounting, valuation, and financial modeling.';
+    else s1 = first + ' covers ' + pick(sectors, 3) + ' on the Investment Team and recently pitched a long idea to the full group.';
+    var s2 = 'Originally from ' + (p.hometown || pick(cities, 4)) + ', ' + first + ' is studying ' + major + ' and is interested in ' + pick(interests, 5) + '.';
+    var s3 = 'Outside UFA, ' + first + ' ' + pick(fun, 6) + '.';
+    return { bio: s1 + ' ' + s2 + ' ' + s3, major: major, year: year, sample: true };
+  }
+  function ufaBioFor(p) {
+    var extra = UFA_EXTRA_BIOS[ufaNormName(p.name)] || {};
+    var base = Object.assign({}, ufaBioIndex()[ufaNormName(p.name)] || {}, p, extra);
+    if (base.bio) return { bio: base.bio, major: base.major || '', year: base.year || '', sample: false, p: base };
+    var f = ufaFakeBio(base);
+    f.p = base;
+    return f;
+  }
+  function ufaBioInjectCss() {
+    if (document.getElementById('bio-css')) return;
+    var st = document.createElement('style'); st.id = 'bio-css';
+    st.textContent = `
+.bio-plus{position:absolute;right:8px;bottom:8px;width:24px;height:24px;border-radius:50%;background:#1C2B1C;color:#F7F4EE;display:none;align-items:center;justify-content:center;font-size:16px;line-height:1;opacity:0;transition:opacity .2s ease;z-index:2;pointer-events:none;}
+body.ufa-bios-on .bio-plus{display:flex;}
+body.ufa-bios-on .tm-card:hover .bio-plus,body.ufa-bios-on .board-card:hover .bio-plus{opacity:1;}
+@media (hover:none){body.ufa-bios-on .bio-plus{opacity:1;}}
+.bio-my{display:none;margin-top:2px;font-size:12px;line-height:1.35;color:var(--text-muted);}
+body.ufa-bios-on .bio-my{display:block;}
+body.ufa-bios-on [data-bio]{cursor:pointer;}
+body.ufa-bios-on .board-photo{transition:transform .25s ease,box-shadow .25s ease;}
+body.ufa-bios-on .board-card:hover .board-photo{transform:translateY(-4px);box-shadow:0 0 0 2px var(--green-accent),0 14px 24px -14px rgba(28,43,28,.55);}
+#bio-modal{position:fixed;inset:0;z-index:100000;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(20,36,20,.58);}
+#bio-modal.open{display:flex;}
+.bio-card{position:relative;background:#fff;border-radius:14px;max-width:780px;width:100%;max-height:90vh;overflow:auto;display:flex;gap:30px;padding:34px;box-shadow:0 24px 60px rgba(0,0,0,.35);}
+.bio-ph{width:220px;flex:none;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:var(--green-wash);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:54px;color:rgba(46,74,46,.55);}
+.bio-ph img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;}
+.bio-body{min-width:0;flex:1;display:flex;flex-direction:column;}
+.bio-x{position:absolute;top:10px;right:12px;width:36px;height:36px;border:0;background:none;font-size:26px;line-height:1;color:var(--text-dark);cursor:pointer;border-radius:50%;}
+.bio-x:hover{background:var(--green-wash);}
+.bio-name{font-family:var(--font-display);font-size:30px;font-weight:500;line-height:1.15;color:var(--text-dark);margin:0 28px 4px 0;}
+.bio-role{font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--green-accent);margin-bottom:4px;}
+.bio-meta{font-size:14px;color:var(--text-muted);margin-bottom:16px;}
+.bio-text{font-size:15.5px;line-height:1.75;color:var(--text-mid);margin:0 0 22px;}
+.bio-sample{align-self:flex-start;margin-bottom:12px;padding:4px 10px;border-radius:6px;background:#FFF6DA;border:1px solid #E8D48A;color:#6B5A12;font-size:12px;}
+.bio-li{align-self:flex-start;display:inline-flex;align-items:center;gap:9px;padding:12px 20px;border-radius:6px;background:var(--green-accent);color:#fff;font-size:14px;font-weight:500;text-decoration:none;}
+.bio-li:hover{background:var(--green-mid);}
+.bio-li svg{width:16px;height:16px;}
+@media (max-width:600px){.bio-card{flex-direction:column;gap:18px;padding:24px 22px;}.bio-ph{width:150px;}.bio-name{font-size:25px;}}
+`;
+    document.head.appendChild(st);
+  }
+  function ufaBioClose() { var m = document.getElementById('bio-modal'); if (m) m.classList.remove('open'); document.documentElement.style.overflow = ''; }
+  function ufaBioOpen(person) {
+    ufaBioInjectCss();
+    var esc = function (x) { return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) { return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]; }); };
+    var b = ufaBioFor(person), p = b.p;
+    var parts = String(p.name || '').replace(/\(.*?\)/g, '').trim().split(/\s+/);
+    var initials = ((parts[0] || '').charAt(0) + (parts.length > 1 ? parts[parts.length - 1].charAt(0) : '')).toUpperCase();
+    var roleLine = p.exec || p.role || '';
+    var meta = [b.major, b.year ? 'Class of ' + b.year : ''].filter(Boolean).join(' · ');
+    var li = p.linkedin ? '<a class="bio-li" href="' + esc(p.linkedin) + '" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>View LinkedIn</a>' : '';
+    var m = document.getElementById('bio-modal');
+    if (!m) {
+      m = document.createElement('div'); m.id = 'bio-modal'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true');
+      m.addEventListener('click', function (e) { if (e.target === m) ufaBioClose(); });
+      document.body.appendChild(m);
+    }
+    m.innerHTML = '<div class="bio-card"><button type="button" class="bio-x" aria-label="Close">&times;</button>' +
+      '<div class="bio-ph">' + (p.photo ? '<img src="' + esc(p.photo) + '" alt="' + esc(p.name) + '" onerror="this.remove()">' : esc(initials)) + '</div>' +
+      '<div class="bio-body">' +
+        (roleLine ? '<div class="bio-role">' + esc(roleLine) + '</div>' : '') +
+        '<h3 class="bio-name">' + esc(p.name) + '</h3>' +
+        (meta ? '<div class="bio-meta">' + esc(meta) + '</div>' : '') +
+        (b.sample ? '<div class="bio-sample">Sample bio — placeholder text until real bios are added</div>' : '') +
+        '<p class="bio-text">' + esc(b.bio) + '</p>' + li +
+      '</div></div>';
+    m.querySelector('.bio-x').addEventListener('click', ufaBioClose);
+    m.classList.add('open');
+    document.documentElement.style.overflow = 'hidden';
+    m.querySelector('.bio-x').focus();
+  }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') ufaBioClose(); });
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest && e.target.closest('[data-bio]');
+    if (!el) return;
+    if (!(typeof ufaIsBoard === 'function' && ufaIsBoard())) return;   // everyone else: normal LinkedIn link
+    var person = UFA_PEOPLE[el.getAttribute('data-bio')];
+    if (!person) return;
+    e.preventDefault(); e.stopPropagation();
+    ufaBioOpen(person);
+  }, true);
+
+  /* Executive Board cards on the About page are plain HTML, so wire them at runtime. */
+  function ufaBiosSync() {
+    var on = typeof ufaIsBoard === 'function' && ufaIsBoard();
+    document.body.classList.toggle('ufa-bios-on', !!on);
+    if (!on) return;
+    ufaBioInjectCss();
+    var idx = ufaBioIndex();
+    document.querySelectorAll('.board-grid .board-card').forEach(function (card) {
+      if (card.dataset.bioWired) return;
+      var nameEl = card.querySelector('.board-name');
+      var nameSpan = nameEl && nameEl.querySelector('span');
+      var img = card.querySelector('.board-photo img');
+      var roleEl = card.querySelector('.board-role');
+      var name = (nameSpan ? nameSpan.textContent : (img ? img.alt : '')).trim();
+      if (!name) return;
+      var known = idx[ufaNormName(name)] || {};
+      var person = { name: name, linkedin: nameEl ? nameEl.getAttribute('href') : (known.linkedin || ''), photo: img ? img.getAttribute('src') : (known.photo || ''), major: known.major || '', year: known.year || '', exec: roleEl ? roleEl.textContent.trim() : '', bio: known.bio || '' };
+      var id = ufaBioRegister(person, 'board');
+      card.setAttribute('data-bio', id);
+      card.dataset.bioWired = '1';
+      var ph = card.querySelector('.board-photo');
+      if (ph && !ph.querySelector('.bio-plus')) ph.insertAdjacentHTML('beforeend', '<span class="bio-plus" aria-hidden="true">+</span>');
+      var b = ufaBioFor(person);
+      if (roleEl && !card.querySelector('.bio-my')) {
+        var line = [b.major, b.year].filter(Boolean).join(' · ');
+        if (line) roleEl.insertAdjacentHTML('afterend', '<div class="bio-my">' + line.replace(/[&<>"]/g, '') + '</div>');
+      }
+    });
+  }
+  document.addEventListener('DOMContentLoaded', ufaBiosSync);
+  setInterval(ufaBiosSync, 1500);
 
   const DUES = {
     // Local time, end of day. -05:00 is US Central Daylight Time (CDT).
