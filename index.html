@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- Full title matters: crawlers and social previews read this static tag,
      not the one showPage() sets later in JS. -->
-<title>University Finance Association</title>
+<title>Texas UFA | University Finance Association at UT Austin</title>
 
     <!-- SEO -->
     <meta name="description" content="UT Austin's oldest and largest finance organization, connecting ambitious students to Wall Street, private equity, and consulting since 1951.">
@@ -4222,6 +4222,17 @@ button[onclick="pubFlipbookNext()"]:hover {
         <span class="btn-primary" style="background:#999;opacity:0.7;cursor:default;pointer-events:none;">Applications closed</span>
       </div>
     </div>
+    <div class="notify-card" id="notify-card">
+      <div class="notify-copy">
+        <div class="notify-title">Applications closed right now? Stay up to date.</div>
+        <div class="notify-sub">We announce when the next round opens on Instagram and LinkedIn first, along with meeting recaps and speaker news.</div>
+      </div>
+      <div class="notify-links">
+        <a class="btn-primary" href="https://www.instagram.com/texasufa/" target="_blank" rel="noopener noreferrer">Follow on Instagram</a>
+        <a class="btn-outline notify-li" href="https://www.linkedin.com/company/university-finance-association/" target="_blank" rel="noopener noreferrer">Follow on LinkedIn</a>
+      </div>
+    </div>
+    </div>
   </section>
 
   <hr class="divider">
@@ -5279,6 +5290,11 @@ button[onclick="pubFlipbookNext()"]:hover {
             <!-- Right column: password, then milestones -->
             <div style="display:flex;flex-direction:column;gap:24px;">
               <div style="background:#fff;border:1px solid rgba(46,74,46,0.12);border-radius:8px;padding:32px;">
+                <div role="heading" aria-level="3" style="font-family:'Playfair Display',Georgia,serif;font-size:18px;font-weight:500;color:#1C2B1C;margin-bottom:6px;">Milestones</div>
+                <div style="font-size:13px;color:#6B7D6B;margin-bottom:20px;">Badges earned through your involvement with UFA.</div>
+                <div id="badges-row" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;"></div>
+              </div>
+              <div style="background:#fff;border:1px solid rgba(46,74,46,0.12);border-radius:8px;padding:32px;">
                 <div style="font-size:15px;font-weight:500;color:#1C2B1C;margin-bottom:16px;">Change Password</div>
                 <div style="display:grid;gap:12px;">
                   <input id="profile-new-pw" type="password" placeholder="New password" style="width:100%;padding:10px 14px;border:1px solid rgba(46,74,46,0.2);border-radius:4px;font-family:'DM Sans',sans-serif;font-size:14px;color:#1C2B1C;background:#F7F4EE;box-sizing:border-box;">
@@ -5286,11 +5302,6 @@ button[onclick="pubFlipbookNext()"]:hover {
                   <button onclick="changePassword()" style="background:#1C2B1C;color:#fff;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;padding:12px;border-radius:4px;border:none;cursor:pointer;">Update password</button>
                   <div id="pw-change-msg" style="display:none;font-size:13px;text-align:center;"></div>
                 </div>
-              </div>
-              <div style="background:#fff;border:1px solid rgba(46,74,46,0.12);border-radius:8px;padding:32px;flex:1;">
-                <div role="heading" aria-level="3" style="font-family:'Playfair Display',Georgia,serif;font-size:18px;font-weight:500;color:#1C2B1C;margin-bottom:6px;">Milestones</div>
-                <div style="font-size:13px;color:#6B7D6B;margin-bottom:20px;">Badges earned through your involvement with UFA.</div>
-                <div id="badges-row" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;"></div>
               </div>
             </div>
 
@@ -9745,18 +9756,47 @@ async function loadApprovals() {
 
   if (data.length === 0) { list.innerHTML = '<div style="padding:28px;font-size:13px;color:#6B7D6B;text-align:center;">No pending approvals. All caught up ✓</div>'; return; }
 
-  list.innerHTML = data.map(m => `
+  var apvHead = `<div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:12px 20px;border-bottom:1px solid rgba(46,74,46,0.1);background:#FAF8F3;">
+      <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:#3A4A3A;cursor:pointer;"><input type="checkbox" id="apv-all" onchange="apvToggleAll(this.checked)"> Select all</label>
+      <button id="apv-bulk" onclick="approveSelected()" disabled style="background:#1C2B1C;color:#fff;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;padding:7px 16px;border-radius:4px;border:none;cursor:pointer;opacity:.45;">Approve selected</button>
+    </div>`;
+  list.innerHTML = apvHead + data.map(m => `
     <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid rgba(46,74,46,0.08);flex-wrap:wrap;gap:10px;">
+      <label style="display:flex;align-items:flex-start;gap:12px;cursor:pointer;min-width:0;"><input type="checkbox" class="apv-chk" value="${m.email}" onchange="apvSync()" style="margin-top:3px;">
       <div>
         <div style="font-size:14px;font-weight:500;color:#1C2B1C;">${m.name || '—'}</div>
         <div style="font-size:12px;color:#6B7D6B;margin-top:2px;">${m.email}${m.phone ? ' · ' + m.phone : ''} · ${m.role || '—'} · ${m.major || '—'} · Class of ${m.grad_year || '—'}</div>
-      </div>
+      </div></label>
       <div style="display:flex;gap:8px;flex-shrink:0;">
         <button onclick="approveMember('${m.email}')" style="background:#1C2B1C;color:#fff;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;padding:7px 16px;border-radius:4px;border:none;cursor:pointer;">Approve</button>
         <button onclick="denyMember('${m.email}')" style="background:#fff;border:1px solid #f0b4b0;color:#8b2e2e;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;padding:7px 16px;border-radius:4px;cursor:pointer;">Deny</button>
       </div>
     </div>
   `).join('');
+}
+
+function apvSync() {
+  var all = document.querySelectorAll('.apv-chk'), on = document.querySelectorAll('.apv-chk:checked');
+  var b = document.getElementById('apv-bulk'), a = document.getElementById('apv-all');
+  if (b) { b.disabled = on.length === 0; b.style.opacity = on.length ? '1' : '.45'; b.textContent = on.length ? 'Approve selected (' + on.length + ')' : 'Approve selected'; }
+  if (a) a.checked = all.length > 0 && on.length === all.length;
+}
+function apvToggleAll(v) { document.querySelectorAll('.apv-chk').forEach(function (c) { c.checked = v; }); apvSync(); }
+async function approveSelected() {
+  var emails = Array.prototype.map.call(document.querySelectorAll('.apv-chk:checked'), function (c) { return c.value; });
+  if (!emails.length) return;
+  if (!await ufaConfirm('Approve ' + emails.length + ' member' + (emails.length === 1 ? '' : 's') + '? Each one gets the welcome email.')) return;
+  var b = document.getElementById('apv-bulk'); if (b) { b.disabled = true; b.textContent = 'Approving…'; }
+  var failed = 0;
+  for (var i = 0; i < emails.length; i++) {
+    var email = emails[i], nm = '';
+    try { var who = await sb.from('members').select('name').eq('email', email).maybeSingle(); if (who && who.data) nm = who.data.name || ''; } catch (e) {}
+    var r = await sb.from('members').update({ status: 'approved' }).eq('email', email);
+    if (r.error) { failed++; continue; }
+    try { var m = ufaApprovalEmail(nm); ufaSendEmail(email, m.subject, m.message); } catch (e) {}
+  }
+  if (failed) ufaNotice(failed + ' could not be approved. Try those again one at a time.');
+  loadApprovals();
 }
 
 async function approveMember(email) {
@@ -20073,7 +20113,7 @@ body.ufa-bios-on .board-card:hover .board-photo{transform:translateY(-4px);box-s
 
   // Dynamic page titles
   const pageTitles = {
-    'home':         'University Finance Association',
+    'home':         'Texas UFA | University Finance Association at UT Austin',
     'why-ufa':      'Why UFA | Texas UFA',
     'about':        'Board | Texas UFA',
     'teams':        'Teams | Texas UFA',
@@ -20087,7 +20127,7 @@ body.ufa-bios-on .board-card:hover .board-photo{transform:translateY(-4px);box-s
   // itself on pages where it would be redundant.
   document.body.dataset.page = id;
 
-  document.title = pageTitles[id] || 'University Finance Association';
+  document.title = pageTitles[id] || pageTitles['home'];
 
   // Dynamic meta descriptions — gives each page its own unique snippet in
   // search results instead of one generic description for the whole site.
@@ -25242,10 +25282,20 @@ function renderActivity() {
     if (q && (actSummary(a) + ' ' + actPerson(a.actor)).toLowerCase().indexOf(q) === -1) return false;
     return true;
   });
-  list.innerHTML = rows.length ? rows.map(function (a) {
+  // Collapse back-to-back edits of the same thing by the same person (within 15 minutes) into one line.
+  var merged = [];
+  rows.forEach(function (a) {
+    var n = a.new_data || {}, o = a.old_data || {};
+    var key = [a.table_name, a.action, a.actor || '', n.code || o.code || n.id || o.id || n.email || o.email || n.ticker || o.ticker || ''].join('|');
+    var prev = merged[merged.length - 1];
+    if (a.action === 'UPDATE' && prev && prev.key === key && Math.abs(new Date(prev.last.at) - new Date(a.at)) <= 15 * 60000) { prev.count++; prev.last = a; return; }
+    merged.push({ key: key, first: a, last: a, count: 1 });
+  });
+  list.innerHTML = rows.length ? merged.map(function (g) {
+    var a = g.first;
     return '<div class="act-row"><div class="act-when">' + new Date(a.at).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + '</div>' +
       '<div class="act-who">' + ufaEsc(a.actor ? actPerson(a.actor) : 'System') + '</div>' +
-      '<div><span class="act-tag ' + a.action + '">' + a.action.charAt(0) + a.action.slice(1).toLowerCase() + '</span>' + ufaEsc(actSummary(a)) + '</div></div>';
+      '<div><span class="act-tag ' + a.action + '">' + a.action.charAt(0) + a.action.slice(1).toLowerCase() + '</span>' + ufaEsc(actSummary(a)) + (g.count > 1 ? ' <span style="color:#6B7D6B;">(' + g.count + ' edits in a row)</span>' : '') + '</div></div>';
   }).join('') : '<div style="padding:24px;text-align:center;font-size:13px;color:#6B7D6B;">Nothing to show.</div>';
 }
 
@@ -26209,7 +26259,69 @@ async function fdRemove(id) {
   #ufa-portal-wrap.ufa-shell-on #portal-dashboard { padding-bottom: 28px !important; }
   #portal-dashboard #learn-body .fx-slide:last-child { margin-bottom: 0; }
 }
+
+/* Notify-me card on the Join page */
+.notify-card { max-width: 1100px; margin: 28px auto 0; padding: 22px 26px; border: 1px solid var(--border); border-radius: 12px; background: var(--white); display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 14px 28px; align-items: center; }
+.notify-title { font-family: var(--font-display); font-size: 20px; font-weight: 500; color: var(--text-dark); margin-bottom: 4px; }
+.notify-sub { font-size: 14px; color: var(--text-muted); line-height: 1.6; }
+.notify-links { display: flex; gap: 10px; flex-wrap: wrap; }
+.notify-links a { white-space: nowrap; text-align: center; }
+.notify-li { color: var(--green-dark); border-color: rgba(46,74,46,0.35); }
+@media (max-width: 768px) { .notify-card { grid-template-columns: 1fr; padding: 18px; } .notify-links { flex-direction: column; } .notify-links a { width: 100%; box-sizing: border-box; } }
+
+/* Portal: compact header band on every tab except Overview */
+#ufa-portal-wrap.ufa-shell-on #portal-dashboard[data-ptab]:not([data-ptab="overview"]) > div:nth-child(2) { padding: 14px 44px !important; }
+#ufa-portal-wrap.ufa-shell-on #portal-dashboard[data-ptab]:not([data-ptab="overview"]) > div:nth-child(2) > div:first-child > div:first-child > div:not(#portal-welcome-name) { display: none !important; }
+#ufa-portal-wrap.ufa-shell-on #portal-dashboard[data-ptab]:not([data-ptab="overview"]) #portal-welcome-name { font-size: 22px !important; }
+@media (max-width: 900px) { #ufa-portal-wrap.ufa-shell-on #portal-dashboard[data-ptab]:not([data-ptab="overview"]) > div:nth-child(2) { padding: 12px 18px !important; } }
+
+/* Overview: three stat cards when the analyst card does not apply */
+#ptab-content-overview > div[data-ov="stats"].ov-stats-3 { grid-template-columns: repeat(3, 1fr) !important; }
+@media (max-width: 900px) { #ptab-content-overview > div[data-ov="stats"].ov-stats-3 { grid-template-columns: 1fr 1fr !important; } #ptab-content-overview > div[data-ov="stats"].ov-stats-3 > div:first-child { grid-column: 1 / -1 !important; } }
+
+/* Home hero on phones: buttons right under the headline, description below them */
+@media (max-width: 768px) {
+  .hero-bottom { display: flex; flex-direction: column; }
+  .hero-btns { order: 1; margin-top: 4px; }
+  .hero-sub { order: 2; margin: 18px 0 0 !important; }
+}
 </style>
+<script id="ufa-fixes-dec3-js">
+/* Compact portal banner, analyst card, session defaults */
+(function () {
+  function dash() { return document.getElementById('portal-dashboard'); }
+  var orig = window.switchPortalTab;
+  if (typeof orig === 'function') {
+    window.switchPortalTab = function (tab) { var d = dash(); if (d) d.dataset.ptab = tab; return orig.apply(this, arguments); };
+  }
+  var origStats = window.updateStats;
+  if (typeof origStats === 'function') {
+    window.updateStats = function () {
+      var r = origStats.apply(this, arguments);
+      try {
+        var card = document.getElementById('stat-analyst-meetings').parentElement, grid = card.parentElement;
+        var role = (typeof currentMember !== 'undefined' && currentMember && currentMember.role) || '';
+        var hide = !/analyst/i.test(role);
+        card.style.display = hide ? 'none' : '';
+        grid.classList.toggle('ov-stats-3', hide);
+      } catch (e) {}
+      return r;
+    };
+  }
+  var origAdmin = window.switchAdminTab;
+  if (typeof origAdmin === 'function') {
+    window.switchAdminTab = function (t) {
+      var r = origAdmin.apply(this, arguments);
+      if (t === 'sessions') {
+        var d = document.getElementById('new-date'), a = document.getElementById('new-active');
+        if (d && !d.value) { var n = new Date(); d.value = n.getFullYear() + '-' + String(n.getMonth() + 1).padStart(2, '0') + '-' + String(n.getDate()).padStart(2, '0'); }
+        if (a && !a.dataset.touched) { a.value = 'true'; a.addEventListener('change', function () { a.dataset.touched = '1'; }, { once: true }); }
+      }
+      return r;
+    };
+  }
+})();
+</script>
 </body>
 </html>
 <!-- PORTAL_SCRIPT_MARKER -->
