@@ -4145,8 +4145,10 @@ button[onclick="pubFlipbookNext()"]:hover {
     </div>
   </div>
 
-  <div class="consult-split-photo">
-    <img loading="lazy" src="https://cdn.texasufa.org/photos/consulting-split.jpg" alt="UFA Consulting Team members">
+  <!-- CONSULTING PLACEMENTS: replaces the old photo. Firms come from Site Settings > Consulting placements; each logo file is cdn.texasufa.org/logos/<firm-name-lowercase-with-hyphens>.png. The images below are the default. -->
+  <div class="consult-split-logos" id="consulting-placements">
+    <div class="cp-kicker">Where our members land</div>
+    <div class="cp-logos" id="cp-logos"><img loading="lazy" src="https://cdn.texasufa.org/logos/bcg.png" alt="BCG" onerror="ufaLogoFallback(this)"><img loading="lazy" src="https://cdn.texasufa.org/logos/jpmorgan.png" alt="JPMorgan" onerror="ufaLogoFallback(this)"><img loading="lazy" src="https://cdn.texasufa.org/logos/ey.png" alt="EY" onerror="ufaLogoFallback(this)"><img loading="lazy" src="https://cdn.texasufa.org/logos/oliver-wyman.png" alt="Oliver Wyman" onerror="ufaLogoFallback(this)"><img loading="lazy" src="https://cdn.texasufa.org/logos/amazon-aws.png" alt="Amazon AWS" onerror="ufaLogoFallback(this)"><img loading="lazy" src="https://cdn.texasufa.org/logos/deloitte.png" alt="Deloitte" onerror="ufaLogoFallback(this)"><img loading="lazy" src="https://cdn.texasufa.org/logos/ibm.png" alt="IBM" onerror="ufaLogoFallback(this)"><img loading="lazy" src="https://cdn.texasufa.org/logos/lockheed-martin.png" alt="Lockheed Martin" onerror="ufaLogoFallback(this)"></div>
   </div>
 
 </div>
@@ -26384,6 +26386,20 @@ a[data-app-card-btn]:not(.is-open):hover { background: #CDCBC3 !important; }
   .hero-btns { order: 1; margin-top: 4px; }
   .hero-sub { order: 2; margin: 18px 0 0 !important; }
 }
+
+/* ── Consulting placements: logo panel beside the bullets ── */
+.consult-split-logos { order: -1; align-self: stretch; border-radius: 12px; background: #fff; border: 1px solid var(--border); padding: 28px 24px; display: flex; flex-direction: column; justify-content: center; min-height: 300px; }
+.cp-kicker { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--green-accent); text-align: center; margin-bottom: 26px; }
+.cp-logos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 44px 18px; place-items: center; }
+.cp-logos img { max-width: 100%; max-height: 46px; width: auto; height: auto; object-fit: contain; opacity: .85; mix-blend-mode: multiply; }
+.cp-logos .cp-name { font-family: var(--font-display); font-size: 16px; font-weight: 500; color: var(--green-dark); text-align: center; line-height: 1.2; }
+@media (max-width: 768px) {
+  .consult-split-logos { order: 0; min-height: 0; padding: 24px 14px; }
+  .cp-kicker { margin-bottom: 22px; }
+  .cp-logos { gap: 30px 10px; }
+  .cp-logos img { max-height: 34px; }
+  .cp-logos .cp-name { font-size: 13px; }
+}
 </style>
 <script id="ufa-fixes-dec3-js">
 /* Compact portal banner, analyst card, session defaults */
@@ -26884,6 +26900,46 @@ async function ufaTermCsv(i) {
   window.switchAdminTab = function (t) { var r = o.apply(this, arguments); if (t === 'settings') ufaRenderSettings(); return r; };
 })();
 
+
+/* ── Consulting placements: public logos and the Site Settings editor ── */
+var UFA_PLACE_DEFAULT = ['BCG', 'JPMorgan', 'EY', 'Oliver Wyman', 'Amazon AWS', 'Deloitte', 'IBM', 'Lockheed Martin'];
+function ufaSlug(n) { return String(n || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+function ufaLogoFallback(img) { var s = document.createElement('span'); s.className = 'cp-name'; s.textContent = img.alt; img.replaceWith(s); }
+function ufaPlaceList() {
+  var p = (UFA_CFG && UFA_CFG.placements && UFA_CFG.placements.consulting);
+  return Array.isArray(p) ? p : UFA_PLACE_DEFAULT;
+}
+function ufaApplyPlacements() {
+  try {
+    var wrap = document.getElementById('consulting-placements'), box = document.getElementById('cp-logos'); if (!wrap || !box) return;
+    var list = ufaPlaceList().map(function (n) { return String(n || '').trim(); }).filter(Boolean);
+    wrap.style.display = list.length ? '' : 'none';
+    var sig = list.join('|');
+    if (box.getAttribute('data-sig') === sig) return;
+    box.setAttribute('data-sig', sig);
+    box.innerHTML = list.map(function (n) { return '<img loading="lazy" src="https://cdn.texasufa.org/logos/' + ufaSlug(n) + '.png" alt="' + ufaEsc(n) + '" onerror="ufaLogoFallback(this)">'; }).join('');
+  } catch (e) { console.error('apply placements', e); }
+}
+(function () {
+  var oa = ufaApplySiteConfig;
+  ufaApplySiteConfig = function () { var r = oa.apply(this, arguments); ufaApplyPlacements(); return r; };
+  var or = ufaRenderSettings;
+  ufaRenderSettings = async function () {
+    var r = await or.apply(this, arguments);
+    var arch = document.getElementById('set-archive'); if (!arch || document.getElementById('set-placements')) return r;
+    var card = document.createElement('div'); card.id = 'set-placements';
+    card.innerHTML = ufaSetCard('Consulting placements', 'The logos beside the bullets on the Consulting Team page. Type one firm per line, in the order you want (four per row on a computer, eight fits two rows). Each firm needs a logo file in the logos folder on R2 named in lowercase with hyphens, e.g. Oliver Wyman is oliver-wyman.png. A firm with no file yet shows as plain text. Clear the box and save to hide the panel.',
+      '<textarea id="set-place-list" class="ufa-input" rows="9" style="width:100%;font-family:inherit;line-height:1.5;">' + ufaEsc(ufaPlaceList().join('\n')) + '</textarea>',
+      'set-alert-place', 'ufaSavePlacements()');
+    arch.parentNode.insertBefore(card, arch);
+    return r;
+  };
+})();
+function ufaSavePlacements() {
+  var list = (document.getElementById('set-place-list').value || '').split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
+  ufaSaveGeneric('set-alert-place', function (c) { c.placements = c.placements || {}; c.placements.consulting = list; }, list.length ? 'Saved. The Consulting page is updated.' : 'Saved. The panel is hidden.');
+}
+document.addEventListener('DOMContentLoaded', ufaApplyPlacements);
 
 /* ── Expandable lists: show a few rows, click to see the rest ──
    To add another long list, add one line to UFA_EXP_LISTS: [element id, rows to show, what to call them]. */
