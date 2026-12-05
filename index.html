@@ -4208,7 +4208,7 @@ button[onclick="pubFlipbookNext()"]:hover {
         <div class="membership-priceline">
           <div class="membership-price" id="dues-price-year">$85 / year</div>
           <div class="membership-price-note" id="dues-price-sem">or $55 per semester</div>
-          <div class="membership-venmo-note">Include your <strong>full name and UT EID</strong> in the Venmo note so we can match your payment.</div>
+          <div class="membership-venmo-note">Include your <strong>full name and UT EID</strong> in the Venmo note.</div>
         </div>
         <div class="membership-actions">
           <a href="https://utexas.campuslabs.com/engage/organization/texasufa" target="_blank" rel="noopener noreferrer" class="btn-primary">Join on HornsLink</a>
@@ -4742,16 +4742,14 @@ button[onclick="pubFlipbookNext()"]:hover {
         <p class="section-subtitle">UFA members have landed internships and full-time roles at the most respected firms in finance, from Wall Street banks to Texas-based institutions.</p>
       </div>
       <div class="pl-head-logos">
-        <img loading="lazy" src="https://cdn.texasufa.org/logos/stellex.png" alt="Stellex Capital private equity placement - UFA alumni" class="placement-logo-img">
-        <img loading="lazy" src="https://cdn.texasufa.org/logos/wells-fargo.png" alt="Wells Fargo investment banking placement - UFA alumni" class="placement-logo-img">
+        <img loading="lazy" src="https://cdn.texasufa.org/logos/alliance-bernstein.png" alt="Alliance Bernstein investment management placement - UFA alumni" class="placement-logo-img">
+        <img loading="lazy" src="https://cdn.texasufa.org/logos/bain-capital.png" alt="Bain Capital private equity placement - UFA alumni" class="placement-logo-img">
       </div>
     </div>
 
     <!-- Logo collage — 4 col forced -->
     <div class="pl-grid" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;justify-items:center;gap:42px 8px;padding:36px 0;background:#ffffff;border-radius:10px;width:100%;box-sizing:border-box;">
 
-      <img loading="lazy" src="https://cdn.texasufa.org/logos/alliance-bernstein.png" alt="Alliance Bernstein investment management placement - UFA alumni" class="placement-logo-img">
-      <img loading="lazy" src="https://cdn.texasufa.org/logos/bain-capital.png" alt="Bain Capital private equity placement - UFA alumni" class="placement-logo-img">
       <img loading="lazy" src="https://cdn.texasufa.org/logos/barclays.png" alt="Barclays investment banking placement - UFA alumni" class="placement-logo-img">
       <img loading="lazy" src="https://cdn.texasufa.org/logos/bmo.png" alt="BMO Capital Markets investment banking placement - UFA alumni" class="placement-logo-img">
       <img loading="lazy" src="https://cdn.texasufa.org/logos/cantor-fitzgerald.png" alt="Cantor Fitzgerald investment banking placement - UFA alumni" class="placement-logo-img">
@@ -4774,6 +4772,8 @@ button[onclick="pubFlipbookNext()"]:hover {
       <img loading="lazy" src="https://cdn.texasufa.org/logos/rbc.png" alt="RBC Capital Markets investment banking placement - UFA alumni" class="placement-logo-img">
       <img loading="lazy" src="https://cdn.texasufa.org/logos/scotiabank.png" alt="Scotiabank investment banking placement - UFA alumni" class="placement-logo-img">
       <img loading="lazy" src="https://cdn.texasufa.org/logos/solomon.png" alt="Solomon Partners investment banking placement - UFA alumni" class="placement-logo-img">
+      <img loading="lazy" src="https://cdn.texasufa.org/logos/stellex.png" alt="Stellex Capital private equity placement - UFA alumni" class="placement-logo-img">
+      <img loading="lazy" src="https://cdn.texasufa.org/logos/wells-fargo.png" alt="Wells Fargo investment banking placement - UFA alumni" class="placement-logo-img">
 
     </div>
 
@@ -26514,8 +26514,8 @@ a[data-app-card-btn]:not(.is-open):hover { background: #CDCBC3 !important; }
 .insta-cap { display: block !important; max-width: 100% !important; min-width: 0 !important; white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; }
 
 /* Instagram: three compact posts on desktop and tablet, only the newest on phones. */
-.insta-grid { grid-template-columns: repeat(3, minmax(0, 260px)) !important; justify-content: start !important; gap: 16px !important; }
-.insta-card { max-width: 260px !important; margin: 0 !important; }
+.insta-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 16px !important; }
+.insta-card { max-width: none !important; margin: 0 !important; }
 @media (max-width: 768px) {
   .insta-grid { grid-template-columns: minmax(0, 240px) !important; }
   .insta-grid > .insta-card:nth-child(n+2) { display: none !important; }
@@ -26545,8 +26545,8 @@ footer { padding-top: 36px !important; padding-bottom: 22px !important; }
 
 /* Why UFA placements: two logos sit in the header's empty right side, in the same column as the grid below. */
 .pl-head { margin-bottom: 14px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 8px; align-items: center; }
-.pl-head-text { grid-column: 1 / 4; min-width: 0; }
-.pl-head-logos { grid-column: 4; display: flex; flex-direction: column; align-items: center; gap: 30px; min-width: 0; }
+.pl-head-text { grid-column: 1 / 3; min-width: 0; }
+.pl-head-logos { grid-column: 3 / 5; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 8px; justify-items: center; align-items: center; min-width: 0; }
 .pl-head-logos .placement-logo-img { width: 100%; }
 #placements-section > .pl-grid { padding-top: 6px !important; padding-bottom: 12px !important; gap: 34px 8px !important; }
 #placements-section .pl-head .section-subtitle { margin-bottom: 24px !important; }
@@ -26567,6 +26567,13 @@ footer { padding-top: 36px !important; padding-bottom: 22px !important; }
     aspect-ratio: 150 / 182 !important;
   }
 }
+
+/* Publications hero: a very light blur over the photo to soften film grain. */
+.pub-hero::before { content: ''; position: absolute; inset: 0; z-index: 0; -webkit-backdrop-filter: blur(0.8px); backdrop-filter: blur(0.8px); pointer-events: none; }
+
+/* Teams page: less space above and below the tab row (all widths). */
+#page-teams > section.section.bg-cream { padding-top: 10px !important; }
+#page-teams .tabs { margin-bottom: 20px !important; }
 </style>
 <script id="ufa-fixes-dec3-js">
 /* Compact portal banner, analyst card, session defaults */
