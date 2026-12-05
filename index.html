@@ -4285,7 +4285,7 @@ button[onclick="pubFlipbookNext()"]:hover {
 
         <div class="recruit-step reveal">
           <div class="recruit-dot"><span>07</span></div>
-          <div class="recruit-text"><div class="recruit-label">Interviews</div><div class="recruit-desc">Technical, behavioral, and fit interviews.</div><span class="recruit-badge">IA &amp; CA only</span></div>
+          <div class="recruit-text"><div class="recruit-label">Interviews</div><div class="recruit-desc">Technical, behavioral, and fit interviews.</div></div>
         </div>
 
         <div class="recruit-step reveal">
@@ -4739,7 +4739,7 @@ button[onclick="pubFlipbookNext()"]:hover {
       <div class="pl-head-text">
         <div class="section-tag">Where our members go</div>
         <h2 class="section-title">Our recent placements</h2>
-        <p class="section-subtitle">UFA members have landed internships and full-time roles at the most respected firms in finance, from Wall Street banks to Texas-based institutions.</p>
+        <p class="section-subtitle">UFA members land internships and full-time roles at top finance firms, from Wall Street banks to Texas-based institutions.</p>
       </div>
       <div class="pl-head-logos">
         <img loading="lazy" src="https://cdn.texasufa.org/logos/alliance-bernstein.png" alt="Alliance Bernstein investment management placement - UFA alumni" class="placement-logo-img">
@@ -19828,9 +19828,32 @@ a.tm-name:hover{color:var(--green-accent);text-decoration:underline;}
     var lastStart = lastN < colsN ? nP - lastN : nP + 1;   // an incomplete last row gets staggered (centered under the row above)
     var shift = (colsN - lastN) / 2;
     return (TEAM_SECTION_PUBLIC ? '' : '<div class="tm-banner"><strong>Board preview.</strong> Only signed-in board members can see this section right now.</div>') +
-      '<div class="tm-head"><div><div class="section-tag">The people</div><h3 class="tm-title">' + d.title + '</h3><div class="tm-term">' + d.term + '</div></div>' +
+      '<div class="tm-head"><div><div class="section-tag">The people</div><h3 class="tm-title">' + d.title + '</h3></div>' +
         (d.directors && d.directors.length ? '<div class="tm-dirs">' + d.directors.map(function (p) { return teamCard(p, true, key); }).join('') + '</div>' : '') + '</div>' +
       '<div class="tm-grid" style="--tm-cols:' + colsN + ';--tm-shift:' + shift + '">' + d.people.map(function (p, i) { return teamCard(p, false, key).replace('class="tm-card', 'class="tm-card' + (i >= lastStart ? ' tm-last' : '')); }).join('') + '</div>';
+  }
+
+  /* Incomplete last row: centre it under the row above at every screen size.
+     The real column count is read from the browser, so desktop (8 to 10 across),
+     tablet (5) and phone (3) all stagger correctly. */
+  function ufaTeamStagger(grid) {
+    var cards = [].filter.call(grid.children, function (c) { return c.classList.contains('tm-card'); });
+    var n = cards.length;
+    if (!n || !grid.offsetWidth) return;
+    var cs = getComputedStyle(grid);
+    var cols = cs.gridTemplateColumns.split(' ').filter(function (t) { return /^[\d.]+px$/.test(t); }).length || 1;
+    var gap = parseFloat(cs.columnGap) || 0;
+    var lastN = n % cols || cols, shift = (cols - lastN) / 2;
+    var step = cards[0].offsetWidth + gap;
+    cards.forEach(function (c, i) {
+      c.style.transform = (lastN < cols && i >= n - lastN) ? 'translateX(' + (shift * step) + 'px)' : '';
+    });
+  }
+  function ufaTeamStaggerWatch(grid) {
+    if (!grid || grid.dataset.stagger) return;
+    grid.dataset.stagger = '1';
+    if (window.ResizeObserver) new ResizeObserver(function () { ufaTeamStagger(grid); }).observe(grid);
+    ufaTeamStagger(grid);
   }
 
   /* Shows the section to a signed-in board member (or to everyone once TEAM_SECTION_PUBLIC is true). */
@@ -19840,7 +19863,7 @@ a.tm-name:hover{color:var(--green-accent);text-decoration:underline;}
       var host = document.getElementById('team-' + key);
       if (!host) return;
       if (!allowed) { if (host.dataset.shown) { host.style.display = 'none'; host.innerHTML = ''; host.dataset.shown = ''; } return; }
-      if (host.dataset.shown !== '1') { teamInjectCss(); host.innerHTML = teamRender(key); host.style.setProperty('--tm-cols', Math.ceil(TEAM_DATA[key].people.length / Math.ceil(TEAM_DATA[key].people.length / 10))); host.style.display = 'block'; host.dataset.shown = '1'; }
+      if (host.dataset.shown !== '1') { teamInjectCss(); host.innerHTML = teamRender(key); host.style.setProperty('--tm-cols', Math.ceil(TEAM_DATA[key].people.length / Math.ceil(TEAM_DATA[key].people.length / 10))); host.style.display = 'block'; host.dataset.shown = '1'; ufaTeamStaggerWatch(host.querySelector('.tm-grid')); }
     });
   }
   document.addEventListener('DOMContentLoaded', ufaTeamSync);
@@ -21111,6 +21134,10 @@ setTimeout(() => {
         wrapEl.style.aspectRatio = String(onePage ? pageAspect : pageAspect * 2);
       }
       sizePubFlipStage();
+      // Show the stage (invisibly) BEFORE StPageFlip measures it. It used to be
+      // display:none until the end, so on a slow first load the book could size
+      // itself against an empty box and stay blank until a refresh.
+      if (wrapEl) { wrapEl.style.display = 'block'; wrapEl.style.visibility = 'hidden'; }
       // Resizing or rotating can leave the book blank (the stage changes shape
       // between one-page and two-page mode while pages are mid-layout), so after
       // the resize settles, rebuild the layout, return to the page being read and
@@ -21268,7 +21295,14 @@ setTimeout(() => {
 
       loadingEl.style.display = 'none';
       wrapEl.style.display = 'block';
+      wrapEl.style.visibility = 'visible';
       controlsEl.style.display = 'flex';
+      // One more layout pass now that the stage is on screen and has settled.
+      requestAnimationFrame(function () {
+        try { pubFlipbookInstance.update(); } catch (e) {}
+        updateSpine();
+        healVisiblePages();
+      });
 
       // Self-heal: if a page on screen ever shows blank (image not decoded,
       // blob dropped during a resize or tab switch), put its image back.
@@ -21276,19 +21310,21 @@ setTimeout(() => {
         pageImgs.forEach(function (img, i) {
           if (Math.abs(i - currentIdx) > 1) return;
           const pg = img.closest('.pub-flipbook-page');
-          if (!pg || pg.getBoundingClientRect().width <= 0) return;
+          if (!pg) return;
+          if (pg.getBoundingClientRect().width <= 0) { try { pubFlipbookInstance.update(); } catch (e) {} return; }
           const ok = img.complete && img.naturalWidth > 1 && img.src.indexOf('blob:') === 0;
           if (ok) return;
           if (pageUrls[i]) { img.src = pageUrls[i]; }
           else { pageQueued.add(i); drainRenderQueue(); }
         });
       }
-      [600, 1800, 4000, 8000].forEach(function (ms) { setTimeout(healVisiblePages, ms); });
+      [300, 800, 1800, 3500, 6000, 10000].forEach(function (ms) { setTimeout(healVisiblePages, ms); });
       document.addEventListener('visibilitychange', function () { if (!document.hidden) healVisiblePages(); });
       window.addEventListener('resize', function () { setTimeout(healVisiblePages, 350); });
       window.addEventListener('orientationchange', function () { setTimeout(healVisiblePages, 350); });
     } catch (err) {
       console.error('Publications flipbook failed to load:', err);
+      if (wrapEl) wrapEl.style.display = 'none';
       loadingEl.innerHTML = 'This viewer couldn\'t load the PDF directly. ' +
         '<a href="https://cdn.texasufa.org/publications/fall-2025-research-report.pdf" target="_blank" rel="noopener noreferrer" style="color:var(--green-accent);text-decoration:underline;">Open it here instead →</a>';
     }
@@ -26580,7 +26616,6 @@ footer { padding-top: 36px !important; padding-bottom: 22px !important; }
 /* ── Round 17 ── */
 /* Team grids, desktop: an incomplete last row is staggered half a cell so it sits centered under the row above. */
 @media (min-width: 901px) {
-  .tm-grid .tm-card.tm-last { transform: translateX(calc(var(--tm-shift, 0) * (100% + 8px))); }
 }
 /* Consulting header photo: show more of the lower part so the group sits higher in the frame. */
 #tab-consulting .consult-header-photo { object-position: center 100% !important; }
@@ -26614,6 +26649,34 @@ footer { padding-top: 36px !important; padding-bottom: 22px !important; }
   .stat-label { font-size: 10px !important; margin-top: 8px !important; letter-spacing: 0.06em !important; white-space: nowrap; }
   /* Mobile menu: less space above "Home". */
   .nav-links { padding-top: 0 !important; padding-bottom: 8px !important; }
+}
+/* ── Round 18 ── */
+/* Instagram: the zoomed photo no longer paints over the caption row, so the caption stays centred on hover. */
+.insta-meta { position: relative; z-index: 1; background: var(--white); }
+@media (hover: none) { .insta-card:hover .insta-meta { background: var(--white); } }
+/* Investment "Where it leads": panel fits its logos instead of a fixed 335px box. */
+@media (min-width: 821px) {
+  #tab-investment .iv-row.iv-flip .iv-logos { height: auto !important; padding: 16px 18px !important; gap: 34px 14px !important; }
+  #consult-lower > .iv-row:first-child { align-items: start; }
+}
+/* Friendship photos a little shorter on desktop. */
+@media (min-width: 769px) { .iv-social img { height: 280px !important; } }
+/* Stacked rows on phones: smaller gap between text and the content under it. */
+@media (max-width: 820px) { .iv-row, .iv-social { gap: 22px !important; } }
+@media (max-width: 768px) {
+  /* Home hero: tighter space between the intro line and the stats bar. */
+  html body .hero .hero-content { padding-bottom: 16px !important; }
+  /* "Applications closed" boxes stay on one line. */
+  .app-closed-btn { white-space: nowrap; padding-left: 12px !important; padding-right: 12px !important; font-size: clamp(12.5px, 3.9vw, 16px) !important; }
+  /* Focus pills: one swipeable line. */
+  .iv-chips { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; margin-left: -24px; margin-right: -24px; padding-left: 24px; padding-right: 24px; padding-bottom: 6px; border-top: 0 !important; background: linear-gradient(var(--border), var(--border)) 24px 0 / calc(100% - 48px) 1px no-repeat; }
+  .iv-chips::-webkit-scrollbar { display: none; }
+  .iv-chips .iv-chip { flex: none; }
+  /* Analyst card: the price sits midway between the text and the button. */
+  .membership-card > .membership-price { margin-bottom: 20px !important; }
+  /* Footer: Instagram and LinkedIn share the full row. */
+  .social-links { display: grid !important; grid-template-columns: 1fr 1fr; width: 100%; }
+  .social-link { justify-content: center; }
 }
 </style>
 <script id="ufa-fixes-dec3-js">
@@ -27224,7 +27287,7 @@ function ufaTpDraw() {
   Array.prototype.forEach.call(document.querySelectorAll('#set-teams .tp-tabs .ufa-btn'), function (b) { b.classList.toggle('on', b.getAttribute('data-team') === UFA_TP.team); });
   if (isBoard) return;
   var d = UFA_TP.draft[UFA_TP.team];
-  var h = '<div class="tp-line" style="margin-bottom:6px;">' + '<label style="display:flex;flex-direction:column;gap:5px;flex:0 1 260px;"><span class="ufa-label" style="margin:0;">Term label shown on the page</span><input id="tp-term" class="ufa-input" type="text" value="' + ufaEsc(d.term) + '" placeholder="Fall 2026" style="width:100%;"></label></div>';
+  var h = '';
   [['directors', 'Directors'], ['people', 'Members']].forEach(function (grp) {
     var list = d[grp[0]];
     h += '<div class="tp-sub"><div><div class="ufa-label" style="margin:0;">' + grp[1] + ' (' + list.filter(function (p) { return p.on !== false; }).length + ' on the page)</div>' + (grp[0] === 'people' ? '<div class="tp-meta" style="margin-top:3px;">Sorted automatically by class year, then name.</div>' : '') + '</div><div style="display:flex;gap:8px;flex-wrap:wrap;"><button type="button" class="ufa-btn set-ghost" data-add="' + grp[0] + '">Add a person</button>' + (grp[0] === 'people' ? '<button type="button" class="ufa-btn set-ghost" data-bulk="1">Add several at once</button>' : '') + '</div></div>';
