@@ -4119,37 +4119,57 @@ button[onclick="pubFlipbookNext()"]:hover {
          style="width:100%; max-height:400px; object-fit:cover; object-position:center 12%; border-radius:12px;">
   </div>
 
-<div class="consult-split reveal">
+<!-- LOWER HALF: mirrors the Investment page (same iv-row layout). -->
+<div class="invest-lower" id="consult-lower">
 
-  <div class="consult-split-list">
-    <div style="display:flex;align-items:flex-start;gap:16px;padding:24px 0;border-bottom:1px solid var(--border);">
-      <div class="consult-bullet-dot"></div>
-      <div>
-        <div class="consult-bullet-title">Case Coaching</div>
-        <p style="font-size:15px;color:var(--text-muted);line-height:1.7;margin:0;">Practice live case interviews. Sharpen your structured thinking and communication under realistic interview conditions.</p>
-      </div>
+  <!-- ROW: what members do -->
+  <div class="iv-row reveal">
+    <div>
+      <div class="section-tag">What you'll do</div>
+      <h4>Train Like a Consultant</h4>
+      <p>Weekly sessions build the skills firms test for, from live case practice to client-style deliverables, coached by upperclassmen who have been through recruiting.</p>
     </div>
-    <div style="display:flex;align-items:flex-start;gap:16px;padding:24px 0;border-bottom:1px solid var(--border);">
-      <div class="consult-bullet-dot"></div>
-      <div>
-        <div class="consult-bullet-title">Industry Deep Dives</div>
-        <p style="font-size:15px;color:var(--text-muted);line-height:1.7;margin:0;">Explore consulting frameworks applied to real industries. Sessions cover market sizing, competitive analysis, and strategic recommendations.</p>
-      </div>
-    </div>
-    <div style="display:flex;align-items:flex-start;gap:16px;padding:24px 0;border-bottom:1px solid var(--border);">
-      <div class="consult-bullet-dot"></div>
-      <div>
-        <div class="consult-bullet-title">Client Simulations</div>
-        <p style="font-size:15px;color:var(--text-muted);line-height:1.7;margin:0;">Build and present consulting deliverables to simulated clients. Develop slide decks, synthesize findings, and defend your recommendations.</p>
-      </div>
+    <div class="iv-media cs-list">
+      <div class="cs-item"><span class="consult-bullet-dot"></span><div><div class="consult-bullet-title">Case Coaching</div><p>Practice live case interviews. Sharpen your structured thinking and communication under realistic interview conditions.</p></div></div>
+      <div class="cs-item"><span class="consult-bullet-dot"></span><div><div class="consult-bullet-title">Industry Deep Dives</div><p>Explore consulting frameworks applied to real industries. Sessions cover market sizing, competitive analysis, and strategic recommendations.</p></div></div>
+      <div class="cs-item"><span class="consult-bullet-dot"></span><div><div class="consult-bullet-title">Client Simulations</div><p>Build and present consulting deliverables to simulated clients. Develop slide decks, synthesize findings, and defend your recommendations.</p></div></div>
     </div>
   </div>
 
-  <!-- CONSULTING PLACEMENTS: replaces the old photo. Firms come from Site Settings > Consulting placements; each logo file is cdn.texasufa.org/logos/<firm-name-lowercase-with-hyphens>.png. The images below are the default. -->
-  <div class="consult-split-logos" id="consulting-placements">
-    <div class="cp-kicker">Where our members land</div>
-    <div class="cp-logos" id="cp-logos"><img loading="lazy" src="https://cdn.texasufa.org/logos/bcg.png" alt="BCG" onerror="ufaLogoFallback(this)"><img loading="lazy" src="https://cdn.texasufa.org/logos/jpmorgan.png" alt="JPMorgan" onerror="ufaLogoFallback(this)"><img loading="lazy" src="https://cdn.texasufa.org/logos/ey.png" alt="EY" onerror="ufaLogoFallback(this)"><img loading="lazy" src="https://cdn.texasufa.org/logos/oliver-wyman.png" alt="Oliver Wyman" onerror="ufaLogoFallback(this)"><img loading="lazy" src="https://cdn.texasufa.org/logos/amazon-aws.png" alt="Amazon AWS" onerror="ufaLogoFallback(this)"><img loading="lazy" src="https://cdn.texasufa.org/logos/deloitte.png" alt="Deloitte" onerror="ufaLogoFallback(this)"><img loading="lazy" src="https://cdn.texasufa.org/logos/ibm.png" alt="IBM" onerror="ufaLogoFallback(this)"><img loading="lazy" src="https://cdn.texasufa.org/logos/lockheed-martin.png" alt="Lockheed Martin" onerror="ufaLogoFallback(this)"></div>
+  <!-- ROW: placements. Firms come from Site Settings > Consulting page logos; each logo file is cdn.texasufa.org/logos/<firm-name-lowercase-with-hyphens>.png. The images below are the default. -->
+  <div class="iv-row iv-flip reveal" id="consulting-placements">
+    <div>
+      <div class="section-tag">Where it leads</div>
+      <h4>Land Top Consulting Offers</h4>
+      <p>Case coaching, client simulations, and mock interviews run by upperclassmen who just went through recruiting. Consulting Team members have gone on to roles at firms including these.</p>
+      <a class="iv-link" href="/why-ufa" onclick="showPage('why-ufa');return false;">See all UFA placements <span class="iv-link-arrow">&rarr;</span></a>
+    </div>
+    <div class="iv-media"><div class="iv-logos cp-logos" id="cp-logos"><img loading="lazy" src="https://cdn.texasufa.org/logos/bcg.png" alt="BCG" onerror="ufaLogoFallback(this)"><img loading="lazy" src="https://cdn.texasufa.org/logos/jpmorgan.png" alt="JPMorgan" onerror="ufaLogoFallback(this)"><img loading="lazy" src="https://cdn.texasufa.org/logos/ey.png" alt="EY" onerror="ufaLogoFallback(this)"><img loading="lazy" src="https://cdn.texasufa.org/logos/oliver-wyman.png" alt="Oliver Wyman" onerror="ufaLogoFallback(this)"><img loading="lazy" src="https://cdn.texasufa.org/logos/amazon-aws.png" alt="Amazon AWS" onerror="ufaLogoFallback(this)"><img loading="lazy" src="https://cdn.texasufa.org/logos/deloitte.png" alt="Deloitte" onerror="ufaLogoFallback(this)"><img loading="lazy" src="https://cdn.texasufa.org/logos/ibm.png" alt="IBM" onerror="ufaLogoFallback(this)"><img loading="lazy" src="https://cdn.texasufa.org/logos/lockheed-martin.png" alt="Lockheed Martin" onerror="ufaLogoFallback(this)"></div></div>
   </div>
+
+  <!-- ROW: partners. Hidden until names are added in Site Settings > Consulting page logos. -->
+  <div class="iv-row reveal" id="consulting-partners" style="display:none;">
+    <div>
+      <div class="section-tag">Our partners</div>
+      <h4>Who We Work With</h4>
+      <p>Organizations that support the Consulting Team through projects, speakers, and recruiting.</p>
+    </div>
+    <div class="iv-media"><div class="iv-logos cp-logos" id="cp-partners-logos"></div></div>
+  </div>
+
+  <!-- CLOSING: the social side -->
+  <div class="iv-social reveal">
+    <div>
+      <div class="section-tag">Beyond career prep</div>
+      <h4>Build Lasting Friendships</h4>
+      <p>Team dinners, game nights, and socials mean the people you practice cases with become the people you lean on. Learn from the people who came before you, and show up for the ones who come after.</p>
+    </div>
+    <div class="iv-social-photo-frame">
+      <img loading="lazy" class="cs-social-photo" src="https://cdn.texasufa.org/photos/consulting-split.jpg" alt="UFA Consulting Team members at a social event">
+    </div>
+  </div>
+
+</div>
 
 </div>
 
@@ -26387,20 +26407,26 @@ a[data-app-card-btn]:not(.is-open):hover { background: #CDCBC3 !important; }
   .hero-sub { order: 2; margin: 18px 0 0 !important; }
 }
 
-/* ── Consulting placements: logo panel beside the bullets ── */
-.consult-split-logos { order: -1; align-self: stretch; border-radius: 12px; background: var(--cream); padding: 28px 24px; display: flex; flex-direction: column; justify-content: center; min-height: 300px; }
-.cp-kicker { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--green-accent); text-align: center; margin-bottom: 26px; }
-.cp-logos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 44px 18px; place-items: center; }
-.cp-logos img { max-width: 100%; max-height: 46px; width: auto; height: auto; object-fit: contain; opacity: .85; mix-blend-mode: multiply; }
-.cp-logos .cp-name { font-family: var(--font-display); font-size: 16px; font-weight: 500; color: var(--green-dark); text-align: center; line-height: 1.2; }
+/* ── Consulting page lower half: reuses the Investment .iv-row layout ── */
+#consult-lower { padding-bottom: 20px; }
+#consult-lower .cs-list { display: block; }
+.cs-item { display: flex; align-items: flex-start; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--border); }
+.cs-item:first-child { padding-top: 0; }
+.cs-item:last-child { border-bottom: 0; padding-bottom: 0; }
+.cs-item .consult-bullet-dot { flex: none; margin-top: 8px; }
+.cs-item .consult-bullet-title { margin-bottom: 4px; }
+.cs-item p { font-size: 15px; color: var(--text-muted); line-height: 1.7; margin: 0; }
+.cp-logos { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 56px 14px !important; padding: 24px 18px !important; }
+.cp-logos img { max-width: 100%; max-height: 50px; }
+.cp-logos .cp-name { font-family: var(--font-display); font-size: 17px; font-weight: 500; color: var(--green-dark); text-align: center; line-height: 1.2; }
+.iv-social img.cs-social-photo { object-position: 55% 40%; transform: scale(1.18); transform-origin: center 36%; }
 @media (max-width: 768px) {
-  .consult-split-logos { order: 0; min-height: 0; padding: 24px 14px; }
-  .cp-kicker { margin-bottom: 22px; }
-  .cp-logos { gap: 30px 10px; }
+  .cp-logos { gap: 30px 8px !important; padding: 26px 10px !important; }
   .cp-logos img { max-height: 34px; }
-  .cp-logos .cp-name { font-size: 13px; }
+  .cp-logos .cp-name { font-size: 12px; }
+  .iv-social img.cs-social-photo { transform: scale(1.25); }
 }
-
+.tp-inner { box-shadow: none !important; border: 0 !important; padding: 0 !important; margin: 0 !important; background: none !important; border-radius: 0 !important; }
 /* ── Site Settings: Team pages editor ── */
 .tp-tabs { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
 .tp-tabs .ufa-btn.on { background: #2E4A2E !important; color: #fff !important; border-color: #2E4A2E !important; }
@@ -26925,7 +26951,18 @@ function ufaPlaceList() {
   var p = (UFA_CFG && UFA_CFG.placements && UFA_CFG.placements.consulting);
   return Array.isArray(p) ? p : UFA_PLACE_DEFAULT;
 }
+function ufaApplyPartners() {
+  try {
+    var wrap = document.getElementById('consulting-partners'), box = document.getElementById('cp-partners-logos'); if (!wrap || !box) return;
+    var p = (UFA_CFG && UFA_CFG.placements && UFA_CFG.placements.partners);
+    var list = (Array.isArray(p) ? p : []).map(function (n) { return String(n || '').trim(); }).filter(Boolean);
+    wrap.style.display = list.length ? '' : 'none';
+    var sig = list.join('|'); if (box.getAttribute('data-sig') === sig) return; box.setAttribute('data-sig', sig);
+    box.innerHTML = list.map(function (n) { return '<img loading="lazy" src="https://cdn.texasufa.org/logos/' + ufaSlug(n) + '.png" alt="' + ufaEsc(n) + '" onerror="ufaLogoFallback(this)">'; }).join('');
+  } catch (e) { console.error('apply partners', e); }
+}
 function ufaApplyPlacements() {
+  ufaApplyPartners();
   try {
     var wrap = document.getElementById('consulting-placements'), box = document.getElementById('cp-logos'); if (!wrap || !box) return;
     var list = ufaPlaceList().map(function (n) { return String(n || '').trim(); }).filter(Boolean);
@@ -26938,7 +26975,7 @@ function ufaApplyPlacements() {
 }
 
 /* ── Team pages: edit directors, members and bios from Site Settings ── */
-var UFA_TP = { team: 'investment', draft: null, sig: {}, defaults: JSON.parse(JSON.stringify(TEAM_DATA)) };
+var UFA_TP = { team: 'board', draft: null, sig: {}, defaults: JSON.parse(JSON.stringify(TEAM_DATA)) };
 var UFA_TP_TEAMS = [['investment', 'Investment Team'], ['consulting', 'Consulting Team']];
 function ufaTpClone(o) { return JSON.parse(JSON.stringify(o)); }
 function ufaTpSource() {
@@ -26988,6 +27025,11 @@ function ufaTpRow(g, p, i) {
 }
 function ufaTpDraw() {
   var host = document.getElementById('tp-rows'); if (!host || !UFA_TP.draft) return;
+  var isBoard = UFA_TP.team === 'board';
+  var pb = document.getElementById('tp-pane-board'), pt = document.getElementById('tp-pane-team');
+  if (pb) pb.style.display = isBoard ? '' : 'none'; if (pt) pt.style.display = isBoard ? 'none' : '';
+  Array.prototype.forEach.call(document.querySelectorAll('#set-teams .tp-tabs .ufa-btn'), function (b) { b.classList.toggle('on', b.getAttribute('data-team') === UFA_TP.team); });
+  if (isBoard) return;
   var d = UFA_TP.draft[UFA_TP.team];
   var h = '<div class="tp-line" style="margin-bottom:6px;">' + '<label style="display:flex;flex-direction:column;gap:5px;flex:0 1 260px;"><span class="ufa-label" style="margin:0;">Term label shown on the page</span><input id="tp-term" class="ufa-input" type="text" value="' + ufaEsc(d.term) + '" placeholder="Fall 2026" style="width:100%;"></label></div>';
   [['directors', 'Directors'], ['people', 'Members']].forEach(function (grp) {
@@ -27052,16 +27094,25 @@ async function ufaTpUpload(input) {
     ufaAlert('set-alert-teams', 'ok', 'Photo uploaded. Press Save to publish.');
   } catch (e) { ufaAlert('set-alert-teams', 'err', 'Upload failed (' + (e.message || e) + '). Paste a photo link instead, or run the Site Settings SQL once to create the photo bucket.'); }
 }
+var UFA_TP_TABS = [['board', 'Executive board'], ['consulting', 'Consulting Team'], ['investment', 'Investment Team']];
 function ufaTpCard() {
   UFA_TP.draft = ufaTpSource();
   var card = document.createElement('div'); card.id = 'set-teams';
-  card.innerHTML = ufaSetCard('Meet the team pages (Investment and Consulting)', 'Edit each team\'s directors and members, including a short bio for every person. Open a person to change their details. Each year, tick Past member for people who left and add the new class; nothing changes publicly until you press Save.',
-    '<div class="tp-tabs">' + UFA_TP_TEAMS.map(function (t) { return '<button type="button" class="ufa-btn set-ghost" data-team="' + t[0] + '">' + t[1] + '</button>'; }).join('') + '</div>' +
-    '<div id="tp-rows"></div>' +
-    '<label style="display:flex;align-items:flex-start;gap:10px;font-size:14px;margin-top:18px;line-height:1.5;"><input type="checkbox" id="tp-public" ' + (TEAM_SECTION_PUBLIC ? 'checked' : '') + ' style="width:18px;height:18px;margin:2px 0 0;"><span>Show these sections to everyone. Leave this unticked to keep them board only. Update the privacy policy wording about the team page and confirm everyone agrees to appear before ticking it.</span></label>',
-    'set-alert-teams', 'ufaSaveTeams()');
+  card.innerHTML = ufaSetCard('People pages', 'Everyone shown on the public site, in one place: the Executive board, the Consulting Team and the Investment Team. Pick a tab, change names, titles, photos and bios, and press that tab\'s Save. Each year, tick Past member for people who left and add the new class.',
+    '<div class="tp-tabs">' + UFA_TP_TABS.map(function (t) { return '<button type="button" class="ufa-btn set-ghost" data-team="' + t[0] + '">' + t[1] + '</button>'; }).join('') + '</div>' +
+    '<div id="tp-pane-board"></div>' +
+    '<div id="tp-pane-team" style="display:none;"><div id="tp-rows"></div>' +
+    '<label style="display:flex;align-items:flex-start;gap:10px;font-size:14px;margin-top:18px;line-height:1.5;"><input type="checkbox" id="tp-public" ' + (TEAM_SECTION_PUBLIC ? 'checked' : '') + ' style="width:18px;height:18px;margin:2px 0 0;"><span>Show the Consulting and Investment sections to everyone. Leave this unticked to keep them board only. Update the privacy policy wording about the team page and confirm everyone agrees to appear before ticking it.</span></label>' +
+    '<div style="display:flex;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap;"><button class="ufa-btn" onclick="ufaSaveTeams()">Save</button><span id="set-alert-teams" style="display:none;font-size:12px;"></span></div></div>',
+    'set-alert-tp-unused', null);
   ufaTpWire(card);
   return card;
+}
+function ufaTpAttach(arch) {
+  var card = ufaTpCard(); arch.parentNode.insertBefore(card, arch);
+  var br = document.getElementById('set-board-rows'), bc = br && br.closest('.ufa-card');
+  if (bc) { bc.classList.add('tp-inner'); card.querySelector('#tp-pane-board').appendChild(bc); }
+  ufaTpDraw();
 }
 function ufaSaveTeams() {
   var d = UFA_TP.draft, bad = '';
@@ -27077,10 +27128,12 @@ function ufaSaveTeams() {
   ufaRenderSettings = async function () {
     var r = await or.apply(this, arguments);
     var arch = document.getElementById('set-archive'); if (!arch || document.getElementById('set-placements')) return r;
-    arch.parentNode.insertBefore(ufaTpCard(), arch); ufaTpDraw();
+    ufaTpAttach(arch);
     var card = document.createElement('div'); card.id = 'set-placements';
-    card.innerHTML = ufaSetCard('Consulting placements', 'The logos beside the bullets on the Consulting Team page. Type one firm per line, in the order you want (four per row on a computer, eight fits two rows). Each firm needs a logo file in the logos folder on R2 named in lowercase with hyphens, e.g. Oliver Wyman is oliver-wyman.png. A firm with no file yet shows as plain text. Clear the box and save to hide the panel.',
-      '<textarea id="set-place-list" class="ufa-input" rows="9" style="width:100%;font-family:inherit;line-height:1.5;">' + ufaEsc(ufaPlaceList().join('\n')) + '</textarea>',
+    var pl = (UFA_CFG && UFA_CFG.placements && UFA_CFG.placements.partners) || [];
+    card.innerHTML = ufaSetCard('Consulting page logos', 'Two logo rows at the bottom of the Consulting Team page. Type one name per line, in the order you want (eight placements fit in two rows on a computer). Each name needs a logo file in the logos folder on R2, named in lowercase with hyphens, e.g. Oliver Wyman is oliver-wyman.png. A name with no file yet shows as plain text. Clear a box and save to hide that row.',
+      '<div class="ufa-label" style="margin:0 0 6px;">Where our members land (placements)</div><textarea id="set-place-list" class="ufa-input" rows="9" style="width:100%;font-family:inherit;line-height:1.5;">' + ufaEsc(ufaPlaceList().join('\n')) + '</textarea>' +
+      '<div class="ufa-label" style="margin:16px 0 6px;">Our partners</div><textarea id="set-partner-list" class="ufa-input" rows="5" placeholder="Leave empty to hide the partners row" style="width:100%;font-family:inherit;line-height:1.5;">' + ufaEsc(pl.join('\n')) + '</textarea>',
       'set-alert-place', 'ufaSavePlacements()');
     arch.parentNode.insertBefore(card, arch);
     return r;
@@ -27088,7 +27141,8 @@ function ufaSaveTeams() {
 })();
 function ufaSavePlacements() {
   var list = (document.getElementById('set-place-list').value || '').split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
-  ufaSaveGeneric('set-alert-place', function (c) { c.placements = c.placements || {}; c.placements.consulting = list; }, list.length ? 'Saved. The Consulting page is updated.' : 'Saved. The panel is hidden.');
+  var partners = (document.getElementById('set-partner-list').value || '').split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
+  ufaSaveGeneric('set-alert-place', function (c) { c.placements = c.placements || {}; c.placements.consulting = list; c.placements.partners = partners; }, list.length ? 'Saved. The Consulting page is updated.' : 'Saved. The panel is hidden.');
 }
 document.addEventListener('DOMContentLoaded', function () { ufaApplyPlacements(); ufaApplyTeams(); });
 
