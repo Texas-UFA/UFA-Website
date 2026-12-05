@@ -26803,7 +26803,7 @@ async function ufaRenderSettings() {
 function ufaBoardFromPage() {
   return Array.prototype.map.call(document.querySelectorAll('#page-about .board-grid .board-card'), function (el) {
     var im = el.querySelector('img'), a = el.querySelector('a.board-name'), n = el.querySelector('.board-name span'), r = el.querySelector('.board-role');
-    return { name: n ? n.textContent.trim() : '', title: r ? r.textContent.trim() : '', linkedin: a ? a.getAttribute('href') : '', photo: im ? im.getAttribute('src') : '' };
+    return { name: n ? n.textContent.trim() : '', title: r ? r.textContent.trim() : '', linkedin: a ? a.getAttribute('href') : '', photo: im ? im.getAttribute('src') : '', major: '', year: '', hometown: '', bio: '' };
   });
 }
 function ufaBoardDraw() {
@@ -26817,10 +26817,15 @@ function ufaBoardDraw() {
       ufaSetField('bd-p-' + i, 'Photo link', b.photo, { w: 180 }).replace('<input ', '<input oninput="UFA_BOARD_DRAFT[' + i + '].photo=this.value" ') +
       '<div style="display:flex;gap:6px;flex:none;"><label class="ufa-btn set-ghost" style="cursor:pointer;margin:0;">Upload<input type="file" accept="image/*" style="display:none;" onchange="ufaBoardUpload(' + i + ',this)"></label>' +
       '<button type="button" class="ufa-btn set-ghost" onclick="ufaBoardMove(' + i + ',-1)" aria-label="Move up">&uarr;</button><button type="button" class="ufa-btn set-ghost" onclick="ufaBoardMove(' + i + ',1)" aria-label="Move down">&darr;</button>' +
-      '<button type="button" class="ufa-btn set-ghost" onclick="ufaBoardRemove(' + i + ')">Remove</button></div></div>';
+      '<button type="button" class="ufa-btn set-ghost" onclick="ufaBoardRemove(' + i + ')">Remove</button></div>' +
+      '<div style="flex-basis:100%;height:0;"></div><div style="width:54px;flex:none;"></div>' +
+      ufaSetField('bd-m-' + i, 'Major', b.major, { w: 150 }).replace('<input ', '<input oninput="UFA_BOARD_DRAFT[' + i + '].major=this.value" ') +
+      ufaSetField('bd-y-' + i, 'Year', b.year, { w: 80 }).replace('<input ', '<input oninput="UFA_BOARD_DRAFT[' + i + '].year=this.value" ') +
+      ufaSetField('bd-h-' + i, 'Hometown', b.hometown, { w: 140 }).replace('<input ', '<input oninput="UFA_BOARD_DRAFT[' + i + '].hometown=this.value" ') +
+      '<label style="display:flex;flex-direction:column;gap:5px;min-width:0;flex:3 1 320px;"><span class="ufa-label" style="margin:0;">Bio (shown when a board member opens the card)</span><textarea class="ufa-input" rows="2" oninput="UFA_BOARD_DRAFT[' + i + '].bio=this.value" style="width:100%;font-family:inherit;line-height:1.5;">' + ufaEsc(b.bio || '') + '</textarea></label></div>';
   }).join('');
 }
-function ufaBoardAdd() { UFA_BOARD_DRAFT.push({ name: '', title: '', linkedin: '', photo: '' }); ufaBoardDraw(); }
+function ufaBoardAdd() { UFA_BOARD_DRAFT.push({ name: '', title: '', linkedin: '', photo: '', major: '', year: '', hometown: '', bio: '' }); ufaBoardDraw(); }
 function ufaBoardMove(i, d) { var j = i + d; if (j < 0 || j >= UFA_BOARD_DRAFT.length) return; var t = UFA_BOARD_DRAFT[i]; UFA_BOARD_DRAFT[i] = UFA_BOARD_DRAFT[j]; UFA_BOARD_DRAFT[j] = t; ufaBoardDraw(); }
 async function ufaBoardRemove(i) { if (!await ufaConfirm('Remove ' + (UFA_BOARD_DRAFT[i].name || 'this person') + ' from the draft? Nothing goes public until you press Save.')) return; UFA_BOARD_DRAFT.splice(i, 1); ufaBoardDraw(); }
 async function ufaBoardUpload(i, input) {
@@ -26947,43 +26952,54 @@ async function ufaTermCsv(i) {
 var UFA_PLACE_DEFAULT = ['BCG', 'JPMorgan', 'EY', 'Oliver Wyman', 'Amazon AWS', 'Deloitte', 'IBM', 'Lockheed Martin'];
 function ufaSlug(n) { return String(n || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
 function ufaLogoFallback(img) { var s = document.createElement('span'); s.className = 'cp-name'; s.textContent = img.alt; img.replaceWith(s); }
-function ufaPlaceList() {
-  var p = (UFA_CFG && UFA_CFG.placements && UFA_CFG.placements.consulting);
-  return Array.isArray(p) ? p : UFA_PLACE_DEFAULT;
+function ufaPlaceItems(key) {
+  var p = UFA_CFG && UFA_CFG.placements && UFA_CFG.placements[key];
+  var arr = Array.isArray(p) ? p : (key === 'consulting' ? UFA_PLACE_DEFAULT : []);
+  return arr.map(function (x) { return typeof x === 'string' ? { name: x, logo: '' } : { name: x.name || '', logo: x.logo || '' }; }).filter(function (x) { return String(x.name).trim(); });
 }
-function ufaApplyPartners() {
+function ufaLogoSrc(it) { return it.logo || 'https://cdn.texasufa.org/logos/' + ufaSlug(it.name) + '.png'; }
+function ufaFillLogos(wrapId, boxId, key) {
   try {
-    var wrap = document.getElementById('consulting-partners'), box = document.getElementById('cp-partners-logos'); if (!wrap || !box) return;
-    var p = (UFA_CFG && UFA_CFG.placements && UFA_CFG.placements.partners);
-    var list = (Array.isArray(p) ? p : []).map(function (n) { return String(n || '').trim(); }).filter(Boolean);
+    var wrap = document.getElementById(wrapId), box = document.getElementById(boxId); if (!wrap || !box) return;
+    var list = ufaPlaceItems(key);
     wrap.style.display = list.length ? '' : 'none';
-    var sig = list.join('|'); if (box.getAttribute('data-sig') === sig) return; box.setAttribute('data-sig', sig);
-    box.innerHTML = list.map(function (n) { return '<img loading="lazy" src="https://cdn.texasufa.org/logos/' + ufaSlug(n) + '.png" alt="' + ufaEsc(n) + '" onerror="ufaLogoFallback(this)">'; }).join('');
-  } catch (e) { console.error('apply partners', e); }
+    var sig = JSON.stringify(list); if (box.getAttribute('data-sig') === sig) return; box.setAttribute('data-sig', sig);
+    box.innerHTML = list.map(function (it) { return '<img loading="lazy" src="' + ufaEsc(ufaLogoSrc(it)) + '" alt="' + ufaEsc(it.name) + '" onerror="ufaLogoFallback(this)">'; }).join('');
+  } catch (e) { console.error('apply logos', e); }
 }
 function ufaApplyPlacements() {
-  ufaApplyPartners();
-  try {
-    var wrap = document.getElementById('consulting-placements'), box = document.getElementById('cp-logos'); if (!wrap || !box) return;
-    var list = ufaPlaceList().map(function (n) { return String(n || '').trim(); }).filter(Boolean);
-    wrap.style.display = list.length ? '' : 'none';
-    var sig = list.join('|');
-    if (box.getAttribute('data-sig') === sig) return;
-    box.setAttribute('data-sig', sig);
-    box.innerHTML = list.map(function (n) { return '<img loading="lazy" src="https://cdn.texasufa.org/logos/' + ufaSlug(n) + '.png" alt="' + ufaEsc(n) + '" onerror="ufaLogoFallback(this)">'; }).join('');
-  } catch (e) { console.error('apply placements', e); }
+  ufaFillLogos('consulting-partners', 'cp-partners-logos', 'partners');
+  ufaFillLogos('consulting-placements', 'cp-logos', 'consulting');
 }
 
 /* ── Team pages: edit directors, members and bios from Site Settings ── */
 var UFA_TP = { team: 'board', draft: null, sig: {}, defaults: JSON.parse(JSON.stringify(TEAM_DATA)) };
 var UFA_TP_TEAMS = [['investment', 'Investment Team'], ['consulting', 'Consulting Team']];
 function ufaTpClone(o) { return JSON.parse(JSON.stringify(o)); }
+/* Members sort by class year (earliest first, blank last), then name. Directors keep the order you set. */
+function ufaTpSort(list) {
+  var yr = function (p) { var n = parseInt(p.year, 10); return isNaN(n) ? 99999 : n; };
+  var nm = function (p) { return String(p.name || '').toLowerCase().replace(/\(.*?\)/g, '').trim(); };
+  var idx = list.map(function (p, i) { return [p, i]; });
+  idx.sort(function (a, b) { return (yr(a[0]) - yr(b[0])) || nm(a[0]).localeCompare(nm(b[0])) || (a[1] - b[1]); });
+  idx.forEach(function (x, i) { list[i] = x[0]; });
+  return list;
+}
+function ufaBoardFill() {
+  if (!UFA_BOARD_DRAFT) return;
+  var byName = {};
+  ['investment', 'consulting'].forEach(function (k) { var d = UFA_TP.defaults[k] || {}; (d.directors || []).concat(d.people || []).forEach(function (p) { byName[ufaNormName(p.name)] = p; }); });
+  UFA_BOARD_DRAFT.forEach(function (b) {
+    var k = byName[ufaNormName(b.name)] || {};
+    ['major', 'year', 'hometown', 'bio'].forEach(function (f) { if (b[f] == null || b[f] === '') b[f] = k[f] || ''; });
+  });
+}
 function ufaTpSource() {
   var c = (UFA_CFG && UFA_CFG.teams) || {}, out = {};
   UFA_TP_TEAMS.forEach(function (t) {
     var d = UFA_TP.defaults[t[0]] || {}, k = c[t[0]];
-    out[t[0]] = k ? { term: k.term || d.term || '', directors: ufaTpClone(k.directors || []), people: ufaTpClone(k.people || []) }
-                  : { term: d.term || '', directors: ufaTpClone(d.directors || []), people: ufaTpClone(d.people || []) };
+    out[t[0]] = k ? { term: k.term || d.term || '', directors: ufaTpClone(k.directors || []), people: ufaTpSort(ufaTpClone(k.people || [])) }
+                  : { term: d.term || '', directors: ufaTpClone(d.directors || []), people: ufaTpSort(ufaTpClone(d.people || [])) };
   });
   return out;
 }
@@ -26991,6 +27007,10 @@ function ufaApplyTeams() {
   try {
     var c = UFA_CFG || {};
     if (typeof c.teamPublic === 'boolean') TEAM_SECTION_PUBLIC = c.teamPublic;
+    if (Array.isArray(c.board)) c.board.forEach(function (b) {
+      var o = {}; ['major', 'year', 'hometown', 'bio'].forEach(function (f) { if (b[f]) o[f] = b[f]; });
+      if (Object.keys(o).length && b.name) UFA_EXTRA_BIOS[ufaNormName(b.name)] = o;
+    });
     var changed = false;
     UFA_TP_TEAMS.forEach(function (t) {
       var key = t[0], k = c.teams && c.teams[key]; if (!k || !TEAM_DATA[key]) return;
@@ -26999,7 +27019,7 @@ function ufaApplyTeams() {
       UFA_TP.sig[key] = sig; changed = true;
       if (k.term) TEAM_DATA[key].term = k.term;
       TEAM_DATA[key].directors = (k.directors || []).filter(function (p) { return p.on !== false; });
-      TEAM_DATA[key].people = (k.people || []).filter(function (p) { return p.on !== false; });
+      TEAM_DATA[key].people = ufaTpSort((k.people || []).filter(function (p) { return p.on !== false; }));
       var host = document.getElementById('team-' + key); if (host) host.dataset.shown = '';
     });
     if (changed && typeof ufaTeamSync === 'function') ufaTeamSync();
@@ -27020,7 +27040,7 @@ function ufaTpRow(g, p, i) {
       '<label style="display:flex;flex-direction:column;gap:5px;"><span class="ufa-label" style="margin:0;">Bio (a few sentences; shown when a board member opens the card)</span><textarea class="ufa-input" rows="4" data-f="bio">' + ufaEsc(p.bio || '') + '</textarea></label>' +
       '<div class="tp-line">' + ufaTpField('After UFA (optional, e.g. Goldman Sachs, Summer 2027)', 'next', p.next, 260) + '</div>' +
       '<div class="tp-line"><label style="display:flex;align-items:center;gap:8px;font-size:14px;margin-right:auto;"><input type="checkbox" data-f="past" ' + (p.on === false ? 'checked' : '') + ' style="width:18px;height:18px;margin:0;"> Past member (hide from the page, keep the record)</label>' +
-      '<button type="button" class="ufa-btn set-ghost" data-act="up" aria-label="Move up">&uarr;</button><button type="button" class="ufa-btn set-ghost" data-act="down" aria-label="Move down">&darr;</button><button type="button" class="ufa-btn set-ghost" data-act="rm">Remove</button></div>' +
+      (g === 'directors' ? '<button type="button" class="ufa-btn set-ghost" data-act="up" aria-label="Move up">&uarr;</button><button type="button" class="ufa-btn set-ghost" data-act="down" aria-label="Move down">&darr;</button>' : '') + '<button type="button" class="ufa-btn set-ghost" data-act="rm">Remove</button></div>' +
     '</div></details>';
 }
 function ufaTpDraw() {
@@ -27034,7 +27054,7 @@ function ufaTpDraw() {
   var h = '<div class="tp-line" style="margin-bottom:6px;">' + '<label style="display:flex;flex-direction:column;gap:5px;flex:0 1 260px;"><span class="ufa-label" style="margin:0;">Term label shown on the page</span><input id="tp-term" class="ufa-input" type="text" value="' + ufaEsc(d.term) + '" placeholder="Fall 2026" style="width:100%;"></label></div>';
   [['directors', 'Directors'], ['people', 'Members']].forEach(function (grp) {
     var list = d[grp[0]];
-    h += '<div class="tp-sub"><div class="ufa-label" style="margin:0;">' + grp[1] + ' (' + list.filter(function (p) { return p.on !== false; }).length + ' on the page)</div><div style="display:flex;gap:8px;flex-wrap:wrap;"><button type="button" class="ufa-btn set-ghost" data-add="' + grp[0] + '">Add a person</button>' + (grp[0] === 'people' ? '<button type="button" class="ufa-btn set-ghost" data-bulk="1">Add several at once</button>' : '') + '</div></div>';
+    h += '<div class="tp-sub"><div><div class="ufa-label" style="margin:0;">' + grp[1] + ' (' + list.filter(function (p) { return p.on !== false; }).length + ' on the page)</div>' + (grp[0] === 'people' ? '<div class="tp-meta" style="margin-top:3px;">Sorted automatically by class year, then name.</div>' : '') + '</div><div style="display:flex;gap:8px;flex-wrap:wrap;"><button type="button" class="ufa-btn set-ghost" data-add="' + grp[0] + '">Add a person</button>' + (grp[0] === 'people' ? '<button type="button" class="ufa-btn set-ghost" data-bulk="1">Add several at once</button>' : '') + '</div></div>';
     h += list.map(function (p, i) { return ufaTpRow(grp[0], p, i); }).join('') || '<div class="tp-meta" style="padding:8px 0;">Nobody listed yet.</div>';
     if (grp[0] === 'people') h += '<div id="tp-bulk" style="display:none;margin-top:10px;"><textarea id="tp-bulk-text" class="ufa-input" rows="5" placeholder="One name per line, e.g.&#10;Jordan Lee&#10;Priya Shah" style="width:100%;"></textarea><div style="margin-top:8px;"><button type="button" class="ufa-btn" data-bulk-go="1">Add these names</button></div></div>';
   });
@@ -27058,6 +27078,13 @@ function ufaTpWire(card) {
     var el = e.target;
     if (el.getAttribute && el.getAttribute('data-upload')) ufaTpUpload(el);
     else if (el.getAttribute && el.getAttribute('data-f') === 'past') el.dispatchEvent(new Event('input', { bubbles: true }));
+    else if (el.getAttribute && (el.getAttribute('data-f') === 'name' || el.getAttribute('data-f') === 'year')) {
+      var row = el.closest('[data-g]'); if (!row || row.dataset.g !== 'people') return;
+      var list = UFA_TP.draft[UFA_TP.team].people, who = list[+row.dataset.i];
+      ufaTpSort(list); ufaTpDraw();
+      var again = document.querySelector('#tp-rows [data-g="people"][data-i="' + list.indexOf(who) + '"]');
+      if (again) { again.open = true; again.scrollIntoView({ block: 'nearest' }); }
+    }
   });
   card.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('button'); if (!b) return;
@@ -27069,7 +27096,7 @@ function ufaTpWire(card) {
     if (b.getAttribute('data-bulk-go')) {
       var names = (document.getElementById('tp-bulk-text').value || '').split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
       names.forEach(function (n) { d.people.push({ name: n, role: '', linkedin: '', major: '', year: '', hometown: '', bio: '', next: '', photo: '', on: true }); });
-      ufaTpDraw(); ufaAlert('set-alert-teams', 'ok', names.length + ' added. Open each person to fill in details, then press Save.'); return;
+      ufaTpSort(d.people); ufaTpDraw(); ufaAlert('set-alert-teams', 'ok', names.length + ' added. Open each person to fill in their year and details, then press Save.'); return;
     }
     if (act) {
       var row = b.closest('[data-g]'), g = row.dataset.g, i = +row.dataset.i, list = d[g];
@@ -27109,6 +27136,7 @@ function ufaTpCard() {
   return card;
 }
 function ufaTpAttach(arch) {
+  ufaBoardFill(); if (typeof ufaBoardDraw === 'function') ufaBoardDraw();
   var card = ufaTpCard(); arch.parentNode.insertBefore(card, arch);
   var br = document.getElementById('set-board-rows'), bc = br && br.closest('.ufa-card');
   if (bc) { bc.classList.add('tp-inner'); card.querySelector('#tp-pane-board').appendChild(bc); }
@@ -27118,6 +27146,7 @@ function ufaSaveTeams() {
   var d = UFA_TP.draft, bad = '';
   UFA_TP_TEAMS.forEach(function (t) { ['directors', 'people'].forEach(function (g) { d[t[0]][g].forEach(function (p) { if (!(p.name || '').trim()) bad = t[1]; }); }); });
   if (bad) { ufaAlert('set-alert-teams', 'err', 'Someone on the ' + bad + ' has no name. Fill it in or remove that row.'); return; }
+  UFA_TP_TEAMS.forEach(function (t) { ufaTpSort(d[t[0]].people); });
   var pub = document.getElementById('tp-public').checked, out = ufaTpClone(d);
   ufaSaveGeneric('set-alert-teams', function (c) { c.teams = out; c.teamPublic = pub; }, 'Saved. The team pages are updated.');
 }
@@ -27129,20 +27158,66 @@ function ufaSaveTeams() {
     var r = await or.apply(this, arguments);
     var arch = document.getElementById('set-archive'); if (!arch || document.getElementById('set-placements')) return r;
     ufaTpAttach(arch);
-    var card = document.createElement('div'); card.id = 'set-placements';
-    var pl = (UFA_CFG && UFA_CFG.placements && UFA_CFG.placements.partners) || [];
-    card.innerHTML = ufaSetCard('Consulting page logos', 'Two logo rows at the bottom of the Consulting Team page. Type one name per line, in the order you want (eight placements fit in two rows on a computer). Each name needs a logo file in the logos folder on R2, named in lowercase with hyphens, e.g. Oliver Wyman is oliver-wyman.png. A name with no file yet shows as plain text. Clear a box and save to hide that row.',
-      '<div class="ufa-label" style="margin:0 0 6px;">Where our members land (placements)</div><textarea id="set-place-list" class="ufa-input" rows="9" style="width:100%;font-family:inherit;line-height:1.5;">' + ufaEsc(ufaPlaceList().join('\n')) + '</textarea>' +
-      '<div class="ufa-label" style="margin:16px 0 6px;">Our partners</div><textarea id="set-partner-list" class="ufa-input" rows="5" placeholder="Leave empty to hide the partners row" style="width:100%;font-family:inherit;line-height:1.5;">' + ufaEsc(pl.join('\n')) + '</textarea>',
-      'set-alert-place', 'ufaSavePlacements()');
+    var card = ufaLgCard();
     arch.parentNode.insertBefore(card, arch);
     return r;
   };
 })();
+var UFA_LG = { draft: null, groups: [['consulting', 'Where our members land (placements)'], ['partners', 'Our partners']] };
+function ufaLgCard() {
+  UFA_LG.draft = { consulting: ufaPlaceItems('consulting'), partners: ufaPlaceItems('partners') };
+  var card = document.createElement('div'); card.id = 'set-placements';
+  card.innerHTML = ufaSetCard('Consulting page logos', 'The logos at the bottom of the Consulting Team page. For each firm, type its name and press Upload logo to add its logo image (a PNG with a transparent background looks best). A firm with no logo shows as plain text. Eight placements fill two rows on a computer. Clear a list to hide that row.',
+    '<div id="lg-rows"></div>', 'set-alert-place', 'ufaSavePlacements()');
+  card.addEventListener('input', function (e) {
+    var el = e.target, f = el.getAttribute && el.getAttribute('data-f'), row = el.closest && el.closest('[data-lg]'); if (!f || !row) return;
+    var it = UFA_LG.draft[row.dataset.lg][+row.dataset.i]; it[f] = el.value;
+    if (f === 'logo' || f === 'name') { var im = row.querySelector('.tp-th'); if (im && im.tagName === 'IMG') { im.src = ufaLogoSrc(it); im.style.visibility = ''; } }
+  });
+  card.addEventListener('change', function (e) { if (e.target.getAttribute && e.target.getAttribute('data-upload')) ufaLgUpload(e.target); });
+  card.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('button'); if (!b) return;
+    var add = b.getAttribute('data-add'), act = b.getAttribute('data-act'), row = b.closest('[data-lg]');
+    if (add) { UFA_LG.draft[add].push({ name: '', logo: '' }); ufaLgDraw(); var inputs = card.querySelectorAll('[data-lg="' + add + '"] [data-f=name]'); if (inputs.length) inputs[inputs.length - 1].focus(); return; }
+    if (!act || !row) return;
+    var list = UFA_LG.draft[row.dataset.lg], i = +row.dataset.i;
+    if (act === 'rm') { list.splice(i, 1); ufaLgDraw(); return; }
+    var j = i + (act === 'up' ? -1 : 1); if (j < 0 || j >= list.length) return;
+    var t = list[i]; list[i] = list[j]; list[j] = t; ufaLgDraw();
+  });
+  setTimeout(ufaLgDraw, 0);
+  return card;
+}
+function ufaLgDraw() {
+  var host = document.getElementById('lg-rows'); if (!host || !UFA_LG.draft) return;
+  host.innerHTML = UFA_LG.groups.map(function (g) {
+    var list = UFA_LG.draft[g[0]];
+    return '<div class="tp-sub"><div class="ufa-label" style="margin:0;">' + g[1] + ' (' + list.filter(function (x) { return (x.name || '').trim(); }).length + ')</div><button type="button" class="ufa-btn set-ghost" data-add="' + g[0] + '">Add a firm</button></div>' +
+      (list.map(function (it, i) {
+        return '<div class="tp-line" data-lg="' + g[0] + '" data-i="' + i + '" style="padding:10px 0;border-top:1px solid rgba(46,74,46,0.1);">' +
+          (it.name || it.logo ? '<img class="tp-th" style="border-radius:6px;object-fit:contain;background:#fff;" src="' + ufaEsc(ufaLogoSrc(it)) + '" alt="" onerror="this.style.visibility=\'hidden\'">' : '<span class="tp-th" style="border-radius:6px;"></span>') +
+          ufaTpField('Firm name', 'name', it.name, 160) + ufaTpField('Logo link (filled in by Upload)', 'logo', it.logo, 240) +
+          '<label class="ufa-btn set-ghost" style="cursor:pointer;margin:0;">Upload logo<input type="file" accept="image/*" style="display:none;" data-upload="1"></label>' +
+          '<button type="button" class="ufa-btn set-ghost" data-act="up" aria-label="Move up">&uarr;</button><button type="button" class="ufa-btn set-ghost" data-act="down" aria-label="Move down">&darr;</button><button type="button" class="ufa-btn set-ghost" data-act="rm">Remove</button></div>';
+      }).join('') || '<div class="tp-meta" style="padding:8px 0;">Nothing listed. This row is hidden on the site.</div>');
+  }).join('');
+}
+async function ufaLgUpload(input) {
+  var f = input.files && input.files[0]; if (!f) return;
+  var row = input.closest('[data-lg]'), it = UFA_LG.draft[row.dataset.lg][+row.dataset.i];
+  try {
+    var ext = (f.name.split('.').pop() || 'png').toLowerCase().replace(/[^a-z0-9]/g, '');
+    var path = 'logos/' + (ufaSlug(it.name) || 'logo') + '-' + Date.now() + '.' + ext;
+    var up = await sb.storage.from('site-photos').upload(path, f, { upsert: true, contentType: f.type });
+    if (up.error) throw up.error;
+    it.logo = sb.storage.from('site-photos').getPublicUrl(path).data.publicUrl;
+    ufaLgDraw(); ufaAlert('set-alert-place', 'ok', 'Logo uploaded. Press Save to publish.');
+  } catch (e) { ufaAlert('set-alert-place', 'err', 'Upload failed (' + (e.message || e) + '). Paste a logo link instead, or run the Site Settings SQL once to create the photo bucket.'); }
+}
 function ufaSavePlacements() {
-  var list = (document.getElementById('set-place-list').value || '').split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
-  var partners = (document.getElementById('set-partner-list').value || '').split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
-  ufaSaveGeneric('set-alert-place', function (c) { c.placements = c.placements || {}; c.placements.consulting = list; c.placements.partners = partners; }, list.length ? 'Saved. The Consulting page is updated.' : 'Saved. The panel is hidden.');
+  var clean = function (l) { return l.map(function (x) { return { name: (x.name || '').trim(), logo: (x.logo || '').trim() }; }).filter(function (x) { return x.name; }); };
+  var cons = clean(UFA_LG.draft.consulting), partners = clean(UFA_LG.draft.partners);
+  ufaSaveGeneric('set-alert-place', function (c) { c.placements = { consulting: cons, partners: partners }; }, 'Saved. The Consulting page is updated.');
 }
 document.addEventListener('DOMContentLoaded', function () { ufaApplyPlacements(); ufaApplyTeams(); });
 
