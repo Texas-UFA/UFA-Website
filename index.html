@@ -4064,7 +4064,7 @@ button[onclick="pubFlipbookNext()"]:hover {
           <a class="iv-link" href="/why-ufa" onclick="showPage('why-ufa');return false;">See where our members place <span class="iv-link-arrow">&rarr;</span></a>
         </div>
         <div class="iv-media">
-          <div class="iv-logos">
+          <div class="iv-logos" id="inv-logos">
             <img loading="lazy" src="https://cdn.texasufa.org/logos/goldman-sachs.png" alt="Goldman Sachs">
             <img loading="lazy" src="https://cdn.texasufa.org/logos/jpmorgan.png" alt="JPMorgan">
             <img loading="lazy" src="https://cdn.texasufa.org/logos/evercore.png" alt="Evercore">
@@ -8738,11 +8738,14 @@ async function renderLeaderboard(useCache) {
     var showing     = 10;
 
     function render(count) {
-      var rows = members.slice(0, count).map(function(m, i){ return buildRow(m, i, m.email===myEmail); }).join('');
+      // When the pinned "you" row is needed, show one fewer ranked row so every collapsed list totals the same number of rows.
+      var pinned = (myRank !== -1 && myRank >= count);
+      var shown = (pinned && count === 5) ? 4 : count;
+      var rows = members.slice(0, shown).map(function(m, i){ return buildRow(m, i, m.email===myEmail); }).join('');
 
       // "You" card when outside the visible range
       var youCard = '';
-      if (myRank !== -1 && myRank >= count) {
+      if (pinned) {
         var me = members[myRank];
         youCard = '<div style="border-top:2px dashed rgba(46,74,46,0.2);margin-top:0;">'
           + buildRow(me, myRank, true)
@@ -8751,7 +8754,7 @@ async function renderLeaderboard(useCache) {
 
       // Show more / show less buttons
       var moreBtn = '';
-      if (members.length > count) {
+      if (members.length > shown) {
         moreBtn = '<button onclick="expandList(\''+containerId+'\','+members.length+')" style="width:100%;padding:11px;background:none;border:none;border-top:1px solid rgba(46,74,46,0.08);font-family:\'DM Sans\',sans-serif;font-size:13px;font-weight:500;color:#3D6B3D;cursor:pointer;">Show all '+members.length+' members ↓</button>';
       } else if (count > 5) {
         moreBtn = '<button onclick="collapseList(\''+containerId+'\')" style="width:100%;padding:11px;background:none;border:none;border-top:1px solid rgba(46,74,46,0.08);font-family:\'DM Sans\',sans-serif;font-size:13px;font-weight:500;color:#6B7D6B;cursor:pointer;">Show less ↑</button>';
@@ -26669,8 +26672,7 @@ footer { padding-top: 36px !important; padding-bottom: 22px !important; }
   /* "Applications closed" boxes stay on one line. */
   .app-closed-btn { white-space: nowrap; padding-left: 12px !important; padding-right: 12px !important; font-size: clamp(12.5px, 3.9vw, 16px) !important; }
   /* Focus pills: one swipeable line. */
-  .iv-chips { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; margin-left: -24px; margin-right: -24px; padding-left: 24px; padding-right: 24px; padding-bottom: 6px; border-top: 0 !important; background: linear-gradient(var(--border), var(--border)) 24px 0 / calc(100% - 48px) 1px no-repeat; }
-  .iv-chips::-webkit-scrollbar { display: none; }
+  .iv-chips { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; margin-left: -24px; margin-right: -24px; padding-left: 24px; padding-right: 24px; padding-bottom: 6px; border-top: 0 !important; background: linear-gradient(var(--border), var(--border)) 24px 0 / calc(100% - 48px) 1px no-repeat; }
   .iv-chips .iv-chip { flex: none; }
   /* Analyst card: the price sits midway between the text and the button. */
   .membership-card > .membership-price { margin-bottom: 20px !important; }
@@ -26678,8 +26680,100 @@ footer { padding-top: 36px !important; padding-bottom: 22px !important; }
   .social-links { display: grid !important; grid-template-columns: 1fr 1fr; width: 100%; }
   .social-link { justify-content: center; }
 }
+
+/* ── Round 19 ── */
+#page-portal.ufa-booting #portal-login, #page-portal.ufa-booting #portal-dashboard, #page-portal.ufa-booting #ufa-side { visibility: hidden !important; }
+#page-portal.active { animation: none !important; opacity: 1; background: #F4F2EB; }
+#page-portal.active > * { animation: ufaPortalIn .45s ease both; }
+@keyframes ufaPortalIn { from { opacity: 0; } to { opacity: 1; } }
+@media (min-width: 769px) { .membership-card { padding: 30px 32px !important; } .iv-bar { display: none; } }
+@media (min-width: 821px) {
+  #consult-lower > .iv-row:first-child { grid-template-columns: 1fr !important; gap: 28px !important; }
+  #consult-lower > .iv-row:first-child .cs-list { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+  #consult-lower > .iv-row:first-child .cs-item { display: block; padding: 0; border: 0; border-top: 1px solid var(--border); padding-top: 18px; }
+  #consult-lower > .iv-row:first-child .cs-item:first-child { padding-top: 18px; }
+  #consult-lower > .iv-row:first-child .cs-item .consult-bullet-dot { display: block; margin: 0 0 12px; }
+}
+#analytics-by-event > div:not(.ufa-exp-hide), #analytics-by-role > div:not(.ufa-exp-hide) { min-height: 76px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; }
+#analytics-by-role > div:not(.ufa-exp-hide) { flex-direction: row; align-items: center; justify-content: space-between; }
+@media (max-width: 900px) { #atab-content-analytics > div[style*="grid-template-columns:1fr 1fr"] { grid-template-columns: 1fr !important; } }
+@media (max-width: 768px) {
+  .iv-chips { scrollbar-width: none !important; padding-bottom: 6px !important; }
+  .iv-chips::-webkit-scrollbar { display: none !important; }
+  .iv-bar { display: block; position: relative; height: 6px; margin: 4px 0 0; background: rgba(46,74,46,0.16); border-radius: 3px; }
+  .iv-bar i { position: absolute; top: 0; bottom: 0; left: 0; background: #3D6B3D; border-radius: 3px; }
+  .iv-bar.iv-bar-off { display: none; }
+  .fx-drop { min-height: 120px !important; }
+  .fx-drop-empty { padding: 14px !important; }
+  .fx-drop-empty .circ { width: 40px !important; height: 40px !important; }
+  .fx-drop-empty .circ svg { width: 20px; height: 20px; }
+  .fx-drop-empty b { margin: 8px 0 2px !important; font-size: 14px !important; }
+  #settings-body .ufa-card { padding: 16px !important; }
+  #settings-body .tp-line, #settings-body .tp-sub { flex-direction: column; align-items: stretch; }
+  #settings-body .tp-line > label, #settings-body .tp-line > div { flex: 1 1 auto !important; width: 100%; }
+  #settings-body .tp-line .ufa-btn, #settings-body .tp-sub .ufa-btn { width: 100%; justify-content: center; text-align: center; }
+  #settings-body [data-lg] { padding: 14px 0 !important; gap: 10px; }
+  #settings-body [data-lg] > .tp-th { align-self: flex-start; }
+  #settings-body .ufa-card > div[style*="display:flex"][style*="gap:12px"] { flex-direction: column; }
+  #settings-body .ufa-card > div[style*="display:flex"] > label { flex: 1 1 auto !important; width: 100%; }
+}
+
+.lg-grp { border: 1px solid rgba(46,74,46,0.14); border-radius: 8px; padding: 0 14px; margin-bottom: 10px; background: #fff; }
+.lg-grp > summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 13px 0; cursor: pointer; list-style: none; }
+.lg-grp > summary::-webkit-details-marker { display: none; }
+.lg-grp > summary::after { content: "Edit"; font-size: 12px; color: #6B7D6B; margin-left: 6px; }
+.lg-grp[open] > summary::after { content: "Close"; }
+.lg-grp > summary .tp-meta { margin-left: auto; }
+.lg-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+@media (max-width: 768px) {
+  #settings-body .lg-row { flex-direction: row !important; flex-wrap: wrap; align-items: center; }
+  #settings-body .lg-row > label { flex: 1 1 60% !important; width: auto !important; }
+  #settings-body .lg-row > label:nth-of-type(2) { flex-basis: 100% !important; }
+  #settings-body .lg-btns { width: 100%; }
+  #settings-body .lg-btns .ufa-btn { width: auto !important; flex: 1 1 auto; }
+}
 </style>
 <script id="ufa-fixes-dec3-js">
+/* Round 19: visible scroll track under the swipeable pills */
+(function () {
+  function upd(c) {
+    var bar = c.nextElementSibling; if (!bar || !bar.classList.contains('iv-bar')) return;
+    var max = c.scrollWidth - c.clientWidth;
+    bar.classList.toggle('iv-bar-off', max <= 2);
+    if (max <= 2) return;
+    var w = Math.max(18, c.clientWidth / c.scrollWidth * 100), l = (c.scrollLeft / max) * (100 - w);
+    var t = bar.firstChild; t.style.width = w + '%'; t.style.left = l + '%';
+  }
+  function setup() {
+    Array.prototype.forEach.call(document.querySelectorAll('.iv-chips'), function (c) {
+      if (!(c.nextElementSibling && c.nextElementSibling.classList.contains('iv-bar'))) {
+        var bar = document.createElement('div'); bar.className = 'iv-bar'; bar.innerHTML = '<i></i>'; c.parentNode.insertBefore(bar, c.nextSibling);
+        c.addEventListener('scroll', function () { upd(c); }, { passive: true });
+      }
+      upd(c);
+    });
+  }
+  document.addEventListener('DOMContentLoaded', function () { setup(); setTimeout(setup, 800); });
+  window.addEventListener('resize', setup);
+  var sp = window.showPage; document.addEventListener('DOMContentLoaded', function () { var o = window.showPage; if (typeof o === 'function') window.showPage = function () { var r = o.apply(this, arguments); setTimeout(setup, 120); setTimeout(setup, 700); return r; }; });
+})();
+
+/* ── Round 19: no flash when entering the member portal ── */
+(function () {
+  var t = null;
+  function done() { clearTimeout(t); var p = document.getElementById('page-portal'); if (p) p.classList.remove('ufa-booting'); }
+  function wrap(name) { var o = window[name]; if (typeof o !== 'function' || o.__r19) return; var f = function () { var r = o.apply(this, arguments); Promise.resolve(r).then(function () { setTimeout(done, 60); }, done); setTimeout(done, 400); return r; }; f.__r19 = 1; window[name] = f; }
+  document.addEventListener('DOMContentLoaded', function () {
+    wrap('showDashboard'); wrap('showLogin');
+    var sp = window.showPage;
+    if (typeof sp === 'function') window.showPage = function (id) {
+      var p = document.getElementById('page-portal');
+      if (p && id === 'portal') { p.classList.add('ufa-booting'); clearTimeout(t); t = setTimeout(done, 2500); }
+      return sp.apply(this, arguments);
+    };
+  });
+})();
+
 /* Compact portal banner, analyst card, session defaults */
 (function () {
   function dash() { return document.getElementById('portal-dashboard'); }
@@ -27042,26 +27136,32 @@ function ufaBoardFromPage() {
     return { name: n ? n.textContent.trim() : '', title: r ? r.textContent.trim() : '', linkedin: a ? a.getAttribute('href') : '', photo: im ? im.getAttribute('src') : '', major: '', year: '', hometown: '', bio: '' };
   });
 }
+var UFA_BOARD_OPEN = -1;
+function ufaBoardField(id, label, val, w, key, i) {
+  return ufaSetField(id + i, label, val, { w: w }).replace('<input ', '<input oninput="UFA_BOARD_DRAFT[' + i + '].' + key + '=this.value;ufaBoardSum(this)" ');
+}
+function ufaBoardSum(el) {
+  var row = el.closest('details'); if (!row) return; var b = UFA_BOARD_DRAFT[+row.getAttribute('data-bi')];
+  var nm = row.querySelector('.tp-nm'); if (nm) nm.textContent = b.name || 'New person';
+  var m = row.querySelector('.tp-meta'); if (m) m.textContent = b.title || '';
+}
 function ufaBoardDraw() {
   var host = document.getElementById('set-board-rows'); if (!host) return;
   host.innerHTML = UFA_BOARD_DRAFT.map(function (b, i) {
-    return '<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;padding:12px 0;border-top:1px solid rgba(46,74,46,0.1);">' +
-      (b.photo ? '<img src="' + ufaEsc(b.photo) + '" alt="" style="width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none;background:#E8EEE8;" onerror="this.style.visibility=\'hidden\'">' : '<div style="width:44px;height:44px;border-radius:50%;background:#E8EEE8;flex:none;"></div>') +
-      ufaSetField('bd-n-' + i, 'Name', b.name, { w: 140 }).replace('<input ', '<input oninput="UFA_BOARD_DRAFT[' + i + '].name=this.value" ') +
-      ufaSetField('bd-t-' + i, 'Title', b.title, { w: 140 }).replace('<input ', '<input oninput="UFA_BOARD_DRAFT[' + i + '].title=this.value" ') +
-      ufaSetField('bd-l-' + i, 'LinkedIn link', b.linkedin, { w: 180 }).replace('<input ', '<input oninput="UFA_BOARD_DRAFT[' + i + '].linkedin=this.value" ') +
-      ufaSetField('bd-p-' + i, 'Photo link', b.photo, { w: 180 }).replace('<input ', '<input oninput="UFA_BOARD_DRAFT[' + i + '].photo=this.value" ') +
-      '<div style="display:flex;gap:6px;flex:none;"><label class="ufa-btn set-ghost" style="cursor:pointer;margin:0;">Upload<input type="file" accept="image/*" style="display:none;" onchange="ufaBoardUpload(' + i + ',this)"></label>' +
-      '<button type="button" class="ufa-btn set-ghost" onclick="ufaBoardMove(' + i + ',-1)" aria-label="Move up">&uarr;</button><button type="button" class="ufa-btn set-ghost" onclick="ufaBoardMove(' + i + ',1)" aria-label="Move down">&darr;</button>' +
+    return '<details class="tp-row" data-bi="' + i + '"' + (i === UFA_BOARD_OPEN ? ' open' : '') + '><summary>' +
+      (b.photo ? '<img class="tp-th" src="' + ufaEsc(b.photo) + '" alt="" onerror="this.style.visibility=\'hidden\'">' : '<span class="tp-th"></span>') +
+      '<b class="tp-nm">' + ufaEsc(b.name || 'New person') + '</b><span class="tp-meta">' + ufaEsc(b.title || '') + '</span></summary>' +
+      '<div class="tp-body">' +
+      '<div class="tp-line">' + ufaBoardField('bd-n-', 'Name', b.name, 180, 'name', i) + ufaBoardField('bd-t-', 'Title', b.title, 180, 'title', i) + ufaBoardField('bd-m-', 'Major', b.major, 150, 'major', i) + ufaBoardField('bd-y-', 'Year', b.year, 80, 'year', i) + ufaBoardField('bd-h-', 'Hometown', b.hometown, 140, 'hometown', i) + '</div>' +
+      '<div class="tp-line">' + ufaBoardField('bd-l-', 'LinkedIn link', b.linkedin, 220, 'linkedin', i) + ufaBoardField('bd-p-', 'Photo link', b.photo, 220, 'photo', i) +
+      '<label class="ufa-btn set-ghost" style="cursor:pointer;margin:0;">Upload photo<input type="file" accept="image/*" style="display:none;" onchange="ufaBoardUpload(' + i + ',this)"></label></div>' +
+      '<label style="display:flex;flex-direction:column;gap:5px;"><span class="ufa-label" style="margin:0;">Bio (a few sentences; shown when a board member opens the card)</span><textarea class="ufa-input" rows="4" oninput="UFA_BOARD_DRAFT[' + i + '].bio=this.value" style="width:100%;font-family:inherit;line-height:1.5;">' + ufaEsc(b.bio || '') + '</textarea></label>' +
+      '<div class="tp-line" style="justify-content:flex-end;"><button type="button" class="ufa-btn set-ghost" onclick="UFA_BOARD_OPEN=' + i + ';ufaBoardMove(' + i + ',-1)" aria-label="Move up">&uarr;</button><button type="button" class="ufa-btn set-ghost" onclick="UFA_BOARD_OPEN=' + i + ';ufaBoardMove(' + i + ',1)" aria-label="Move down">&darr;</button>' +
       '<button type="button" class="ufa-btn set-ghost" onclick="ufaBoardRemove(' + i + ')">Remove</button></div>' +
-      '<div style="flex-basis:100%;height:0;"></div><div style="width:54px;flex:none;"></div>' +
-      ufaSetField('bd-m-' + i, 'Major', b.major, { w: 150 }).replace('<input ', '<input oninput="UFA_BOARD_DRAFT[' + i + '].major=this.value" ') +
-      ufaSetField('bd-y-' + i, 'Year', b.year, { w: 80 }).replace('<input ', '<input oninput="UFA_BOARD_DRAFT[' + i + '].year=this.value" ') +
-      ufaSetField('bd-h-' + i, 'Hometown', b.hometown, { w: 140 }).replace('<input ', '<input oninput="UFA_BOARD_DRAFT[' + i + '].hometown=this.value" ') +
-      '<label style="display:flex;flex-direction:column;gap:5px;min-width:0;flex:3 1 320px;"><span class="ufa-label" style="margin:0;">Bio (shown when a board member opens the card)</span><textarea class="ufa-input" rows="2" oninput="UFA_BOARD_DRAFT[' + i + '].bio=this.value" style="width:100%;font-family:inherit;line-height:1.5;">' + ufaEsc(b.bio || '') + '</textarea></label></div>';
+      '</div></details>';
   }).join('');
 }
-function ufaBoardAdd() { UFA_BOARD_DRAFT.push({ name: '', title: '', linkedin: '', photo: '', major: '', year: '', hometown: '', bio: '' }); ufaBoardDraw(); }
+function ufaBoardAdd() { UFA_BOARD_DRAFT.push({ name: '', title: '', linkedin: '', photo: '', major: '', year: '', hometown: '', bio: '' }); UFA_BOARD_OPEN = UFA_BOARD_DRAFT.length - 1; ufaBoardDraw(); }
 function ufaBoardMove(i, d) { var j = i + d; if (j < 0 || j >= UFA_BOARD_DRAFT.length) return; var t = UFA_BOARD_DRAFT[i]; UFA_BOARD_DRAFT[i] = UFA_BOARD_DRAFT[j]; UFA_BOARD_DRAFT[j] = t; ufaBoardDraw(); }
 async function ufaBoardRemove(i) { if (!await ufaConfirm('Remove ' + (UFA_BOARD_DRAFT[i].name || 'this person') + ' from the draft? Nothing goes public until you press Save.')) return; UFA_BOARD_DRAFT.splice(i, 1); ufaBoardDraw(); }
 async function ufaBoardUpload(i, input) {
@@ -27073,7 +27173,7 @@ async function ufaBoardUpload(i, input) {
     var up = await sb.storage.from('site-photos').upload(path, f, { upsert: true, contentType: f.type });
     if (up.error) throw up.error;
     UFA_BOARD_DRAFT[i].photo = sb.storage.from('site-photos').getPublicUrl(path).data.publicUrl;
-    ufaBoardDraw();
+    UFA_BOARD_OPEN = i; ufaBoardDraw();
     ufaAlert('set-alert-board', 'ok', 'Photo uploaded. Press Save to publish.');
   } catch (e) { ufaAlert('set-alert-board', 'err', 'Upload failed (' + (e.message || e) + '). Paste a photo link instead, or run the Site Settings SQL once to create the photo bucket.'); }
 }
@@ -27188,9 +27288,35 @@ async function ufaTermCsv(i) {
 var UFA_PLACE_DEFAULT = ['BCG', 'JPMorgan', 'EY', 'Oliver Wyman', 'Amazon AWS', 'Deloitte', 'IBM', 'Lockheed Martin'];
 function ufaSlug(n) { return String(n || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
 function ufaLogoFallback(img) { var s = document.createElement('span'); s.className = 'cp-name'; s.textContent = img.alt; img.replaceWith(s); }
+var UFA_LOGO_DEF = {};
+var UFA_LOGO_SETS = [['investment', '#inv-logos', false], ['whyHeader', '#placements-section .pl-head-logos', true], ['whyGrid', '#placements-section .pl-grid', true]];
+function ufaNiceName(src) { var b = String(src || '').split('/').pop().replace(/\.[a-z]+$/i, '').replace(/-/g, ' '); return b.replace(/\b[a-z]/g, function (m) { return m.toUpperCase(); }); }
+function ufaCaptureLogoDefaults() {
+  UFA_LOGO_SETS.forEach(function (t) {
+    if (UFA_LOGO_DEF[t[0]]) return;
+    var box = document.querySelector(t[1]); if (!box) return;
+    UFA_LOGO_DEF[t[0]] = Array.prototype.map.call(box.querySelectorAll('img'), function (im) { var src = im.getAttribute('src') || ''; var alt = im.getAttribute('alt') || ''; return { name: t[2] ? ufaNiceName(src) : alt, logo: src }; });
+  });
+}
+function ufaApplyLogoSets() {
+  try {
+    ufaCaptureLogoDefaults();
+    var pl = UFA_CFG && UFA_CFG.placements || {};
+    UFA_LOGO_SETS.forEach(function (t) {
+      var list = pl[t[0]]; if (!Array.isArray(list) || !list.length) return;
+      var box = document.querySelector(t[1]); if (!box) return;
+      var items = ufaPlaceItems(t[0]), sig = JSON.stringify(items);
+      if (box.getAttribute('data-sig') === sig) return; box.setAttribute('data-sig', sig);
+      box.innerHTML = items.map(function (it) {
+        return '<img loading="lazy" src="' + ufaEsc(ufaLogoSrc(it)) + '" alt="' + ufaEsc(it.name) + (t[2] ? ' placement - UFA alumni' : '') + '"' + (t[2] ? ' class="placement-logo-img"' : '') + ' onerror="this.style.visibility=\'hidden\'">';
+      }).join('');
+      if (t[2] && typeof initLogoAnimation === 'function') setTimeout(initLogoAnimation, 60);
+    });
+  } catch (e) { console.error('apply logo sets', e); }
+}
 function ufaPlaceItems(key) {
   var p = UFA_CFG && UFA_CFG.placements && UFA_CFG.placements[key];
-  var arr = Array.isArray(p) ? p : (key === 'consulting' ? UFA_PLACE_DEFAULT : []);
+  var arr = Array.isArray(p) && (p.length || key === 'consulting' || key === 'partners') ? p : (key === 'consulting' ? UFA_PLACE_DEFAULT : (UFA_LOGO_DEF[key] || []));
   return arr.map(function (x) { return typeof x === 'string' ? { name: x, logo: '' } : { name: x.name || '', logo: x.logo || '' }; }).filter(function (x) { return String(x.name).trim(); });
 }
 function ufaLogoSrc(it) { return it.logo || 'https://cdn.texasufa.org/logos/' + ufaSlug(it.name) + '.png'; }
@@ -27204,6 +27330,7 @@ function ufaFillLogos(wrapId, boxId, key) {
   } catch (e) { console.error('apply logos', e); }
 }
 function ufaApplyPlacements() {
+  ufaApplyLogoSets();
   ufaFillLogos('consulting-partners', 'cp-partners-logos', 'partners');
   ufaFillLogos('consulting-placements', 'cp-logos', 'consulting');
 }
@@ -27399,11 +27526,12 @@ function ufaSaveTeams() {
     return r;
   };
 })();
-var UFA_LG = { draft: null, groups: [['consulting', 'Where our members land (placements)'], ['partners', 'Our partners']] };
+var UFA_LG = { draft: null, groups: [['consulting', 'Consulting page: where our members land'], ['partners', 'Consulting page: our partners'], ['investment', 'Investment page: Recruit with Support logos'], ['whyHeader', 'Why UFA page: two header logos'], ['whyGrid', 'Why UFA page: placements grid']] };
 function ufaLgCard() {
-  UFA_LG.draft = { consulting: ufaPlaceItems('consulting'), partners: ufaPlaceItems('partners') };
+  ufaCaptureLogoDefaults();
+  UFA_LG.draft = { consulting: ufaPlaceItems('consulting'), partners: ufaPlaceItems('partners'), investment: ufaPlaceItems('investment'), whyHeader: ufaPlaceItems('whyHeader'), whyGrid: ufaPlaceItems('whyGrid') };
   var card = document.createElement('div'); card.id = 'set-placements';
-  card.innerHTML = ufaSetCard('Consulting page logos', 'The logos at the bottom of the Consulting Team page. For each firm, type its name and press Upload logo to add its logo image (a PNG with a transparent background looks best). A firm with no logo shows as plain text. Eight placements fill two rows on a computer. Clear a list to hide that row.',
+  card.innerHTML = ufaSetCard('Site logos', 'The firm logos on the Consulting, Investment and Why UFA pages. For each firm, type its name and press Upload logo to add its logo image (a PNG with a transparent background looks best). A firm with no logo shows as plain text. On the Consulting page, clear a list to hide that row; on the other pages an empty list keeps the original logos.',
     '<div id="lg-rows"></div>', 'set-alert-place', 'ufaSavePlacements()');
   card.addEventListener('input', function (e) {
     var el = e.target, f = el.getAttribute && el.getAttribute('data-f'), row = el.closest && el.closest('[data-lg]'); if (!f || !row) return;
@@ -27426,16 +27554,18 @@ function ufaLgCard() {
 }
 function ufaLgDraw() {
   var host = document.getElementById('lg-rows'); if (!host || !UFA_LG.draft) return;
+  var openG = {}; Array.prototype.forEach.call(host.querySelectorAll('details[data-grp]'), function (d) { if (d.open) openG[d.getAttribute('data-grp')] = 1; });
   host.innerHTML = UFA_LG.groups.map(function (g) {
     var list = UFA_LG.draft[g[0]];
-    return '<div class="tp-sub"><div class="ufa-label" style="margin:0;">' + g[1] + ' (' + list.filter(function (x) { return (x.name || '').trim(); }).length + ')</div><button type="button" class="ufa-btn set-ghost" data-add="' + g[0] + '">Add a firm</button></div>' +
+    return '<details class="lg-grp" data-grp="' + g[0] + '"' + (openG[g[0]] ? ' open' : '') + '><summary><span class="ufa-label" style="margin:0;">' + g[1] + '</span><span class="tp-meta">' + list.filter(function (x) { return (x.name || '').trim(); }).length + ' logos</span></summary>' +
+      '<div class="tp-sub" style="margin-top:8px;"><span class="tp-meta">Edit, reorder or remove logos</span><button type="button" class="ufa-btn set-ghost" data-add="' + g[0] + '">Add a firm</button></div>' +
       (list.map(function (it, i) {
-        return '<div class="tp-line" data-lg="' + g[0] + '" data-i="' + i + '" style="padding:10px 0;border-top:1px solid rgba(46,74,46,0.1);">' +
+        return '<div class="tp-line lg-row" data-lg="' + g[0] + '" data-i="' + i + '" style="padding:10px 0;border-top:1px solid rgba(46,74,46,0.1);">' +
           (it.name || it.logo ? '<img class="tp-th" style="border-radius:6px;object-fit:contain;background:#fff;" src="' + ufaEsc(ufaLogoSrc(it)) + '" alt="" onerror="this.style.visibility=\'hidden\'">' : '<span class="tp-th" style="border-radius:6px;"></span>') +
           ufaTpField('Firm name', 'name', it.name, 160) + ufaTpField('Logo link (filled in by Upload)', 'logo', it.logo, 240) +
-          '<label class="ufa-btn set-ghost" style="cursor:pointer;margin:0;">Upload logo<input type="file" accept="image/*" style="display:none;" data-upload="1"></label>' +
-          '<button type="button" class="ufa-btn set-ghost" data-act="up" aria-label="Move up">&uarr;</button><button type="button" class="ufa-btn set-ghost" data-act="down" aria-label="Move down">&darr;</button><button type="button" class="ufa-btn set-ghost" data-act="rm">Remove</button></div>';
-      }).join('') || '<div class="tp-meta" style="padding:8px 0;">Nothing listed. This row is hidden on the site.</div>');
+          '<div class="lg-btns"><label class="ufa-btn set-ghost" style="cursor:pointer;margin:0;">Upload logo<input type="file" accept="image/*" style="display:none;" data-upload="1"></label>' +
+          '<button type="button" class="ufa-btn set-ghost" data-act="up" aria-label="Move up">&uarr;</button><button type="button" class="ufa-btn set-ghost" data-act="down" aria-label="Move down">&darr;</button><button type="button" class="ufa-btn set-ghost" data-act="rm">Remove</button></div></div>';
+      }).join('') || '<div class="tp-meta" style="padding:8px 0;">Nothing listed. This row is hidden on the site.</div>') + '</details>';
   }).join('');
 }
 async function ufaLgUpload(input) {
@@ -27452,10 +27582,10 @@ async function ufaLgUpload(input) {
 }
 function ufaSavePlacements() {
   var clean = function (l) { return l.map(function (x) { return { name: (x.name || '').trim(), logo: (x.logo || '').trim() }; }).filter(function (x) { return x.name; }); };
-  var cons = clean(UFA_LG.draft.consulting), partners = clean(UFA_LG.draft.partners);
-  ufaSaveGeneric('set-alert-place', function (c) { c.placements = { consulting: cons, partners: partners }; }, 'Saved. The Consulting page is updated.');
+  var out = { consulting: clean(UFA_LG.draft.consulting), partners: clean(UFA_LG.draft.partners), investment: clean(UFA_LG.draft.investment), whyHeader: clean(UFA_LG.draft.whyHeader), whyGrid: clean(UFA_LG.draft.whyGrid) };
+  ufaSaveGeneric('set-alert-place', function (c) { c.placements = out; }, 'Saved. The logos are updated.');
 }
-document.addEventListener('DOMContentLoaded', function () { ufaApplyPlacements(); ufaApplyTeams(); });
+document.addEventListener('DOMContentLoaded', function () { ufaCaptureLogoDefaults(); ufaApplyPlacements(); ufaApplyTeams(); });
 
 /* ── Expandable lists: show a few rows, click to see the rest ──
    To add another long list, add one line to UFA_EXP_LISTS: [element id, rows to show, what to call them]. */
