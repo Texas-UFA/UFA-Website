@@ -3629,7 +3629,7 @@ button[onclick="pubFlipbookNext()"]:hover {
     <div class="pillars reveal">
       <div class="pillar-card">
         <div class="pillar-title">A network that opens doors</div>
-        <p class="pillar-body">Connect with professionals across investment banking, private equity, consulting, and asset management through weekly meetings with corporate speakers.</p>
+        <p class="pillar-body">Connect with professionals across investment banking, private equity, consulting, and asset management through weekly meetings with speakers.</p>
       </div>
       <div class="pillar-card">
         <div class="pillar-title">Skills you can't get in class</div>
@@ -4169,12 +4169,12 @@ button[onclick="pubFlipbookNext()"]:hover {
     </div>
   </div>
 
-</div>
-
-</div>
-
-  <!-- MEET THE TEAM (Consulting): filled by ufaTeamSync() from TEAM_DATA.consulting. Board-only until TEAM_SECTION_PUBLIC is true. -->
+  <!-- MEET THE TEAM (Consulting): filled by ufaTeamSync() from TEAM_DATA.consulting. Board-only until TEAM_SECTION_PUBLIC is true. Lives inside the Consulting tab so it shows only there. -->
   <div id="team-consulting" class="tm-section" style="display:none;"></div>
+
+</div>
+
+</div>
 
 
 
@@ -4201,12 +4201,6 @@ button[onclick="pubFlipbookNext()"]:hover {
     <h2 class="section-title">Choose your level of involvement</h2>
     <p class="section-subtitle">All UT Austin students are welcome. No prior finance experience required.</p>
     <div class="membership-grid reveal">
-      <div id="dues-banner" style="grid-column:1/-1;background:var(--green-wash);border:1px solid var(--green-accent);border-radius:8px;padding:18px 28px;margin-bottom:0;">
-        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
-          <span id="dues-banner-label" style="display:inline-block;font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;background:var(--green-accent);color:#fff;padding:5px 12px;border-radius:20px;white-space:nowrap;flex-shrink:0;">Early rate</span>
-          <span id="dues-banner-text" style="font-size:15px;color:var(--text-dark);white-space:nowrap;">General membership is <strong>$85 / year or $55 / semester</strong> through <strong>Wednesday, September 16</strong>.</span>
-        </div>
-      </div>
       <div class="membership-card featured">
         <div class="membership-badge open">Open year-round</div>
         <div class="membership-title">General Membership</div>
@@ -4781,21 +4775,6 @@ button[onclick="pubFlipbookNext()"]:hover {
 
     
   </section>
-
-  <!-- CTA -->
-  <div class="cta-band">
-    <div>
-      <div class="cta-band-title">Ready to find your place?</div>
-      <p class="cta-band-sub">General membership is always open. Analyst and team recruitment cycles launch at the start of every fall and spring semester.</p>
-      <p class="cta-band-sub" id="dues-cta-note" style="margin-top:10px;opacity:0.85;">Early rate of $85 / year or $55 / semester runs through September 16.</p>
-    </div>
-    <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;">
-      <a href="https://utexas.campuslabs.com/engage/organization/texasufa" target="_blank" rel="noopener noreferrer" class="btn-white" style="padding:16px 36px;font-size:15px;text-align:center;display:flex;align-items:center;justify-content:center;">Become a General Member</a>
-      <a href="/join" onclick="showPage('join');return false;" class="btn-outline" style="color:#fff;padding:16px 36px;font-size:15px;display:flex;align-items:center;justify-content:center;">Explore recruitment timelines</a>
-    </div>
-  </div>
-
-
 
 </div><!-- /why-ufa -->
 
@@ -19844,8 +19823,7 @@ a.tm-name:hover{color:var(--green-accent);text-decoration:underline;}
     return (TEAM_SECTION_PUBLIC ? '' : '<div class="tm-banner"><strong>Board preview.</strong> Only signed-in board members can see this section right now.</div>') +
       '<div class="tm-head"><div><div class="section-tag">The people</div><h3 class="tm-title">' + d.title + '</h3><div class="tm-term">' + d.term + '</div></div>' +
         (d.directors && d.directors.length ? '<div class="tm-dirs">' + d.directors.map(function (p) { return teamCard(p, true, key); }).join('') + '</div>' : '') + '</div>' +
-      '<div class="tm-grid" style="--tm-cols:' + Math.ceil(d.people.length / Math.ceil(d.people.length / 10)) + '">' + d.people.map(function (p) { return teamCard(p, false, key); }).join('') + '</div>' +
-      '<div class="tm-note">Click a photo or name to read a short bio and open their LinkedIn.</div>';
+      '<div class="tm-grid" style="--tm-cols:' + Math.ceil(d.people.length / Math.ceil(d.people.length / 10)) + '">' + d.people.map(function (p) { return teamCard(p, false, key); }).join('') + '</div>';
   }
 
   /* Shows the section to a signed-in board member (or to everyone once TEAM_SECTION_PUBLIC is true). */
@@ -19940,8 +19918,22 @@ body.ufa-bios-on .bio-my{display:block;}
 body.ufa-bios-on [data-bio]{cursor:pointer;}
 body.ufa-bios-on .board-photo{transition:transform .25s ease,box-shadow .25s ease;}
 body.ufa-bios-on .board-card:hover .board-photo{transform:translateY(-4px);box-shadow:0 0 0 2px var(--green-accent),0 14px 24px -14px rgba(28,43,28,.55);}
-#bio-modal{position:fixed;inset:0;z-index:100000;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(20,36,20,.58);}
-#bio-modal.open{display:flex;}
+#bio-modal{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(20,36,20,0);visibility:hidden;pointer-events:none;transition:background .35s ease,visibility 0s linear .35s;}
+#bio-modal.open{background:rgba(20,36,20,.58);visibility:visible;pointer-events:auto;transition:background .35s ease,visibility 0s;}
+#bio-modal .bio-card{opacity:0;transform:translateY(22px) scale(.97);transition:opacity .25s ease,transform .3s ease;}
+#bio-modal.open .bio-card{opacity:1;transform:none;transition:opacity .4s ease .05s,transform .5s cubic-bezier(.2,.8,.2,1) .05s;}
+#bio-modal .bio-ph{opacity:0;transform:scale(.94);transition:opacity .2s ease,transform .2s ease;}
+#bio-modal.open .bio-ph{opacity:1;transform:none;transition:opacity .5s ease .15s,transform .6s cubic-bezier(.2,.8,.2,1) .15s;}
+#bio-modal .bio-body>*{opacity:0;transform:translateY(10px);transition:opacity .15s ease,transform .15s ease;}
+#bio-modal.open .bio-body>*{opacity:1;transform:none;transition:opacity .45s ease,transform .5s cubic-bezier(.2,.8,.2,1);}
+#bio-modal.open .bio-body>*:nth-child(1){transition-delay:.18s;}
+#bio-modal.open .bio-body>*:nth-child(2){transition-delay:.23s;}
+#bio-modal.open .bio-body>*:nth-child(3){transition-delay:.28s;}
+#bio-modal.open .bio-body>*:nth-child(4){transition-delay:.33s;}
+#bio-modal.open .bio-body>*:nth-child(5){transition-delay:.38s;}
+#bio-modal.open .bio-body>*:nth-child(6){transition-delay:.43s;}
+.bio-x:focus:not(:focus-visible){outline:none;}
+@media (prefers-reduced-motion:reduce){#bio-modal,#bio-modal *{transition-duration:.01s !important;transition-delay:0s !important;}}
 .bio-card{position:relative;background:#fff;border-radius:14px;max-width:780px;width:100%;max-height:90vh;overflow:auto;display:flex;gap:30px;padding:34px;box-shadow:0 24px 60px rgba(0,0,0,.35);}
 .bio-ph{width:220px;flex:none;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:var(--green-wash);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:54px;color:rgba(46,74,46,.55);}
 .bio-ph img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;}
@@ -19971,7 +19963,7 @@ body.ufa-bios-on .board-card:hover .board-photo{transform:translateY(-4px);box-s
 `;
     document.head.appendChild(st);
   }
-  function ufaBioClose() { var m = document.getElementById('bio-modal'); if (m) m.classList.remove('open'); document.documentElement.style.overflow = ''; }
+  function ufaBioClose() { var m = document.getElementById('bio-modal'); if (m) m.classList.remove('open'); document.documentElement.style.overflow = ''; document.documentElement.style.scrollbarGutter = ''; }
   function ufaBioOpen(person) {
     ufaBioInjectCss();
     var esc = function (x) { return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) { return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]; }); };
@@ -19997,9 +19989,11 @@ body.ufa-bios-on .board-card:hover .board-photo{transform:translateY(-4px);box-s
         '<p class="bio-text">' + esc(b.bio) + '</p>' + li +
       '</div></div>';
     m.querySelector('.bio-x').addEventListener('click', ufaBioClose);
-    m.classList.add('open');
+    void m.offsetWidth;   // flush styles so the fade and slide-in play from the hidden state
+    document.documentElement.style.scrollbarGutter = 'stable';   // stops the page shifting when the scrollbar goes away
     document.documentElement.style.overflow = 'hidden';
-    m.querySelector('.bio-x').focus();
+    m.classList.add('open');
+    try { m.querySelector('.bio-x').focus({ preventScroll: true }); } catch (e) {}
   }
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') ufaBioClose(); });
   document.addEventListener('click', function (e) {
@@ -21585,7 +21579,7 @@ setTimeout(() => {
 (function () {
 
   const IG_FEED_URL  = 'https://feedframer.com/api/v1/me?api_key=49f2f3a72b922ac703b8961da7d955b8a00f362c7e085e2cac51f30a5ed758d9';
-  const IG_POST_COUNT = 3;   // how many posts to show
+  const IG_POST_COUNT = 1;   // how many posts to show (most recent only)
 
   if (!IG_FEED_URL) return;
 
@@ -26496,6 +26490,43 @@ a[data-app-card-btn]:not(.is-open):hover { background: #CDCBC3 !important; }
 .membership-venmo-note { font-size: 12px; color: var(--text-muted); line-height: 1.5; margin-top: 10px; }
 .membership-card.featured .membership-actions { margin-top: 0; }
 
+
+/* ── Round 10 ── */
+/* Instagram captions never wrap: one line, trimmed with an ellipsis. */
+.insta-card { min-width: 0 !important; }
+.insta-meta { min-width: 0 !important; overflow: hidden !important; flex-wrap: nowrap !important; }
+.insta-handle { flex: none !important; white-space: nowrap !important; }
+.insta-cap { display: block !important; max-width: 100% !important; min-width: 0 !important; white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; }
+
+/* Instagram: one compact post (the newest), left-aligned instead of a full-width row. */
+.insta-grid { grid-template-columns: minmax(0, 300px) !important; justify-content: start !important; }
+.insta-grid > .insta-card:nth-child(n+2) { display: none !important; }
+.insta-card { max-width: 300px !important; margin: 0 !important; }
+@media (max-width: 768px) {
+  .insta-grid { grid-template-columns: minmax(0, 240px) !important; }
+  .insta-card { max-width: 240px !important; }
+}
+
+/* Footer: tighter top and bottom. */
+footer { padding-top: 36px !important; padding-bottom: 22px !important; }
+.footer-top { margin-bottom: 32px !important; }
+.footer-bottom { padding-top: 18px !important; }
+@media (max-width: 768px) {
+  footer { padding: 22px 24px 14px !important; }
+  .footer-top { margin-bottom: 20px !important; gap: 20px 24px !important; }
+  .footer-bottom { padding-top: 14px !important; gap: 6px !important; }
+  .footer-col-title { margin-bottom: 12px !important; }
+}
+
+/* Mobile: stats stay in one horizontal row; Teams tabs sit closer to the hero. */
+@media (max-width: 768px) {
+  .stats-bar { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  .stat-cell { border-right: 1px solid rgba(255,255,255,0.1) !important; border-bottom: none !important; padding: 18px 6px !important; }
+  .stat-cell:last-child { border-right: none !important; }
+  .stat-num { font-size: 24px !important; padding: 0 !important; }
+  .stat-label { font-size: 9.5px !important; letter-spacing: 0.08em !important; line-height: 1.35 !important; padding: 0 4px !important; }
+  #page-teams > section.section.bg-cream { padding-top: 6px !important; }
+}
 </style>
 <script id="ufa-fixes-dec3-js">
 /* Compact portal banner, analyst card, session defaults */
