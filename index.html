@@ -26682,10 +26682,10 @@ footer { padding-top: 36px !important; padding-bottom: 22px !important; }
 }
 
 /* ── Round 19 ── */
-#page-portal.ufa-booting #portal-login, #page-portal.ufa-booting #portal-dashboard, #page-portal.ufa-booting #ufa-side { visibility: hidden !important; }
-#page-portal.active { animation: none !important; opacity: 1; background: #F4F2EB; }
-#page-portal.active > * { animation: ufaPortalIn .45s ease both; }
-@keyframes ufaPortalIn { from { opacity: 0; } to { opacity: 1; } }
+/* Signing in: the dashboard fades in on a matching background instead of popping in half-filled */
+#portal-dashboard { animation: ufaDashIn .6s ease both; }
+@keyframes ufaDashIn { 0% { opacity: 0; } 35% { opacity: 0; } 100% { opacity: 1; } }
+body.ufa-in-dash, #ufa-portal-wrap { background-color: #F4F2EB; }
 @media (min-width: 769px) { .membership-card { padding: 30px 32px !important; } .iv-bar { display: none; } }
 @media (min-width: 821px) {
   #consult-lower > .iv-row:first-child { grid-template-columns: 1fr !important; gap: 28px !important; }
@@ -26758,21 +26758,6 @@ footer { padding-top: 36px !important; padding-bottom: 22px !important; }
   var sp = window.showPage; document.addEventListener('DOMContentLoaded', function () { var o = window.showPage; if (typeof o === 'function') window.showPage = function () { var r = o.apply(this, arguments); setTimeout(setup, 120); setTimeout(setup, 700); return r; }; });
 })();
 
-/* ── Round 19: no flash when entering the member portal ── */
-(function () {
-  var t = null;
-  function done() { clearTimeout(t); var p = document.getElementById('page-portal'); if (p) p.classList.remove('ufa-booting'); }
-  function wrap(name) { var o = window[name]; if (typeof o !== 'function' || o.__r19) return; var f = function () { var r = o.apply(this, arguments); Promise.resolve(r).then(function () { setTimeout(done, 60); }, done); setTimeout(done, 400); return r; }; f.__r19 = 1; window[name] = f; }
-  document.addEventListener('DOMContentLoaded', function () {
-    wrap('showDashboard'); wrap('showLogin');
-    var sp = window.showPage;
-    if (typeof sp === 'function') window.showPage = function (id) {
-      var p = document.getElementById('page-portal');
-      if (p && id === 'portal') { p.classList.add('ufa-booting'); clearTimeout(t); t = setTimeout(done, 2500); }
-      return sp.apply(this, arguments);
-    };
-  });
-})();
 
 /* Compact portal banner, analyst card, session defaults */
 (function () {
