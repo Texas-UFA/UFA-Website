@@ -4208,6 +4208,7 @@ button[onclick="pubFlipbookNext()"]:hover {
         <div class="membership-priceline">
           <div class="membership-price" id="dues-price-year">$85 / year</div>
           <div class="membership-price-note" id="dues-price-sem">or $55 per semester</div>
+          <div class="membership-venmo-note">Include your <strong>full name and UT EID</strong> in the Venmo note so we can match your payment.</div>
         </div>
         <div class="membership-actions">
           <a href="https://utexas.campuslabs.com/engage/organization/texasufa" target="_blank" rel="noopener noreferrer" class="btn-primary">Join on HornsLink</a>
@@ -4216,7 +4217,6 @@ button[onclick="pubFlipbookNext()"]:hover {
             Pay dues on Venmo: @UT-UFA
           </a>
         </div>
-        <div class="membership-venmo-note">Include your <strong>full name and UT EID</strong> in the Venmo note so we can match your payment.</div>
       </div>
       <div class="membership-card">
         <div class="membership-badge closed" data-app-badge="analyst">Reopens <span data-reopen-term>spring 2027</span></div>
@@ -4735,12 +4735,20 @@ button[onclick="pubFlipbookNext()"]:hover {
 
   <!-- Placements collage -->
   <section class="bg-white" style="padding:40px 72px 60px;" id="placements-section">
-    <div class="section-tag">Where our members go</div>
-    <h2 class="section-title">Our recent placements</h2>
-    <p class="section-subtitle">UFA members have landed internships and full-time roles at the most respected firms in finance, from Wall Street banks to Texas-based institutions.</p>
+    <div class="pl-head">
+      <div class="pl-head-text">
+        <div class="section-tag">Where our members go</div>
+        <h2 class="section-title">Our recent placements</h2>
+        <p class="section-subtitle">UFA members have landed internships and full-time roles at the most respected firms in finance, from Wall Street banks to Texas-based institutions.</p>
+      </div>
+      <div class="pl-head-logos">
+        <img loading="lazy" src="https://cdn.texasufa.org/logos/stellex.png" alt="Stellex Capital private equity placement - UFA alumni" class="placement-logo-img">
+        <img loading="lazy" src="https://cdn.texasufa.org/logos/wells-fargo.png" alt="Wells Fargo investment banking placement - UFA alumni" class="placement-logo-img">
+      </div>
+    </div>
 
     <!-- Logo collage — 4 col forced -->
-    <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;justify-items:center;gap:42px 8px;padding:36px 0;background:#ffffff;border-radius:10px;width:100%;box-sizing:border-box;">
+    <div class="pl-grid" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;justify-items:center;gap:42px 8px;padding:36px 0;background:#ffffff;border-radius:10px;width:100%;box-sizing:border-box;">
 
       <img loading="lazy" src="https://cdn.texasufa.org/logos/alliance-bernstein.png" alt="Alliance Bernstein investment management placement - UFA alumni" class="placement-logo-img">
       <img loading="lazy" src="https://cdn.texasufa.org/logos/bain-capital.png" alt="Bain Capital private equity placement - UFA alumni" class="placement-logo-img">
@@ -4766,10 +4774,6 @@ button[onclick="pubFlipbookNext()"]:hover {
       <img loading="lazy" src="https://cdn.texasufa.org/logos/rbc.png" alt="RBC Capital Markets investment banking placement - UFA alumni" class="placement-logo-img">
       <img loading="lazy" src="https://cdn.texasufa.org/logos/scotiabank.png" alt="Scotiabank investment banking placement - UFA alumni" class="placement-logo-img">
       <img loading="lazy" src="https://cdn.texasufa.org/logos/solomon.png" alt="Solomon Partners investment banking placement - UFA alumni" class="placement-logo-img">
-      <img loading="lazy" src="https://cdn.texasufa.org/logos/stellex.png" alt="Stellex Capital private equity placement - UFA alumni" class="placement-logo-img">
-      <img loading="lazy" src="https://cdn.texasufa.org/logos/td-securities.png" alt="TD Securities investment banking placement - UFA alumni" class="placement-logo-img">
-      <img loading="lazy" src="https://cdn.texasufa.org/logos/tpg.png" alt="TPG private equity placement - UFA alumni" class="placement-logo-img">
-      <img loading="lazy" src="https://cdn.texasufa.org/logos/wells-fargo.png" alt="Wells Fargo investment banking placement - UFA alumni" class="placement-logo-img">
 
     </div>
 
@@ -19833,7 +19837,7 @@ a.tm-name:hover{color:var(--green-accent);text-decoration:underline;}
       var host = document.getElementById('team-' + key);
       if (!host) return;
       if (!allowed) { if (host.dataset.shown) { host.style.display = 'none'; host.innerHTML = ''; host.dataset.shown = ''; } return; }
-      if (host.dataset.shown !== '1') { teamInjectCss(); host.innerHTML = teamRender(key); host.style.display = 'block'; host.dataset.shown = '1'; }
+      if (host.dataset.shown !== '1') { teamInjectCss(); host.innerHTML = teamRender(key); host.style.setProperty('--tm-cols', Math.ceil(TEAM_DATA[key].people.length / Math.ceil(TEAM_DATA[key].people.length / 10))); host.style.display = 'block'; host.dataset.shown = '1'; }
     });
   }
   document.addEventListener('DOMContentLoaded', ufaTeamSync);
@@ -21579,7 +21583,7 @@ setTimeout(() => {
 (function () {
 
   const IG_FEED_URL  = 'https://feedframer.com/api/v1/me?api_key=49f2f3a72b922ac703b8961da7d955b8a00f362c7e085e2cac51f30a5ed758d9';
-  const IG_POST_COUNT = 1;   // how many posts to show (most recent only)
+  const IG_POST_COUNT = 3;   // how many posts to show (desktop shows all; phones show only the newest via CSS)
 
   if (!IG_FEED_URL) return;
 
@@ -26487,7 +26491,18 @@ a[data-app-card-btn]:not(.is-open):hover { background: #CDCBC3 !important; }
 .membership-priceline .membership-price { margin: 0 !important; }
 .membership-priceline .membership-price-note { margin: 0 !important; font-size: 13px; }
 .membership-card.featured .membership-desc { margin-bottom: 14px; }
-.membership-venmo-note { font-size: 12px; color: var(--text-muted); line-height: 1.5; margin-top: 10px; }
+.membership-venmo-note { font-size: 12px; color: var(--text-muted); line-height: 1.45; margin: 0; flex: 1 1 190px; text-align: right; }
+.membership-priceline .membership-price, .membership-priceline .membership-price-note { flex: none; }
+@media (max-width: 768px) { .membership-venmo-note { flex-basis: 100%; text-align: left; margin-top: 6px; } }
+/* Join page: smaller membership boxes (less padding and tighter gaps). */
+@media (min-width: 769px) {
+  .membership-card { padding: 16px 22px !important; }
+  .membership-card .membership-badge { margin-bottom: 8px !important; }
+  .membership-card .membership-title { margin-bottom: 6px !important; }
+  .membership-card .membership-desc, .membership-card.featured .membership-desc { margin-bottom: 10px !important; line-height: 1.5 !important; }
+  .membership-priceline { margin-bottom: 10px !important; }
+  .membership-grid { gap: 14px !important; }
+}
 .membership-card.featured .membership-actions { margin-top: 0; }
 
 
@@ -26498,12 +26513,12 @@ a[data-app-card-btn]:not(.is-open):hover { background: #CDCBC3 !important; }
 .insta-handle { flex: none !important; white-space: nowrap !important; }
 .insta-cap { display: block !important; max-width: 100% !important; min-width: 0 !important; white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; }
 
-/* Instagram: one compact post (the newest), left-aligned instead of a full-width row. */
-.insta-grid { grid-template-columns: minmax(0, 300px) !important; justify-content: start !important; }
-.insta-grid > .insta-card:nth-child(n+2) { display: none !important; }
-.insta-card { max-width: 300px !important; margin: 0 !important; }
+/* Instagram: three compact posts on desktop and tablet, only the newest on phones. */
+.insta-grid { grid-template-columns: repeat(3, minmax(0, 260px)) !important; justify-content: start !important; gap: 16px !important; }
+.insta-card { max-width: 260px !important; margin: 0 !important; }
 @media (max-width: 768px) {
   .insta-grid { grid-template-columns: minmax(0, 240px) !important; }
+  .insta-grid > .insta-card:nth-child(n+2) { display: none !important; }
   .insta-card { max-width: 240px !important; }
 }
 
@@ -26526,6 +26541,31 @@ footer { padding-top: 36px !important; padding-bottom: 22px !important; }
   .stat-num { font-size: 24px !important; padding: 0 !important; }
   .stat-label { font-size: 9.5px !important; letter-spacing: 0.08em !important; line-height: 1.35 !important; padding: 0 4px !important; }
   #page-teams > section.section.bg-cream { padding-top: 6px !important; }
+}
+
+/* Why UFA placements: two logos sit in the header's empty right side, in the same column as the grid below. */
+.pl-head { margin-bottom: 14px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 8px; align-items: center; }
+.pl-head-text { grid-column: 1 / 4; min-width: 0; }
+.pl-head-logos { grid-column: 4; display: flex; flex-direction: column; align-items: center; gap: 30px; min-width: 0; }
+.pl-head-logos .placement-logo-img { width: 100%; }
+#placements-section > .pl-grid { padding-top: 6px !important; padding-bottom: 12px !important; gap: 34px 8px !important; }
+#placements-section .pl-head .section-subtitle { margin-bottom: 24px !important; }
+@media (max-width: 768px) {
+  .pl-head { display: block; }
+  .pl-head-logos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; justify-items: center; margin-bottom: 8px; }
+  #placements-section > .pl-grid { padding-top: 0 !important; gap: 24px 8px !important; }
+}
+
+/* Team pages, desktop: director photos are a bit larger than the member photos (about 30%),
+   and the director row stops at the right edge of the last member photo instead of overshooting it. */
+@media (min-width: 901px) {
+  #page-teams .tm-section { container-type: inline-size; }
+  #page-teams .tm-head { padding-right: calc((100cqw - (var(--tm-cols, 10) - 1) * 8px) / var(--tm-cols, 10) * 0.2) !important; }
+  #page-teams .tm-head .tm-dirs .tm-dir .tm-photo {
+    width: calc((100cqw - (var(--tm-cols, 10) - 1) * 8px) / var(--tm-cols, 10) * 1.04) !important;
+    height: auto !important;
+    aspect-ratio: 150 / 182 !important;
+  }
 }
 </style>
 <script id="ufa-fixes-dec3-js">
