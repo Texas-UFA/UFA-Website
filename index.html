@@ -3618,7 +3618,7 @@ button[onclick="pubFlipbookNext()"]:hover {
   <div class="stats-bar">
     <div class="stat-cell stat-cell-anim reveal"><span class="stat-num" data-target="300" data-suffix="+">300+</span><span class="stat-label">Active members</span></div>
     <div class="stat-cell stat-cell-anim reveal"><span class="stat-num" data-target="50" data-suffix="+">50+</span><span class="stat-label">Placement firms</span></div>
-    <div class="stat-cell stat-cell-anim reveal"><span class="stat-num" data-target="12" data-suffix="+">12+</span><span class="stat-label">Industry speakers per semester</span></div>
+    <div class="stat-cell stat-cell-anim reveal"><span class="stat-num" data-target="12" data-suffix="+">12+</span><span class="stat-label"><span class="sl-full">Industry speakers per semester</span><span class="sl-short">Speakers/semester</span></span></div>
   </div>
 
   <!-- Why Join -->
@@ -19824,10 +19824,13 @@ a.tm-name:hover{color:var(--green-accent);text-decoration:underline;}
 
   function teamRender(key) {
     var d = TEAM_DATA[key];
+    var nP = d.people.length, colsN = Math.ceil(nP / Math.ceil(nP / 10)), lastN = nP - colsN * (Math.ceil(nP / colsN) - 1);
+    var lastStart = lastN < colsN ? nP - lastN : nP + 1;   // an incomplete last row gets staggered (centered under the row above)
+    var shift = (colsN - lastN) / 2;
     return (TEAM_SECTION_PUBLIC ? '' : '<div class="tm-banner"><strong>Board preview.</strong> Only signed-in board members can see this section right now.</div>') +
       '<div class="tm-head"><div><div class="section-tag">The people</div><h3 class="tm-title">' + d.title + '</h3><div class="tm-term">' + d.term + '</div></div>' +
         (d.directors && d.directors.length ? '<div class="tm-dirs">' + d.directors.map(function (p) { return teamCard(p, true, key); }).join('') + '</div>' : '') + '</div>' +
-      '<div class="tm-grid" style="--tm-cols:' + Math.ceil(d.people.length / Math.ceil(d.people.length / 10)) + '">' + d.people.map(function (p) { return teamCard(p, false, key); }).join('') + '</div>';
+      '<div class="tm-grid" style="--tm-cols:' + colsN + ';--tm-shift:' + shift + '">' + d.people.map(function (p, i) { return teamCard(p, false, key).replace('class="tm-card', 'class="tm-card' + (i >= lastStart ? ' tm-last' : '')); }).join('') + '</div>';
   }
 
   /* Shows the section to a signed-in board member (or to everyone once TEAM_SECTION_PUBLIC is true). */
@@ -26568,12 +26571,50 @@ footer { padding-top: 36px !important; padding-bottom: 22px !important; }
   }
 }
 
-/* Publications hero: a very light blur over the photo to soften film grain. */
-.pub-hero::before { content: ''; position: absolute; inset: 0; z-index: 0; -webkit-backdrop-filter: blur(0.8px); backdrop-filter: blur(0.8px); pointer-events: none; }
 
 /* Teams page: less space above and below the tab row (all widths). */
-#page-teams > section.section.bg-cream { padding-top: 10px !important; }
-#page-teams .tabs { margin-bottom: 20px !important; }
+#page-teams > section.section.bg-cream { padding-top: 26px !important; }
+#page-teams .tabs { margin-bottom: 28px !important; }
+@media (max-width: 768px) { #page-teams > section.section.bg-cream { padding-top: 6px !important; } #page-teams .tabs { margin-bottom: 20px !important; } }
+
+/* ── Round 17 ── */
+/* Team grids, desktop: an incomplete last row is staggered half a cell so it sits centered under the row above. */
+@media (min-width: 901px) {
+  .tm-grid .tm-card.tm-last { transform: translateX(calc(var(--tm-shift, 0) * (100% + 8px))); }
+}
+/* Consulting header photo: show more of the lower part so the group sits higher in the frame. */
+#tab-consulting .consult-header-photo { object-position: center 100% !important; }
+/* Consulting "Where it leads": logo panel sized to its content instead of a tall fixed box. */
+#consulting-placements .cp-logos { height: auto !important; padding: 16px 18px !important; gap: 34px 14px !important; }
+@media (max-width: 768px) { #consulting-placements .cp-logos { padding: 14px 10px !important; gap: 26px 8px !important; } }
+/* Analyst steps: equal visual space above the number and below the text. */
+.analyst-steps-grid > div { padding-top: 14px !important; padding-bottom: 22px !important; }
+/* Join cards: a bit roomier than the compact version. */
+@media (min-width: 769px) {
+  .membership-card { padding: 22px 26px !important; }
+  .membership-card .membership-badge { margin-bottom: 12px !important; }
+  .membership-card .membership-title { margin-bottom: 8px !important; }
+  .membership-card .membership-desc, .membership-card.featured .membership-desc { margin-bottom: 14px !important; line-height: 1.6 !important; }
+  .membership-priceline { margin-bottom: 14px !important; }
+  .membership-grid { gap: 18px !important; }
+}
+/* Instagram: centered square card on phones. */
+@media (max-width: 768px) {
+  .insta-grid { justify-content: center !important; }
+  .insta-card { margin: 0 auto !important; }
+  .insta-card img { aspect-ratio: 1 / 1 !important; }
+}
+/* Stats: short label on phones, bigger numbers, tighter so they do not float. */
+.stat-label .sl-short { display: none; }
+@media (max-width: 768px) {
+  .stat-label .sl-full { display: none; }
+  .stat-label .sl-short { display: inline; }
+  .stat-cell { padding: 22px 4px 20px !important; }
+  .stat-num { font-size: 34px !important; line-height: 1 !important; }
+  .stat-label { font-size: 10px !important; margin-top: 8px !important; letter-spacing: 0.06em !important; white-space: nowrap; }
+  /* Mobile menu: less space above "Home". */
+  .nav-links { padding-top: 0 !important; padding-bottom: 8px !important; }
+}
 </style>
 <script id="ufa-fixes-dec3-js">
 /* Compact portal banner, analyst card, session defaults */
