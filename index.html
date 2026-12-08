@@ -8383,21 +8383,12 @@ function switchAdminTab(tab) {
 // ── Member fetch helper (handles case mismatch) ──
 async function fetchMember(email) {
   if (!email) return null;
-  const lower = email.toLowerCase();
+  // Reads the signed-in member's own full row (including EID and phone)
+  // through the get_my_member() database function. Members cannot read
+  // other members' EID or phone columns directly.
   try {
-    const { data, error } = await sb.from('members').select('*').eq('email', lower).maybeSingle();
-    if (data) return data;
-  } catch(e) {}
-  try {
-    const { data } = await sb.from('members').select('*').ilike('email', lower);
+    const { data } = await sb.rpc('get_my_member');
     if (data && data.length > 0) return data[0];
-  } catch(e) {}
-  try {
-    const { data } = await sb.from('members').select('*');
-    if (data) {
-      const match = data.find(m => m.email && m.email.toLowerCase() === lower);
-      if (match) return match;
-    }
   } catch(e) {}
   return null;
 }
@@ -9770,7 +9761,8 @@ async function loadApprovals() {
   if (!list) return;
   list.innerHTML = ufaSkel();
 
-  const { data, error } = await sb.from('members').select('*').eq('status', 'pending').order('name', { ascending: true });
+  // Board-only function: returns full rows (with EID and phone) for pending signups.
+  const { data, error } = await sb.rpc('admin_members', { only_pending: true });
   if (error || !data) { list.innerHTML = '<div style="padding:20px;font-size:13px;color:#8b2e2e;text-align:center;">Error loading approvals.</div>'; return; }
 
   // Update badge count
@@ -9872,7 +9864,8 @@ async function loadRoster() {
   var cycleInput = document.getElementById('cycle-input');
   if (cycleInput) cycleInput.value = currentCycle === 'this semester' ? '' : currentCycle;
 
-  var r1 = await sb.from('members').select('*').order('name',{ascending:true});
+  // Board-only function: returns the full roster (with EID and phone), sorted by name.
+  var r1 = await sb.rpc('admin_members', { only_pending: false });
   var r2 = await ufaFetchAll(function () { return sb.from('attendance').select('email, points'); });
   // Only members already accepted into the portal belong on the roster.
   // Brand-new signups still awaiting approval (status 'pending') are handled
