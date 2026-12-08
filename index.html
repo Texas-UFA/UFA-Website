@@ -8919,15 +8919,19 @@ async function checkIn() {
   if (!code) { err.style.display='block'; err.textContent='Enter the session code.'; return; }
   btn.textContent='Checking in…'; btn.disabled=true; succ.style.display='none';
 
-  var sessRes = await sb.from('sessions').select('*').eq('code',code).eq('active','true').single();
-  var session = sessRes.data;
-  if (sessRes.error || !session) { err.style.display='block'; err.textContent="Invalid or inactive code. Ask the board for tonight's code."; btn.textContent="Check in to tonight's event"; btn.disabled=false; return; }
-
-  var existRes = await sb.from('attendance').select('*').eq('email',currentUser.email).eq('code_used',code).single();
-  if (existRes.data) { err.style.display='block'; err.textContent="You've already checked in to this event."; btn.textContent="Check in to tonight's event"; btn.disabled=false; return; }
-
-  var ins = await sb.from('attendance').insert({ email: currentUser.email, meeting_name: ufaMeetingName(session.meeting_name, session.event_type), meeting_date: session.meeting_date, event_type: session.event_type||'Meeting', points: session.points||1, code_used: code });
-  if (ins.error) { err.style.display='block'; err.textContent='Error recording attendance. Try again.'; btn.textContent="Check in to tonight's event"; btn.disabled=false; return; }
+  // The check_in() database function checks the code, blocks duplicates and
+  // sets the points itself, so members cannot award themselves points or
+  // read session codes directly.
+  var rpc = await sb.rpc('check_in', { p_code: code });
+  if (rpc.error || !rpc.data) {
+    var m = (rpc.error && rpc.error.message) || '';
+    err.style.display='block';
+    err.textContent = /already/i.test(m) ? "You've already checked in to this event."
+      : /invalid|inactive/i.test(m) ? "Invalid or inactive code. Ask the board for tonight's code."
+      : 'Error recording attendance. Try again.';
+    btn.textContent="Check in to tonight's event"; btn.disabled=false; return;
+  }
+  var session = rpc.data;
 
   err.style.display='none';
   var pts = session.points||1;
@@ -9015,7 +9019,7 @@ function ufaCanSeeEvent(sess) {
 async function renderUpcoming() {
   var upcomingBox = document.getElementById('upcoming-events-list');
   var pastBox = document.getElementById('past-events-list');
-  var res = await sb.from('sessions').select('*');
+  var res = await sb.from('sessions_public').select('*');
   var sessions = res.data || [];
   // Analyst meetings (and their slides) are only visible to Analysts and the board
   sessions = sessions.filter(ufaCanSeeEvent);
@@ -9043,7 +9047,7 @@ async function renderUpcoming() {
     var type = s.event_type || 'Meeting', pts = s.points || 1;
     var clr = TYPE_COLORS[type] || TYPE_COLORS['Meeting'];
     var active = s.active === 'true' || s.active === true;
-    var done = checkedCodes.has(s.code);
+    var done = s.checked_in || checkedCodes.has(s.code);
     var parts = (s.meeting_date || '').split(' ');
     var dayNum = (parts[1] || '').replace(/(st|nd|rd|th)$/i, '') || s.meeting_date || '--';
     var nameEsc = ufaEsc(ufaMeetingName(s.meeting_name || 'Event', s.event_type));
@@ -25149,12 +25153,10 @@ async function loadLiveBanner() {
   var box = document.getElementById('ov-live');
   if (!box || !currentUser) return;
   try {
-    var r = await sb.from('sessions').select('*').eq('active', true);
+    var r = await sb.from('sessions_public').select('*').eq('active', true);
     var live = r.data || [];
     if (!live.length) { box.innerHTML = ''; return; }
-    var a = await sb.from('attendance').select('code_used').eq('email', currentUser.email);
-    var done = {}; (a.data || []).forEach(function (x) { if (x.code_used) done[x.code_used] = true; });
-    var open = live.filter(function (s) { return !done[s.code]; });
+    var open = live.filter(function (s) { return !s.checked_in; });
     if (!open.length) {
       var s0 = live[0];
       box.innerHTML = '<div class="ov-live ov-live-ok"><div class="ov-live-info"><div class="ov-live-tag"><span class="ov-live-dot"></span>You\'re checked in</div>' +
@@ -26804,7 +26806,7 @@ async function ufaOverviewNext() {
       var stats = ov.querySelector('[data-ov="stats"]');
       if (stats) ov.insertBefore(host, stats); else ov.appendChild(host);
     }
-    var res = await sb.from('sessions').select('*');
+    var res = await sb.from('sessions_public').select('*');
     var rows = res.data || [];
     if (typeof ufaCanSeeEvent === 'function') rows = rows.filter(ufaCanSeeEvent);
     var today = new Date(); today.setHours(0, 0, 0, 0);
