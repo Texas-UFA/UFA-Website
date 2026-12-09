@@ -26727,6 +26727,75 @@ body.ufa-in-dash, #ufa-portal-wrap { background-color: #F4F2EB; }
   #settings-body .lg-btns { width: 100%; }
   #settings-body .lg-btns .ufa-btn { width: auto !important; flex: 1 1 auto; }
 }
+
+/* ── HOME HERO FIX (Dec 2026) ──
+   Desktop: the hero used to be 135vh tall with text pinned to its bottom, so the headline and
+   buttons sat below the first screen. Now it is exactly one screen tall (minus the 80px nav) and
+   the text scales with screen height so it always fits.
+   Phones: the text now starts below the photo instead of on top of faces. */
+@media (min-width: 769px) {
+  html body .hero {
+    height: calc(100vh - 80px) !important;
+    height: calc(100svh - 80px) !important;
+    min-height: 560px !important;
+    max-height: 860px !important;
+  }
+  html body .hero .hero-content { padding-bottom: 48px !important; }
+  html body .hero .hero-eyebrow { font-size: 15px !important; margin-bottom: 14px !important; }
+  html body .hero h1 {
+    font-size: clamp(38px, min(5.2vw, 7.4vh), 68px) !important;
+    line-height: 1.15 !important;
+    margin-bottom: 18px !important;
+  }
+  html body .hero .hero-sub { font-size: 18px !important; margin-bottom: 28px !important; }
+}
+@media (max-width: 768px) {
+  html body .hero .hero-img,
+  html body .hero .hero-overlay { height: 80vw !important; }
+  html body .hero .hero-overlay {
+    background: linear-gradient(to bottom, rgba(22,31,24,0) 70%, rgba(22,31,24,1) 100%) !important;
+  }
+  html body .hero .hero-content { margin-top: 80vw !important; padding-bottom: 20px !important; }
+}
+
+/* ── NEW HOME HERO PHOTO (Spring board, Dec 2026) ──
+   Wide screens (1101px and up): full-width photo with the group's heads pinned near the top and the
+   headline over the suits at the bottom.
+   Tablets and phones: photo on top, headline and buttons underneath so nothing covers faces. */
+@media (min-width: 1101px) {
+  html body .hero {
+    background-color: #141814;
+    max-height: min(860px, calc(52vw + 24px)) !important;
+  }
+  html body .hero .hero-img {
+    background: url('https://pub-6f59cfb453df44c4b5c1a8373848d609.r2.dev/heroes/UFA.Spring.Board-4-smile.jpg') 50% calc(24px - 14vw) / cover no-repeat !important;
+  }
+  html body .hero .hero-content { padding-bottom: 40px !important; }
+  html body .hero .hero-eyebrow { font-size: 14px !important; margin-bottom: 10px !important; }
+  html body .hero h1 {
+    font-size: clamp(36px, min(4.6vw, 6.4vh), 60px) !important;
+    margin-bottom: 14px !important;
+  }
+  html body .hero .hero-sub { font-size: 17px !important; margin-bottom: 22px !important; max-width: 480px !important; }
+}
+@media (max-width: 1100px) {
+  html body .hero { height: auto !important; min-height: 0 !important; max-height: none !important; background: #161f18 !important; }
+  html body .hero .hero-img {
+    top: 0 !important; bottom: auto !important; left: 0 !important; right: 0 !important;
+    width: auto !important; height: 66.7vw !important; aspect-ratio: auto;
+    background: url('https://pub-6f59cfb453df44c4b5c1a8373848d609.r2.dev/heroes/UFA.Spring.Board-4-smile.jpg') 50% 30% / cover no-repeat !important;
+  }
+  html body .hero .hero-overlay {
+    top: 0 !important; bottom: auto !important; height: 66.7vw !important;
+    background: linear-gradient(to bottom, rgba(22,31,24,0) 70%, rgba(22,31,24,1) 100%) !important;
+  }
+  html body .hero .hero-content { margin-top: 66.7vw !important; padding-bottom: 40px !important; }
+}
+@media (max-width: 768px) {
+  html body .hero .hero-img { height: 80vw !important; background-position: 50% 30% !important; }
+  html body .hero .hero-overlay { height: 80vw !important; }
+  html body .hero .hero-content { margin-top: 80vw !important; padding-bottom: 20px !important; }
+}
 </style>
 <script id="ufa-fixes-dec3-js">
 /* Round 19: visible scroll track under the swipeable pills */
