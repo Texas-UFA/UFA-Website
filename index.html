@@ -8718,36 +8718,22 @@ async function renderLeaderboard(useCache) {
     var top10       = members.slice(0, 10);
     var showing     = 10;
 
-    function render(count) {
-      // When the pinned "you" row is needed, show one fewer ranked row so every collapsed list totals the same number of rows.
-      var pinned = (myRank !== -1 && myRank >= count);
-      var shown = (pinned && count === 5) ? 4 : count;
-      var rows = members.slice(0, shown).map(function(m, i){ return buildRow(m, i, m.email===myEmail); }).join('');
-
-      // "You" card when outside the visible range
+    function render() {
+      // Every member in a scrolling list; the "you" row stays pinned underneath when you are outside the first five.
+      var rows = members.map(function(m, i){ return buildRow(m, i, m.email===myEmail); }).join('');
       var youCard = '';
-      if (pinned) {
-        var me = members[myRank];
+      if (myRank >= 5) {
         youCard = '<div style="border-top:2px dashed rgba(46,74,46,0.2);margin-top:0;">'
-          + buildRow(me, myRank, true)
+          + buildRow(members[myRank], myRank, true)
           + '</div>';
       }
-
-      // Show more / show less buttons
-      var moreBtn = '';
-      if (members.length > shown) {
-        moreBtn = '<button onclick="expandList(\''+containerId+'\','+members.length+')" style="width:100%;padding:11px;background:none;border:none;border-top:1px solid rgba(46,74,46,0.08);font-family:\'DM Sans\',sans-serif;font-size:13px;font-weight:500;color:#3D6B3D;cursor:pointer;">Show all '+members.length+' members ↓</button>';
-      } else if (count > 5) {
-        moreBtn = '<button onclick="collapseList(\''+containerId+'\')" style="width:100%;padding:11px;background:none;border:none;border-top:1px solid rgba(46,74,46,0.08);font-family:\'DM Sans\',sans-serif;font-size:13px;font-weight:500;color:#6B7D6B;cursor:pointer;">Show less ↑</button>';
-      }
-
-      el.innerHTML = rows + youCard + moreBtn;
+      el.innerHTML = '<div class="lb-scroll">' + rows + '</div>' + youCard;
     }
 
     // Store full list on element for expand/collapse
     el._members  = members;
     el._myEmail  = myEmail;
-    render(5);
+    render();
 
     el._render = render;
   }
@@ -27867,7 +27853,22 @@ a:focus-visible, button:focus-visible, [role="button"]:focus-visible, select:foc
 /* Nav: the page you are on gets bolder text; buttons keep their resting look */
 .nav-links a.active:not(.nav-cta) { color: #fff; font-weight: 600; }
 /* Join and Member Portal: bolder text plus a thin ring when you are on that page */
-html body nav .nav-links > li > a.nav-cta.active { font-weight: 700 !important; box-shadow: inset 0 0 0 2px rgba(255,255,255,0.65) !important; }
+html body nav .nav-links > li > a.nav-cta.active { font-weight: 700 !important; }
+html body nav .nav-links > li > a.nav-cta.outline.active { border-color: rgba(255,255,255,0.9) !important; }
+html body nav .nav-links > li > a.nav-cta:not(.outline).active { filter: brightness(0.9); }
+/* Gray "Apply now" button: wider so it does not look like a stub */
+@media (min-width: 769px) { html body .app-closed-btn { display: inline-block; min-width: 200px; padding: 14px 32px !important; box-sizing: border-box; } }
+/* Portal: on every tab but Overview, put the role next to the name and line the header up with the content column */
+html body #ufa-portal-wrap.ufa-shell-on #portal-dashboard[data-ptab]:not([data-ptab="overview"]) > div:nth-child(2) > div:first-child > div:first-child { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 14px; }
+html body #ufa-portal-wrap.ufa-shell-on #portal-dashboard[data-ptab]:not([data-ptab="overview"]) > div:nth-child(2) > div:first-child > div:first-child > #portal-welcome-team { display: block !important; margin: 0 !important; font-size: 14px; }
+@media (min-width: 901px) {
+  #ufa-portal-wrap.ufa-shell-on #portal-dashboard[data-ptab]:not([data-ptab="overview"]) > div:nth-child(2) {
+    padding-left: max(44px, calc((100% - var(--ufa-maxw)) / 2 + 44px)) !important;
+    padding-right: max(44px, calc((100% - var(--ufa-maxw)) / 2 + 44px)) !important;
+  }
+}
+/* Leaderboard lists scroll instead of "Show all" */
+.lb-scroll { max-height: 290px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(46,74,46,0.3) transparent; overscroll-behavior: contain; }
 /* Home mission band: shorter photo, a touch more space above and below it */
 @media (min-width: 769px) {
   html body .mission-band-img { aspect-ratio: 3 / 2 !important; }
