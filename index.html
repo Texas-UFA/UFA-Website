@@ -3614,6 +3614,51 @@ button[onclick="pubFlipbookNext()"]:hover {
     </div>
   </section>
 
+
+  <!-- Next meeting strip: edit the UFA_MEET settings in the script below -->
+  <div class="next-meeting" id="next-meeting" role="region" aria-label="Next meeting" hidden>
+    <div class="nm-inner">
+      <span class="nm-label" id="nm-label">Next meeting</span>
+      <span class="nm-when" id="nm-when"></span>
+      <span class="nm-meta" id="nm-meta"></span>
+      <span class="nm-free">First meeting free</span>
+      <a class="nm-link" href="/join" onclick="showPage('join');return false;">How to join</a>
+    </div>
+  </div>
+  <script id="ufa-next-meeting">
+  /* Settings: change these and re-upload index.html.
+     breaks = date ranges (YYYY-MM-DD, inclusive) with no meetings, e.g. winter break.
+     During a break the strip says "Meetings resume" and shows the first Wednesday after it. */
+  var UFA_MEET = {
+    weekday: 3,                       // 0 = Sunday ... 3 = Wednesday
+    startHour: 17, endHour: 18,       // 5 PM to 6 PM
+    timeText: '5 PM',
+    place: 'McCombs 5th floor',
+    note: 'dinner provided',
+    breaks: [ /* ['2026-12-12', '2027-01-19'] */ ]
+  };
+  (function () {
+    function iso(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+    function inBreak(k) { return UFA_MEET.breaks.some(function (r) { return k >= r[0] && k <= r[1]; }); }
+    try {
+      var now = new Date(), day = new Date(now.getFullYear(), now.getMonth(), now.getDate()), found = null, skipped = false;
+      for (var i = 0; i < 120 && !found; i++) {
+        var d = new Date(day.getFullYear(), day.getMonth(), day.getDate() + i);
+        if (d.getDay() !== UFA_MEET.weekday) continue;
+        if (i === 0 && now.getHours() >= UFA_MEET.endHour) continue;   // tonight's meeting is over
+        if (inBreak(iso(d))) { skipped = true; continue; }
+        found = d;
+      }
+      if (!found) return;
+      var tonight = found.getTime() === day.getTime();
+      var nice = found.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' });
+      document.getElementById('nm-label').textContent = skipped ? 'Meetings resume' : (tonight ? 'Tonight' : 'Next meeting');
+      document.getElementById('nm-when').textContent = tonight ? UFA_MEET.timeText : nice;
+      document.getElementById('nm-meta').textContent = (tonight ? '' : UFA_MEET.timeText + ' \u00b7 ') + UFA_MEET.place + ' \u00b7 ' + UFA_MEET.note;
+      document.getElementById('next-meeting').hidden = false;
+    } catch (e) { console.error('next meeting', e); }
+  })();
+  </script>
   <!-- Stats -->
   <div class="stats-bar">
     <div class="stat-cell stat-cell-anim reveal"><span class="stat-num" data-target="300" data-suffix="+">300+</span><span class="stat-label">Active members</span></div>
@@ -3645,7 +3690,7 @@ button[onclick="pubFlipbookNext()"]:hover {
   <!-- Mission -->
   <div class="mission-band">
     <div class="mission-band-img">
-      <img loading="lazy" src="https://cdn.texasufa.org/photos/home-mission-meeting.jpg" alt="UFA members at a meeting">
+      <img loading="lazy" src="https://pub-6f59cfb453df44c4b5c1a8373848d609.r2.dev/heroes/UFA.Spring.Board-Longhorns-web.jpg" alt="UFA members making the Longhorn hand sign on the Main Building steps">
     </div>
     <div>
       <div class="section-tag" style="color:var(--green-pale)">Our mission</div>
@@ -21772,7 +21817,7 @@ setTimeout(() => {
 (function () {
   var FRAMES = [
     // [ selector, keep, object-position Y, frame IS the <img>, zoom ]
-    ['.mission-band-img',                         .85, '38%', false, 1.42],
+    ['.mission-band-img',                         .90, '62%', false, 1.22],
     ['.team-photo-tall.analyst-comp-photo',       0.78, '98%', false, 1.02],
     ['.team-photo-tall:not(.analyst-comp-photo)', 0.82, '45%', false, 1.00],
     ['.consult-split-photo',                      0.80, '60%', false, 1.15],
@@ -26765,10 +26810,13 @@ body.ufa-in-dash, #ufa-portal-wrap { background-color: #F4F2EB; }
 @media (min-width: 1101px) {
   html body .hero {
     background-color: #141814;
-    max-height: min(860px, calc(52vw + 24px)) !important;
+    height: calc(100vh - 136px) !important;
+    height: calc(100svh - 136px) !important;
+    min-height: 520px !important;
+    max-height: min(820px, calc(52vw + 56px)) !important;
   }
   html body .hero .hero-img {
-    background: url('https://pub-6f59cfb453df44c4b5c1a8373848d609.r2.dev/heroes/UFA.Spring.Board-4-smile.jpg') 50% calc(24px - 14vw) / cover no-repeat !important;
+    background: url('https://pub-6f59cfb453df44c4b5c1a8373848d609.r2.dev/heroes/UFA.Spring.Board-4-smile.jpg') 50% calc(56px - 14vw) / cover no-repeat !important;
   }
   html body .hero .hero-content { padding-bottom: 40px !important; }
   html body .hero .hero-eyebrow { font-size: 14px !important; margin-bottom: 10px !important; }
@@ -26777,6 +26825,25 @@ body.ufa-in-dash, #ufa-portal-wrap { background-color: #F4F2EB; }
     margin-bottom: 14px !important;
   }
   html body .hero .hero-sub { font-size: 17px !important; margin-bottom: 22px !important; max-width: 480px !important; }
+}
+
+/* ── NEXT MEETING STRIP (under the home hero) ── */
+.next-meeting { background: var(--cream); border-bottom: 1px solid var(--border); }
+.next-meeting[hidden] { display: none !important; }
+.nm-inner {
+  max-width: 1240px; margin: 0 auto; padding: 14px 32px;
+  display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px 22px;
+  font-family: var(--font-body); font-size: 15px; line-height: 1.4; color: var(--text-dark);
+}
+.nm-label { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: var(--green-accent); }
+.nm-label::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--green-light); }
+.nm-when { font-weight: 600; }
+.nm-meta { color: var(--text-mid); }
+.nm-free { background: var(--green-wash); color: var(--green-mid); font-weight: 600; font-size: 13px; padding: 5px 12px; border-radius: 999px; }
+.nm-link { color: var(--green-accent); font-weight: 600; text-decoration: none; border-bottom: 1px solid currentColor; }
+.nm-link:hover { color: var(--green-dark); }
+@media (max-width: 768px) {
+  .nm-inner { padding: 12px 20px; gap: 6px 14px; font-size: 14px; justify-content: flex-start; }
 }
 @media (max-width: 1100px) {
   html body .hero { height: auto !important; min-height: 0 !important; max-height: none !important; background: #161f18 !important; }
@@ -26795,6 +26862,16 @@ body.ufa-in-dash, #ufa-portal-wrap { background-color: #F4F2EB; }
   html body .hero .hero-img { height: 80vw !important; background-position: 50% 30% !important; }
   html body .hero .hero-overlay { height: 80vw !important; }
   html body .hero .hero-content { margin-top: 80vw !important; padding-bottom: 20px !important; }
+}
+
+/* ── MISSION PHOTO (Longhorn hand sign, full-resolution) ──
+   The old rules zoomed this photo 30 to 60 percent and darkened it, which made it look soft.
+   The new photo gets a 28 percent zoom, anchored low so the heads sit near the top of the frame (the old rules used 30 to 60 percent) and no darkening. */
+html body .mission-band-img img {
+  transform: scale(1.28) !important;
+  transform-origin: 50% 65% !important;
+  filter: none !important;
+  object-position: 50% 42% !important;
 }
 </style>
 <script id="ufa-fixes-dec3-js">
