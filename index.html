@@ -4296,7 +4296,7 @@ button[onclick="pubFlipbookNext()"]:hover {
       <div class="faq-col">
         <div class="faq-item reveal">
           <button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">
-            How is the Analyst Program different from the teams?
+            How do the three programs differ?
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="1.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
           </button>
           <div class="faq-a"><div class="faq-a-inner">
@@ -4331,13 +4331,6 @@ button[onclick="pubFlipbookNext()"]:hover {
           </button>
           <div class="faq-a"><div class="faq-a-inner">Yes. General Membership is open to every UT Austin student at any time, including freshmen and transfers. The Analyst Program is built for underclassmen and new members with minimal finance experience, so it is a natural first step.</div></div>
         </div>
-        <div class="faq-item reveal">
-          <button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">
-            What if I'm not admitted?
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="1.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-          </button>
-          <div class="faq-a"><div class="faq-a-inner">You can stay a General Member and keep attending weekly meetings, then apply again when the next cycle opens each fall and spring. Many members build their foundation first and apply with a stronger application the next time.</div></div>
-        </div>
       </div>
       <div class="faq-col">
         
@@ -4368,13 +4361,6 @@ button[onclick="pubFlipbookNext()"]:hover {
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="1.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
           </button>
           <div class="faq-a"><div class="faq-a-inner">Yes. UFA is open to all UT Austin students regardless of background, major or citizenship, and the same membership options apply to everyone.</div></div>
-        </div>
-        <div class="faq-item reveal">
-          <button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">
-            What do interviews cover?
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="1.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-          </button>
-          <div class="faq-a"><div class="faq-a-inner">We are looking for drive, curiosity and a foundation you have started building on your own, not a perfect GPA or a finance internship. Exact formats and dates are shared when each application cycle opens, so follow @texasufa for updates.</div></div>
         </div>
       </div>
     </div><!-- /faq-grid -->
@@ -26854,7 +26840,7 @@ body.ufa-in-dash, #ufa-portal-wrap { background-color: #F4F2EB; }
     max-height: min(820px, calc(52vw + 56px)) !important;
   }
   html body .hero .hero-img {
-    background: url('https://pub-6f59cfb453df44c4b5c1a8373848d609.r2.dev/heroes/UFA.Spring.Board-4-smile.jpg') 50% calc(56px - 14vw) / cover no-repeat !important;
+    background: url('https://pub-6f59cfb453df44c4b5c1a8373848d609.r2.dev/heroes/UFA.Spring.Board-4-smile.jpg') 50% calc(106px - 14vw) / cover no-repeat !important;
   }
   html body .hero .hero-content { padding-bottom: 40px !important; }
   html body .hero .hero-eyebrow { font-size: 14px !important; margin-bottom: 10px !important; }
@@ -27891,8 +27877,12 @@ function ufaIdleTouch() {
 </script>
 
 <style id="ufa-dec8-polish">
-/* Eyebrows: page heroes only (keep-tag marks the ones that carry real information) */
-.section-tag:not(.keep-tag) { display: none !important; }
+/* Closed applications: one red pill, no duplicate gray button */
+.app-closed-btn { display: none !important; }
+.iv-open-note--closed { color: #8b2e2e; background: #f4e6e6; border-color: rgba(139,46,46,0.25); }
+.iv-open-note--closed::before { background: #b84a4a; box-shadow: 0 0 0 3px rgba(139,46,46,0.12); }
+/* Consulting list: no stray dot above each column heading */
+@media (min-width: 821px) { #consult-lower > .iv-row:first-child .cs-item .consult-bullet-dot { display: none !important; } }
 /* Stats numbers: soft champagne gold */
 .stat-num { color: #E3D3A6 !important; }
 /* Stats label legibility */
@@ -27902,36 +27892,11 @@ a:focus-visible, button:focus-visible, [role="button"]:focus-visible, select:foc
 .stats-bar a:focus-visible, .mission-band a:focus-visible, footer a:focus-visible { outline-color: #fff; }
 /* Nav: gold marker plus a light highlight on the page you are on; buttons keep their resting look */
 .nav-links a.active { box-shadow: inset 3px 0 0 #B8975A; }
-nav .nav-links a.active:not(.nav-cta) { background: rgba(255,255,255,0.09); border-radius: 4px; }
+nav .nav-links a.active:focus-visible { outline: none; }
 nav .nav-links a.nav-cta.active { box-shadow: none !important; }
 nav .nav-links a.nav-cta.outline.active { background: transparent !important; }
-/* Mobile accordion for the three selective tracks */
-@media (max-width: 768px) {
-  .membership-card:not(.featured) .membership-title { cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-  .membership-card:not(.featured) .membership-title::after { content: "+"; font-size: 24px; line-height: 1; color: var(--green-accent); }
-  .membership-card.mc-open .membership-title::after { content: "\2013"; }
-  .membership-card:not(.featured):not(.mc-open) > :not(.membership-badge):not(.membership-title) { display: none; }
-}
 </style>
-<script id="ufa-dec8-polish-js">
-(function () {
-  /* Mobile accordion: tap a selective track title to open it */
-  document.addEventListener('click', function (e) {
-    var t = e.target.closest && e.target.closest('.membership-card:not(.featured) .membership-title');
-    if (!t || window.innerWidth > 768) return;
-    var card = t.closest('.membership-card');
-    var open = card.classList.toggle('mc-open');
-    t.setAttribute('aria-expanded', open ? 'true' : 'false');
-  });
-  function wireTitles() {
-    document.querySelectorAll('.membership-card:not(.featured) .membership-title').forEach(function (t) {
-      t.setAttribute('role', 'button'); t.setAttribute('tabindex', '0'); t.setAttribute('aria-expanded', 'false');
-      t.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && window.innerWidth <= 768) { e.preventDefault(); t.click(); } });
-    });
-  }
-  if (document.readyState !== 'loading') wireTitles(); else document.addEventListener('DOMContentLoaded', wireTitles);
-})();
-</script>
+
 </body>
 </html>
 <!-- PORTAL_SCRIPT_MARKER -->
