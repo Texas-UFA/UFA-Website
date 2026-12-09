@@ -3633,7 +3633,7 @@ button[onclick="pubFlipbookNext()"]:hover {
       </div>
       <div class="pillar-card">
         <div class="pillar-title">Lead from your first year</div>
-        <p class="pillar-body">Start leading early through our Freshman Liaison roles, then grow into executive board roles: run our analyst programs, book corporate speakers, and manage our brand.</p>
+        <p class="pillar-body">Start leading early through our Freshman Liaison roles, then grow into executive board roles: run our programs, book speakers, and manage our brand.</p>
       </div>
     </div>
   </section>
@@ -4110,20 +4110,6 @@ button[onclick="pubFlipbookNext()"]:hover {
 
 <!-- LOWER HALF: mirrors the Investment page (same iv-row layout). -->
 <div class="invest-lower" id="consult-lower">
-
-  <!-- ROW: what members do -->
-  <div class="iv-row reveal">
-    <div>
-      <div class="section-tag">What you'll do</div>
-      <h4>Train Like a Consultant</h4>
-      <p>Weekly sessions build the skills firms test for, from live case practice to client-style deliverables, coached by upperclassmen who have been through recruiting.</p>
-    </div>
-    <div class="iv-media cs-list">
-      <div class="cs-item"><span class="consult-bullet-dot"></span><div><div class="consult-bullet-title">Case Coaching</div><p>Practice live case interviews. Sharpen your structured thinking and communication under realistic interview conditions.</p></div></div>
-      <div class="cs-item"><span class="consult-bullet-dot"></span><div><div class="consult-bullet-title">Industry Deep Dives</div><p>Explore consulting frameworks applied to real industries. Sessions cover market sizing, competitive analysis, and strategic recommendations.</p></div></div>
-      <div class="cs-item"><span class="consult-bullet-dot"></span><div><div class="consult-bullet-title">Pro Bono Client Work</div><p>Build and present deliverables for real local businesses through pro bono engagements. Develop slide decks, synthesize findings, and defend your recommendations to the client.</p></div></div>
-    </div>
-  </div>
 
   <!-- ROW: placements. Firms come from Site Settings > Consulting page logos; each logo file is cdn.texasufa.org/logos/<firm-name-lowercase-with-hyphens>.png. The images below are the default. -->
   <div class="iv-row iv-flip reveal" id="consulting-placements">
@@ -19824,12 +19810,11 @@ a.tm-name:hover{color:var(--green-accent);text-decoration:underline;}
     var sub = (p.role ? '<div class="tm-sub tm-role">' + esc(p.role) + '</div>' : '') + (detail ? '<div class="tm-sub">' + esc(detail) + '</div>' : '');
     var ov = p.next ? '<span class="tm-ov">Next: ' + esc(p.next) + '</span>' : '';
     var pcls = 'tm-photo' + (p.photo ? '' : ' mono m' + (tint % 4));
-    var plus = '<span class="bio-plus" aria-hidden="true">+</span>';
-    var bioId = ufaBioRegister(p, isDir ? 'director' : (team || 'member'));
+    var plus = '';   // bios are Executive Board only
     var pbox = p.linkedin
       ? '<a class="' + pcls + '" href="' + esc(p.linkedin) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(p.name) + ' on LinkedIn">' + photo + ov + plus + '</a>'
       : '<div class="' + pcls + '">' + photo + ov + plus + '</div>';
-    return '<div class="tm-card' + (isDir ? ' tm-dir' : '') + '" data-bio="' + esc(bioId) + '">' + pbox +
+    return '<div class="tm-card' + (isDir ? ' tm-dir' : '') + '">' + pbox +
       (isDir ? '<div class="tm-info">' + name + sub + '</div>' : name + sub) + '</div>';
   }
 
@@ -19897,6 +19882,11 @@ a.tm-name:hover{color:var(--green-accent);text-decoration:underline;}
      ════════════════════════════════════════════════════════════════ */
   const UFA_EXTRA_BIOS = {
     // 'grace miller': { bio: '...', hometown: '...', major: '...', year: '2028' },
+    'grace miller': { major: 'Economics' },
+    'varsha ravi': { major: 'BHP, Finance' },
+    'layne nguyen': { major: 'Finance' },
+    'aryan jhaveri': { major: 'Finance' },
+    'william wied': { major: 'Undeclared' },
   };
   const UFA_PEOPLE = {};
   function ufaNormName(n) { return String(n || '').toLowerCase().replace(/\(.*?\)/g, ' ').replace(/[^a-z\s]/g, '').replace(/\s+/g, ' ').trim(); }
@@ -26724,7 +26714,6 @@ footer { padding-top: 36px !important; padding-bottom: 22px !important; }
 /* Investment "Where it leads": panel fits its logos instead of a fixed 335px box. */
 @media (min-width: 821px) {
   #tab-investment .iv-row.iv-flip .iv-logos { height: auto !important; padding: 16px 18px !important; gap: 34px 14px !important; }
-  #consult-lower > .iv-row:first-child { align-items: start; }
 }
 /* Friendship photos a little shorter on desktop. */
 @media (min-width: 769px) { .iv-social img { height: 280px !important; } }
@@ -26751,13 +26740,6 @@ footer { padding-top: 36px !important; padding-bottom: 22px !important; }
 @keyframes ufaDashIn { 0% { opacity: 0; } 35% { opacity: 0; } 100% { opacity: 1; } }
 body.ufa-in-dash, #ufa-portal-wrap { background-color: #F4F2EB; }
 @media (min-width: 769px) { .membership-card { padding: 30px 32px !important; } .iv-bar { display: none; } }
-@media (min-width: 821px) {
-  #consult-lower > .iv-row:first-child { grid-template-columns: 1fr !important; gap: 28px !important; }
-  #consult-lower > .iv-row:first-child .cs-list { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
-  #consult-lower > .iv-row:first-child .cs-item { display: block; padding: 0; border: 0; border-top: 1px solid var(--border); padding-top: 18px; }
-  #consult-lower > .iv-row:first-child .cs-item:first-child { padding-top: 18px; }
-  #consult-lower > .iv-row:first-child .cs-item .consult-bullet-dot { display: block; margin: 0 0 12px; }
-}
 #analytics-by-event > div:not(.ufa-exp-hide), #analytics-by-role > div:not(.ufa-exp-hide) { min-height: 76px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; }
 #analytics-by-role > div:not(.ufa-exp-hide) { flex-direction: row; align-items: center; justify-content: space-between; }
 @media (max-width: 900px) { #atab-content-analytics > div[style*="grid-template-columns:1fr 1fr"] { grid-template-columns: 1fr !important; } }
@@ -27881,8 +27863,6 @@ function ufaIdleTouch() {
 .app-closed-btn { display: none !important; }
 .iv-open-note--closed { color: #8b2e2e; background: #f4e6e6; border-color: rgba(139,46,46,0.25); }
 .iv-open-note--closed::before { background: #b84a4a; box-shadow: 0 0 0 3px rgba(139,46,46,0.12); }
-/* Consulting list: no stray dot above each column heading */
-@media (min-width: 821px) { #consult-lower > .iv-row:first-child .cs-item .consult-bullet-dot { display: none !important; } }
 /* Stats numbers: soft champagne gold */
 .stat-num { color: #E3D3A6 !important; }
 /* Stats label legibility */
