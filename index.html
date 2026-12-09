@@ -55,7 +55,7 @@
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     
 <style>
   /* ════════════════════════════════════════════════════════════════
@@ -127,7 +127,7 @@
     --cream-dark:   #EDE9E0;
     --text-dark:    #1C2B1C;
     --text-mid:     #3A4A3A;
-    --text-muted:   #556655;
+    --text-muted:   #485A48;
     --white:        #FFFFFF;
     --border:       rgba(46,74,46,0.15);
     --font-display: 'Playfair Display', Georgia, serif;
@@ -167,6 +167,9 @@
 .page.active {
   display: block;
   animation: fadeIn 1.0s ease forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .page.active { animation: none; opacity: 1; }
 }
 
 @keyframes fadeIn {
@@ -1380,7 +1383,7 @@ align-items: flex-end;
 }
 .pub-hero-subtitle {
   font-size: 16px;
-  color: rgba(255,255,255,0.65);
+  color: rgba(255,255,255,0.82);
   margin-top: 14px;
   line-height: 1.65;
 }
@@ -3014,13 +3017,6 @@ footer { padding-bottom: 32px; }
 .iv-cover-link:hover { transform: translateY(-3px); }
 .iv-media img.iv-cover { display: block; height: var(--iv-media-h); width: auto; max-width: 100%; border-radius: 10px; box-shadow: 0 14px 34px rgba(28,43,28,.22); position: relative; z-index: 2; }
 /* When the cover image is present it visually replaces the fallback panel */
-.iv-cover + .iv-journal { display: none; }
-.iv-journal { height: var(--iv-media-h); width: 285px; border-radius: 10px; background: linear-gradient(160deg, var(--green-mid), var(--green-dark)); color: #fff; padding: 34px 32px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 14px 34px rgba(28,43,28,.22); position: relative; overflow: hidden; }
-.iv-journal::before { content:""; position:absolute; left:0; top:0; bottom:0; width:6px; background: var(--green-light); }
-.iv-journal-kick { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--green-pale); opacity: .85; }
-.iv-journal-title { font-family: var(--font-display); font-size: 34px; font-weight: 500; line-height: 1.15; margin-top: 10px; }
-.iv-journal-sectors { font-size: 13px; color: rgba(255,255,255,.7); line-height: 1.7; margin-top: 14px; }
-.iv-journal-foot { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.55); }
 
 /* NOTE: the parent row uses .reveal (transform), which creates a stacking
    context and cuts these images off from the page background. mix-blend-mode
@@ -3121,7 +3117,6 @@ footer { padding-bottom: 32px; }
      clipped the neighbouring paragraph text. Let the logos scale instead. */
   .iv-logos img { max-width: 100%; height: auto; }
   .invest-lower { --iv-media-h: 260px; padding-bottom: 32px; }
-  .iv-journal { width: auto; }
   .iv-logos { height: auto; gap: 30px 16px; max-width: 100%; }
   .iv-flow { gap: 30px; }
   /* Stacked layout: badge in its own column, title+description indented
@@ -3578,11 +3573,11 @@ button[onclick="pubFlipbookNext()"]:hover {
   <ul class="nav-links" id="nav-menu">
     <li><a href="/" onclick="showPage('home');closeMenu();return false;">Home</a></li>
     <li><a href="/why-ufa" onclick="showPage('why-ufa');closeMenu();return false;">Why UFA</a></li>
-    <li><a href="/about" onclick="showPage('about');closeMenu();return false;">Board</a></li>
+    <li><a href="/about" onclick="showPage('about');closeMenu();return false;">Leadership</a></li>
     <li><a href="/teams" onclick="showPage('teams');closeMenu();return false;">Teams</a></li>
-    <li><a href="/join" onclick="showPage('join');closeMenu();return false;">Join</a></li>
     <li><a href="/publications" onclick="showPage('publications');closeMenu();return false;">Publications</a></li>
-<li><a href="/contact" onclick="showPage('contact');closeMenu();return false;" class="nav-cta outline" style="background:transparent;border:1px solid rgba(255,255,255,0.5);">Contact Us</a></li>
+<li><a href="/contact" onclick="showPage('contact');closeMenu();return false;">Contact Us</a></li>
+<li><a href="/join" onclick="showPage('join');closeMenu();return false;" class="nav-cta outline" style="background:transparent;border:1px solid rgba(255,255,255,0.5);">Join</a></li>
 <li><a href="/portal" onclick="showPage('portal');closeMenu();return false;" class="nav-cta">Member Portal</a></li>
   </ul>
 </nav>
@@ -3607,18 +3602,19 @@ button[onclick="pubFlipbookNext()"]:hover {
       <div class="hero-bottom">
         <p class="hero-sub">UT Austin's oldest and largest finance organization, connecting ambitious students to Wall Street, private equity, and consulting since 1951.</p>
         <div class="hero-btns">
-          <a href="https://utexas.campuslabs.com/engage/organization/texasufa" target="_blank" rel="noopener noreferrer" class="btn-primary">Become a General Member</a>
+          <a href="/join" onclick="showPage('join');return false;" class="btn-primary">Become a General Member</a>
           <a href="/teams" onclick="showPage('teams');return false;" class="btn-outline">Explore Teams</a>
         </div>
       </div>
     </div>
   </section>
 
+
   <!-- Stats -->
   <div class="stats-bar">
-    <div class="stat-cell stat-cell-anim reveal"><span class="stat-num" data-target="300" data-suffix="+">300+</span><span class="stat-label">Active members</span></div>
+    <div class="stat-cell stat-cell-anim reveal"><span class="stat-num" data-target="200" data-suffix="+">200+</span><span class="stat-label">Active members</span></div>
     <div class="stat-cell stat-cell-anim reveal"><span class="stat-num" data-target="50" data-suffix="+">50+</span><span class="stat-label">Placement firms</span></div>
-    <div class="stat-cell stat-cell-anim reveal"><span class="stat-num" data-target="12" data-suffix="+">12+</span><span class="stat-label"><span class="sl-full">Industry speakers per semester</span><span class="sl-short">Speakers/semester</span></span></div>
+    <div class="stat-cell stat-cell-anim reveal"><span class="stat-num" data-target="75" data-suffix="%">75%</span><span class="stat-label"><span class="sl-full">Of team members began as analysts</span><span class="sl-short">Began as analysts</span></span></div>
   </div>
 
   <!-- Why Join -->
@@ -3636,8 +3632,8 @@ button[onclick="pubFlipbookNext()"]:hover {
         <p class="pillar-body">Stock pitches, case competitions, financial modeling, mock interviews, and market watch discussions that go well beyond the classroom.</p>
       </div>
       <div class="pillar-card">
-        <div class="pillar-title">Step up and lead</div>
-        <p class="pillar-body">Take on leadership through executive board roles: run our analyst programs, book corporate speakers, manage our brand, and oversee our budget.</p>
+        <div class="pillar-title">Lead from your first year</div>
+        <p class="pillar-body">Start leading early through our Freshman Liaison roles, then grow into executive board roles: run our programs, book speakers, and manage our brand.</p>
       </div>
     </div>
   </section>
@@ -3645,10 +3641,10 @@ button[onclick="pubFlipbookNext()"]:hover {
   <!-- Mission -->
   <div class="mission-band">
     <div class="mission-band-img">
-      <img loading="lazy" src="https://cdn.texasufa.org/photos/home-mission-meeting.jpg" alt="UFA members at a meeting">
+      <img loading="lazy" src="https://pub-6f59cfb453df44c4b5c1a8373848d609.r2.dev/heroes/UFA.Spring.Board-Longhorns-web.jpg" alt="UFA members making the Longhorn hand sign on the Main Building steps">
     </div>
     <div>
-      <div class="section-tag" style="color:var(--green-pale)">Our mission</div>
+      <div class="section-tag keep-tag" style="color:var(--green-pale)">Our mission</div>
 <p class="mission-quote" style="margin-top:16px; display: flex; align-items: flex-start; color: white; font-size: 1.9rem; line-height: 1.45; position: relative;">
   <span style="font-size: 4rem; font-family: var(--font-display); line-height: 1; margin-top: -10px; margin-right: 10px; flex-shrink: 0;">&ldquo;</span>
   
@@ -3677,9 +3673,9 @@ button[onclick="pubFlipbookNext()"]:hover {
 <img loading="lazy" src="https://cdn.texasufa.org/photos/teams-card-analyst.jpg" alt="UFA Analyst Program members in a lecture session" class="img-frame-analyst">
 </div>
         <div class="team-card-body">
-          <div class="team-card-tag">Entry level</div>
+          <div class="team-card-tag">Start here</div>
           <div class="team-card-title" id="analyst-card-title">Analyst Program</div>
-          <p class="team-card-desc">The perfect starting point for new members to build foundational finance and consulting knowledge in a collaborative, lecture-based environment.</p>
+          <p class="team-card-desc">For motivated students ready to build foundational finance and consulting skills in a collaborative, lecture-based environment.</p>
           <span class="team-card-link">Explore the program <span class="iv-link-arrow">→</span></span>
         </div>
       </a>
@@ -3754,16 +3750,16 @@ button[onclick="pubFlipbookNext()"]:hover {
     <div class="about-hero-overlay"></div>
     <div class="about-hero-content">
       <div class="page-eyebrow">Leadership</div>
-      <h1 class="page-hero-title">The people behind UFA.</h1>
+      <h1 class="page-hero-title">Our story and Executive Board</h1>
     </div>
   </div>
 
   <section class="section bg-cream">
     <div class="story-grid">
       <div class="story-text">
-        <div class="section-tag">About UFA</div>
-        <h2 class="section-title" style="margin-bottom:24px;">The oldest McCombs-affiliated finance organization on campus</h2>
-        <p style="font-size:16px;color:var(--text-mid);line-height:1.8;margin-bottom:16px;">Founded in 1951, what started as a small group of students passionate about finance has grown into a community of 300+ members with alumni at the world's top firms.</p>
+        <div class="section-tag keep-tag">Our story</div>
+        <h2 class="section-title" style="margin-bottom:24px;">UT Austin's oldest and largest finance organization</h2>
+        <p style="font-size:16px;color:var(--text-mid);line-height:1.8;margin-bottom:16px;">Founded in 1951, what started as a small group of students passionate about finance has grown into a community of 200+ members with alumni at the world's top firms.</p>
         <p style="font-size:16px;color:var(--text-mid);line-height:1.8;margin-bottom:24px;">Our mission remains unchanged: to provide a welcoming, high-impact environment where any student, regardless of background or experience, can explore their curiosity about finance and build the skills to act on it.</p>
         <div class="about-join-cta" style="margin-top:24px;">
           <a href="/join" onclick="showPage('join');return false;" class="btn-primary" style="padding:16px 36px;font-size:15px;">Join UFA today</a>
@@ -3782,77 +3778,77 @@ button[onclick="pubFlipbookNext()"]:hover {
 
   <!-- Leadership -->
 <section class="section" style="background: var(--white);padding-top:36px;">
-<div class="section-tag">Our people</div>
+<div class="section-tag keep-tag">Our people</div>
     <h2 class="section-title">Executive Board</h2>
     <div class="board-grid">
         <div class="board-card reveal">
           <div class="board-photo"><a href="https://www.linkedin.com/in/caden-warner/" target="_blank" rel="noopener noreferrer" class="board-photo-link" tabindex="-1" aria-hidden="true"><img loading="lazy" src="https://cdn.texasufa.org/headshots/board/caden-warner.jpg" alt="Caden Warner" onerror="this.style.display='none'"></a></div>
-          <a class="board-name" href="https://www.linkedin.com/in/caden-warner/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg><span>Caden Warner</span></a>
+          <a class="board-name" href="https://www.linkedin.com/in/caden-warner/" target="_blank" rel="noopener noreferrer"><span>Caden Warner</span></a>
           <div class="board-role">President</div>
         </div>
         <div class="board-card reveal">
           <div class="board-photo"><a href="https://www.linkedin.com/in/alikafrankovska/" target="_blank" rel="noopener noreferrer" class="board-photo-link" tabindex="-1" aria-hidden="true"><img loading="lazy" src="https://cdn.texasufa.org/headshots/board/alika-frankovska.jpg" alt="Alika Frankovska" onerror="this.style.display='none'"></a></div>
-          <a class="board-name" href="https://www.linkedin.com/in/alikafrankovska/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg><span>Alika Frankovska</span></a>
+          <a class="board-name" href="https://www.linkedin.com/in/alikafrankovska/" target="_blank" rel="noopener noreferrer"><span>Alika Frankovska</span></a>
           <div class="board-role">Vice President</div>
         </div>
                 <div class="board-card reveal">
           <div class="board-photo"><a href="https://www.linkedin.com/in/nathanyuxianli/" target="_blank" rel="noopener noreferrer" class="board-photo-link" tabindex="-1" aria-hidden="true"><img loading="lazy" src="https://cdn.texasufa.org/headshots/board/nathan-li.jpg" alt="Nathan Li" onerror="this.style.display='none'"></a></div>
-          <a class="board-name" href="https://www.linkedin.com/in/nathanyuxianli/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg><span>Nathan Li</span></a>
+          <a class="board-name" href="https://www.linkedin.com/in/nathanyuxianli/" target="_blank" rel="noopener noreferrer"><span>Nathan Li</span></a>
           <div class="board-role">Director of Investment</div>
         </div>
         <div class="board-card reveal">
           <div class="board-photo"><a href="https://www.linkedin.com/in/emily-liu07/" target="_blank" rel="noopener noreferrer" class="board-photo-link" tabindex="-1" aria-hidden="true"><img loading="lazy" src="https://cdn.texasufa.org/headshots/board/emily-liu.jpg" alt="Emily Liu" onerror="this.style.display='none'"></a></div>
-          <a class="board-name" href="https://www.linkedin.com/in/emily-liu07/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg><span>Emily Liu</span></a>
+          <a class="board-name" href="https://www.linkedin.com/in/emily-liu07/" target="_blank" rel="noopener noreferrer"><span>Emily Liu</span></a>
           <div class="board-role">Director of Investment</div>
         </div>
         <div class="board-card reveal">
           <div class="board-photo"><a href="https://www.linkedin.com/in/shreyas-sri/" target="_blank" rel="noopener noreferrer" class="board-photo-link" tabindex="-1" aria-hidden="true"><img loading="lazy" src="https://cdn.texasufa.org/headshots/board/shreyas-sripurushottam.jpg" alt="Shreyas Sripurushottam" onerror="this.style.display='none'"></a></div>
-          <a class="board-name" href="https://www.linkedin.com/in/shreyas-sri/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg><span>Shreyas Sripurushottam</span></a>
+          <a class="board-name" href="https://www.linkedin.com/in/shreyas-sri/" target="_blank" rel="noopener noreferrer"><span>Shreyas Sripurushottam</span></a>
           <div class="board-role">Director of Consulting</div>
         </div>
         <div class="board-card reveal">
           <div class="board-photo"><a href="https://www.linkedin.com/in/sam-jung-b5ab261ba/" target="_blank" rel="noopener noreferrer" class="board-photo-link" tabindex="-1" aria-hidden="true"><img loading="lazy" src="https://cdn.texasufa.org/headshots/board/seyoon-jung.jpg" alt="Seyoon (Sam) Jung" onerror="this.style.display='none'"></a></div>
-          <a class="board-name" href="https://www.linkedin.com/in/sam-jung-b5ab261ba/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg><span>Seyoon (Sam) Jung</span></a>
+          <a class="board-name" href="https://www.linkedin.com/in/sam-jung-b5ab261ba/" target="_blank" rel="noopener noreferrer"><span>Seyoon (Sam) Jung</span></a>
           <div class="board-role">Director of Consulting</div>
         </div>
         <div class="board-card reveal">
           <div class="board-photo"><a href="https://www.linkedin.com/in/nikhilparida/" target="_blank" rel="noopener noreferrer" class="board-photo-link" tabindex="-1" aria-hidden="true"><img loading="lazy" src="https://cdn.texasufa.org/headshots/board/nikhil-parida.jpg" alt="Nikhil Parida" onerror="this.style.display='none'"></a></div>
-          <a class="board-name" href="https://www.linkedin.com/in/nikhilparida/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg><span>Nikhil Parida</span></a>
+          <a class="board-name" href="https://www.linkedin.com/in/nikhilparida/" target="_blank" rel="noopener noreferrer"><span>Nikhil Parida</span></a>
           <div class="board-role">Director of Corporate Relations</div>
         </div>
         <div class="board-card reveal">
           <div class="board-photo"><a href="https://www.linkedin.com/in/gracemiller219/" target="_blank" rel="noopener noreferrer" class="board-photo-link" tabindex="-1" aria-hidden="true"><img loading="lazy" src="https://cdn.texasufa.org/headshots/board/grace-miller.jpg" alt="Grace Miller" onerror="this.style.display='none'"></a></div>
-          <a class="board-name" href="https://www.linkedin.com/in/gracemiller219/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg><span>Grace Miller</span></a>
+          <a class="board-name" href="https://www.linkedin.com/in/gracemiller219/" target="_blank" rel="noopener noreferrer"><span>Grace Miller</span></a>
           <div class="board-role">Director of Corporate Relations</div>
         </div>
         <div class="board-card reveal">
           <div class="board-photo"><a href="https://www.linkedin.com/in/varsha-ravi108/" target="_blank" rel="noopener noreferrer" class="board-photo-link" tabindex="-1" aria-hidden="true"><img loading="lazy" src="https://cdn.texasufa.org/headshots/board/varsha-ravi.jpg" alt="Varsha Ravi" onerror="this.style.display='none'"></a></div>
-          <a class="board-name" href="https://www.linkedin.com/in/varsha-ravi108/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg><span>Varsha Ravi</span></a>
+          <a class="board-name" href="https://www.linkedin.com/in/varsha-ravi108/" target="_blank" rel="noopener noreferrer"><span>Varsha Ravi</span></a>
           <div class="board-role">Director of External Affairs</div>
         </div>
         <div class="board-card reveal">
           <div class="board-photo"><a href="https://www.linkedin.com/in/laynenguyen/" target="_blank" rel="noopener noreferrer" class="board-photo-link" tabindex="-1" aria-hidden="true"><img loading="lazy" src="https://cdn.texasufa.org/headshots/board/layne-nguyen.jpg" alt="Layne Nguyen" onerror="this.style.display='none'"></a></div>
-          <a class="board-name" href="https://www.linkedin.com/in/laynenguyen/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg><span>Layne Nguyen</span></a>
+          <a class="board-name" href="https://www.linkedin.com/in/laynenguyen/" target="_blank" rel="noopener noreferrer"><span>Layne Nguyen</span></a>
           <div class="board-role">Director of Marketing</div>
         </div>
         <div class="board-card reveal">
           <div class="board-photo"><a href="https://www.linkedin.com/in/emmanowotny/" target="_blank" rel="noopener noreferrer" class="board-photo-link" tabindex="-1" aria-hidden="true"><img loading="lazy" src="https://cdn.texasufa.org/headshots/board/emma-nowotny.jpg" alt="Emma Nowotny" onerror="this.style.display='none'"></a></div>
-          <a class="board-name" href="https://www.linkedin.com/in/emmanowotny/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg><span>Emma Nowotny</span></a>
+          <a class="board-name" href="https://www.linkedin.com/in/emmanowotny/" target="_blank" rel="noopener noreferrer"><span>Emma Nowotny</span></a>
           <div class="board-role">Director of Marketing</div>
         </div>
         <div class="board-card reveal">
           <div class="board-photo"><a href="https://www.linkedin.com/in/aryanjhaveri07/" target="_blank" rel="noopener noreferrer" class="board-photo-link" tabindex="-1" aria-hidden="true"><img loading="lazy" src="https://cdn.texasufa.org/headshots/board/aryan-jhaveri.jpg" alt="Aryan Jhaveri" onerror="this.style.display='none'"></a></div>
-          <a class="board-name" href="https://www.linkedin.com/in/aryanjhaveri07/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg><span>Aryan Jhaveri</span></a>
+          <a class="board-name" href="https://www.linkedin.com/in/aryanjhaveri07/" target="_blank" rel="noopener noreferrer"><span>Aryan Jhaveri</span></a>
           <div class="board-role">Treasurer</div>
         </div>
         <div class="board-card reveal">
           <div class="board-photo"><a href="https://www.linkedin.com/in/william-wied-915249430" target="_blank" rel="noopener noreferrer" class="board-photo-link" tabindex="-1" aria-hidden="true"><img loading="lazy" src="https://cdn.texasufa.org/headshots/board/william-wied.jpg" alt="William Wied" onerror="this.style.display='none'"></a></div>
-          <a class="board-name" href="https://www.linkedin.com/in/william-wied-915249430" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg><span>William Wied</span></a>
+          <a class="board-name" href="https://www.linkedin.com/in/william-wied-915249430" target="_blank" rel="noopener noreferrer"><span>William Wied</span></a>
           <div class="board-role">Freshman Liaison</div>
         </div>
         <div class="board-card reveal">
           <div class="board-photo"><a href="https://www.linkedin.com/in/cainan-dimson-bb22743a5" target="_blank" rel="noopener noreferrer" class="board-photo-link" tabindex="-1" aria-hidden="true"><img loading="lazy" src="https://cdn.texasufa.org/headshots/board/cainan-dimson.jpg" alt="Cainan Dimson" onerror="this.style.display='none'"></a></div>
-          <a class="board-name" href="https://www.linkedin.com/in/cainan-dimson-bb22743a5" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg><span>Cainan Dimson</span></a>
+          <a class="board-name" href="https://www.linkedin.com/in/cainan-dimson-bb22743a5" target="_blank" rel="noopener noreferrer"><span>Cainan Dimson</span></a>
           <div class="board-role">Freshman Liaison</div>
         </div>
     </div>
@@ -3872,25 +3868,25 @@ button[onclick="pubFlipbookNext()"]:hover {
     <div class="teams-hero-overlay" style="position:absolute;inset:0;background:rgba(20,36,20,0.35);"></div>
     <div class="teams-hero-content" style="position:relative;z-index:2;">
       <div class="page-eyebrow">Programs</div>
-      <h1 class="page-hero-title">Three teams.<br>Two paths.<br>One community.</h1>
+      <h1 class="page-hero-title">Three programs.<br>Two paths.<br>One community.</h1>
     </div>
   </section>
 
   <section class="section bg-cream" style="padding-top:24px;padding-bottom:0;">
     <div class="tabs">
-      <button class="tab-btn active" onclick="switchTab('investment')">Investment Team</button>
+      <button class="tab-btn active" onclick="switchTab('analysts')">Analyst Program</button>
+      <button class="tab-btn" onclick="switchTab('investment')">Investment Team</button>
       <button class="tab-btn" onclick="switchTab('consulting')">Consulting Team</button>
-      <button class="tab-btn" onclick="switchTab('analysts')">Analyst Program</button>
     </div>
 
     <!-- ANALYSTS TAB -->
-    <div id="tab-analysts" class="tab-pane">
+    <div id="tab-analysts" class="tab-pane active">
       <div class="two-col tab-two-col" style="margin-bottom:28px;">
         <div>
-          <div class="section-tag">No experience required · one round of applications</div>
+          <div class="section-tag keep-tag">Minimal experience · applications each fall and spring</div>
            <div class="iv-open-note iv-open-note--closed" data-app-note="analyst">Applications closed — reopening <span data-reopen-term>spring 2027</span></div>
           <h2 class="section-title">Analyst Program</h2>
-          <p style="font-size:16px;color:var(--text-mid);line-height:1.8;margin-bottom:20px;">The Analyst Program is designed for underclassmen and new members with no prior finance experience. In addition to the General Member meeting, analysts meet weekly for dedicated training sessions to build the skills needed to succeed in UFA and beyond.</p>
+          <p style="font-size:16px;color:var(--text-mid);line-height:1.8;margin-bottom:20px;">The Analyst Program is UFA's starting point, for underclassmen and new members with minimal finance experience and real drive to learn. In addition to the General Member meeting, analysts meet weekly for dedicated training sessions to build the skills needed to succeed in UFA and beyond.</p>
           <p style="font-size:16px;color:var(--text-mid);line-height:1.8;margin-bottom:24px;">Each week, our Directors of Investments and Consulting lead sessions covering accounting, valuation, financial modeling, and market analysis: everything you need to hit the ground running in UFA and in recruiting.</p>
           <div class="team-btn-group"><span class="btn-primary reveal app-closed-btn" data-app-btn="analyst" style="text-align:center;cursor:default;pointer-events:none;">Applications closed — reopening <span data-reopen-term>spring 2027</span></span></div>
         </div>
@@ -3932,7 +3928,7 @@ button[onclick="pubFlipbookNext()"]:hover {
         <div class="reveal" style="background:var(--green-dark);border-radius:8px;padding:21px 28px;">
           <div style="font-size:11px;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;color:var(--green-pale);opacity:0.7;margin-bottom:16px;">Fall Semester</div>
           <h3 style="font-family:var(--font-display);font-size:26px;font-weight:500;color:var(--white);margin-bottom:16px;">Stock Pitch Competition</h3>
-          <p style="font-size:15px;color:rgba(255,255,255,0.65);line-height:1.75;margin-bottom:21px;">Analyst teams select any publicly traded stock on a U.S. exchange, build their investment thesis, and defend it in front of a panel. Top teams advance to a final round.</p>
+          <p style="font-size:15px;color:rgba(255,255,255,0.82);line-height:1.75;margin-bottom:21px;">Analyst teams select any publicly traded stock on a U.S. exchange, build their investment thesis, and defend it in front of a panel. Top teams advance to a final round.</p>
           <div style="display:flex;flex-direction:column;gap:14px;">
             <div style="display:flex;align-items:flex-start;gap:12px;">
               <div style="width:6px;height:6px;border-radius:50%;background:var(--green-pale);flex-shrink:0;margin-top:8px;"></div>
@@ -3956,7 +3952,7 @@ button[onclick="pubFlipbookNext()"]:hover {
         <div class="reveal" style="background:var(--green-mid);border-radius:8px;padding:21px 28px;">
           <div style="font-size:11px;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;color:var(--green-pale);opacity:0.7;margin-bottom:16px;">Spring Semester</div>
           <h3 style="font-family:var(--font-display);font-size:26px;font-weight:500;color:var(--white);margin-bottom:16px;">Case Competition</h3>
-          <p style="font-size:15px;color:rgba(255,255,255,0.65);line-height:1.75;margin-bottom:21px;">Analyst teams are assigned a real corporate case and given approximately one week to develop and present their recommendation.</p>
+          <p style="font-size:15px;color:rgba(255,255,255,0.82);line-height:1.75;margin-bottom:21px;">Analyst teams are assigned a real corporate case and given approximately one week to develop and present their recommendation.</p>
           <div style="display:flex;flex-direction:column;gap:14px;">
             <div style="display:flex;align-items:flex-start;gap:12px;">
               <div style="width:6px;height:6px;border-radius:50%;background:var(--green-pale);flex-shrink:0;margin-top:8px;"></div>
@@ -3984,17 +3980,16 @@ button[onclick="pubFlipbookNext()"]:hover {
     </div><!-- /tab-analysts -->
 
     <!-- INVESTMENT TAB -->
-    <div id="tab-investment" class="tab-pane active">
+    <div id="tab-investment" class="tab-pane">
       <div class="two-col tab-two-col" style="margin-bottom:28px;">
         <div>
-          <div class="section-tag">Experience required · application + interview</div>
+          <div class="section-tag keep-tag">Experience required · application + interview</div>
           <div class="iv-open-note iv-open-note--closed" data-app-note="investment">Applications closed — reopening <span data-reopen-term>spring 2027</span></div>
           <h2 class="section-title">Investment Team</h2>
           <p style="font-size:16px;color:var(--text-mid);line-height:1.8;margin-bottom:16px;">The Investment Team is where serious finance preparation meets a tight-knit community. You'll build the technical skills recruiters want and the relationships that last long after graduation.</p>
           <p style="font-size:16px;color:var(--text-mid);line-height:1.8;margin-bottom:24px;">The technical training is rigorous. But ask any Investment Team member what they remember most, and they'll tell you it's the people.</p>
           <div class="team-btn-group" style="display:flex;gap:12px;flex-wrap:wrap;">
           <span class="btn-primary reveal app-closed-btn" data-app-btn="investment" style="text-align:center;cursor:default;pointer-events:none;">Applications closed — reopening <span data-reopen-term>spring 2027</span></span>
-          <a href="/contact" onclick="showPage('contact');return false;" class="btn-outline work-with-us-btn" style="color:var(--green-dark);border-color:var(--green-accent);text-align:center;">Work with us</a>
           </div>
         </div>
         <img loading="lazy" class="invest-header-photo" src="https://cdn.texasufa.org/photos/investment-header.jpg"
@@ -4014,6 +4009,7 @@ button[onclick="pubFlipbookNext()"]:hover {
           <div class="iv-step"><div class="n">04</div><div class="t">Tally Votes</div><div class="d">Members vote on the pitch.</div></div>
           <div class="iv-step"><div class="n">05</div><div class="t">Start the Position</div><div class="d">Winning ideas enter the portfolio.</div></div>
         </div>
+        <p class="iv-fund-holdings">Current holdings: <strong>STRL</strong> &middot; <strong>INTR</strong></p>
         <p class="iv-fund-note">Final allocation decisions rest with the fund team.</p>
       </div>
 
@@ -4045,12 +4041,6 @@ button[onclick="pubFlipbookNext()"]:hover {
                  src="https://cdn.texasufa.org/publications/fall-2025-research-report-cover.jpg"
                  alt="Fall 2025 Research Report, presented by the University Finance Association"
                  onerror="this.remove()">
-            <div class="iv-journal">
-              <div class="iv-journal-kick">Fall &middot; 2025</div>
-              <div class="iv-journal-title">Research Report</div>
-              <div class="iv-journal-sectors">TMT &middot; Healthcare &middot; Energy &middot; Financials &middot; Consumer &middot; Industrials</div>
-              <div class="iv-journal-foot">University Finance Association</div>
-            </div>
           </a>
         </div>
       </div>
@@ -4100,7 +4090,7 @@ button[onclick="pubFlipbookNext()"]:hover {
     <div id="tab-consulting" class="tab-pane">
       <div class="two-col tab-two-col" style="margin-bottom:28px;">
         <div>
-          <div class="section-tag">Experience required · application + interview</div>
+          <div class="section-tag keep-tag">Experience required · application + interview</div>
           <div class="iv-open-note iv-open-note--closed" data-app-note="consulting">Applications closed — reopening <span data-reopen-term>spring 2027</span></div>
       <h2 class="section-title">Consulting Team</h2>
       <p style="font-size:16px;color:var(--text-mid);line-height:1.8;margin-bottom:16px;">
@@ -4111,7 +4101,6 @@ button[onclick="pubFlipbookNext()"]:hover {
       </p>
       <div class="team-btn-group" style="display:flex;gap:12px;flex-wrap:wrap;">
         <span class="btn-primary reveal app-closed-btn" data-app-btn="consulting" style="text-align:center;cursor:default;pointer-events:none;">Applications closed — reopening <span data-reopen-term>spring 2027</span></span>
-        <a href="/contact" onclick="showPage('contact');return false;" class="btn-outline work-with-us-btn" style="color:var(--green-dark);border-color:var(--green-accent);text-align:center;">Work with us</a>
       </div>
     </div>
     <img loading="lazy" src="https://cdn.texasufa.org/photos/consulting-header.jpg" class="consult-header-photo"
@@ -4122,26 +4111,12 @@ button[onclick="pubFlipbookNext()"]:hover {
 <!-- LOWER HALF: mirrors the Investment page (same iv-row layout). -->
 <div class="invest-lower" id="consult-lower">
 
-  <!-- ROW: what members do -->
-  <div class="iv-row reveal">
-    <div>
-      <div class="section-tag">What you'll do</div>
-      <h4>Train Like a Consultant</h4>
-      <p>Weekly sessions build the skills firms test for, from live case practice to client-style deliverables, coached by upperclassmen who have been through recruiting.</p>
-    </div>
-    <div class="iv-media cs-list">
-      <div class="cs-item"><span class="consult-bullet-dot"></span><div><div class="consult-bullet-title">Case Coaching</div><p>Practice live case interviews. Sharpen your structured thinking and communication under realistic interview conditions.</p></div></div>
-      <div class="cs-item"><span class="consult-bullet-dot"></span><div><div class="consult-bullet-title">Industry Deep Dives</div><p>Explore consulting frameworks applied to real industries. Sessions cover market sizing, competitive analysis, and strategic recommendations.</p></div></div>
-      <div class="cs-item"><span class="consult-bullet-dot"></span><div><div class="consult-bullet-title">Client Simulations</div><p>Build and present consulting deliverables to simulated clients. Develop slide decks, synthesize findings, and defend your recommendations.</p></div></div>
-    </div>
-  </div>
-
   <!-- ROW: placements. Firms come from Site Settings > Consulting page logos; each logo file is cdn.texasufa.org/logos/<firm-name-lowercase-with-hyphens>.png. The images below are the default. -->
   <div class="iv-row iv-flip reveal" id="consulting-placements">
     <div>
       <div class="section-tag">Where it leads</div>
       <h4>Land Top Consulting Offers</h4>
-      <p>Case coaching, client simulations, and mock interviews run by upperclassmen who just went through recruiting. Consulting Team members have gone on to roles at firms including these.</p>
+      <p>Case coaching, live client work, and mock interviews run by upperclassmen who just went through recruiting. Consulting Team members have gone on to roles at firms including these.</p>
       <a class="iv-link" href="/why-ufa" onclick="showPage('why-ufa');return false;">See all UFA placements <span class="iv-link-arrow">&rarr;</span></a>
     </div>
     <div class="iv-media"><div class="iv-logos cp-logos" id="cp-logos"><img loading="lazy" src="https://cdn.texasufa.org/logos/bcg.png" alt="BCG" onerror="ufaLogoFallback(this)"><img loading="lazy" src="https://cdn.texasufa.org/logos/jpmorgan.png" alt="JPMorgan" onerror="ufaLogoFallback(this)"><img loading="lazy" src="https://cdn.texasufa.org/logos/ey.png" alt="EY" onerror="ufaLogoFallback(this)"><img loading="lazy" src="https://cdn.texasufa.org/logos/oliver-wyman.png" alt="Oliver Wyman" onerror="ufaLogoFallback(this)"><img loading="lazy" src="https://cdn.texasufa.org/logos/amazon-aws.png" alt="Amazon AWS" onerror="ufaLogoFallback(this)"><img loading="lazy" src="https://cdn.texasufa.org/logos/deloitte.png" alt="Deloitte" onerror="ufaLogoFallback(this)"><img loading="lazy" src="https://cdn.texasufa.org/logos/ibm.png" alt="IBM" onerror="ufaLogoFallback(this)"><img loading="lazy" src="https://cdn.texasufa.org/logos/lockheed-martin.png" alt="Lockheed Martin" onerror="ufaLogoFallback(this)"></div></div>
@@ -4199,7 +4174,7 @@ button[onclick="pubFlipbookNext()"]:hover {
   <section class="section bg-cream">
     <div class="section-tag">Membership tiers</div>
     <h2 class="section-title">Choose your level of involvement</h2>
-    <p class="section-subtitle">All UT Austin students are welcome. No prior finance experience required.</p>
+    <p class="section-subtitle">All UT Austin students are welcome. General Membership requires no prior finance experience.</p>
     <div class="membership-grid reveal">
       <div class="membership-card featured">
         <div class="membership-badge open">Open year-round</div>
@@ -4221,7 +4196,7 @@ button[onclick="pubFlipbookNext()"]:hover {
       <div class="membership-card">
         <div class="membership-badge closed" data-app-badge="analyst">Reopens <span data-reopen-term>spring 2027</span></div>
         <div class="membership-title">Analyst</div>
-        <p class="membership-desc">An introductory program covering finance fundamentals, stock pitches, and market discussions. Welcoming of all UT students with no experience required. Applications open each fall and spring semester.</p>
+        <p class="membership-desc">An introductory program covering finance fundamentals, stock pitches, and market discussions. For students with minimal experience and strong motivation. Applications open each fall and spring semester.</p>
         <div class="membership-price">$30 / semester (in addition to GM)</div>
         <a href="https://www.instagram.com/texasufa/" target="_blank" rel="noopener noreferrer" class="btn-primary" data-app-card-btn="analyst">Follow @texasufa for updates</a>
       </div>
@@ -4244,9 +4219,9 @@ button[onclick="pubFlipbookNext()"]:hover {
 
   <!-- Recruiting Timeline -->
   <section class="section" style="background:var(--green-dark);padding-top:60px;padding-bottom:60px;">
-    <div class="section-tag" style="color:var(--green-pale);">How it works</div>
+    <div class="section-tag keep-tag" style="color:var(--green-pale);">How it works</div>
     <h2 class="section-title" style="color:var(--white);margin-bottom:12px;">Recruitment timeline</h2>
-    <p style="font-size:16px;color:rgba(255,255,255,0.65);line-height:1.8;margin-bottom:42px;">Applications open each fall and spring semester. Follow <a href="https://www.instagram.com/texasufa/" target="_blank" rel="noopener noreferrer" style="color:var(--green-pale);text-decoration:none;font-weight:500;">@texasufa</a> for exact dates each cycle.</p>
+    <p style="font-size:16px;color:rgba(255,255,255,0.82);line-height:1.8;margin-bottom:42px;">Applications open each fall and spring semester. Follow <a href="https://www.instagram.com/texasufa/" target="_blank" rel="noopener noreferrer" style="color:var(--green-pale);text-decoration:none;font-weight:500;">@texasufa</a> for exact dates each cycle.</p>
 
     <!-- Horizontal timeline (desktop) / vertical (mobile) -->
     <div class="recruit-timeline">
@@ -4306,7 +4281,7 @@ button[onclick="pubFlipbookNext()"]:hover {
     <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 0; max-width:100%;" id="faq-grid">
       <div class="faq-col">
         <div class="faq-item reveal">
-          <button class="faq-q" onclick="toggleFaq(this)">
+          <button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">
             What is the difference between analysts and associates?
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="1.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
           </button>
@@ -4316,7 +4291,7 @@ button[onclick="pubFlipbookNext()"]:hover {
           </div></div>
         </div>
         <div class="faq-item reveal">
-          <button class="faq-q" onclick="toggleFaq(this)">
+          <button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">
             Do I have to pay dues, and how do I pay?
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="1.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
           </button>
@@ -4329,35 +4304,49 @@ button[onclick="pubFlipbookNext()"]:hover {
         </div>
         
         <div class="faq-item reveal">
-          <button class="faq-q" onclick="toggleFaq(this)">
-            How do I get into the analyst or associate program?
+          <button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">
+            How do I get into the Analyst or Associate programs?
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="1.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
           </button>
-          <div class="faq-a"><div class="faq-a-inner">Show up to info sessions, meet the team, and be genuine in your application. We look for drive and curiosity, not a perfect GPA or prior finance experience.</div></div>
+          <div class="faq-a"><div class="faq-a-inner">Show up to info sessions, meet the team, and be genuine in your application. We look for drive, curiosity and a foundation you have started building on your own, not a perfect GPA or a finance internship. General Membership needs no experience at all and is the best way to start.</div></div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">
+            Can freshmen and transfer students join?
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="1.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">Yes. General Membership is open to every UT Austin student at any time, including freshmen and transfers. The Analyst Program is built for underclassmen and new members with minimal finance experience, so it is a natural first step.</div></div>
         </div>
       </div>
       <div class="faq-col">
         
         <div class="faq-item reveal">
-          <button class="faq-q" onclick="toggleFaq(this)">
+          <button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">
             Do I need to be a business or finance major?
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="1.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
           </button>
           <div class="faq-a"><div class="faq-a-inner">Not at all. UFA is open to all UT Austin students regardless of major. We have members from CS, Economics, Liberal Arts, Engineering, and more. A genuine interest in finance is what matters.</div></div>
         </div>
         <div class="faq-item reveal">
-          <button class="faq-q" onclick="toggleFaq(this)">
+          <button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">
             Do you host social events?
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="1.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
           </button>
-          <div class="faq-a"><div class="faq-a-inner">Yes, we offer socials for both the Analyst and Associate programs throughout the year. General Members are invited to select events as well.</div></div>
+          <div class="faq-a"><div class="faq-a-inner">Yes, we offer socials for the Analyst Program and both teams throughout the year. General Members are invited to select events as well.</div></div>
         </div>
         <div class="faq-item reveal">
-          <button class="faq-q" onclick="toggleFaq(this)">
+          <button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">
             What is the time commitment?
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="1.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
           </button>
-          <div class="faq-a"><div class="faq-a-inner">General Members attend one weekly meeting on Wednesdays from 5–6 PM. Analysts and Associates have additional meetings and work outside of that time.</div></div>
+          <div class="faq-a"><div class="faq-a-inner">General Members attend one weekly meeting on Wednesdays from 5–6 PM. Analysts and Investment and Consulting Team members have additional meetings and work outside of that time.</div></div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">
+            Can international students join?
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="1.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">Yes. UFA is open to all UT Austin students regardless of background, major or citizenship, and the same membership options apply to everyone.</div></div>
         </div>
       </div>
     </div><!-- /faq-grid -->
@@ -4381,7 +4370,7 @@ button[onclick="pubFlipbookNext()"]:hover {
   </div>
 
   <section class="pub-section bg-cream">
-    <div class="section-tag">Equity Research Journal</div>
+    <div class="section-tag keep-tag">Equity Research Journal</div>
     <h2 class="section-title">Member-authored company analysis</h2>
     <p class="section-subtitle">In-depth equity research and market analysis written by our Investment Team members, covering public companies across industries.</p>
 
@@ -4435,7 +4424,7 @@ button[onclick="pubFlipbookNext()"]:hover {
   <hr class="divider">
 
   <section class="pub-section bg-cream">
-    <div class="section-tag">Blog</div>
+    <div class="section-tag keep-tag">Blog</div>
     <h2 class="section-title">Member-authored commentary</h2>
     <p class="section-subtitle">Periodic commentary from UFA Investment Team members on the companies, deals, and macro trends they're actively following.</p>
 
@@ -4626,7 +4615,7 @@ button[onclick="pubFlipbookNext()"]:hover {
       <div class="contact-form-area">
         <div style="margin-bottom:24px;">
           <div style="font-family:var(--font-display);font-size:20px;font-weight:500;margin-bottom:6px;">Send us a message</div>
-          <p style="font-size:14px;color:var(--text-muted);">We'll get back to you within 48 hours.</p>
+          <p style="font-size:14px;color:var(--text-muted);">We'll get back to you as soon as we can.</p>
         </div>
         <div class="form-group">
           <label class="form-label" for="contact-name">Your name</label>
@@ -4675,6 +4664,7 @@ button[onclick="pubFlipbookNext()"]:hover {
     </div>
   </div>
 
+
   <!-- Four pillars — OPTION 2: Editorial two-column -->
   <section class="section bg-cream" style="padding-bottom:30px;">
     <div class="why-intro">
@@ -4711,7 +4701,7 @@ button[onclick="pubFlipbookNext()"]:hover {
       <div class="reveal" style="padding:36px 48px 36px 0;">
         <div style="font-size:11px;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;color:var(--text-muted);margin-bottom:16px;">03</div>
         <h3 style="font-family:var(--font-display);font-size:28px;font-weight:400;color:var(--text-dark);line-height:1.2;margin:0 0 16px;">Involvement at every level</h3>
-        <p style="font-size:15px;color:var(--text-muted);line-height:1.75;margin:0;">No matter where you are in your finance journey, there is a place for you in UFA. General Member, Analyst, or Associate, you choose how deep you go.</p>
+        <p style="font-size:15px;color:var(--text-muted);line-height:1.75;margin:0;">No matter where you are in your finance journey, there is a place for you in UFA. General Member, Analyst, or Investment or Consulting Team member, you choose how deep you go.</p>
       </div>
 
       <div class="reveal" style="padding:36px 0 36px 48px;border-left:1px solid var(--border);">
@@ -4727,7 +4717,7 @@ button[onclick="pubFlipbookNext()"]:hover {
       <div style="font-family:var(--font-display);font-size:56px;font-weight:500;color:var(--green-pale);flex-shrink:0;line-height:1;">75%</div>
       <div>
         <h3 style="font-family:var(--font-display);font-size:20px;font-weight:500;color:var(--white);margin-bottom:8px;">A clear path upward</h3>
-        <p style="font-size:15px;color:rgba(255,255,255,0.7);line-height:1.75;margin:0;">Three in four Investment and Consulting Associates began in the Analyst Program. UFA rewards commitment, and the Analyst Program is the proven pipeline into our most selective teams.</p>
+        <p style="font-size:15px;color:rgba(255,255,255,0.7);line-height:1.75;margin:0;">Three in four Investment and Consulting Team members began in the Analyst Program. UFA rewards commitment, and the Analyst Program is the proven pipeline into our most selective teams.</p>
       </div>
     </div>
 
@@ -4890,11 +4880,11 @@ button[onclick="pubFlipbookNext()"]:hover {
             <p style="font-size:13px;color:#6B7D6B;line-height:1.6;">Sign in with your UT email to check in to meetings and track your attendance.</p>
           </div>
           <div style="margin-bottom:16px;">
-            <label style="display:block;font-size:12px;font-weight:600;color:#3A4A3A;margin-bottom:6px;text-transform:uppercase;letter-spacing:0.06em;">UT Email</label>
+            <label for="eid-input" style="display:block;font-size:12px;font-weight:600;color:#3A4A3A;margin-bottom:6px;text-transform:uppercase;letter-spacing:0.06em;">UT Email</label>
             <input id="eid-input" type="email" placeholder="abc1234@utexas.edu" aria-label="UT email" autocomplete="username" style="width:100%;padding:11px 14px;border:1px solid rgba(46,74,46,0.2);border-radius:6px;font-family:'DM Sans',sans-serif;font-size:14px;color:#1C2B1C;background:#fff;box-sizing:border-box;" onkeydown="if(event.key==='Enter')portalLogin()">
           </div>
           <div style="margin-bottom:24px;">
-            <label style="display:block;font-size:12px;font-weight:600;color:#3A4A3A;margin-bottom:6px;text-transform:uppercase;letter-spacing:0.06em;">Password</label>
+            <label for="pw-input" style="display:block;font-size:12px;font-weight:600;color:#3A4A3A;margin-bottom:6px;text-transform:uppercase;letter-spacing:0.06em;">Password</label>
             <input id="pw-input" type="password" placeholder="Your portal password" aria-label="Password" autocomplete="current-password" style="width:100%;padding:11px 14px;border:1px solid rgba(46,74,46,0.2);border-radius:6px;font-family:'DM Sans',sans-serif;font-size:14px;color:#1C2B1C;background:#fff;box-sizing:border-box;" onkeydown="if(event.key==='Enter')portalLogin()">
           </div>
           <button id="login-btn" onclick="portalLogin()" style="width:100%;background:#1C2B1C;color:#fff;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;padding:13px;border-radius:6px;border:none;cursor:pointer;letter-spacing:0.02em;transition:background 0.2s;" onmouseover="this.style.background='#3D6B3D'" onmouseout="this.style.background='#1C2B1C'">Sign in</button>
@@ -4921,26 +4911,26 @@ button[onclick="pubFlipbookNext()"]:hover {
             <p style="font-size:13px;color:#6B7D6B;">Enter your details to create your member account.</p>
           </div>
           <div style="margin-bottom:12px;">
-            <label style="display:block;font-size:12px;font-weight:600;color:#3A4A3A;margin-bottom:5px;text-transform:uppercase;letter-spacing:0.06em;">Full Name <span style="text-transform:none;letter-spacing:0;font-weight:400;color:#6B7D6B;">(first and last)</span></label>
+            <label for="signup-name" style="display:block;font-size:12px;font-weight:600;color:#3A4A3A;margin-bottom:5px;text-transform:uppercase;letter-spacing:0.06em;">Full Name <span style="text-transform:none;letter-spacing:0;font-weight:400;color:#6B7D6B;">(first and last)</span></label>
             <input id="signup-name" type="text" placeholder="First and last name, e.g. Jordan Smith" aria-label="Full name (first and last)" autocomplete="name" style="width:100%;padding:10px 13px;border:1px solid rgba(46,74,46,0.2);border-radius:6px;font-family:'DM Sans',sans-serif;font-size:14px;color:#1C2B1C;background:#fff;box-sizing:border-box;">
           </div>
           <div style="margin-bottom:12px;">
-            <label style="display:block;font-size:12px;font-weight:600;color:#3A4A3A;margin-bottom:5px;text-transform:uppercase;letter-spacing:0.06em;">UT Email</label>
+            <label for="signup-email" style="display:block;font-size:12px;font-weight:600;color:#3A4A3A;margin-bottom:5px;text-transform:uppercase;letter-spacing:0.06em;">UT Email</label>
             <input id="signup-email" type="email" placeholder="abc1234@utexas.edu" aria-label="UT email" autocomplete="email" style="width:100%;padding:10px 13px;border:1px solid rgba(46,74,46,0.2);border-radius:6px;font-family:'DM Sans',sans-serif;font-size:14px;color:#1C2B1C;background:#fff;box-sizing:border-box;">
           </div>
           <div class="signup-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;">
             <div>
-              <label style="display:block;font-size:12px;font-weight:600;color:#3A4A3A;margin-bottom:5px;text-transform:uppercase;letter-spacing:0.06em;">UT EID</label>
+              <label for="signup-eid" style="display:block;font-size:12px;font-weight:600;color:#3A4A3A;margin-bottom:5px;text-transform:uppercase;letter-spacing:0.06em;">UT EID</label>
               <input id="signup-eid" type="text" placeholder="abc1234" aria-label="UT EID" style="width:100%;padding:10px 13px;border:1px solid rgba(46,74,46,0.2);border-radius:6px;font-family:'DM Sans',sans-serif;font-size:14px;color:#1C2B1C;background:#fff;box-sizing:border-box;">
             </div>
             <div>
-              <label style="display:block;font-size:12px;font-weight:600;color:#3A4A3A;margin-bottom:5px;text-transform:uppercase;letter-spacing:0.06em;">Graduation Year</label>
+              <label for="signup-grad-year" style="display:block;font-size:12px;font-weight:600;color:#3A4A3A;margin-bottom:5px;text-transform:uppercase;letter-spacing:0.06em;">Graduation Year</label>
               <input id="signup-grad-year" type="text" placeholder="2027" maxlength="4" aria-label="Graduation year" style="width:100%;padding:10px 13px;border:1px solid rgba(46,74,46,0.2);border-radius:6px;font-family:'DM Sans',sans-serif;font-size:14px;color:#1C2B1C;background:#fff;box-sizing:border-box;">
             </div>
           </div>
           <div class="signup-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;">
             <div>
-              <label style="display:block;font-size:12px;font-weight:600;color:#3A4A3A;margin-bottom:5px;text-transform:uppercase;letter-spacing:0.06em;">Role</label>
+              <label for="signup-role" style="display:block;font-size:12px;font-weight:600;color:#3A4A3A;margin-bottom:5px;text-transform:uppercase;letter-spacing:0.06em;">Role</label>
               <select id="signup-role" aria-label="Role" style="width:100%;padding:10px 13px;border:1px solid rgba(46,74,46,0.2);border-radius:6px;font-family:'DM Sans',sans-serif;font-size:14px;color:#1C2B1C;background:#fff;box-sizing:border-box;appearance:none;-webkit-appearance:none;background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236B7D6B' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E&quot;);background-repeat:no-repeat;background-position:right 13px center;">
                 <option value="" disabled selected>Select…</option>
                 <option value="General Member">General Member</option>
@@ -4951,21 +4941,21 @@ button[onclick="pubFlipbookNext()"]:hover {
               </select>
             </div>
             <div>
-              <label style="display:block;font-size:12px;font-weight:600;color:#3A4A3A;margin-bottom:5px;text-transform:uppercase;letter-spacing:0.06em;">Major</label>
+              <label for="signup-major" style="display:block;font-size:12px;font-weight:600;color:#3A4A3A;margin-bottom:5px;text-transform:uppercase;letter-spacing:0.06em;">Major</label>
               <input id="signup-major" type="text" placeholder="Finance" aria-label="Major" style="width:100%;padding:10px 13px;border:1px solid rgba(46,74,46,0.2);border-radius:6px;font-family:'DM Sans',sans-serif;font-size:14px;color:#1C2B1C;background:#fff;box-sizing:border-box;">
             </div>
           </div>
           <div style="margin-bottom:12px;">
-            <label style="display:block;font-size:12px;font-weight:600;color:#3A4A3A;margin-bottom:5px;text-transform:uppercase;letter-spacing:0.06em;">Phone Number</label>
+            <label for="signup-phone" style="display:block;font-size:12px;font-weight:600;color:#3A4A3A;margin-bottom:5px;text-transform:uppercase;letter-spacing:0.06em;">Phone Number</label>
             <input id="signup-phone" type="tel" placeholder="(512) 555-0134" aria-label="Phone number" autocomplete="tel" maxlength="20" style="width:100%;padding:10px 13px;border:1px solid rgba(46,74,46,0.2);border-radius:6px;font-family:'DM Sans',sans-serif;font-size:14px;color:#1C2B1C;background:#fff;box-sizing:border-box;">
           </div>
           <div class="signup-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px;">
             <div>
-              <label style="display:block;font-size:12px;font-weight:600;color:#3A4A3A;margin-bottom:5px;text-transform:uppercase;letter-spacing:0.06em;">Password</label>
-              <input id="signup-password" type="password" placeholder="Choose a password" aria-label="Password" autocomplete="new-password" style="width:100%;padding:10px 13px;border:1px solid rgba(46,74,46,0.2);border-radius:6px;font-family:'DM Sans',sans-serif;font-size:14px;color:#1C2B1C;background:#fff;box-sizing:border-box;">
+              <label for="signup-password" style="display:block;font-size:12px;font-weight:600;color:#3A4A3A;margin-bottom:5px;text-transform:uppercase;letter-spacing:0.06em;">Password</label>
+              <input id="signup-password" type="password" placeholder="Choose a password (min 8 characters)" aria-label="Password" autocomplete="new-password" style="width:100%;padding:10px 13px;border:1px solid rgba(46,74,46,0.2);border-radius:6px;font-family:'DM Sans',sans-serif;font-size:14px;color:#1C2B1C;background:#fff;box-sizing:border-box;">
             </div>
             <div>
-              <label style="display:block;font-size:12px;font-weight:600;color:#3A4A3A;margin-bottom:5px;text-transform:uppercase;letter-spacing:0.06em;">Confirm Password</label>
+              <label for="signup-password-confirm" style="display:block;font-size:12px;font-weight:600;color:#3A4A3A;margin-bottom:5px;text-transform:uppercase;letter-spacing:0.06em;">Confirm Password</label>
               <input id="signup-password-confirm" type="password" placeholder="Re-enter password" aria-label="Confirm password" autocomplete="new-password" style="width:100%;padding:10px 13px;border:1px solid rgba(46,74,46,0.2);border-radius:6px;font-family:'DM Sans',sans-serif;font-size:14px;color:#1C2B1C;background:#fff;box-sizing:border-box;">
             </div>
           </div>
@@ -4994,7 +4984,7 @@ button[onclick="pubFlipbookNext()"]:hover {
               <p style="font-size:13px;color:#6B7D6B;line-height:1.6;">Enter your UT email and we'll send you a sign-in link, no password needed.</p>
             </div>
             <div style="margin-bottom:24px;">
-              <label style="display:block;font-size:12px;font-weight:600;color:#3A4A3A;margin-bottom:6px;text-transform:uppercase;letter-spacing:0.06em;">UT Email</label>
+              <label for="magic-email" style="display:block;font-size:12px;font-weight:600;color:#3A4A3A;margin-bottom:6px;text-transform:uppercase;letter-spacing:0.06em;">UT Email</label>
               <input id="magic-email" type="email" placeholder="abc1234@utexas.edu" aria-label="UT email" autocomplete="email" style="width:100%;padding:11px 14px;border:1px solid rgba(46,74,46,0.2);border-radius:6px;font-family:'DM Sans',sans-serif;font-size:14px;color:#1C2B1C;background:#fff;box-sizing:border-box;" onkeydown="if(event.key==='Enter')sendMagicLink()">
             </div>
             <button onclick="sendMagicLink()" style="width:100%;background:#1C2B1C;color:#fff;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;padding:13px;border-radius:6px;border:none;cursor:pointer;transition:background 0.2s;" onmouseover="this.style.background='#3D6B3D'" onmouseout="this.style.background='#1C2B1C'">Send Magic Link</button>
@@ -5018,7 +5008,7 @@ button[onclick="pubFlipbookNext()"]:hover {
               <p style="font-size:13px;color:#6B7D6B;line-height:1.6;">Enter your UT email and we'll send you a link to reset your password.</p>
             </div>
             <div style="margin-bottom:24px;">
-              <label style="display:block;font-size:12px;font-weight:600;color:#3A4A3A;margin-bottom:6px;text-transform:uppercase;letter-spacing:0.06em;">UT Email</label>
+              <label for="forgot-email" style="display:block;font-size:12px;font-weight:600;color:#3A4A3A;margin-bottom:6px;text-transform:uppercase;letter-spacing:0.06em;">UT Email</label>
               <input id="forgot-email" type="email" placeholder="abc1234@utexas.edu" aria-label="UT email" autocomplete="email" style="width:100%;padding:11px 14px;border:1px solid rgba(46,74,46,0.2);border-radius:6px;font-family:'DM Sans',sans-serif;font-size:14px;color:#1C2B1C;background:#fff;box-sizing:border-box;" onkeydown="if(event.key==='Enter')sendPasswordReset()">
             </div>
             <button onclick="sendPasswordReset()" style="width:100%;background:#1C2B1C;color:#fff;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;padding:13px;border-radius:6px;border:none;cursor:pointer;transition:background 0.2s;" onmouseover="this.style.background='#3D6B3D'" onmouseout="this.style.background='#1C2B1C'">Send Reset Link</button>
@@ -5042,11 +5032,11 @@ button[onclick="pubFlipbookNext()"]:hover {
               <p style="font-size:13px;color:#6B7D6B;line-height:1.6;">Choose a new password for your account.</p>
             </div>
             <div style="margin-bottom:14px;">
-              <label style="display:block;font-size:12px;font-weight:600;color:#3A4A3A;margin-bottom:6px;text-transform:uppercase;letter-spacing:0.06em;">New Password</label>
-              <input id="reset-password" type="password" placeholder="New password (min 6 characters)" aria-label="New password" autocomplete="new-password" style="width:100%;padding:11px 14px;border:1px solid rgba(46,74,46,0.2);border-radius:6px;font-family:'DM Sans',sans-serif;font-size:14px;color:#1C2B1C;background:#fff;box-sizing:border-box;">
+              <label for="reset-password" style="display:block;font-size:12px;font-weight:600;color:#3A4A3A;margin-bottom:6px;text-transform:uppercase;letter-spacing:0.06em;">New Password</label>
+              <input id="reset-password" type="password" placeholder="New password (min 8 characters)" aria-label="New password" autocomplete="new-password" style="width:100%;padding:11px 14px;border:1px solid rgba(46,74,46,0.2);border-radius:6px;font-family:'DM Sans',sans-serif;font-size:14px;color:#1C2B1C;background:#fff;box-sizing:border-box;">
             </div>
             <div style="margin-bottom:24px;">
-              <label style="display:block;font-size:12px;font-weight:600;color:#3A4A3A;margin-bottom:6px;text-transform:uppercase;letter-spacing:0.06em;">Confirm Password</label>
+              <label for="reset-password-confirm" style="display:block;font-size:12px;font-weight:600;color:#3A4A3A;margin-bottom:6px;text-transform:uppercase;letter-spacing:0.06em;">Confirm Password</label>
               <input id="reset-password-confirm" type="password" placeholder="Re-enter new password" aria-label="Confirm new password" autocomplete="new-password" style="width:100%;padding:11px 14px;border:1px solid rgba(46,74,46,0.2);border-radius:6px;font-family:'DM Sans',sans-serif;font-size:14px;color:#1C2B1C;background:#fff;box-sizing:border-box;" onkeydown="if(event.key==='Enter')submitNewPassword()">
             </div>
             <button onclick="submitNewPassword()" style="width:100%;background:#1C2B1C;color:#fff;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;padding:13px;border-radius:6px;border:none;cursor:pointer;transition:background 0.2s;" onmouseover="this.style.background='#3D6B3D'" onmouseout="this.style.background='#1C2B1C'">Set New Password</button>
@@ -6635,7 +6625,7 @@ button[onclick="pubFlipbookNext()"]:hover {
 }
 .ufa-board-contact {
   font-size: 13px;
-  color: #556655;
+  color: #485A48;
   margin-top: 12px;
   line-height: 1.7;
   word-break: break-word;
@@ -8102,7 +8092,7 @@ function itkInjectCss() {
 .itk-row.closed{background:#FAF8F3;}
 .itk-row.closed .itk-co,.itk-row.closed .itk-role{opacity:.6;}
 .itk-co{font:600 15px var(--font-body,sans-serif);color:#1C2B1C;}
-.itk-role{font-size:13px;color:#556655;margin-top:2px;}
+.itk-role{font-size:13px;color:#485A48;margin-top:2px;}
 .itk-meta{font-size:13px;color:#3A4A3A;}
 .itk-meta small{display:none;font-size:11px;color:#8A988A;text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px;}
 .itk-pill{display:inline-block;border-radius:999px;padding:3px 10px;font:600 11.5px var(--font-body,sans-serif);background:#E8EFE6;color:#2E4A2E;}
@@ -8610,6 +8600,7 @@ async function renderLeaderboard(useCache) {
     allAttendance = r1.data || [];
     allMembers    = (r2.data || []).filter(function(m){ return m.status !== 'pending'; });
     LB_CACHE = { att: allAttendance, members: allMembers };
+    if (window.ufaRedrawBadges) window.ufaRedrawBadges();
   }
 
   // Build the "Points from" dropdown from the event types that actually exist.
@@ -9521,7 +9512,7 @@ async function changePassword() {
   var pw  = document.getElementById('profile-new-pw').value;
   var pw2 = document.getElementById('profile-confirm-pw').value;
   var msg = document.getElementById('pw-change-msg');
-  if (!pw || pw.length < 6) { msg.style.display='block'; msg.style.color='#8b2e2e'; msg.textContent='Password must be at least 6 characters.'; return; }
+  if (!pw || pw.length < 8) { msg.style.display='block'; msg.style.color='#8b2e2e'; msg.textContent='Password must be at least 8 characters.'; return; }
   if (pw !== pw2) { msg.style.display='block'; msg.style.color='#8b2e2e'; msg.textContent='Passwords do not match.'; return; }
   var res = await sb.auth.updateUser({ password: pw });
   if (res.error) { msg.style.display='block'; msg.style.color='#8b2e2e'; msg.textContent='Error: '+res.error.message; return; }
@@ -19565,7 +19556,7 @@ async function toggleVisibility(uiKey, settingKey, turnOn) {
   <div class="footer-top">
     <div class="footer-brand">
       <div class="footer-logo-text">University Finance Association</div>
-      <p class="footer-tagline">The oldest McCombs-affiliated finance organization at UT Austin, building finance leaders since 1951.</p>
+      <p class="footer-tagline">UT Austin's oldest and largest finance organization, building finance leaders since 1951.</p>
       <div class="social-links" style="margin-top:20px;">
         <a href="https://www.instagram.com/texasufa/" target="_blank" rel="noopener noreferrer" class="social-link" style="background:transparent;border-color:rgba(255,255,255,0.15);color:rgba(255,255,255,0.55);">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
@@ -19581,7 +19572,8 @@ async function toggleVisibility(uiKey, settingKey, turnOn) {
       <div class="footer-col-title">Navigation</div>
       <ul class="footer-links">
         <li><a href="/" onclick="showPage('home');return false;">Home</a></li>
-        <li><a href="/about" onclick="showPage('about');return false;">Board</a></li>
+        <li><a href="/why-ufa" onclick="showPage('why-ufa');return false;">Why UFA</a></li>
+        <li><a href="/about" onclick="showPage('about');return false;">Leadership</a></li>
         <li><a href="/teams" onclick="showPage('teams');return false;">Teams</a></li>
         <li><a href="/join" onclick="showPage('join');return false;">Join</a></li>
       </ul>
@@ -19600,6 +19592,9 @@ async function toggleVisibility(uiKey, settingKey, turnOn) {
       <div class="footer-col-title">Apply</div>
       <ul class="footer-links">
         <li><a href="https://utexas.campuslabs.com/engage/organization/texasufa" target="_blank" rel="noopener noreferrer">General Membership</a></li>
+        <li><a href="/teams" onclick="goToTeam('analysts');return false;">Analyst Program</a></li>
+        <li><a href="/teams" onclick="goToTeam('investment');return false;">Investment Team</a></li>
+        <li><a href="/teams" onclick="goToTeam('consulting');return false;">Consulting Team</a></li>
       </ul>
     </div>
     <!-- SPONSORS: to add one, copy the <a class="sponsor-logo-link"> below -->
@@ -19813,12 +19808,11 @@ a.tm-name:hover{color:var(--green-accent);text-decoration:underline;}
     var sub = (p.role ? '<div class="tm-sub tm-role">' + esc(p.role) + '</div>' : '') + (detail ? '<div class="tm-sub">' + esc(detail) + '</div>' : '');
     var ov = p.next ? '<span class="tm-ov">Next: ' + esc(p.next) + '</span>' : '';
     var pcls = 'tm-photo' + (p.photo ? '' : ' mono m' + (tint % 4));
-    var plus = '<span class="bio-plus" aria-hidden="true">+</span>';
-    var bioId = ufaBioRegister(p, isDir ? 'director' : (team || 'member'));
+    var plus = '';   // bios are Executive Board only
     var pbox = p.linkedin
       ? '<a class="' + pcls + '" href="' + esc(p.linkedin) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(p.name) + ' on LinkedIn">' + photo + ov + plus + '</a>'
       : '<div class="' + pcls + '">' + photo + ov + plus + '</div>';
-    return '<div class="tm-card' + (isDir ? ' tm-dir' : '') + '" data-bio="' + esc(bioId) + '">' + pbox +
+    return '<div class="tm-card' + (isDir ? ' tm-dir' : '') + '">' + pbox +
       (isDir ? '<div class="tm-info">' + name + sub + '</div>' : name + sub) + '</div>';
   }
 
@@ -19886,6 +19880,11 @@ a.tm-name:hover{color:var(--green-accent);text-decoration:underline;}
      ════════════════════════════════════════════════════════════════ */
   const UFA_EXTRA_BIOS = {
     // 'grace miller': { bio: '...', hometown: '...', major: '...', year: '2028' },
+    'grace miller': { major: 'Economics' },
+    'varsha ravi': { major: 'BHP, Finance' },
+    'layne nguyen': { major: 'Finance' },
+    'aryan jhaveri': { major: 'Finance' },
+    'william wied': { major: 'Undeclared' },
   };
   const UFA_PEOPLE = {};
   function ufaNormName(n) { return String(n || '').toLowerCase().replace(/\(.*?\)/g, ' ').replace(/[^a-z\s]/g, '').replace(/\s+/g, ' ').trim(); }
@@ -20390,9 +20389,13 @@ body.ufa-bios-on .board-card:hover .board-photo{transform:translateY(-4px);box-s
   function toggleFaq(btn) {
     const item = btn.closest('.faq-item');
     const isOpen = item.classList.contains('open');
-    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    document.querySelectorAll('.faq-item').forEach(i => {
+      i.classList.remove('open');
+      const q = i.querySelector('.faq-q'); if (q) q.setAttribute('aria-expanded', 'false');
+    });
     if (!isOpen) {
       item.classList.add('open');
+      btn.setAttribute('aria-expanded', 'true');
       // Belt-and-suspenders: whatever this item's answer contains (even
       // individually reveal-tagged <p> tags) should just be visible the
       // moment the accordion opens, not wait on scroll-based observation
@@ -20685,7 +20688,7 @@ async function submitNewPassword() {
   msg.style.display = 'none'; err.style.display = 'none';
 
   if (!pw || !pw2) { err.style.display='block'; err.textContent='Please fill in both fields.'; return; }
-  if (pw.length < 6) { err.style.display='block'; err.textContent='Password must be at least 6 characters.'; return; }
+  if (pw.length < 8) { err.style.display='block'; err.textContent='Password must be at least 8 characters.'; return; }
   if (pw !== pw2) { err.style.display='block'; err.textContent='Passwords do not match.'; return; }
 
   const { error } = await sb.auth.updateUser({ password: pw });
@@ -20742,7 +20745,7 @@ sb.auth.onAuthStateChange(async (event, session) => {
  * Creates a new member account using Supabase auth.
  * Reads name, email, and password from the signup form.
  * On success, shows the member dashboard.
- * Validates that the email ends in @utexas.edu.
+ * Accepts any email address.
  */
 async function portalSignup() {
   const name  = document.getElementById('signup-name').value.trim();
@@ -20763,7 +20766,7 @@ async function portalSignup() {
   if (!/^\d{4}$/.test(gradYear)) { err.style.display='block'; err.textContent='Graduation year must be exactly 4 digits.'; return; }
   var phoneDigits = phone.replace(/\D/g, '');
   if (phoneDigits.length < 10 || phoneDigits.length > 11 || (phoneDigits.length === 11 && phoneDigits.charAt(0) !== '1')) { err.style.display='block'; err.textContent='Please enter a valid 10-digit phone number.'; return; }
-  if (pw.length < 6) { err.style.display="block"; err.textContent="Password must be at least 6 characters."; return; }
+  if (pw.length < 8) { err.style.display="block"; err.textContent="Password must be at least 8 characters."; return; }
   if (pw !== pw2) { err.style.display="block"; err.textContent="Passwords do not match."; return; }
 
   // Board signups require admin approval — save as Board-Pending
@@ -21113,7 +21116,7 @@ setTimeout(() => {
       await loadPubFlipbookDeps();
       pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
-      const pdf = await pdfjsLib.getDocument(PUB_PDF_URL).promise;
+      const pdf = await (window.__pubPdf || pdfjsLib.getDocument(PUB_PDF_URL).promise);
       const totalPages = pdf.numPages;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
@@ -21319,6 +21322,28 @@ setTimeout(() => {
         });
       }
       [300, 800, 1800, 3500, 6000, 10000].forEach(function (ms) { setTimeout(healVisiblePages, ms); });
+      // First-open repaint: re-measure the book and re-assign the visible pages' images,
+      // so the first click on Publications never shows blank pages.
+      function pubRevive() {
+        try {
+          const cur = pubFlipbookInstance.getCurrentPageIndex();
+          pubFlipbookInstance.update();
+          pubFlipbookInstance.turnToPage(cur);
+          const imgs = document.querySelectorAll('#pub-flipbook .pub-flipbook-page-inner img');
+          for (let k = Math.max(0, cur - 1); k <= Math.min(imgs.length - 1, cur + 2); k++) {
+            const u = imgs[k].src;
+            if (u && u.indexOf('blob:') === 0) { imgs[k].src = ''; imgs[k].src = u; }
+          }
+        } catch (e) {}
+      }
+      window.pubRevive = pubRevive;
+      [150, 500, 1200, 2500].forEach(function (ms) { setTimeout(pubRevive, ms); });
+      if (window.IntersectionObserver && wrapEl) {
+        const io = new IntersectionObserver(function (es) {
+          if (es.some(function (e) { return e.isIntersecting; })) { setTimeout(pubRevive, 80); setTimeout(pubRevive, 600); }
+        }, { threshold: 0.2 });
+        io.observe(wrapEl);
+      }
       document.addEventListener('visibilitychange', function () { if (!document.hidden) healVisiblePages(); });
       window.addEventListener('resize', function () { setTimeout(healVisiblePages, 350); });
       window.addEventListener('orientationchange', function () { setTimeout(healVisiblePages, 350); });
@@ -21462,11 +21487,26 @@ setTimeout(() => {
   // Start loading the flipbook the first time the Publications page is shown
   // (not on initial page load) so we don't fetch/render a 60+ page PDF
   // before the visitor has even asked to see it.
+  // Preload: fetch the viewer libraries and open the PDF as soon as the site has loaded,
+  // so by the time someone clicks Publications everything is already in the browser.
+  // (The book itself is still built when the page is shown, because it must be measured on screen.)
+  function pubPreload() {
+    loadPubFlipbookDeps().then(function () {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      var pr = pdfjsLib.getDocument(PUB_PDF_URL).promise;
+      window.__pubPdf = pr;
+      pr.catch(function () { window.__pubPdf = null; });
+    }).catch(function () {});
+  }
+  if (document.readyState === 'complete') setTimeout(pubPreload, 300);
+  else window.addEventListener('load', function () { setTimeout(pubPreload, 300); });
+
   const _origShowPagePubHook = window.showPage;
   window.showPage = function(id, updateHistory) {
     _origShowPagePubHook(id, updateHistory);
     if (id === 'publications') {
       initPubFlipbook();
+      if (window.pubRevive) { setTimeout(window.pubRevive, 150); setTimeout(window.pubRevive, 700); }
     }
   };
 </script>
@@ -21772,7 +21812,7 @@ setTimeout(() => {
 (function () {
   var FRAMES = [
     // [ selector, keep, object-position Y, frame IS the <img>, zoom ]
-    ['.mission-band-img',                         .85, '38%', false, 1.42],
+    ['.mission-band-img',                         .90, '62%', false, 1.22],
     ['.team-photo-tall.analyst-comp-photo',       0.78, '98%', false, 1.02],
     ['.team-photo-tall:not(.analyst-comp-photo)', 0.82, '45%', false, 1.00],
     ['.consult-split-photo',                      0.80, '60%', false, 1.15],
@@ -24106,7 +24146,7 @@ function learnAskFromSearch() {
 .fx-learn-hint{margin:0 0 14px;font-size:15px;}
 .fx-learn-bar{align-items:center;margin-bottom:22px;}
 .fx-learn-bar .fx-search{flex:0 1 340px;}
-.fx-seg button{border:0;background:transparent;padding:9px 16px;border-radius:10px;font:500 14px var(--font-body,sans-serif);color:#556655;cursor:pointer;transition:background .15s,color .15s;}
+.fx-seg button{border:0;background:transparent;padding:9px 16px;border-radius:10px;font:500 14px var(--font-body,sans-serif);color:#485A48;cursor:pointer;transition:background .15s,color .15s;}
 .fx-seg button:hover{color:var(--fx-ink);}
 .fx-seg button[aria-selected=true]{background:#fff;color:var(--fx-ink);box-shadow:0 1px 3px rgba(28,43,28,.15);}
 .fx-gd{display:block;}
@@ -24355,7 +24395,7 @@ input[type="date"].fx-input::-webkit-date-and-time-value { text-align: left; }
 /* ── Collapsible sidebar ── */
 .us-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 2px 16px 10px; margin-bottom: 4px; border-bottom: 1px solid rgba(46,74,46,0.09); }
 .us-head .us-me { padding: 0; margin: 0; border: 0; min-width: 0; }
-.us-toggle { flex: none; width: 32px; height: 32px; padding: 0; border-radius: 9px; border: 1px solid rgba(46,74,46,0.14); background: #fff; color: #556655; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.us-toggle { flex: none; width: 32px; height: 32px; padding: 0; border-radius: 9px; border: 1px solid rgba(46,74,46,0.14); background: #fff; color: #485A48; display: flex; align-items: center; justify-content: center; cursor: pointer; }
 .us-toggle:hover { background: #F4F2EB; color: #1C2B1C; }
 .us-toggle svg { transition: transform .2s; }
 @media (min-width: 901px) {
@@ -24434,7 +24474,7 @@ input[type="date"].fx-input::-webkit-date-and-time-value { text-align: left; }
 .eng-phead { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 12px; }
 .eng-pctl { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 .eng-q { padding: 8px 12px; min-width: 190px; border: 1px solid rgba(46,74,46,.18); border-radius: 10px; font: 400 13px 'DM Sans', sans-serif; }
-.eng-idle { display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: #556655; cursor: pointer; }
+.eng-idle { display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: #485A48; cursor: pointer; }
 .eng-tablewrap { overflow-x: auto; }
 .eng-table { width: 100%; border-collapse: collapse; font-size: 13px; color: #1C2B1C; }
 .eng-table th { text-align: left; padding: 10px 12px; font: 600 11px 'DM Sans', sans-serif; letter-spacing: .06em; text-transform: uppercase; color: #6B7D6B; border-bottom: 1px solid rgba(46,74,46,.14); cursor: pointer; white-space: nowrap; user-select: none; }
@@ -26066,7 +26106,6 @@ async function fdRemove(id) {
     { id: 'm5',      label: '5 Meetings',       desc: 'Attend 5 meetings',           icon: 'cal',    goal: 5,   cur: function (c) { return c.meetings; } },
     { id: 'm10',     label: '10 Meetings',      desc: 'Attend 10 meetings',          icon: 'trophy', goal: 10,  cur: function (c) { return c.meetings; } },
     { id: 'social',  label: 'Social Butterfly', desc: 'Attend a social event',       icon: 'users',  goal: 1,   cur: function (c) { return c.socials; } },
-    { id: 'pt10',    label: '10 Points',        desc: 'Earn 10 total points',        icon: 'star',   goal: 10,  cur: function (c) { return c.points; } },
     { id: 'pt25',    label: '25 Points',        desc: 'Earn 25 total points',        icon: 'spark',  goal: 25,  cur: function (c) { return c.points; } },
     { id: 'streak',  label: 'Well-Rounded',     desc: 'Attend 3 kinds of event',     icon: 'layers', goal: 3,   cur: function (c) { return c.types; } },
     { id: 'wk3',     label: 'On a Roll',        desc: 'Attend 3 weeks in a row',     icon: 'flame',  goal: 3,   cur: function (c) { return c.weekRun; } },
@@ -26077,7 +26116,8 @@ async function fdRemove(id) {
     { id: 'resume',  label: 'Resume Ready',     desc: 'Upload your resume',          icon: 'file',   goal: 1,   cur: function (c) { return c.resume; } },
     { id: 'vote',    label: 'Voice Heard',      desc: 'Vote on a pitch',             icon: 'pie',    goal: 1,   cur: function (c) { return c.votes; } },
     { id: 'fam',     label: 'Family Time',      desc: 'Join a family meetup',        icon: 'home',   goal: 1,   cur: function (c) { return c.famMeet; } },
-    { id: 'profile', label: 'All Set',          desc: 'Complete your profile',       icon: 'user',   goal: 4,   cur: function (c) { return c.profileFields; } }
+    { id: 'profile', label: 'All Set',          desc: 'Complete your profile',       icon: 'user',   goal: 4,   cur: function (c) { return c.profileFields; } },
+    { id: 'dist',    label: 'Distinguished',    desc: 'Rank in the top 15 by points', icon: 'star',  goal: 1,   cur: function (c) { return c.top15; } }
   ];
   var myAtt = [];
   var X = { t: 0, busy: false, loaded: false, mockQs: 0, boardMet: 0, resume: 0, votes: 0 };
@@ -26091,6 +26131,21 @@ async function fdRemove(id) {
     ks.forEach(function (k, i) { run = (i && k === ks[i - 1] + 1) ? run + 1 : 1; if (run > best) best = run; });
     return best;
   }
+  /* Distinguished Members: 1 when this member is in the top 15 by points among
+     approved members. Uses the leaderboard's cached data, so it lights up once
+     the leaderboard has loaded (renderLeaderboard redraws badges after it loads). */
+  function top15() {
+    try {
+      if (typeof LB_CACHE === 'undefined' || !LB_CACHE || !LB_CACHE.att) return 0;
+      var me = String(myEmail() || '').toLowerCase(); if (!me) return 0;
+      var ok = {}; (LB_CACHE.members || []).forEach(function (m) { ok[String(m.email || '').toLowerCase()] = 1; });
+      var t = {}; LB_CACHE.att.forEach(function (r) { var e = String(r.email || '').toLowerCase(); if (ok[e]) t[e] = (t[e] || 0) + (Number(r.points) || 1); });
+      if (!t[me]) return 0;
+      var ranked = Object.keys(t).sort(function (x, y) { return t[y] - t[x]; });
+      return ranked.indexOf(me) < 15 ? 1 : 0;
+    } catch (e) { return 0; }
+  }
+  window.ufaRedrawBadges = function () { try { drawBadges(); } catch (e) {} };
   function ctx() {
     var a = myAtt || [], m = member() || {}, types = {};
     a.forEach(function (r) { if (r.event_type) types[r.event_type] = 1; });
@@ -26101,7 +26156,8 @@ async function fdRemove(id) {
       points: a.reduce(function (s, r) { return s + pts(r); }, 0), types: Object.keys(types).length, weekRun: weekRun(a),
       famMeet: a.filter(function (r) { return /^FAM-/.test(String(r.code_used || '')); }).length,
       mockQs: X.mockQs, boardMet: X.boardMet, resume: X.resume, votes: X.votes,
-      profileFields: ['major', 'grad_year', 'linkedin', 'phone'].filter(function (k) { return !!m[k]; }).length
+      profileFields: ['major', 'grad_year', 'linkedin', 'phone'].filter(function (k) { return !!m[k]; }).length,
+      top15: top15()
     };
   }
   function badgeState() {
@@ -26655,7 +26711,6 @@ footer { padding-top: 36px !important; padding-bottom: 22px !important; }
 /* Investment "Where it leads": panel fits its logos instead of a fixed 335px box. */
 @media (min-width: 821px) {
   #tab-investment .iv-row.iv-flip .iv-logos { height: auto !important; padding: 16px 18px !important; gap: 34px 14px !important; }
-  #consult-lower > .iv-row:first-child { align-items: start; }
 }
 /* Friendship photos a little shorter on desktop. */
 @media (min-width: 769px) { .iv-social img { height: 280px !important; } }
@@ -26682,13 +26737,6 @@ footer { padding-top: 36px !important; padding-bottom: 22px !important; }
 @keyframes ufaDashIn { 0% { opacity: 0; } 35% { opacity: 0; } 100% { opacity: 1; } }
 body.ufa-in-dash, #ufa-portal-wrap { background-color: #F4F2EB; }
 @media (min-width: 769px) { .membership-card { padding: 30px 32px !important; } .iv-bar { display: none; } }
-@media (min-width: 821px) {
-  #consult-lower > .iv-row:first-child { grid-template-columns: 1fr !important; gap: 28px !important; }
-  #consult-lower > .iv-row:first-child .cs-list { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
-  #consult-lower > .iv-row:first-child .cs-item { display: block; padding: 0; border: 0; border-top: 1px solid var(--border); padding-top: 18px; }
-  #consult-lower > .iv-row:first-child .cs-item:first-child { padding-top: 18px; }
-  #consult-lower > .iv-row:first-child .cs-item .consult-bullet-dot { display: block; margin: 0 0 12px; }
-}
 #analytics-by-event > div:not(.ufa-exp-hide), #analytics-by-role > div:not(.ufa-exp-hide) { min-height: 76px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; }
 #analytics-by-role > div:not(.ufa-exp-hide) { flex-direction: row; align-items: center; justify-content: space-between; }
 @media (max-width: 900px) { #atab-content-analytics > div[style*="grid-template-columns:1fr 1fr"] { grid-template-columns: 1fr !important; } }
@@ -26727,6 +26775,127 @@ body.ufa-in-dash, #ufa-portal-wrap { background-color: #F4F2EB; }
   #settings-body .lg-btns { width: 100%; }
   #settings-body .lg-btns .ufa-btn { width: auto !important; flex: 1 1 auto; }
 }
+
+/* ── HOME HERO FIX (Dec 2026) ──
+   Desktop: the hero used to be 135vh tall with text pinned to its bottom, so the headline and
+   buttons sat below the first screen. Now it is exactly one screen tall (minus the 80px nav) and
+   the text scales with screen height so it always fits.
+   Phones: the text now starts below the photo instead of on top of faces. */
+@media (min-width: 769px) {
+  html body .hero {
+    height: calc(100vh - 80px) !important;
+    height: calc(100svh - 80px) !important;
+    min-height: 560px !important;
+    max-height: 860px !important;
+  }
+  html body .hero .hero-content { padding-bottom: 48px !important; }
+  html body .hero .hero-eyebrow { font-size: 15px !important; margin-bottom: 14px !important; }
+  html body .hero h1 {
+    font-size: clamp(38px, min(5.2vw, 7.4vh), 68px) !important;
+    line-height: 1.15 !important;
+    margin-bottom: 18px !important;
+  }
+  html body .hero .hero-sub { font-size: 18px !important; margin-bottom: 28px !important; }
+}
+@media (max-width: 768px) {
+  html body .hero .hero-img,
+  html body .hero .hero-overlay { height: 80vw !important; }
+  html body .hero .hero-overlay {
+    background: linear-gradient(to bottom, rgba(22,31,24,0) 70%, rgba(22,31,24,1) 100%) !important;
+  }
+  html body .hero .hero-content { margin-top: 80vw !important; padding-bottom: 20px !important; }
+}
+
+/* ── NEW HOME HERO PHOTO (Spring board, Dec 2026) ──
+   Wide screens (1101px and up): full-width photo with the group's heads pinned near the top and the
+   headline over the suits at the bottom.
+   Tablets and phones: photo on top, headline and buttons underneath so nothing covers faces. */
+@media (min-width: 1101px) {
+  html body .hero {
+    background-color: #141814;
+    height: calc(100vh - 136px) !important;
+    height: calc(100svh - 136px) !important;
+    min-height: 520px !important;
+    max-height: min(820px, calc(52vw + 56px)) !important;
+  }
+  html body .hero .hero-img {
+    background: url('https://pub-6f59cfb453df44c4b5c1a8373848d609.r2.dev/heroes/UFA.Spring.Board-4-smile.jpg') 50% calc(106px - 14vw) / cover no-repeat !important;
+  }
+  html body .hero .hero-content { padding-bottom: 40px !important; }
+  html body .hero .hero-eyebrow { font-size: 14px !important; margin-bottom: 10px !important; }
+  html body .hero h1 {
+    font-size: clamp(36px, min(4.6vw, 6.4vh), 60px) !important;
+    margin-bottom: 14px !important;
+  }
+  html body .hero .hero-sub { font-size: 17px !important; margin-bottom: 22px !important; max-width: 480px !important; }
+}
+
+/* ── NEXT MEETING STRIP (under the home hero) ── */
+.next-meeting { background: var(--cream); border-bottom: 1px solid var(--border); }
+.next-meeting[hidden] { display: none !important; }
+.nm-inner {
+  max-width: 1240px; margin: 0 auto; padding: 14px 32px;
+  display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px 22px;
+  font-family: var(--font-body); font-size: 15px; line-height: 1.4; color: var(--text-dark);
+}
+.nm-label { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: var(--green-accent); }
+.nm-label::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--green-light); }
+.nm-when { font-weight: 600; }
+.nm-meta { color: var(--text-mid); }
+.nm-free { background: var(--green-wash); color: var(--green-mid); font-weight: 600; font-size: 13px; padding: 5px 12px; border-radius: 999px; }
+.nm-link { color: var(--green-accent); font-weight: 600; text-decoration: none; border-bottom: 1px solid currentColor; }
+.nm-link:hover { color: var(--green-dark); }
+@media (max-width: 768px) {
+  .nm-inner { padding: 12px 20px; gap: 6px 14px; font-size: 14px; justify-content: flex-start; }
+}
+@media (max-width: 1100px) {
+  html body .hero { height: auto !important; min-height: 0 !important; max-height: none !important; background: #161f18 !important; }
+  html body .hero .hero-img {
+    top: 0 !important; bottom: auto !important; left: 0 !important; right: 0 !important;
+    width: auto !important; height: 66.7vw !important; aspect-ratio: auto;
+    background: url('https://pub-6f59cfb453df44c4b5c1a8373848d609.r2.dev/heroes/UFA.Spring.Board-4-smile.jpg') 50% 30% / cover no-repeat !important;
+  }
+  html body .hero .hero-overlay {
+    top: 0 !important; bottom: auto !important; height: 66.7vw !important;
+    background: linear-gradient(to bottom, rgba(22,31,24,0) 70%, rgba(22,31,24,1) 100%) !important;
+  }
+  html body .hero .hero-content { margin-top: 66.7vw !important; padding-bottom: 40px !important; }
+}
+@media (max-width: 768px) {
+  html body .hero .hero-img { height: 80vw !important; background-position: 50% 30% !important; }
+  html body .hero .hero-overlay { height: 80vw !important; }
+  html body .hero .hero-content { margin-top: 80vw !important; padding-bottom: 20px !important; }
+}
+
+/* ── MISSION PHOTO (Longhorn hand sign, full-resolution) ──
+   The old rules zoomed this photo 30 to 60 percent and darkened it, which made it look soft.
+   The new photo gets a 28 percent zoom, anchored low so the heads sit near the top of the frame (the old rules used 30 to 60 percent) and no darkening. */
+html body .mission-band-img img {
+  transform: scale(1.28) !important;
+  transform-origin: 50% 65% !important;
+  filter: none !important;
+  object-position: 50% 42% !important;
+}
+
+/* ── NAV: Join stands out for visitors (Change 10g) ──
+   Cream pill so it reads as the next step for new students. Once a member is
+   signed in (body.ufa-signed-in, set by the keep-signed-in script) it goes back to a plain link. */
+html body nav .nav-links a.nav-join {
+  background: #F3EDE1 !important; color: #1C2B1C !important; border-radius: 999px !important;
+  font-weight: 600 !important; padding-left: 16px !important; padding-right: 16px !important;
+}
+html body nav .nav-links a.nav-join:hover { background: #fff !important; color: #1C2B1C !important; }
+html body.ufa-signed-in nav .nav-links a.nav-join { background: transparent !important; color: rgba(255,255,255,0.85) !important; font-weight: 500 !important; }
+@media (max-width: 1100px) {
+  html body nav .nav-links a.nav-join { display: block !important; box-sizing: border-box !important; width: calc(100% - 40px) !important; margin: 6px 20px !important; border-radius: 4px !important; padding-left: 16px !important; }
+  html body nav .nav-links a.nav-join:hover { padding-left: 16px !important; }
+}
+/* Join card: keep the Venmo note on its own line under the price and the free-meeting tag. */
+html body .membership-priceline .membership-venmo-note { flex-basis: 100% !important; text-align: left !important; }
+
+/* Investment page: fund holdings line */
+.iv-fund-holdings { position: relative; z-index: 1; margin: 28px 0 0; font-size: 15px; letter-spacing: .04em; color: var(--green-pale); }
+.iv-fund-holdings strong { color: #fff; font-weight: 600; letter-spacing: .08em; }
 </style>
 <script id="ufa-fixes-dec3-js">
 /* Round 19: visible scroll track under the swipeable pills */
@@ -26998,7 +27167,7 @@ function ufaApplySiteConfig() {
     var st = c.stats;
     if (st) {
       var els = document.querySelectorAll('.stat-num[data-target]');
-      [st.members, st.firms, st.speakers].forEach(function (v, i) {
+      [st.members, st.firms].forEach(function (v, i) {
         var m = /^\s*(\d+)\s*(\D*)$/.exec(v || ''), el = els[i];
         if (!m || !el) return;
         el.setAttribute('data-target', m[1]); el.setAttribute('data-suffix', m[2]); el.textContent = m[1] + m[2];
@@ -27011,7 +27180,7 @@ function ufaApplySiteConfig() {
         var li = /^https?:\/\//i.test(b.linkedin || '') ? b.linkedin : '';
         var ph = b.photo ? '<img loading="lazy" src="' + ufaEsc(b.photo) + '" alt="' + ufaEsc(b.name) + '" onerror="this.style.display=\'none\'">' : '';
         var photo = li ? '<a href="' + ufaEsc(li) + '" target="_blank" rel="noopener noreferrer" class="board-photo-link" tabindex="-1" aria-hidden="true">' + ph + '</a>' : ph;
-        var icon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>';
+        var icon = '';
         var name = li ? '<a class="board-name" href="' + ufaEsc(li) + '" target="_blank" rel="noopener noreferrer">' + icon + '<span>' + ufaEsc(b.name) + '</span></a>' : '<span class="board-name"><span>' + ufaEsc(b.name) + '</span></span>';
         return '<div class="board-card reveal visible"><div class="board-photo">' + photo + '</div>' + name + '<div class="board-role">' + ufaEsc(b.title || '') + '</div></div>';
       }).join('');
@@ -27098,8 +27267,8 @@ async function ufaRenderSettings() {
     ufaSetField('set-d-ry', 'Regular, year ($)', d.regYear || du.regular.year, { type: 'number', w: 110 }) + ufaSetField('set-d-rs', 'Regular, semester ($)', d.regSem || du.regular.semester, { type: 'number', w: 110 }) +
     ufaSetField('set-d-dl', 'Early deadline', dl, { type: 'date', w: 150 }) + ufaSetField('set-d-vm', 'Venmo handle', d.venmo || 'UT-UFA', { w: 150 }) + '</div>', 'set-alert-dues', 'ufaSaveDuesSet()');
 
-  h += ufaSetCard('Home page numbers', 'The three figures in the strip under the hero. Type them like 300+ or 12.', '<div style="display:flex;gap:12px;flex-wrap:wrap;">' +
-    ufaSetField('set-s-m', 'Active members', st.members || '300+', { w: 130 }) + ufaSetField('set-s-f', 'Placement firms', st.firms || '50+', { w: 130 }) + ufaSetField('set-s-s', 'Speakers per semester', st.speakers || '12+', { w: 130 }) + '</div>', 'set-alert-stats', 'ufaSaveStatsSet()');
+  h += ufaSetCard('Home page numbers', 'The three figures in the strip under the hero. Type them like 200+ or 12.', '<div style="display:flex;gap:12px;flex-wrap:wrap;">' +
+    ufaSetField('set-s-m', 'Active members', st.members || '200+', { w: 130 }) + ufaSetField('set-s-f', 'Placement firms', st.firms || '50+', { w: 130 }) + '</div>', 'set-alert-stats', 'ufaSaveStatsSet()');
 
   if (!UFA_BOARD_DRAFT) UFA_BOARD_DRAFT = (Array.isArray(c.board) && c.board.length ? c.board : ufaBoardFromPage()).map(function (b) { return Object.assign({}, b); });
   h += ufaSetCard('Executive board page', 'The public Board page. Edit names and titles, paste a LinkedIn link, and either paste a photo link or press Upload. Use the arrows to reorder. Nothing changes publicly until you press Save.', '<div id="set-board-rows"></div>' +
@@ -27181,7 +27350,7 @@ function ufaSaveDuesSet() {
   ufaSaveGeneric('set-alert-dues', function (c) { c.dues = { earlyYear: ufaV('set-d-ey'), earlySem: ufaV('set-d-es'), regYear: ufaV('set-d-ry'), regSem: ufaV('set-d-rs'), deadline: ufaV('set-d-dl'), venmo: ufaV('set-d-vm') }; });
 }
 function ufaSaveStatsSet() {
-  ufaSaveGeneric('set-alert-stats', function (c) { c.stats = { members: ufaV('set-s-m'), firms: ufaV('set-s-f'), speakers: ufaV('set-s-s') }; });
+  ufaSaveGeneric('set-alert-stats', function (c) { c.stats = { members: ufaV('set-s-m'), firms: ufaV('set-s-f') }; });
 }
 function ufaSaveBoardSet() {
   var rows = UFA_BOARD_DRAFT.filter(function (b) { return (b.name || '').trim(); });
@@ -27632,6 +27801,77 @@ function ufaIdleTouch() {
   };
 })();
 </script>
+<script id="ufa-keep-signed-in">
+/* ── KEEP MEMBERS SIGNED IN (Change 9) ──
+   Supabase already saves the session in this browser (persistSession: true).
+   On load, if this is not a sign-in, magic-link or reset link, restore it and
+   open the dashboard. Members are signed out after 30 days without a visit
+   (7 days for Board and President). The last visit is stored in localStorage. */
+(function () {
+  var KEY = 'ufa_last_seen', DAY = 864e5;
+  var startUrl = window.location.search + window.location.hash;
+  function stamp() { try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {} }
+  function clear() { try { localStorage.removeItem(KEY); } catch (e) {} }
+  function lastSeen() { try { return Number(localStorage.getItem(KEY)) || 0; } catch (e) { return 0; } }
+  function setBodyFlag(on) { document.body.classList.toggle('ufa-signed-in', !!on); }
+
+  // Stamp the visit and flag the body whenever the dashboard opens (password,
+  // magic link, signup or restore); clear both on sign-out.
+  var origShow = window.showDashboard;
+  if (typeof origShow === 'function') {
+    window.showDashboard = function () { stamp(); setBodyFlag(true); return origShow.apply(this, arguments); };
+  }
+  var origOut = window.portalLogout;
+  if (typeof origOut === 'function') {
+    window.portalLogout = function () { clear(); setBodyFlag(false); return origOut.apply(this, arguments); };
+  }
+  // Any later visit while signed in also counts as activity.
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && typeof currentUser !== 'undefined' && currentUser) stamp(); });
+
+  async function restore() {
+    if (/access_token|refresh_token|error=|type=recovery|[?&]code=/.test(startUrl)) return;   // handled by the sign-in scripts
+    if (typeof sb === 'undefined' || !sb.auth) return;
+    var res = await sb.auth.getSession();
+    var session = res && res.data ? res.data.session : null;
+    if (!session || !session.user) return;
+    if (typeof currentUser !== 'undefined' && currentUser) return;   // someone else already signed them in
+
+    var member = await fetchMember(session.user.email);
+    if (!member) { await sb.auth.signOut(); clear(); return; }
+
+    var isBoard = ['Board', 'President'].indexOf(member.role) !== -1 && member.status !== 'pending';
+    var limit = (isBoard ? 7 : 30) * DAY, seen = lastSeen();
+    if (seen && Date.now() - seen > limit) {
+      await sb.auth.signOut(); clear();
+      if (window.ufaNotice && document.body.dataset.page === 'portal') window.ufaNotice('You were signed out after a long break. Please sign in again.', 'info');
+      return;
+    }
+    currentUser = session.user;
+    currentMember = member;
+    window.showDashboard();
+  }
+  function go() { restore().catch(function (e) { console.error('keep signed in', e); }); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+})();
+</script>
+
+<style id="ufa-dec8-polish">
+.iv-open-note--closed { color: #8b2e2e; background: #f4e6e6; border-color: rgba(139,46,46,0.25); }
+.iv-open-note--closed::before { background: #b84a4a; box-shadow: 0 0 0 3px rgba(139,46,46,0.12); }
+/* Stats numbers: soft champagne gold */
+.stat-num { color: #E3D3A6 !important; }
+/* Stats label legibility */
+.stat-label { color: rgba(255,255,255,0.78) !important; }
+/* Keyboard focus */
+a:focus-visible, button:focus-visible, [role="button"]:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--green-accent); outline-offset: 2px; }
+.stats-bar a:focus-visible, .mission-band a:focus-visible, footer a:focus-visible { outline-color: #fff; }
+/* Nav: the page you are on gets a light highlight and bolder text; buttons keep their resting look */
+.nav-links a.active:not(.nav-cta) { color: #fff; font-weight: 600; background: rgba(255,255,255,0.12); }
+nav .nav-links a.active:focus-visible { outline: none; }
+nav .nav-links a.nav-cta.active { box-shadow: none !important; }
+nav .nav-links a.nav-cta.outline.active { background: transparent !important; }
+</style>
+
 </body>
 </html>
 <!-- PORTAL_SCRIPT_MARKER -->
