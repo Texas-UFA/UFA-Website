@@ -1352,7 +1352,7 @@ align-items: flex-end;
   display: flex;
   align-items: flex-end;
   justify-content: flex-start;
-  background: url("https://cdn.texasufa.org/heroes/publications.jpg") center 4% / cover no-repeat;
+  background: url("https://cdn.texasufa.org/heroes/publications.jpg") center 12% / cover no-repeat;
   z-index: 2;
   isolation: isolate;
 }
@@ -26819,7 +26819,7 @@ body.ufa-in-dash, #ufa-portal-wrap { background-color: #F4F2EB; }
     max-height: min(820px, calc(52vw + 56px)) !important;
   }
   html body .hero .hero-img {
-    background: url('https://pub-6f59cfb453df44c4b5c1a8373848d609.r2.dev/heroes/UFA.Spring.Board-4-smile.jpg') 50% calc(106px - 14vw) / cover no-repeat !important;
+    background: url('https://pub-6f59cfb453df44c4b5c1a8373848d609.r2.dev/heroes/UFA.Spring.Board-4-smile.jpg') 50% calc(82px - 14vw) / cover no-repeat !important;
   }
   html body .hero .hero-content { padding-bottom: 40px !important; }
   html body .hero .hero-eyebrow { font-size: 14px !important; margin-bottom: 10px !important; }
@@ -27865,8 +27865,10 @@ function ufaIdleTouch() {
 /* Keyboard focus */
 a:focus-visible, button:focus-visible, [role="button"]:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--green-accent); outline-offset: 2px; }
 .stats-bar a:focus-visible, .mission-band a:focus-visible, footer a:focus-visible { outline-color: #fff; }
-/* Nav: the page you are on gets a light highlight and bolder text; buttons keep their resting look */
-.nav-links a.active:not(.nav-cta) { color: #fff; font-weight: 600; background: rgba(255,255,255,0.12); }
+/* Nav: the page you are on gets bolder text; buttons keep their resting look */
+.nav-links a.active:not(.nav-cta) { color: #fff; font-weight: 600; }
+/* Analyst tab: photo centered vertically against the text column */
+@media (min-width: 821px) { #tab-analysts > .two-col { align-items: center; } }
 nav .nav-links a.active:focus-visible { outline: none; }
 nav .nav-links a.nav-cta.active { box-shadow: none !important; }
 nav .nav-links a.nav-cta.outline.active { background: transparent !important; }
