@@ -1724,10 +1724,12 @@ align-items: flex-end;
 @media (max-width: 768px) {
   /* Scales rendered text only — images, spacing and layout are untouched.
      Works regardless of whether a size came from CSS or an inline style,
-     which matters here: 326 font-sizes are declared inline. */
+     which matters here: 326 font-sizes are declared inline.
+     90% (was 80%): at 80% normal 14px text rendered at 11px — too small to read
+     comfortably and below Google's 12px mobile-legibility check. */
   html {
-    -webkit-text-size-adjust: 80%;
-    text-size-adjust: 80%;
+    -webkit-text-size-adjust: 90%;
+    text-size-adjust: 90%;
   }
 
 
@@ -2662,7 +2664,7 @@ footer { padding-bottom: 32px; }
   .join-hero {
     /* cover (not 115%): zooming past the photo's real size made it look blurry */
     background-size: cover !important;
-    background-position: center 56% !important;
+    background-position: center 70% !important; /* keeps the whole group (heads to feet) in frame on wide screens */
   }
   .mission-band-img img {
     object-position: center 60% !important;
@@ -3682,6 +3684,43 @@ button[onclick="pubFlipbookNext()"]:hover {
     background-size: 165% !important;
     background-position: center 20% !important;
   }
+}
+
+/* ── GROUP-PHOTO HEROES ON PHONES & TABLETS (≤900px) ──
+   Join, Publications and Contact are group photos. On narrow screens the
+   banner takes the photo's own shape, so the whole group shows and nobody at
+   the edges is cut off. (Must stay after the mobile rules above to win.) */
+@media (max-width: 900px) {
+  .join-hero, .pub-hero, .contact-hero {
+    height: auto !important;
+    min-height: 0 !important;
+    background-size: cover !important;
+    background-position: center center !important;
+  }
+  .join-hero    { aspect-ratio: 4 / 3; }        /* join.jpg 2000×1500 */
+  .pub-hero     { aspect-ratio: 5152 / 4122; }  /* publications.jpg */
+  .contact-hero { aspect-ratio: 3 / 2; }        /* contact.jpg 2000×1333 */
+}
+
+/* ── MEMBER PORTAL: NOTHING HIDDEN OR CUT OFF ON ANY SCREEN ──
+   "#page-portal" in front makes these win over the older rules (and the
+   styles the portal script adds at runtime) without reordering anything. */
+/* Admin sub-tabs (13 of them): wrap onto extra rows instead of a sideways strip
+   with a hidden scrollbar, so every tab is visible. */
+#page-portal .admin-tab-nav { flex-wrap: wrap !important; overflow-x: visible !important; }
+/* Resources filter chips: wrap instead of scrolling sideways on phones. */
+#page-portal #resources-filter,
+#page-portal #leaderboard-event-chips,
+#page-portal #leaderboard-role-chips { flex-wrap: wrap !important; overflow-x: visible !important; }
+#page-portal #leaderboard-filters > div { flex-wrap: wrap !important; }
+/* Internship link buttons: show the whole name (it was cut off with "…"). */
+#page-portal .itk-btn {
+  white-space: normal !important; overflow: visible !important; text-overflow: clip !important;
+  overflow-wrap: anywhere; line-height: 1.35;
+}
+/* Phones: the small uppercase labels came out under 10px; bring them up a bit. */
+@media (max-width: 768px) {
+  #page-portal .ufa-label, #page-portal .ufa-board-role { font-size: 12.5px !important; }
 }
 </style>
 
@@ -11657,7 +11696,7 @@ function renderRosterTable(members) {
         + ROLES.map(function(r){ return '<option value="'+r+'"'+(r===m.role?' selected':'')+'>'+r+'</option>'; }).join('')
         + '</select>';
       var nameCell = '<td style="padding:10px 12px;font-weight:'+(isPending?'600':'500')+';color:#1C2B1C;white-space:nowrap;">'+(isPending?ufaIcon('clock', 13)+' ':'')+(m.name||'--')+(!isMobile && m.linkedin && /^https?:\/\//i.test(m.linkedin) ? ' <a href="'+ufaEsc(m.linkedin)+'" target="_blank" rel="noopener noreferrer" title="LinkedIn" style="font-size:11px;color:#3D6B3D;margin-left:6px;">in</a>' : '')+'</td>';
-      var emailCell = '<td style="padding:10px 12px;color:#6B7D6B;font-size:12px;max-width:'+(isMobile?'100px':'200px')+';overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">'+(m.email||'--')+'</td>';
+      var emailCell = '<td style="padding:10px 12px;color:#6B7D6B;font-size:12px;max-width:'+(isMobile?'160px':'220px')+';overflow-wrap:anywhere;line-height:1.35;">'+(m.email||'--')+'</td>'; // full email, wraps if needed
       var roleCell  = '<td style="padding:10px 12px;"><span style="font-size:11px;font-weight:600;padding:2px 8px;border-radius:3px;background:'+roleBg+';color:'+roleColor+';white-space:nowrap;">'+(m.role||'--')+'</span></td>';
       var ptsCell   = '<td style="padding:10px 12px;font-weight:600;color:#3D6B3D;">'+m.totalPoints+'</td>';
       var selectCell= '<td style="padding:10px 12px;">'+roleSelect+'</td>';
@@ -11672,7 +11711,7 @@ function renderRosterTable(members) {
           +'<td style="padding:10px 8px;color:#6B7D6B;font-family:monospace;font-size:12px;width:1%;white-space:nowrap;">'+(ufaEsc(ufaCleanEid(m.eid))||'--')+'</td>'
           +roleCell
           +'<td style="padding:10px 12px;color:#6B7D6B;">'+(m.semester||'--')+'</td>'
-          +'<td style="padding:10px 12px;color:#6B7D6B;max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">'+(m.major ? ufaEsc(m.major) : '--')+'</td>'
+          +'<td style="padding:10px 12px;color:#6B7D6B;max-width:180px;min-width:140px;line-height:1.35;">'+(m.major ? ufaEsc(m.major) : '--')+'</td>' /* major wraps instead of being cut off */
           +'<td style="padding:10px 12px;color:#6B7D6B;">'+(m.grad_year||'--')+'</td>'
           +ptsCell+selectCell+'</tr>';
       }
@@ -11993,7 +12032,7 @@ function renderAdminAttendanceTable(records) {
       var rid = ufaEsc(String(r.id));
       return '<tr style="border-bottom:1px solid rgba(46,74,46,0.06);" id="att-row-'+rid+'">'
         +'<td style="padding:10px 12px;font-weight:500;color:#1C2B1C;white-space:nowrap;">'+(ufaEsc(r.memberName)||'--')+'</td>'
-        +'<td style="padding:10px 12px;color:#6B7D6B;font-size:12px;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">'+ufaEsc(r.email)+'</td>'
+        +'<td style="padding:10px 12px;color:#6B7D6B;font-size:12px;max-width:220px;overflow-wrap:anywhere;line-height:1.35;">'+ufaEsc(r.email)+'</td>' /* full email, wraps if needed */
         +'<td style="padding:10px 12px;color:#1C2B1C;white-space:nowrap;">'+ufaEsc(ufaMeetingName(r.meeting_name, r.event_type))+'</td>'
         +'<td style="padding:10px 12px;color:#6B7D6B;white-space:nowrap;">'+ufaEsc(ufaPrettyDate(r.meeting_date))+'</td>'
         +'<td style="padding:10px 12px;color:#6B7D6B;white-space:nowrap;">'+ufaEsc(r.event_type||'Meeting')+'</td>'
@@ -22687,12 +22726,14 @@ function applyMobileHeroFixes() {
   // Join hero — apply whenever visible
   const joinHero = document.querySelector('.join-hero');
   if (joinHero) {
+    // Kept in step with the CSS (which wins anyway with !important):
+    // phones/tablets show the whole photo; desktops crop to keep the group in frame.
     if (isMobile) {
-      joinHero.style.backgroundPosition = 'center 70%';
-      joinHero.style.backgroundSize = '110%';
+      joinHero.style.backgroundPosition = 'center center';
+      joinHero.style.backgroundSize = 'cover';
     } else {
-      joinHero.style.backgroundPosition = 'center 56%';
-      joinHero.style.backgroundSize = '115%';
+      joinHero.style.backgroundPosition = 'center 70%';
+      joinHero.style.backgroundSize = 'cover';
     }
   }
 }
