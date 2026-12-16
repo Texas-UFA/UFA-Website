@@ -1,0 +1,35 @@
+/* ── Screenshot fixes (keep last so they win) ── */
+/* Join page: smaller membership cards on desktop */
+@media (min-width: 769px) {
+  .membership-grid { gap: 18px; }
+  .membership-card { padding: 24px 26px; }
+  .membership-title { font-size: 20px; margin-bottom: 8px; }
+  .membership-desc { font-size: 13.5px; line-height: 1.6; margin-bottom: 14px; }
+  .membership-price { font-size: 19px; }
+  .membership-card .btn-primary { padding: 11px 22px !important; font-size: 14px; }
+  .membership-card .btn-venmo { padding: 11px 18px; font-size: 14px; }
+}
+/* About page dinner photo: no zoom, framed so heads sit in the upper third */
+@media (min-width: 769px) {
+  .about-dinner-frame { height: 380px; max-height: 380px; }
+  .team-photo-tall.analyst-comp-photo { height: 340px !important; }
+  .team-photo-tall.analyst-comp-photo img { object-position: center 100% !important; }
+  .about-dinner-photo { transform: none !important; height: 100% !important; width: 100% !important; object-fit: cover !important; object-position: center 72% !important; }
+}
+/* Home hero on phones: taller, so the group's faces sit above the headline */
+@media (max-width: 768px) {
+  .hero { min-height: 0 !important; height: auto !important; padding-top: 0 !important; background: #161f18 !important; }
+  .hero-img {
+    top: 0 !important; bottom: auto !important; height: 92vw !important;
+    background-image: url('https://cdn.texasufa.org/heroes/home-wide-3.jpg') !important;
+    background-size: auto 100% !important; background-position: 50% 0 !important;
+    background-repeat: no-repeat !important;
+  }
+  .hero-overlay {
+    top: 0 !important; bottom: auto !important; height: 92vw !important;
+    background: linear-gradient(to bottom, rgba(22,31,24,0) 55%, rgba(22,31,24,.88) 82%, rgba(22,31,24,1) 100%) !important;
+  }
+  .hero-content { margin-top: 78vw !important; padding-top: 0 !important; }
+  /* Consulting header photo: trim a little of the empty space above the heads */
+  .consult-header-photo { width: 100% !important; height: auto !important; max-height: none !important; aspect-ratio: 1.62 / 1 !important; object-fit: cover !important; object-position: center 100% !important; }
+}

@@ -1,0 +1,143 @@
+/* ══════════════════════════════════════════════════════════════════
+   LATE OVERRIDES
+   Loaded last on purpose — several of these neutralise earlier rules
+   of equal specificity and rely on source order to win.
+   ══════════════════════════════════════════════════════════════════ */
+
+/* ── UNIVERSAL BUTTON HOVER (member portal + admin panel) ──
+   Gives every plain action button in the portal/admin areas (sign in,
+   save, approve, delete, export, etc.) the same lift + color-change
+   feedback as the main-site buttons above. Deliberately excludes tabs,
+   filter chips, and icon controls, which already have their own tuned
+   hover states — a lift would make those jump around unexpectedly. */
+button:not(.tab-btn):not(.portal-tab):not(.admin-tab):not(.res-filter):not(.iv-chip):not(.faq-q):not(.blog-shelf-item):not(.blog-lightbox-close):not(.hamburger):not(.btn-primary):not(.btn-outline):not(.btn-white):not(.btn-venmo):not(.blog-lightbox-nav) {
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+button:not(.tab-btn):not(.portal-tab):not(.admin-tab):not(.res-filter):not(.iv-chip):not(.faq-q):not(.blog-shelf-item):not(.blog-lightbox-close):not(.hamburger):not(.btn-primary):not(.btn-outline):not(.btn-white):not(.btn-venmo):not(.blog-lightbox-nav):hover {
+  transform: translateY(-2px);
+  filter: brightness(0.95);
+  box-shadow: 0 6px 16px rgba(28,43,28,0.18);
+}
+}
+/* The lightbox prev/next arrows and flipbook prev/next arrows are
+   absolutely positioned and vertically centered via a resting transform,
+   so the rule above can't move them without breaking that centering —
+   give them their own hover that keeps translateY(-50%) and adds a scale. */
+.blog-lightbox-nav:hover {
+  background: var(--green-mid);
+  transform: translateY(-50%) scale(1.08);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+}
+/* The flipbook prev/next arrows are absolutely positioned and vertically
+   centered via an inline transform, so the rule above can't move them —
+   give them their own hover that keeps the centering and adds a scale. */
+button[onclick="pubFlipbookPrev()"]:hover,
+button[onclick="pubFlipbookNext()"]:hover {
+  background: var(--green-mid) !important;
+  transform: translateY(-50%) scale(1.08) !important;
+}
+
+/* ── TOUCH: NO STICKY HOVER ──
+   A tap on a touch screen leaves the element in :hover until something else
+   is tapped. In the mobile drawer that meant the last item you opened stayed
+   highlighted forever — navigate to Publications and "Why UFA" still looked
+   selected. Neutralise hover wherever there's no real pointer; .active (set
+   by showPage) now provides the genuine current-page indicator instead. */
+/* Scoped to the drawer breakpoint too — above 1330px the nav is a horizontal
+   bar with its own padding, and a touch laptop/tablet shouldn't inherit the
+   drawer's 28px indent. */
+@media (hover: none) and (max-width: 1330px) {
+  .nav-links a:hover {
+    background: transparent;
+    padding-left: 28px;
+  }
+}
+@media (hover: none) {
+  .insta-card:hover { box-shadow: none; transform: none; }
+  .insta-card:hover .insta-meta { background: transparent; }
+  .insta-card:hover .insta-handle, .insta-card:hover .insta-cap { color: var(--text-muted); }
+}
+
+/* Current-page marker in the mobile drawer. Scoped to the drawer breakpoint so
+   the desktop nav keeps its existing, subtler treatment. */
+@media (max-width: 1330px) {
+  .nav-links a.active {
+    color: #fff;
+    background: rgba(255,255,255,0.10);
+    box-shadow: inset 3px 0 0 var(--green-light);
+  }
+}
+
+/* ── CONTACT: "Send us a message" panel ──
+   Was a flat white card on a near-white page, so its edges barely registered.
+   A soft vertical wash plus a deeper shadow lifts it off the background. */
+.contact-form-area {
+  background: var(--white) !important;
+  box-shadow: 0 18px 44px rgba(28,43,28,0.10) !important;
+  border-color: rgba(61,107,61,0.22) !important;
+}
+/* Inputs default to --cream, which now reads muddy against the wash at the top
+   of the card. White keeps them crisp; focus already swaps to white anyway. */
+.contact-form-area .form-input { background: var(--white); }
+/* Form card matches the height of the details column; the message box absorbs the extra room. */
+.contact-grid { align-items: stretch; }
+.contact-form-area { display: flex; flex-direction: column; }
+.contact-form-area .form-group:has(#contact-message) { flex: 1; display: flex; flex-direction: column; }
+.contact-form-area #contact-message { flex: 1; min-height: 120px; resize: none; }
+
+@media (max-width: 768px) {
+  /* Centre the About page CTA — left-aligned it looked stranded once the
+     column went full-width. Every other solo CTA on the site (Contact us,
+     Download PDF, Send message, the team Apply buttons) goes full-width
+     on mobile — this one was the one left as a content-width pill. */
+  .about-join-cta { text-align: center !important; }
+  .about-join-cta .btn-primary {
+    display: block !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+
+
+  /* Investment team header photo: crop from the BOTTOM ONLY. Scaling the image
+     up would zoom the bottom row out of frame but take the people on the left
+     and right edges with it, so instead the frame gets shorter and the image
+     is anchored to the top — the bottom is trimmed away and every side stays
+     exactly where it was. */
+
+
+  .insta-card { max-width: 290px; margin: 0 auto; width: 100%; }
+
+  /* "Learn our story" — the mission-band CTA on the home page was the
+     one solo button left as a content-width pill; every other solo CTA
+     goes full-width on mobile. */
+  .mission-band .btn-outline {
+    display: flex !important;
+    width: 100% !important;
+    justify-content: center !important;
+    align-items: center !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Mobile-only bump: the html-wide text-size-adjust:80% (meant for the
+     hero) shrinks these along with everything else, so they end up
+     smaller than intended for a tappable CTA / a field a member has
+     to actually read. Values below are the post-shrink target size. */
+  .blog-lightbox-actions a { font-size: 17px !important; }
+  .portal-field-label { font-size: 13px !important; }
+  .portal-field-note { font-size: 13px !important; }
+
+
+  .contact-hero { background-size: 118% !important; background-position: center 78% !important; }
+
+  /* Publications hero was the only one running taller than the shared
+     30vh / 180px sizing every other hero uses — a leftover 460px min-height
+     override. Match the rest and get the zoom from the crop position instead. */
+  .pub-hero {
+    height: 30vh !important;
+    min-height: 180px !important;
+    background-size: 165% !important;
+    background-position: center 20% !important;
+  }
+}
