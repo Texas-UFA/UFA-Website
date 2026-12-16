@@ -68,9 +68,11 @@ class SetAttr {
   element(el) { el.setAttribute(this.attr, this.value); }
 }
 
+// Note: handler objects must NOT have properties named "text", "comments" or
+// "element" except as functions: HTMLRewriter treats those names as handlers.
 class SetText {
-  constructor(text) { this.text = text; }
-  element(el) { el.setInnerContent(this.text); }
+  constructor(value) { this.value = value; }
+  element(el) { el.setInnerContent(this.value); }
 }
 
 function rewrite(response, path, page) {
