@@ -1164,33 +1164,24 @@ align-items: flex-end;
   }
   .membership-actions .btn-primary { margin-top: 0; }
   /* ── JOIN PAGE TIERS ──
-     Left: General Membership with the 3 join steps listed vertically.
-     Right: Analyst, Investment Team, Consulting Team stacked.
-     Both columns stretch to the same height. The left column is a little
-     narrower and the right-hand cards are compact (tag on the same line as
-     the title), so the two sides hold about the same amount of content and
-     there's no big empty gap. "How to join" sits at the bottom of the left card. */
-  .join-tiers { display: grid; grid-template-columns: 4fr 5fr; gap: 24px; align-items: stretch; }
-  .join-tiers-side { display: flex; flex-direction: column; gap: 16px; }
-  .join-tiers-side .membership-card {
-    flex: 1 1 auto; padding: 22px 28px;
-    display: grid; grid-template-columns: 1fr auto; column-gap: 12px; align-content: start;
-  }
-  .join-tiers-side .membership-title { grid-column: 1; grid-row: 1; align-self: center; margin: 0 0 10px !important; }
-  .join-tiers-side .membership-badge { grid-column: 2; grid-row: 1; align-self: center; margin: 0 0 10px !important; }
-  .join-tiers-side .membership-desc,
-  .join-tiers-side .membership-price,
-  .join-tiers-side .btn-primary { grid-column: 1 / -1; }
-  .join-tiers-side .membership-desc { font-size: 14px; margin-bottom: 12px; }
-  .join-tiers-side .membership-price { font-size: 16px; margin-bottom: 12px; }
-  .join-tiers-side .btn-primary {
-    justify-self: start; margin-top: 4px !important;
-    padding-top: 10px; padding-bottom: 10px; font-size: 14px;
-  }
+     Row 1: one wide General Membership card. Left half = what it is + price,
+            right half = the 3 "How to join" steps.
+     Row 2: Analyst, Investment Team, Consulting Team side by side, same height,
+            buttons lined up along the bottom.
+     Nothing is stretched to match something with different content, so there
+     are no empty gaps at any screen width. Phones: everything stacks. */
+  .join-tiers { display: flex; flex-direction: column; gap: 24px; }
+  .gm-card { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; align-items: start; }
+  .gm-card .membership-priceline { margin-bottom: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+  .gm-card .membership-priceline .membership-price { margin: 0 !important; }
+  .gm-how { border-left: 1px solid var(--border); padding-left: 48px; }
+  .join-programs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .join-programs .membership-card { display: flex; flex-direction: column; }
+  .join-programs .membership-badge { align-self: flex-start; }
+  .join-programs .btn-primary { margin-top: auto !important; align-self: flex-start; }
   .gm-steps-head {
-    margin-top: auto; padding-top: 20px; border-top: 1px solid var(--border);
     font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
-    color: var(--green-accent); margin-bottom: 16px;
+    color: var(--green-accent); margin-bottom: 18px;
   }
   .gm-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 20px; }
   .gm-step { display: grid; grid-template-columns: 28px 1fr; column-gap: 14px; align-items: start; }
@@ -1208,12 +1199,20 @@ align-items: flex-end;
     transition: background 0.2s ease;
   }
   .gm-step-link:hover { background: var(--green-wash); }
+  /* Except on phones, each step's button sits to the right of its text (keeps the steps short). */
+  @media (min-width: 601px) {
+    .gm-step > div { display: grid; grid-template-columns: 1fr auto; column-gap: 16px; align-items: center; }
+    .gm-step-title, .gm-step-text { grid-column: 1; }
+    .gm-step-link { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; white-space: nowrap; min-width: 200px; justify-content: center; }
+  }
+  @media (max-width: 1100px) {
+    /* Narrower screens: GM info on top, the steps below it (divider on top instead of the side). */
+    .gm-card { grid-template-columns: 1fr; }
+    .gm-how { border-left: 0; padding-left: 0; border-top: 1px solid var(--border); padding-top: 22px; margin-top: 22px; }
+  }
   @media (max-width: 900px) {
-    .join-tiers { grid-template-columns: 1fr; }
-    /* One column: put each tag back above its title (no room side by side). */
-    .join-tiers-side .membership-card { display: flex; flex-direction: column; align-items: stretch; }
-    .join-tiers-side .membership-badge,
-    .join-tiers-side .membership-title { align-self: flex-start; }
+    /* Programs stack one per row. */
+    .join-programs { grid-template-columns: 1fr; gap: 16px; }
   }
   .btn-venmo {
     display: inline-flex; align-items: center; gap: 8px;
@@ -7218,10 +7217,11 @@ nav .nav-links a.nav-cta.outline.active { background: transparent !important; }
   <section class="section bg-cream">
     <div class="section-tag">Membership tiers</div>
     <h2 class="section-title">Choose your level of involvement</h2>
-    <!-- Left: General Membership + how to join. Right: the three programs.
-         Both sides are the same height (see "JOIN PAGE TIERS" in the CSS). -->
+    <!-- Row 1: General Membership (info on the left, how to join on the right).
+         Row 2: the three programs side by side. See "JOIN PAGE TIERS" in the CSS. -->
     <div class="join-tiers reveal">
-      <div class="membership-card featured" id="gm-join-steps">
+      <div class="membership-card featured gm-card" id="gm-join-steps">
+        <div class="gm-info">
         <div class="membership-badge open">Open year-round</div>
         <div class="membership-title">General Membership</div>
         <p class="membership-desc">Attend weekly Wednesday speaker meetings (5–6 PM in McCombs; the room can change, so check <a href="https://www.instagram.com/texasufa/" target="_blank" rel="noopener noreferrer" style="color:var(--green-accent);font-weight:600;">@texasufa</a>), access networking events, and get access to the full UFA community. Open to all UT students at any time, no application required.</p>
@@ -7229,6 +7229,8 @@ nav .nav-links a.nav-cta.outline.active { background: transparent !important; }
           <div class="membership-price" id="dues-price-year">$85 / year</div>
           <div class="membership-price-note" id="dues-price-sem">or $55 per semester</div>
         </div>
+        </div>
+        <div class="gm-how">
         <!-- In the order the board needs them: dues first, then the portal
              account (the board matches the Venmo note to it), then HornsLink. -->
         <div class="gm-steps-head">How to join</div>
@@ -7257,8 +7259,9 @@ nav .nav-links a.nav-cta.outline.active { background: transparent !important; }
             </div>
           </li>
         </ol>
+        </div>
       </div>
-      <div class="join-tiers-side">
+      <div class="join-programs">
         <div class="membership-card">
           <div class="membership-badge closed" data-app-badge="analyst">Reopens <span data-reopen-term>spring 2027</span></div>
           <div class="membership-title">Analyst</div>
