@@ -1,0 +1,4 @@
+.assetsignore
+worker.js
+wrangler.jsonc
+_middleware.js
