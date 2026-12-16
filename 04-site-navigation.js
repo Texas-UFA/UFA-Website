@@ -1007,6 +1007,12 @@ document.addEventListener('DOMContentLoaded', initLogoAnimation);
     const hash = window.location.hash.replace('#', '');
     if (validPages.includes(hash)) current = hash;
   }
+  // A made-up URL (e.g. /asdf) still shows the home page to visitors, but
+  // tells search engines not to index it as a separate page.
+  if (!validPages.includes(current)) {
+    const robots = document.querySelector('meta[name="robots"]');
+    if (robots) robots.setAttribute('content', 'noindex, follow');
+  }
   if (current && current !== 'home' && validPages.includes(current)) {
     // Hide home, show the correct page before any rendering
     const homeEl = document.getElementById('page-home');

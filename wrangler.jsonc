@@ -1,9 +1,25 @@
 {
   "name": "ufa-website",
   "compatibility_date": "2026-07-15",
+  // worker.js sets each page's title/description/link preview (see the top of that file).
+  "main": "worker.js",
   "assets": {
     "directory": "./",
+    "binding": "ASSETS",
     "not_found_handling": "single-page-application",
-    "html_handling": "drop-trailing-slash"
+    "html_handling": "drop-trailing-slash",
+    // worker.js runs ONLY for these page URLs. Everything else (files, old Wix
+    // redirects in _redirects) is served directly, exactly as before.
+    "run_worker_first": [
+      "/",
+      "/why-ufa",
+      "/about",
+      "/teams",
+      "/join",
+      "/publications",
+      "/contact",
+      "/portal",
+      "/privacy"
+    ]
   }
 }

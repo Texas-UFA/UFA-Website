@@ -1,0 +1,104 @@
+/**
+ * texasufa.org: gives each page its own title, description and link preview.
+ *
+ * WHY THIS EXISTS
+ * Every page URL (/, /teams, /join, ...) is served the same index.html, and
+ * before JavaScript runs that file describes the HOME page. Google mostly
+ * runs the JavaScript, but link previews (iMessage, GroupMe, LinkedIn, Slack)
+ * never do, so a shared texasufa.org/join link looked like the home page.
+ * This rewrites those tags on Cloudflare before the page is sent.
+ *
+ * WHEN IT RUNS
+ * Only for the 9 page URLs listed in "run_worker_first" in wrangler.jsonc.
+ * Everything else (images, CSS, JS, sitemap, robots.txt, the old Wix
+ * redirects in _redirects) is served exactly as before, without this code.
+ *
+ * KEEP IN SYNC
+ * The titles/descriptions below match pageTitles / pageDescriptions in
+ * 04-site-navigation.js. Change both if you rename a page. A new page needs
+ * an entry here AND its path added to "run_worker_first" in wrangler.jsonc.
+ *
+ * SAFETY
+ * If anything here fails, the page is served unchanged, as it was before.
+ */
+
+const SITE = 'https://texasufa.org';
+
+const PAGES = {
+  '/': {
+    title: 'Texas UFA | University Finance Association at UT Austin',
+    description: "UT Austin's oldest and largest finance organization, connecting ambitious students to Wall Street, private equity, and consulting since 1951.",
+  },
+  '/why-ufa': {
+    title: 'Why UFA | Texas UFA',
+    description: "Learn why the University Finance Association is UT Austin's premier destination for students pursuing careers in finance.",
+  },
+  '/about': {
+    title: 'Board | Texas UFA',
+    description: 'Meet the board members leading the University Finance Association at UT Austin.',
+  },
+  '/teams': {
+    title: 'Teams | Texas UFA',
+    description: 'Explore the Analyst, Investment, and Consulting teams within the University Finance Association at UT Austin.',
+  },
+  '/join': {
+    title: 'Join | Texas UFA',
+    description: 'Learn how to join the University Finance Association at UT Austin: recruitment timelines, requirements, and application info.',
+  },
+  '/publications': {
+    title: 'Publications | Texas UFA',
+    description: 'Read research, market analysis, and student publications from the University Finance Association at UT Austin.',
+  },
+  '/contact': {
+    title: 'Contact | Texas UFA',
+    description: 'Get in touch with the University Finance Association at UT Austin.',
+  },
+  '/portal': {
+    title: 'Member Portal | Texas UFA',
+    description: 'Member portal for the University Finance Association at UT Austin.',
+  },
+  '/privacy': {
+    title: 'Privacy Policy | Texas UFA',
+    description: 'How the University Finance Association collects, stores, and uses information on texasufa.org.',
+  },
+};
+
+class SetAttr {
+  constructor(attr, value) { this.attr = attr; this.value = value; }
+  element(el) { el.setAttribute(this.attr, this.value); }
+}
+
+class SetText {
+  constructor(text) { this.text = text; }
+  element(el) { el.setInnerContent(this.text); }
+}
+
+function rewrite(response, path, page) {
+  const url = SITE + path; // home becomes https://texasufa.org/ (matches sitemap.xml)
+  return new HTMLRewriter()
+    .on('title', new SetText(page.title))
+    .on('meta[name="description"]', new SetAttr('content', page.description))
+    .on('link[rel="canonical"]', new SetAttr('href', url))
+    .on('meta[property="og:url"]', new SetAttr('content', url))
+    .on('meta[property="og:title"]', new SetAttr('content', page.title))
+    .on('meta[property="og:description"]', new SetAttr('content', page.description))
+    .on('meta[name="twitter:url"]', new SetAttr('content', url))
+    .on('meta[name="twitter:title"]', new SetAttr('content', page.title))
+    .on('meta[name="twitter:description"]', new SetAttr('content', page.description))
+    .transform(response);
+}
+
+export default {
+  async fetch(request, env) {
+    const response = await env.ASSETS.fetch(request);
+    try {
+      const path = new URL(request.url).pathname;
+      const page = PAGES[path];
+      const type = response.headers.get('content-type') || '';
+      if (!page || response.status !== 200 || !type.includes('text/html')) return response;
+      return rewrite(response, path, page);
+    } catch (err) {
+      return response;
+    }
+  },
+};
