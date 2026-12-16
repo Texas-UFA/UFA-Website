@@ -724,26 +724,9 @@
           <div class="membership-price" id="dues-price-year">$85 / year</div>
           <div class="membership-price-note" id="dues-price-sem">or $55 per semester</div>
         </div>
-        <!-- Three steps to become a General Member, in the order the board
-             needs them: dues first, then the portal account (the board matches
-             the Venmo note to it), then HornsLink. -->
-        <ol class="gm-steps">
-          <li>
-            <span class="gm-step-label"><b>1</b>Pay dues on Venmo. Include your <strong>full name and UT EID</strong> in the note.</span>
-            <a href="https://venmo.com/u/UT-UFA" target="_blank" rel="noopener noreferrer" class="btn-venmo">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.3 3c.66 1.09.96 2.21.96 3.63 0 4.52-3.86 10.39-6.99 14.52H5.13L2.27 4.32l6.25-.59 1.51 12.16c1.41-2.3 3.15-5.9 3.15-8.36 0-1.35-.23-2.27-.6-3.02L18.3 3z"/></svg>
-              Pay dues: @UT-UFA
-            </a>
-          </li>
-          <li>
-            <span class="gm-step-label"><b>2</b>Create a member portal account so you can check in at meetings and earn points.</span>
-            <a href="/portal" onclick="showPage('portal');if(typeof currentUser!=='undefined'&&!currentUser&&typeof showSignup==='function')showSignup();return false;" class="btn-venmo">Create your portal account</a>
-          </li>
-          <li>
-            <span class="gm-step-label"><b>3</b>Join us on HornsLink.</span>
-            <a href="https://utexas.campuslabs.com/engage/organization/texasufa" target="_blank" rel="noopener noreferrer" class="btn-primary">Join on HornsLink</a>
-          </li>
-        </ol>
+        <!-- Scrolls to the 3-step row below the cards (not a #hash link: the
+             page router would treat the hash as navigation and jump to top). -->
+        <a href="#gm-join-steps" onclick="document.getElementById('gm-join-steps').scrollIntoView({behavior:'smooth',block:'center'});return false;" class="btn-primary">Join in 3 steps ↓</a>
       </div>
       <div class="membership-card">
         <div class="membership-badge closed" data-app-badge="analyst">Reopens <span data-reopen-term>spring 2027</span></div>
@@ -764,6 +747,36 @@
         <p class="membership-desc">A selective, application-based track focused on real client engagements, case-study training, and developing the structured thinking top firms look for. Applications open each fall and spring semester.</p>
         <a href="https://www.instagram.com/texasufa/" target="_blank" rel="noopener noreferrer" class="btn-primary" data-app-card-btn="consulting">Follow @texasufa for updates</a>
       </div>
+    </div>
+
+    <!-- How to become a General Member: three steps, in the order the board
+         needs them (dues first, then the portal account the board matches the
+         Venmo note to, then HornsLink). -->
+    <div class="gm-steps-band reveal" id="gm-join-steps">
+      <div class="gm-steps-head">Become a General Member in 3 steps</div>
+      <ol class="gm-steps">
+        <li class="gm-step">
+          <span class="gm-step-num">1</span>
+          <div class="gm-step-title">Pay dues</div>
+          <p class="gm-step-text">Venmo <strong>@UT-UFA</strong> and include your <strong>full name and UT EID</strong> in the note.</p>
+          <a href="https://venmo.com/u/UT-UFA" target="_blank" rel="noopener noreferrer" class="btn-venmo">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.3 3c.66 1.09.96 2.21.96 3.63 0 4.52-3.86 10.39-6.99 14.52H5.13L2.27 4.32l6.25-.59 1.51 12.16c1.41-2.3 3.15-5.9 3.15-8.36 0-1.35-.23-2.27-.6-3.02L18.3 3z"/></svg>
+            Pay dues on Venmo
+          </a>
+        </li>
+        <li class="gm-step">
+          <span class="gm-step-num">2</span>
+          <div class="gm-step-title">Create a portal account</div>
+          <p class="gm-step-text">You'll use it to check in at meetings and earn points.</p>
+          <a href="/portal" onclick="showPage('portal');if(typeof currentUser!=='undefined'&&!currentUser&&typeof showSignup==='function')showSignup();return false;" class="btn-venmo">Create your account</a>
+        </li>
+        <li class="gm-step">
+          <span class="gm-step-num">3</span>
+          <div class="gm-step-title">Join us on HornsLink</div>
+          <p class="gm-step-text">Find UFA on HornsLink, UT's student organization site, and join.</p>
+          <a href="https://utexas.campuslabs.com/engage/organization/texasufa" target="_blank" rel="noopener noreferrer" class="btn-venmo">Join on HornsLink</a>
+        </li>
+      </ol>
     </div>
   </section>
 

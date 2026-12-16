@@ -1027,18 +1027,27 @@ align-items: flex-end;
     display: flex; flex-wrap: wrap; align-items: stretch; gap: 10px;
   }
   .membership-actions .btn-primary { margin-top: 0; }
-  /* General Membership "how to join" steps (Join page) */
-  .gm-steps { list-style: none; margin: auto 0 0; padding: 0; display: flex; flex-direction: column; gap: 16px; }
-  .gm-steps li { display: flex; flex-direction: column; gap: 8px; }
-  .gm-step-label { font-size: 14px; line-height: 1.5; color: var(--text-mid); }
-  .gm-step-label b {
-    display: inline-flex; align-items: center; justify-content: center;
-    width: 22px; height: 22px; margin-right: 8px; border-radius: 50%;
-    background: var(--green-accent); color: #fff; font-size: 12px; font-weight: 600;
+  /* "Become a General Member in 3 steps" row under the membership cards (Join page) */
+  .gm-steps-band {
+    margin-top: 24px; padding: 32px; background: var(--white);
+    border: 1px solid var(--border); border-radius: 8px;
   }
-  .gm-steps .btn-primary,
-  .gm-steps .btn-venmo {
-    width: 100%; box-sizing: border-box; justify-content: center; text-align: center; margin-top: 0;
+  .gm-steps-head { font-family: var(--font-display); font-size: 22px; font-weight: 500; color: var(--text-dark); margin-bottom: 24px; }
+  .gm-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .gm-step { display: flex; flex-direction: column; align-items: flex-start; }
+  .gm-step-num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 28px; height: 28px; border-radius: 50%; margin-bottom: 12px;
+    background: var(--green-accent); color: var(--white); font-size: 13px; font-weight: 600;
+  }
+  .gm-step-title { font-size: 16px; font-weight: 600; color: var(--text-dark); margin-bottom: 6px; }
+  .gm-step-text { font-size: 14px; line-height: 1.6; color: var(--text-mid); margin: 0 0 16px; }
+  .gm-step .btn-venmo {
+    margin-top: auto; width: 100%; box-sizing: border-box; justify-content: center; text-align: center;
+  }
+  @media (max-width: 768px) {
+    .gm-steps-band { padding: 20px; }
+    .gm-steps { grid-template-columns: 1fr; gap: 24px; }
   }
   .btn-venmo {
     display: inline-flex; align-items: center; gap: 8px;

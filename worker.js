@@ -118,7 +118,10 @@ export default {
       out.headers.delete('content-length'); // the rewritten page's length differs
       return out;
     } catch (err) {
-      return label(response, 'error');
+      // Logged to Cloudflare (Observability tab) and shown in the x-ufa-seo header.
+      console.error('ufa-seo rewrite failed', err && err.stack ? err.stack : err);
+      const msg = String(err && err.message ? err.message : err).replace(/[^\x20-\x7e]/g, '').slice(0, 180);
+      return label(response, 'error: ' + msg);
     }
   },
 };
