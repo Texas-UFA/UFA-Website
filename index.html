@@ -1,5 +1,79 @@
 <!DOCTYPE html>
 <html lang="en">
+<!--
+  ╔══════════════════════════════════════════════════════════════════════╗
+  ║  TEXAS UFA WEBSITE (texasufa.org): HOW THIS FILE IS ORGANIZED         ║
+  ╚══════════════════════════════════════════════════════════════════════╝
+  The whole site (public pages AND the member portal) lives in this one
+  file. To update the site, replace index.html in the GitHub repo.
+
+  FIND ANYTHING: press Ctrl+F and search for a tag in [brackets] below.
+
+  ORDER MATTERS. Sections run top to bottom, and a later style section
+  overrides an earlier one. Don't move sections around; add new styles
+  at the end of CSS-16 and new scripts at the end of JS-20.
+
+  PAGES (the visible content, in the <body>)
+    Home ................ search  id="page-home"
+    Leadership / Board .. search  id="page-about"
+    Teams ............... search  id="page-teams"
+    Join ................ search  id="page-join"
+    Publications ........ search  id="page-publications"
+    Contact ............. search  id="page-contact"
+    Why UFA ............. search  id="page-why-ufa"
+    Privacy ............. search  id="page-privacy"
+    Member Portal ....... search  id="page-portal"
+
+  STYLES (how things look)
+    [CSS-01] MAIN SITE STYLES
+    [CSS-02] EARLY MOBILE FIX
+    [CSS-03] LATE OVERRIDES (PUBLIC SITE)
+    [CSS-04] MEMBER PORTAL STYLES (VERSION 2)
+    [CSS-05] MEMBER PORTAL STYLES (VERSION 3)
+    [CSS-06] MOBILE PHOTO FRAMING
+    [CSS-07] MOBILE NAV DRAWER FIX
+    [CSS-08] PORTAL SHELL
+    [CSS-09] PORTAL MOBILE POLISH
+    [CSS-10] PITCH VOTE
+    [CSS-11] LIVE CHECK-IN BANNER
+    [CSS-12] PORTAL UI, BATCH 1
+    [CSS-13] PORTAL UI, BATCH 2
+    [CSS-14] SCREENSHOT FIXES
+    [CSS-15] DEC 3 FIXES
+    [CSS-16] DEC 8 POLISH
+
+  SCRIPTS (how things behave)
+    [JS-01] SHARED UI HELPERS
+    [JS-02] MEMBER PORTAL: DATA AND LOGIC
+    [JS-03] MOCK INTERVIEW QUESTIONS + RECRUITING + BOARD HOURS
+    [JS-04] SITE NAVIGATION AND PAGE TEXT
+    [JS-05] PUBLICATIONS PRELOAD
+    [JS-06] PUBLICATIONS VIEWER AND BLOG LIST
+    [JS-07] CONTACT FORM (EmailJS) + OLD ROUTING
+    [JS-08] INSTAGRAM FEED
+    [JS-09] MOBILE PHOTO FRAMING
+    [JS-10] FAMILIES
+    [JS-11] UI KIT AND LEARN GUIDE
+    [JS-11b] ADMIN TAB SCROLL
+    [JS-12] PORTAL SHELL
+    [JS-13] PITCH VOTE
+    [JS-14] LIVE CHECK-IN BANNER
+    [JS-15] FUND
+    [JS-16] SPONSOR LOGOS
+    [JS-17] PORTAL BATCH 1
+    [JS-18] PORTAL BATCH 2
+    [JS-19] DEC 3 FIXES + ADMIN SETTINGS
+    [JS-20] KEEP MEMBERS SIGNED IN
+
+  COMMON EDITS
+    Page wording ................ the page's section under PAGES
+    Dues wording ................ [JS-04], search renderDuesPricing
+    Dues amounts, home numbers,
+      board page, term, logos ... no code: Member Portal > Admin > Settings
+    Page titles for Google ...... [JS-04] pageTitles AND worker.js in the repo
+    Blog posts / research PDF ... [JS-06] BLOG_POSTS / PUB_PDF_URL
+    Mock interview questions .... [JS-03]
+-->
 <head>
     <meta name="referrer" content="no-referrer">
     
@@ -57,6 +131,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     
+<!-- ═══════════ [CSS-01] MAIN SITE STYLES ═══════════
+     Colors, fonts, nav, every public page, footer. Has its own table of contents just below. -->
 <style>
   /* ════════════════════════════════════════════════════════════════
      TABLE OF CONTENTS
@@ -1087,27 +1163,57 @@ align-items: flex-end;
     display: flex; flex-wrap: wrap; align-items: stretch; gap: 10px;
   }
   .membership-actions .btn-primary { margin-top: 0; }
-  /* "Become a General Member in 3 steps" row under the membership cards (Join page) */
-  .gm-steps-band {
-    margin-top: 24px; padding: 32px; background: var(--white);
-    border: 1px solid var(--border); border-radius: 8px;
+  /* ── JOIN PAGE TIERS ──
+     Left: General Membership with the 3 join steps listed vertically.
+     Right: Analyst, Investment Team, Consulting Team stacked.
+     Both columns stretch to the same height. The left column is a little
+     narrower and the right-hand cards are compact (tag on the same line as
+     the title), so the two sides hold about the same amount of content and
+     there's no big empty gap. "How to join" sits at the bottom of the left card. */
+  .join-tiers { display: grid; grid-template-columns: 4fr 5fr; gap: 24px; align-items: stretch; }
+  .join-tiers-side { display: flex; flex-direction: column; gap: 16px; }
+  .join-tiers-side .membership-card {
+    flex: 1 1 auto; padding: 22px 28px;
+    display: grid; grid-template-columns: 1fr auto; column-gap: 12px; align-content: start;
   }
-  .gm-steps-head { font-family: var(--font-display); font-size: 22px; font-weight: 500; color: var(--text-dark); margin-bottom: 24px; }
-  .gm-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
-  .gm-step { display: flex; flex-direction: column; align-items: flex-start; }
+  .join-tiers-side .membership-title { grid-column: 1; grid-row: 1; align-self: center; margin: 0 0 10px !important; }
+  .join-tiers-side .membership-badge { grid-column: 2; grid-row: 1; align-self: center; margin: 0 0 10px !important; }
+  .join-tiers-side .membership-desc,
+  .join-tiers-side .membership-price,
+  .join-tiers-side .btn-primary { grid-column: 1 / -1; }
+  .join-tiers-side .membership-desc { font-size: 14px; margin-bottom: 12px; }
+  .join-tiers-side .membership-price { font-size: 16px; margin-bottom: 12px; }
+  .join-tiers-side .btn-primary {
+    justify-self: start; margin-top: 4px !important;
+    padding-top: 10px; padding-bottom: 10px; font-size: 14px;
+  }
+  .gm-steps-head {
+    margin-top: auto; padding-top: 20px; border-top: 1px solid var(--border);
+    font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--green-accent); margin-bottom: 16px;
+  }
+  .gm-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 20px; }
+  .gm-step { display: grid; grid-template-columns: 28px 1fr; column-gap: 14px; align-items: start; }
   .gm-step-num {
     display: inline-flex; align-items: center; justify-content: center;
-    width: 28px; height: 28px; border-radius: 50%; margin-bottom: 12px;
+    width: 28px; height: 28px; border-radius: 50%;
     background: var(--green-accent); color: var(--white); font-size: 13px; font-weight: 600;
   }
-  .gm-step-title { font-size: 16px; font-weight: 600; color: var(--text-dark); margin-bottom: 6px; }
-  .gm-step-text { font-size: 14px; line-height: 1.6; color: var(--text-mid); margin: 0 0 16px; }
-  .gm-step .btn-venmo {
-    margin-top: auto; width: 100%; box-sizing: border-box; justify-content: center; text-align: center;
+  .gm-step-title { font-size: 15px; font-weight: 600; color: var(--text-dark); line-height: 28px; }
+  .gm-step-text { font-size: 14px; line-height: 1.55; color: var(--text-mid); margin: 2px 0 0; }
+  .gm-step-link {
+    display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; padding: 8px 14px;
+    border: 1px solid var(--green-accent); border-radius: 4px;
+    font-size: 14px; font-weight: 500; color: var(--green-accent); text-decoration: none;
+    transition: background 0.2s ease;
   }
-  @media (max-width: 768px) {
-    .gm-steps-band { padding: 20px; }
-    .gm-steps { grid-template-columns: 1fr; gap: 24px; }
+  .gm-step-link:hover { background: var(--green-wash); }
+  @media (max-width: 900px) {
+    .join-tiers { grid-template-columns: 1fr; }
+    /* One column: put each tag back above its title (no room side by side). */
+    .join-tiers-side .membership-card { display: flex; flex-direction: column; align-items: stretch; }
+    .join-tiers-side .membership-badge,
+    .join-tiers-side .membership-title { align-self: flex-start; }
   }
   .btn-venmo {
     display: inline-flex; align-items: center; gap: 8px;
@@ -3389,6 +3495,8 @@ footer { padding-bottom: 32px; }
 }
 
 </style>
+<!-- ═══════════ [CSS-02] EARLY MOBILE FIX ═══════════
+     One small phone-layout rule. -->
 <style>
 @media (max-width: 768px) {
   .work-with-us-btn {
@@ -3413,6 +3521,8 @@ footer { padding-bottom: 32px; }
 }
 </style>
 
+<!-- ═══════════ [CSS-03] LATE OVERRIDES (PUBLIC SITE) ═══════════
+     Small fixes that override CSS-01. Later sections win over earlier ones. -->
 <style>
 /* ══════════════════════════════════════════════════════════════════
    LATE OVERRIDES
@@ -3582,6 +3692,8 @@ button[onclick="pubFlipbookNext()"]:hover {
 </head>
 <body>
 <!-- Stylesheets that used to be inline lower in the body. Same order as before, and still after anything JS adds to <head>, so the cascade is unchanged. -->
+<!-- ═══════════ [CSS-04] MEMBER PORTAL STYLES (VERSION 2) ═══════════
+     Portal cards, forms, tables, admin screens. -->
 <style id="ufa-portal-v2-styles">
 
 /* ── Shared building blocks ───────────────────────────────────── */
@@ -4193,6 +4305,8 @@ button[onclick="pubFlipbookNext()"]:hover {
 }
 
 </style>
+<!-- ═══════════ [CSS-05] MEMBER PORTAL STYLES (VERSION 3) ═══════════
+     Newer portal look layered on top of CSS-04. -->
 <style id="ufa-portal-v3-styles">
 
 /* ── Shell ─────────────────────────────────────────────────────── */
@@ -4941,6 +5055,8 @@ button[onclick="pubFlipbookNext()"]:hover {
 }
 
 </style>
+<!-- ═══════════ [CSS-06] MOBILE PHOTO FRAMING ═══════════
+     Photo heights and crops on phones (works with JS-09). -->
 <style>
 /* Mobile photo framing — heights are derived from each image's own
    proportions by the script below, so the crop is identical on a 375px
@@ -4990,6 +5106,8 @@ button[onclick="pubFlipbookNext()"]:hover {
   .consult-split-photo img    { transform: scale(1.18); transform-origin: center 36%; }
 }
 </style>
+<!-- ═══════════ [CSS-07] MOBILE NAV DRAWER FIX ═══════════
+     Spacing fix for the phone menu. -->
 <style>
 /* ── NAV DRAWER: KILL THE INHERITED FLEX GAP (authoritative; keep last) ──
    Symptom this fixes: in the collapsed drawer, the highlighted row for the
@@ -5072,6 +5190,8 @@ button[onclick="pubFlipbookNext()"]:hover {
   }
 }
 </style>
+<!-- ═══════════ [CSS-08] PORTAL SHELL ═══════════
+     Portal sidebar on desktop, bottom tab bar on phones (works with JS-12). -->
 <style id="ufa-shell-v4">
 /* ═══════════════════════════════════════════════════════════════════
    PORTAL SHELL — sidebar on desktop, bottom tab bar on phones/tablets.
@@ -5339,6 +5459,8 @@ input[type="date"].fx-input::-webkit-date-and-time-value { text-align: left; }
 .eng-table .r { text-align: right; }
 .eng-table tbody tr:hover { background: #F7FAF7; }
 </style>
+<!-- ═══════════ [CSS-09] PORTAL MOBILE POLISH ═══════════
+     Portal tweaks for phones (points chips, spacing). -->
 <style id="ufa-mobile-polish">
 /* Easy points: the points chip next to each task */
 .ep-pts { display: inline-block; vertical-align: 1px; margin-left: 6px; font: 600 12px 'DM Sans', sans-serif; color: #7A5410; background: #FBF0DC; border: 1px solid #EBD6A6; padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
@@ -5552,6 +5674,8 @@ input[type="date"].fx-input::-webkit-date-and-time-value { text-align: left; }
   .ufa-modal:has(.ufa-intro-body) { min-height: 0; border-radius: 16px; }
 }
 </style>
+<!-- ═══════════ [CSS-10] PITCH VOTE ═══════════
+     General-meeting stock pitch voting (works with JS-13). -->
 <style>
 .pv-card{background:#fff;border:1px solid rgba(46,74,46,0.12);border-radius:14px;padding:24px 26px;margin-bottom:18px;box-shadow:0 1px 2px rgba(28,43,28,.04);}
 #pitch-body,#pitch-admin-body{max-width:860px;}
@@ -5619,6 +5743,8 @@ input[type="date"].fx-input::-webkit-date-and-time-value { text-align: left; }
 .pv-btn{padding:9px 0;font-size:14px;}
 @media (max-width:700px){ .pv-form{grid-template-columns:1fr;} .pv-card{padding:16px;} .pv-new{padding:20px 18px 22px;} .pv-new-row{flex-direction:column;align-items:stretch;gap:14px;} .pv-new-go{width:100%;} .pv-body{gap:18px;} }
 </style>
+<!-- ═══════════ [CSS-11] LIVE CHECK-IN BANNER ═══════════
+     The "check in now" banner during meetings (works with JS-14). -->
 <style>
 /* ── Live check-in banner ── */
 .ov-live{display:flex;align-items:center;gap:18px;flex-wrap:wrap;background:#1C2B1C;color:#fff;border-radius:14px;padding:18px 22px;margin-bottom:20px;box-shadow:0 8px 24px -16px rgba(28,43,28,.6);}
@@ -5678,6 +5804,8 @@ input[type="date"].fx-input::-webkit-date-and-time-value { text-align: left; }
 .trend-legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;}
 .trend-svg{width:100%;height:auto;display:block;}
 </style>
+<!-- ═══════════ [CSS-12] PORTAL UI, BATCH 1 ═══════════
+     Dialogs, toasts, icons, loading skeletons, password toggle. -->
 <style id="ufa-b1-styles">
 /* ════════════════════════════════════════════════════════════════
    BATCH 1 — dialogs, toasts, icons, skeletons, password toggle
@@ -5757,6 +5885,8 @@ input[type="date"].fx-input::-webkit-date-and-time-value { text-align: left; }
 /* While a meeting is live the banner is the one check-in box; history takes the full row */
 #checkin-history-grid.ufa-live-on { grid-template-columns: 1fr !important; }
 </style>
+<!-- ═══════════ [CSS-13] PORTAL UI, BATCH 2 ═══════════
+     Overview order, badges, getting-started card. -->
 <style id="ufa-b2-styles">
 /* ════════════════════════════════════════════════════════════════
    BATCH 2 — Overview order, badges,
@@ -5842,6 +5972,8 @@ input[type="date"].fx-input::-webkit-date-and-time-value { text-align: left; }
   #resources-grid .res-tag { font-size: 11px; padding: 3px 9px; }
 }
 </style>
+<!-- ═══════════ [CSS-14] SCREENSHOT FIXES ═══════════
+     Small visual fixes. Kept late on purpose so they win. -->
 <style>
 /* ── Screenshot fixes (keep last so they win) ── */
 /* Join page: smaller membership cards on desktop */
@@ -5879,6 +6011,8 @@ input[type="date"].fx-input::-webkit-date-and-time-value { text-align: left; }
   .consult-header-photo { width: 100% !important; height: auto !important; max-height: none !important; aspect-ratio: 1.62 / 1 !important; object-fit: cover !important; object-position: center 100% !important; }
 }
 </style>
+<!-- ═══════════ [CSS-15] DEC 3 FIXES ═══════════
+     A round of portal and site fixes. Kept late on purpose so they win. -->
 <style id="ufa-fixes-dec3">
 
 /* ── Round 6 ── */
@@ -6425,6 +6559,8 @@ html body .membership-priceline .membership-venmo-note { flex-basis: 100% !impor
 .iv-fund-holdings { position: relative; z-index: 1; margin: 28px 0 0; font-size: 15px; letter-spacing: .04em; color: var(--green-pale); }
 .iv-fund-holdings strong { color: #fff; font-weight: 600; letter-spacing: .08em; }
 </style>
+<!-- ═══════════ [CSS-16] DEC 8 POLISH ═══════════
+     Last style tweaks. Anything here overrides everything above. -->
 <style id="ufa-dec8-polish">
 .iv-open-note--closed { color: #8b2e2e; background: #f4e6e6; border-color: rgba(139,46,46,0.25); }
 .iv-open-note--closed::before { background: #b84a4a; box-shadow: 0 0 0 3px rgba(139,46,46,0.12); }
@@ -7082,8 +7218,10 @@ nav .nav-links a.nav-cta.outline.active { background: transparent !important; }
   <section class="section bg-cream">
     <div class="section-tag">Membership tiers</div>
     <h2 class="section-title">Choose your level of involvement</h2>
-    <div class="membership-grid reveal">
-      <div class="membership-card featured">
+    <!-- Left: General Membership + how to join. Right: the three programs.
+         Both sides are the same height (see "JOIN PAGE TIERS" in the CSS). -->
+    <div class="join-tiers reveal">
+      <div class="membership-card featured" id="gm-join-steps">
         <div class="membership-badge open">Open year-round</div>
         <div class="membership-title">General Membership</div>
         <p class="membership-desc">Attend weekly Wednesday speaker meetings (5–6 PM in McCombs; the room can change, so check <a href="https://www.instagram.com/texasufa/" target="_blank" rel="noopener noreferrer" style="color:var(--green-accent);font-weight:600;">@texasufa</a>), access networking events, and get access to the full UFA community. Open to all UT students at any time, no application required.</p>
@@ -7091,59 +7229,56 @@ nav .nav-links a.nav-cta.outline.active { background: transparent !important; }
           <div class="membership-price" id="dues-price-year">$85 / year</div>
           <div class="membership-price-note" id="dues-price-sem">or $55 per semester</div>
         </div>
-        <!-- Scrolls to the 3-step row below the cards (not a #hash link: the
-             page router would treat the hash as navigation and jump to top). -->
-        <a href="#gm-join-steps" onclick="document.getElementById('gm-join-steps').scrollIntoView({behavior:'smooth',block:'center'});return false;" class="btn-primary">Join in 3 steps ↓</a>
+        <!-- In the order the board needs them: dues first, then the portal
+             account (the board matches the Venmo note to it), then HornsLink. -->
+        <div class="gm-steps-head">How to join</div>
+        <ol class="gm-steps">
+          <li class="gm-step">
+            <span class="gm-step-num">1</span>
+            <div>
+              <div class="gm-step-title">Pay dues</div>
+              <p class="gm-step-text">Include your full name and UT EID in the Venmo note.</p>
+              <a href="https://venmo.com/u/UT-UFA" target="_blank" rel="noopener noreferrer" class="gm-step-link">Venmo @UT-UFA →</a>
+            </div>
+          </li>
+          <li class="gm-step">
+            <span class="gm-step-num">2</span>
+            <div>
+              <div class="gm-step-title">Create a portal account</div>
+              <p class="gm-step-text">Used to check in at meetings and earn points.</p>
+              <a href="/portal" onclick="showPage('portal');if(typeof currentUser!=='undefined'&&!currentUser&&typeof showSignup==='function')showSignup();return false;" class="gm-step-link">Create your account →</a>
+            </div>
+          </li>
+          <li class="gm-step">
+            <span class="gm-step-num">3</span>
+            <div>
+              <div class="gm-step-title">Join us on HornsLink</div>
+              <a href="https://utexas.campuslabs.com/engage/organization/texasufa" target="_blank" rel="noopener noreferrer" class="gm-step-link">Open HornsLink →</a>
+            </div>
+          </li>
+        </ol>
       </div>
-      <div class="membership-card">
-        <div class="membership-badge closed" data-app-badge="analyst">Reopens <span data-reopen-term>spring 2027</span></div>
-        <div class="membership-title">Analyst</div>
-        <p class="membership-desc">An introductory program covering finance fundamentals, stock pitches, and market discussions. For students with minimal experience and strong motivation. Applications open each fall and spring semester.</p>
-        <div class="membership-price">$30 / semester (in addition to GM)</div>
-        <a href="https://www.instagram.com/texasufa/" target="_blank" rel="noopener noreferrer" class="btn-primary" data-app-card-btn="analyst">Follow @texasufa for updates</a>
+      <div class="join-tiers-side">
+        <div class="membership-card">
+          <div class="membership-badge closed" data-app-badge="analyst">Reopens <span data-reopen-term>spring 2027</span></div>
+          <div class="membership-title">Analyst</div>
+          <p class="membership-desc">An introductory program covering finance fundamentals, stock pitches, and market discussions. For students with minimal experience and strong motivation. Applications open each fall and spring semester.</p>
+          <div class="membership-price">$30 / semester (in addition to GM)</div>
+          <a href="https://www.instagram.com/texasufa/" target="_blank" rel="noopener noreferrer" class="btn-primary" data-app-card-btn="analyst">Follow @texasufa for updates</a>
+        </div>
+        <div class="membership-card">
+          <div class="membership-badge closed" data-app-badge="investment">Reopens <span data-reopen-term>spring 2027</span></div>
+          <div class="membership-title">Investment Team</div>
+          <p class="membership-desc">A selective, application-based track with deep technical training, one-on-one mentorship, and strong recruiting outcomes. Applications open each fall and spring semester.</p>
+          <a href="https://www.instagram.com/texasufa/" target="_blank" rel="noopener noreferrer" class="btn-primary" data-app-card-btn="investment">Follow @texasufa for updates</a>
+        </div>
+        <div class="membership-card">
+          <div class="membership-badge closed" data-app-badge="consulting">Reopens <span data-reopen-term>spring 2027</span></div>
+          <div class="membership-title">Consulting Team</div>
+          <p class="membership-desc">A selective, application-based track focused on real client engagements, case-study training, and developing the structured thinking top firms look for. Applications open each fall and spring semester.</p>
+          <a href="https://www.instagram.com/texasufa/" target="_blank" rel="noopener noreferrer" class="btn-primary" data-app-card-btn="consulting">Follow @texasufa for updates</a>
+        </div>
       </div>
-      <div class="membership-card">
-        <div class="membership-badge closed" data-app-badge="investment">Reopens <span data-reopen-term>spring 2027</span></div>
-        <div class="membership-title">Investment Team</div>
-        <p class="membership-desc">A selective, application-based track with deep technical training, one-on-one mentorship, and strong recruiting outcomes. Applications open each fall and spring semester.</p>
-        <a href="https://www.instagram.com/texasufa/" target="_blank" rel="noopener noreferrer" class="btn-primary" data-app-card-btn="investment">Follow @texasufa for updates</a>
-      </div>
-       <div class="membership-card">
-        <div class="membership-badge closed" data-app-badge="consulting">Reopens <span data-reopen-term>spring 2027</span></div>
-        <div class="membership-title">Consulting Team</div>
-        <p class="membership-desc">A selective, application-based track focused on real client engagements, case-study training, and developing the structured thinking top firms look for. Applications open each fall and spring semester.</p>
-        <a href="https://www.instagram.com/texasufa/" target="_blank" rel="noopener noreferrer" class="btn-primary" data-app-card-btn="consulting">Follow @texasufa for updates</a>
-      </div>
-    </div>
-
-    <!-- How to become a General Member: three steps, in the order the board
-         needs them (dues first, then the portal account the board matches the
-         Venmo note to, then HornsLink). -->
-    <div class="gm-steps-band reveal" id="gm-join-steps">
-      <div class="gm-steps-head">Become a General Member in 3 steps</div>
-      <ol class="gm-steps">
-        <li class="gm-step">
-          <span class="gm-step-num">1</span>
-          <div class="gm-step-title">Pay dues</div>
-          <p class="gm-step-text">Venmo <strong>@UT-UFA</strong> and include your <strong>full name and UT EID</strong> in the note.</p>
-          <a href="https://venmo.com/u/UT-UFA" target="_blank" rel="noopener noreferrer" class="btn-venmo">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.3 3c.66 1.09.96 2.21.96 3.63 0 4.52-3.86 10.39-6.99 14.52H5.13L2.27 4.32l6.25-.59 1.51 12.16c1.41-2.3 3.15-5.9 3.15-8.36 0-1.35-.23-2.27-.6-3.02L18.3 3z"/></svg>
-            Pay dues on Venmo
-          </a>
-        </li>
-        <li class="gm-step">
-          <span class="gm-step-num">2</span>
-          <div class="gm-step-title">Create a portal account</div>
-          <p class="gm-step-text">You'll use it to check in at meetings and earn points.</p>
-          <a href="/portal" onclick="showPage('portal');if(typeof currentUser!=='undefined'&&!currentUser&&typeof showSignup==='function')showSignup();return false;" class="btn-venmo">Create your account</a>
-        </li>
-        <li class="gm-step">
-          <span class="gm-step-num">3</span>
-          <div class="gm-step-title">Join us on HornsLink</div>
-          <p class="gm-step-text">Find UFA on HornsLink, UT's student organization site, and join.</p>
-          <a href="https://utexas.campuslabs.com/engage/organization/texasufa" target="_blank" rel="noopener noreferrer" class="btn-venmo">Join on HornsLink</a>
-        </li>
-      </ol>
     </div>
   </section>
 
@@ -9305,6 +9440,8 @@ nav .nav-links a.nav-cta.outline.active { background: transparent !important; }
      mobile overrides at the top of the file, so its rules win ties.
      ══════════════════════════════════════════════════════════════════ -->
 
+<!-- ═══════════ [JS-01] SHARED UI HELPERS ═══════════
+     Small helpers used by the portal scripts below. -->
 <script id="ufa-b1-core">
 /* ════════════════════════════════════════════════════════════════
    SHARED UI HELPERS (batch 1)
@@ -9438,6 +9575,8 @@ nav .nav-links a.nav-cta.outline.active { background: transparent !important; }
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<!-- ═══════════ [JS-02] MEMBER PORTAL: DATA AND LOGIC ═══════════
+     Supabase login/signup, dashboard, check-ins, resources, admin roster. Supabase URL and public key live here. -->
 <script>
 /* ════════════════════════════════════════════════════════════════
    MEMBER PORTAL — DATA & LOGIC
@@ -12088,6 +12227,8 @@ async function loadAnalytics() {
      Loads after the main portal script so it can use sb, currentUser
      and currentMember, which are top-level bindings there.
      ══════════════════════════════════════════════════════════════ -->
+<!-- ═══════════ [JS-03] MOCK INTERVIEW QUESTIONS + RECRUITING + BOARD HOURS ═══════════
+     The mock interview question bank (most of this section), then the Recruiting tab, resume book, board-hours booking, and shared ufa* helper functions. -->
 <script>
 /* ══════════════════════════════════════════════════════════════════════
    MOCK INTERVIEW BANKS — MEMBER PRACTICE TOOL
@@ -21177,6 +21318,8 @@ async function toggleVisibility(uiKey, settingKey, turnOn) {
 <!-- Sticky mobile CTA. Hidden on desktop and on pages where it's redundant. -->
 <a href="/join" class="sticky-cta" onclick="showPage('join');return false;">Join UFA</a>
 
+<!-- ═══════════ [JS-04] SITE NAVIGATION AND PAGE TEXT ═══════════
+     showPage() routing, page titles/descriptions, dues wording (renderDuesPricing), nav menu, scroll animations. -->
 <script>
   /* ════════════════════════════════════════════════════════════════
      SITE NAVIGATION & UI BEHAVIOR
@@ -22619,6 +22762,8 @@ setTimeout(() => {
 <!-- Publications flipbook libraries: PDF.js renders each PDF page to an
      image; StPageFlip displays two pages side by side with a page-turn
      animation. See initPubFlipbook() below. -->
+<!-- ═══════════ [JS-05] PUBLICATIONS PRELOAD ═══════════
+     Loads the PDF viewer libraries on demand. -->
 <script>
   // pdf.js and page-flip together are a heavy download and are only used by
   // the Publications flipbook, so they are no longer loaded up front for
@@ -22641,6 +22786,8 @@ setTimeout(() => {
     return _pubFlipbookDepsPromise;
   }
 </script>
+<!-- ═══════════ [JS-06] PUBLICATIONS VIEWER AND BLOG LIST ═══════════
+     Research report flipbook (PUB_PDF_URL) and the blog list (BLOG_POSTS). -->
 <script>
   /* ════════════════════════════════════════════════════════════════
      PUBLICATIONS — INTERACTIVE FLIPBOOK VIEWER
@@ -23076,6 +23223,8 @@ setTimeout(() => {
   };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<!-- ═══════════ [JS-07] CONTACT FORM (EmailJS) + OLD ROUTING ═══════════
+     Sends the Contact page form. Also has older back/forward page routing (two validPages lists). -->
 <script>
   /* ════════════════════════════════════════════════════════════════
      CONTACT FORM SUBMISSION (EmailJS)
@@ -23205,6 +23354,8 @@ setTimeout(() => {
   });
 </script>
 
+<!-- ═══════════ [JS-08] INSTAGRAM FEED ═══════════
+     Home page "Latest from Instagram" cards. -->
 <script>
 /* ══════════════════════════════════════════════════════════════════
    LIVE INSTAGRAM FEED  —  home page "Latest from Instagram" section
@@ -23309,6 +23460,8 @@ setTimeout(() => {
 </script>
 
 
+<!-- ═══════════ [JS-09] MOBILE PHOTO FRAMING ═══════════
+     Sets photo crops on phones (works with CSS-06). -->
 <script>
 /* ──────────────────────────────────────────────────────────────────
    Mobile photo framing. Two dials per photo, doing different jobs:
@@ -23394,6 +23547,8 @@ setTimeout(() => {
 })();
 </script>
 
+<!-- ═══════════ [JS-10] FAMILIES ═══════════
+     Family meetups and points; member side and Admin side. -->
 <script>
 /* ════════════════════════════════════════════════════════════════
    FAMILIES — meetup photos that earn every family member points
@@ -25074,6 +25229,8 @@ function mockBeginnerLabel() {
 }
 
 </script>
+<!-- ═══════════ [JS-11] UI KIT AND LEARN GUIDE ═══════════
+     Shared look for Families and the Learn tab. -->
 <script>
 /* ════════════════════════════════════════════════════════════════
    UFA UI KIT (fx): shared look for Families and the Learn guide.
@@ -25651,6 +25808,8 @@ async function loadLearnTab() {
 
 </script>
 
+<!-- ═══════════ [JS-11b] ADMIN TAB SCROLL ═══════════
+     Keeps the selected Admin tab in view on phones. -->
 <script>
 document.addEventListener('click', function (e) {
   var t = e.target.closest && e.target.closest('.admin-tab');
@@ -25659,6 +25818,8 @@ document.addEventListener('click', function (e) {
 });
 </script>
 
+<!-- ═══════════ [JS-12] PORTAL SHELL ═══════════
+     Builds the portal sidebar / bottom tab bar (works with CSS-08). -->
 <script>
 /* ═══════════════════════════════════════════════════════════════════
    PORTAL SHELL — builds the sidebar (desktop) and bottom tab bar +
@@ -25843,6 +26004,8 @@ document.addEventListener('click', function (e) {
 </script>
 
 
+<!-- ═══════════ [JS-13] PITCH VOTE ═══════════
+     General-meeting stock pitch voting (works with CSS-10). -->
 <script>
 /* ───────── GM Pitch Vote ─────────
    Members vote yes/no on stocks pitched at general meetings (optional comment).
@@ -26015,6 +26178,8 @@ async function pitchDelete(id) {
   loadPitchAdmin();
 }
 </script>
+<!-- ═══════════ [JS-14] LIVE CHECK-IN BANNER ═══════════
+     Shows the check-in banner during meetings (works with CSS-11). -->
 <script>
 /* ═══════════════ Live check-in banner ═══════════════ */
 async function loadLiveBanner() {
@@ -26324,6 +26489,8 @@ async function renderTrends() {
   window.loadAnalytics = async function () { await orig.apply(this, arguments); try { await renderTrends(); } catch (e) { console.error('trends', e); } };
 })();
 </script>
+<!-- ═══════════ [JS-15] FUND ═══════════
+     The fund holdings list in the portal. -->
 <script>
 /* ════════════════════════════════════════════════════════════════
    FUND: a simple holdings list. Every approved member can see it.
@@ -26427,6 +26594,8 @@ async function fdRemove(id) {
 }
 
 </script>
+<!-- ═══════════ [JS-16] SPONSOR LOGOS ═══════════
+     Trims empty margins around sponsor logos. -->
 <script>
 /* Sponsor logos: trim empty (transparent or white) margins so a padded logo file
    renders at its true size. If the image host blocks canvas access (no CORS),
@@ -26464,6 +26633,8 @@ async function fdRemove(id) {
 })();
 </script>
 
+<!-- ═══════════ [JS-17] PORTAL BATCH 1 ═══════════
+     Portal tab addresses (/portal#events), dialogs, toasts. -->
 <script id="ufa-b1-wire">
 /* ════════════════════════════════════════════════════════════════
    BATCH 1 — behaviour layered on the existing portal
@@ -26691,6 +26862,8 @@ async function fdRemove(id) {
 })();
 </script>
 
+<!-- ═══════════ [JS-18] PORTAL BATCH 2 ═══════════
+     Overview extras, badges with progress, QR check-in. -->
 <script id="ufa-b2-wire">
 /* ════════════════════════════════════════════════════════════════
    BATCH 2 — Overview extras (getting started),
@@ -26978,6 +27151,8 @@ async function fdRemove(id) {
   if (dashOn()) { syncDash(); loadExtras(true).then(consumeCheckin, consumeCheckin); }
 })();
 </script>
+<!-- ═══════════ [JS-19] DEC 3 FIXES + ADMIN SETTINGS ═══════════
+     Later fixes, plus Admin → Settings (home page numbers, dues, term, applications, board page, people pages, logos). -->
 <script id="ufa-fixes-dec3-js">
 /* Round 19: visible scroll track under the swipeable pills */
 (function () {
@@ -27883,6 +28058,8 @@ function ufaIdleTouch() {
   };
 })();
 </script>
+<!-- ═══════════ [JS-20] KEEP MEMBERS SIGNED IN ═══════════
+     Session persistence for the portal. -->
 <script id="ufa-keep-signed-in">
 /* ── KEEP MEMBERS SIGNED IN (Change 9) ──
    Supabase already saves the session in this browser (persistSession: true).
