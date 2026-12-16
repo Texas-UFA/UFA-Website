@@ -57,10 +57,10 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     
-<link rel="stylesheet" href="/css/01-main.css">
-<link rel="stylesheet" href="/css/02-mobile-early.css">
+<link rel="stylesheet" href="/01-main.css">
+<link rel="stylesheet" href="/02-mobile-early.css">
 
-<link rel="stylesheet" href="/css/03-late-overrides.css">
+<link rel="stylesheet" href="/03-late-overrides.css">
 
 <script type="application/ld+json">
 {
@@ -85,19 +85,19 @@
 </head>
 <body>
 <!-- Stylesheets that used to be inline lower in the body. Same order as before, and still after anything JS adds to <head>, so the cascade is unchanged. -->
-<link rel="stylesheet" href="/css/04-portal-v2.css" id="ufa-portal-v2-styles">
-<link rel="stylesheet" href="/css/05-portal-v3.css" id="ufa-portal-v3-styles">
-<link rel="stylesheet" href="/css/06-mobile-photo-framing.css">
-<link rel="stylesheet" href="/css/07-nav-drawer-fix.css">
-<link rel="stylesheet" href="/css/08-portal-shell.css" id="ufa-shell-v4">
-<link rel="stylesheet" href="/css/09-mobile-polish.css" id="ufa-mobile-polish">
-<link rel="stylesheet" href="/css/10-pitch-vote.css">
-<link rel="stylesheet" href="/css/11-checkin-banner.css">
-<link rel="stylesheet" href="/css/12-ui-batch1.css" id="ufa-b1-styles">
-<link rel="stylesheet" href="/css/13-ui-batch2.css" id="ufa-b2-styles">
-<link rel="stylesheet" href="/css/14-screenshot-fixes.css">
-<link rel="stylesheet" href="/css/15-fixes-dec3.css" id="ufa-fixes-dec3">
-<link rel="stylesheet" href="/css/16-dec8-polish.css" id="ufa-dec8-polish">
+<link rel="stylesheet" href="/04-portal-v2.css" id="ufa-portal-v2-styles">
+<link rel="stylesheet" href="/05-portal-v3.css" id="ufa-portal-v3-styles">
+<link rel="stylesheet" href="/06-mobile-photo-framing.css">
+<link rel="stylesheet" href="/07-nav-drawer-fix.css">
+<link rel="stylesheet" href="/08-portal-shell.css" id="ufa-shell-v4">
+<link rel="stylesheet" href="/09-mobile-polish.css" id="ufa-mobile-polish">
+<link rel="stylesheet" href="/10-pitch-vote.css">
+<link rel="stylesheet" href="/11-checkin-banner.css">
+<link rel="stylesheet" href="/12-ui-batch1.css" id="ufa-b1-styles">
+<link rel="stylesheet" href="/13-ui-batch2.css" id="ufa-b2-styles">
+<link rel="stylesheet" href="/14-screenshot-fixes.css">
+<link rel="stylesheet" href="/15-fixes-dec3.css" id="ufa-fixes-dec3">
+<link rel="stylesheet" href="/16-dec8-polish.css" id="ufa-dec8-polish">
   
 <!-- ══════════════════════════════════
      NAV
@@ -2925,16 +2925,16 @@
      mobile overrides at the top of the file, so its rules win ties.
      ══════════════════════════════════════════════════════════════════ -->
 
-<script src="/js/01-ui-helpers.js" id="ufa-b1-core"></script>
+<script src="/01-ui-helpers.js" id="ufa-b1-core"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="/js/02-portal.js"></script>
+<script src="/02-portal.js"></script>
 <!-- ══════════════════════════════════════════════════════════════
      PORTAL v2 SCRIPT
      Resume Book · Board Hours · Mock Interview
      Loads after the main portal script so it can use sb, currentUser
      and currentMember, which are top-level bindings there.
      ══════════════════════════════════════════════════════════════ -->
-<script src="/js/03-mock-interview-bank.js"></script>
+<script src="/03-mock-interview-bank.js"></script>
 
 <!-- ══════════════════════════════════
      FOOTER (shown on all pages)
@@ -3005,22 +3005,22 @@
 <!-- Sticky mobile CTA. Hidden on desktop and on pages where it's redundant. -->
 <a href="/join" class="sticky-cta" onclick="showPage('join');return false;">Join UFA</a>
 
-<script src="/js/04-site-navigation.js"></script>
+<script src="/04-site-navigation.js"></script>
 <!-- Publications flipbook libraries: PDF.js renders each PDF page to an
      image; StPageFlip displays two pages side by side with a page-turn
      animation. See initPubFlipbook() below. -->
-<script src="/js/05-publications-preload.js"></script>
-<script src="/js/06-publications-flipbook.js"></script>
+<script src="/05-publications-preload.js"></script>
+<script src="/06-publications-flipbook.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-<script src="/js/07-contact-form.js"></script>
+<script src="/07-contact-form.js"></script>
 
-<script src="/js/08-instagram-feed.js"></script>
+<script src="/08-instagram-feed.js"></script>
 
 
-<script src="/js/09-mobile-photo-framing.js"></script>
+<script src="/09-mobile-photo-framing.js"></script>
 
-<script src="/js/10-families.js"></script>
-<script src="/js/11-ui-kit.js"></script>
+<script src="/10-families.js"></script>
+<script src="/11-ui-kit.js"></script>
 
 <script>
 document.addEventListener('click', function (e) {
@@ -3030,19 +3030,19 @@ document.addEventListener('click', function (e) {
 });
 </script>
 
-<script src="/js/12-portal-shell.js"></script>
+<script src="/12-portal-shell.js"></script>
 
 
-<script src="/js/13-pitch-vote.js"></script>
-<script src="/js/14-checkin-banner.js"></script>
-<script src="/js/15-fund.js"></script>
-<script src="/js/16-sponsor-logos.js"></script>
+<script src="/13-pitch-vote.js"></script>
+<script src="/14-checkin-banner.js"></script>
+<script src="/15-fund.js"></script>
+<script src="/16-sponsor-logos.js"></script>
 
-<script src="/js/17-ui-batch1.js" id="ufa-b1-wire"></script>
+<script src="/17-ui-batch1.js" id="ufa-b1-wire"></script>
 
-<script src="/js/18-ui-batch2.js" id="ufa-b2-wire"></script>
-<script src="/js/19-fixes-dec3.js" id="ufa-fixes-dec3-js"></script>
-<script src="/js/20-keep-signed-in.js" id="ufa-keep-signed-in"></script>
+<script src="/18-ui-batch2.js" id="ufa-b2-wire"></script>
+<script src="/19-fixes-dec3.js" id="ufa-fixes-dec3-js"></script>
+<script src="/20-keep-signed-in.js" id="ufa-keep-signed-in"></script>
 
 
 </body>
