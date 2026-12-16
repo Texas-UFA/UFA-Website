@@ -88,17 +88,37 @@ function rewrite(response, path, page) {
     .transform(response);
 }
 
+// Adds a small "x-ufa-seo" header saying what this Worker did, so you can
+// check it from outside (browser dev tools → Network → the page → Headers).
+function label(response, note) {
+  const out = new Response(response.body, response);
+  out.headers.set('x-ufa-seo', note);
+  return out;
+}
+
 export default {
   async fetch(request, env) {
-    const response = await env.ASSETS.fetch(request);
+    const path = new URL(request.url).pathname;
+    const page = PAGES[path];
+
+    if (!page) return label(await env.ASSETS.fetch(request), 'passthrough');
+
+    // Ask for the page UNcompressed: the tag rewriter needs plain HTML.
+    // Cloudflare compresses the finished page again on the way to the visitor.
+    const headers = new Headers(request.headers);
+    headers.set('accept-encoding', 'identity');
+    const response = await env.ASSETS.fetch(new Request(request, { headers }));
+
     try {
-      const path = new URL(request.url).pathname;
-      const page = PAGES[path];
       const type = response.headers.get('content-type') || '';
-      if (!page || response.status !== 200 || !type.includes('text/html')) return response;
-      return rewrite(response, path, page);
+      if (response.status !== 200 || !type.includes('text/html')) {
+        return label(response, 'passthrough-' + response.status);
+      }
+      const out = label(rewrite(response, path, page), 'rewritten');
+      out.headers.delete('content-length'); // the rewritten page's length differs
+      return out;
     } catch (err) {
-      return response;
+      return label(response, 'error');
     }
   },
 };

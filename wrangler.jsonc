@@ -3,6 +3,8 @@
   "compatibility_date": "2026-07-15",
   // worker.js sets each page's title/description/link preview (see the top of that file).
   "main": "worker.js",
+  // Lets you see Worker logs in the Cloudflare dashboard (Observability tab).
+  "observability": { "enabled": true },
   "assets": {
     "directory": "./",
     "binding": "ASSETS",
