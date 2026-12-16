@@ -899,7 +899,8 @@ background-position: center 95%;
     overflow: hidden;
     display: flex;
     align-items: flex-end;
-    background-image: linear-gradient(rgba(26,44,26,0.25), rgba(26,44,26,0.25)), url('https://cdn.texasufa.org/heroes/why-ufa.jpg');
+    /* Light tint at the top so the dusk photo isn't muddy; darker only at the bottom behind the title. */
+    background-image: linear-gradient(to top, rgba(20,36,20,0.6) 0%, rgba(20,36,20,0.15) 45%, rgba(20,36,20,0.05) 100%), url('https://cdn.texasufa.org/heroes/why-ufa.jpg');
     background-size: cover;
     background-repeat: no-repeat;
     background-position: center 45%;
@@ -1176,9 +1177,24 @@ align-items: flex-end;
   .gm-card .membership-priceline .membership-price { margin: 0 !important; }
   .gm-how { border-left: 1px solid var(--border); padding-left: 48px; }
   .join-programs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-  .join-programs .membership-card { display: flex; flex-direction: column; }
-  .join-programs .membership-badge { align-self: flex-start; }
-  .join-programs .btn-primary { margin-top: auto !important; align-self: flex-start; }
+  /* Compact program cards: tag top-left, price (Analyst only) top-right,
+     then title, description, and the button pinned to the bottom so all three line up. */
+  .join-programs .membership-card {
+    display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto auto 1fr auto;
+    column-gap: 12px; padding: 22px 24px !important;
+  }
+  .join-programs .membership-badge { grid-row: 1; grid-column: 1; justify-self: start; align-self: center; margin-bottom: 12px !important; }
+  .join-programs .membership-price {
+    grid-row: 1; grid-column: 2; align-self: center; margin: 0 0 12px !important;
+    font-size: 15px !important; font-weight: 600; color: var(--text-dark); white-space: nowrap;
+  }
+  .join-programs .price-plus { display: block; font-size: 12px; font-weight: 400; color: var(--text-light, #7a7a7a); text-align: right; }
+  .join-programs .membership-title { grid-row: 2; grid-column: 1 / -1; font-size: 22px !important; margin-bottom: 6px !important; }
+  .join-programs .membership-desc { grid-row: 3; grid-column: 1 / -1; font-size: 14px; line-height: 1.55 !important; margin-bottom: 14px !important; }
+  .join-programs .btn-primary {
+    grid-row: 4; grid-column: 1 / -1; justify-self: start; margin-top: 0 !important;
+    padding: 9px 18px !important; font-size: 13.5px;
+  }
   .gm-steps-head {
     font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
     color: var(--green-accent); margin-bottom: 18px;
@@ -2644,7 +2660,8 @@ footer { padding-bottom: 32px; }
     line-height: 1.5 !important;
   }
   .join-hero {
-    background-size: 115% !important;
+    /* cover (not 115%): zooming past the photo's real size made it look blurry */
+    background-size: cover !important;
     background-position: center 56% !important;
   }
   .mission-band-img img {
@@ -7266,7 +7283,7 @@ nav .nav-links a.nav-cta.outline.active { background: transparent !important; }
           <div class="membership-badge closed" data-app-badge="analyst">Reopens <span data-reopen-term>spring 2027</span></div>
           <div class="membership-title">Analyst</div>
           <p class="membership-desc">An introductory program covering finance fundamentals, stock pitches, and market discussions. For students with minimal experience and strong motivation. Applications open each fall and spring semester.</p>
-          <div class="membership-price">$30 / semester (in addition to GM)</div>
+          <div class="membership-price">$30 / semester <span class="price-plus">+ GM dues</span></div>
           <a href="https://www.instagram.com/texasufa/" target="_blank" rel="noopener noreferrer" class="btn-primary" data-app-card-btn="analyst">Follow @texasufa for updates</a>
         </div>
         <div class="membership-card">
