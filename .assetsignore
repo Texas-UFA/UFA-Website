@@ -2,3 +2,5 @@
 worker.js
 wrangler.jsonc
 _middleware.js
+.git
+.wrangler
