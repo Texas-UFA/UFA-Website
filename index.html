@@ -3690,31 +3690,39 @@ button[onclick="pubFlipbookNext()"]:hover {
   }
 }
 
-/* ── ALL HEROES THE SAME SHAPE ON PHONES & TABLETS (≤900px) ──
-   About, Why UFA, Teams, Join, Publications and Contact all share one 3:2
-   banner so the page tops line up from page to page. Each photo is then
-   framed on its own:
-     Join          zoomed in on the group, anchored low so heads stay in frame
-     Publications  anchored to the top so heads stay in and only feet are trimmed
-     Contact       a true 3:2 photo, so nothing is cropped
-     About         nudged left so the statue stays in frame
+/* ── ALL HEROES THE SAME HEIGHT ON PHONES & TABLETS (≤900px) ──
+   About, Why UFA, Teams, Join, Publications and Contact all share one short
+   banner height: about 190px on a phone, growing gently with the screen to
+   about 380px at 900px wide. Each photo is then framed on its own so heads stay
+   in frame (Publications is anchored to the top, so only feet are trimmed).
    The max-height keeps a phone turned sideways from getting a banner taller
    than the screen. (Must stay after the mobile rules above to win.) */
 @media (max-width: 900px) {
   .about-hero, .why-hero, .team-detail-hero,
   .join-hero, .pub-hero, .contact-hero {
-    height: auto !important;
+    height: clamp(190px, 42vw, 380px) !important;
     min-height: 0 !important;
-    aspect-ratio: 3 / 2;
-    max-height: 78vh;
+    max-height: 60vh;
+    aspect-ratio: auto !important;
     background-repeat: no-repeat !important;
     background-size: cover !important;
     background-position: center center !important;
   }
-  .about-hero { background-position: 40% center !important; }
-  .why-hero   { background-position: center 45% !important; }
-  .join-hero  { background-size: 118% auto !important; background-position: center 100% !important; }
-  .pub-hero   { background-position: center 6% !important; }
+  .about-hero   { background-position: 40% 70% !important; }
+  .why-hero     { background-position: center 50% !important; }
+  .team-detail-hero { background-position: center 30% !important; }
+  .join-hero    { background-position: center 66% !important; }
+  .pub-hero     { background-position: center 8% !important; }
+  .contact-hero { background-position: center 44% !important; }
+}
+@media (max-width: 600px) {
+  .about-hero   { background-size: 135% auto !important; background-position: 35% 92% !important; }
+  .why-hero     { background-size: 118% auto !important; background-position: center 78% !important; }
+  .team-detail-hero { background-position: center 32% !important; }
+  .join-hero    { background-size: 122% auto !important; background-position: center 60% !important; }
+  .pub-hero     { background-size: 112% auto !important; background-position: center 14% !important; }
+  .contact-hero { background-size: 112% auto !important; background-position: center 52% !important; }
+}
 }
 
 /* ── GROUP-PHOTO FRAMING ON DESKTOP (≥901px) ──
@@ -6607,6 +6615,23 @@ body.ufa-in-dash, #ufa-portal-wrap { background-color: #F4F2EB; }
   html body .hero .hero-content { margin-top: 80vw !important; padding-bottom: 20px !important; }
 }
 
+/* ── SHORTER HOME HERO ON PHONES & TABLETS ──
+   Less photo (cropped from the bottom, heads kept in) and the headline pulled up
+   so it starts over the faded bottom edge of the photo instead of below it. */
+@media (max-width: 1100px) {
+  html body .hero .hero-img, html body .hero .hero-overlay { height: 52vw !important; }
+  html body .hero .hero-img { background-position: 50% 14% !important; }
+  html body .hero .hero-overlay {
+    background: linear-gradient(to bottom, rgba(22,31,24,0) 45%, rgba(22,31,24,.85) 80%, rgba(22,31,24,1) 100%) !important;
+  }
+  html body .hero .hero-content { margin-top: 42vw !important; padding-bottom: 28px !important; }
+}
+@media (max-width: 768px) {
+  html body .hero .hero-img, html body .hero .hero-overlay { height: 62vw !important; }
+  html body .hero .hero-img { background-position: 50% 12% !important; }
+  html body .hero .hero-content { margin-top: 50vw !important; padding-bottom: 20px !important; }
+}
+
 /* ── MISSION PHOTO (Longhorn hand sign, full-resolution) ──
    The old rules zoomed this photo 30 to 60 percent and darkened it, which made it look soft.
    The new photo gets a 28 percent zoom, anchored low so the heads sit near the top of the frame (the old rules used 30 to 60 percent) and no darkening. */
@@ -6797,7 +6822,7 @@ nav .nav-links a.nav-cta.outline.active { background: transparent !important; }
         <div class="team-card-body">
           <div class="team-card-tag">Start here</div>
           <div class="team-card-title" id="analyst-card-title">Analyst Program</div>
-          <p class="team-card-desc">For motivated students ready to build foundational finance and consulting skills in a collaborative, lecture-based environment.</p>
+          <p class="team-card-desc">Our core training program: an investment banking and consulting curriculum, stock pitches, case competitions, and the path into our two teams.</p>
           <span class="team-card-link">Explore the program <span class="iv-link-arrow">→</span></span>
         </div>
       </a>
@@ -7008,7 +7033,7 @@ nav .nav-links a.nav-cta.outline.active { background: transparent !important; }
           <div class="section-tag keep-tag">No experience required · application + interview</div>
            <div class="iv-open-note iv-open-note--closed" data-app-note="analyst">Applications closed — reopening <span data-reopen-term>spring 2027</span></div>
           <h2 class="section-title">Analyst Program</h2>
-          <p style="font-size:16px;color:var(--text-mid);line-height:1.8;margin-bottom:20px;">The Analyst Program is UFA's starting point for underclassmen and new members with minimal finance experience. Analysts meet weekly for dedicated training sessions on top of the General Member meeting.</p>
+          <p style="font-size:16px;color:var(--text-mid);line-height:1.8;margin-bottom:20px;">The Analyst Program is UFA's core training program, built on an investment banking and consulting curriculum. Analysts pitch stocks, compete in case competitions, and meet weekly for dedicated training sessions on top of the General Member meeting. It is the path into our Investment and Consulting teams.</p>
           <p style="font-size:16px;color:var(--text-mid);line-height:1.8;margin-bottom:24px;">Each week, our Directors of Investments and Consulting lead sessions on accounting, valuation, financial modeling, and market analysis.</p>
           <div class="team-btn-group"><span class="btn-primary reveal app-closed-btn" data-app-btn="analyst" aria-disabled="true" style="text-align:center;cursor:default;pointer-events:none;">Apply now</span></div>
         </div>
@@ -7344,7 +7369,7 @@ nav .nav-links a.nav-cta.outline.active { background: transparent !important; }
         <div class="membership-card">
           <div class="membership-badge closed" data-app-badge="analyst">Reopens <span data-reopen-term>spring 2027</span></div>
           <div class="membership-title">Analyst</div>
-          <p class="membership-desc">An introductory program covering finance fundamentals, stock pitches, and market discussions. For students with minimal experience. Applications open each fall and spring semester.</p>
+          <p class="membership-desc">Our core training program, with an investment banking and consulting curriculum, stock pitches, and case competitions. Applications open each fall and spring semester.</p>
           <div class="membership-price">$30 / semester <span class="price-plus">+ GM dues</span></div>
           <a href="https://www.instagram.com/texasufa/" target="_blank" rel="noopener noreferrer" class="btn-primary" data-app-card-btn="analyst">Follow @texasufa for updates</a>
         </div>
@@ -7464,7 +7489,7 @@ nav .nav-links a.nav-cta.outline.active { background: transparent !important; }
             Can freshmen and transfer students join?
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="1.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
           </button>
-          <div class="faq-a"><div class="faq-a-inner">Yes. General Membership is open to every UT Austin student at any time, including freshmen and transfers. The Analyst Program is built for underclassmen and new members with minimal finance experience, so it is a natural first step.</div></div>
+          <div class="faq-a"><div class="faq-a-inner">Yes. General Membership is open to every UT Austin student at any time, including freshmen and transfers. The Analyst Program is our core training program, with an investment banking and consulting curriculum, stock pitches, and case competitions, and it is the natural path into the Investment and Consulting teams.</div></div>
         </div>
       </div>
       <div class="faq-col">
