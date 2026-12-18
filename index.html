@@ -3690,48 +3690,34 @@ button[onclick="pubFlipbookNext()"]:hover {
   }
 }
 
-/* ── ALL HEROES THE SAME HEIGHT ON PHONES & TABLETS (≤900px) ──
-   About, Why UFA, Teams, Join, Publications and Contact all share one short
-   banner height: about 190px on a phone, growing gently with the screen to
-   about 380px at 900px wide. Each photo is then framed on its own so heads stay
-   in frame (Publications is anchored to the top, so only feet are trimmed).
-   The max-height keeps a phone turned sideways from getting a banner taller
-   than the screen. (Must stay after the mobile rules above to win.) */
+/* ── PAGE HEROES: SAME HEIGHT, TIGHT CROP, ANY SCREEN ──
+   About, Why UFA, Teams, Join, Publications and Contact share one banner height:
+   phones/tablets (900px and under) scale it with the width (190px up to 380px);
+   desktops use 60% of the window height (400px minimum).
+   Each photo is described by 4 numbers: --ar (image height / width), --y0 (where the
+   people or building start, as a share of the image height, so the empty sky or wall
+   above is cropped away), --bh (how much of the image height must stay visible) and
+   --bw (how much of the width must stay visible). The photo is zoomed as far as those
+   allow, then anchored so the top of the subject sits at the top of the banner. */
+.about-hero, .why-hero, .team-detail-hero, .join-hero, .pub-hero, .contact-hero {
+  --H: max(60vh, 400px);
+  --iw: min(max(100vw, calc(var(--H) / (var(--ar) * var(--bh)))), calc(100vw / var(--bw)));
+  height: var(--H) !important; min-height: 0 !important; aspect-ratio: auto !important;
+  background-repeat: no-repeat !important;
+  background-size: var(--iw) auto !important;
+  background-position: 50% clamp(calc(var(--H) - var(--ar) * var(--iw)), calc(-1 * var(--y0) * var(--ar) * var(--iw)), 0px) !important;
+}
 @media (max-width: 900px) {
-  .about-hero, .why-hero, .team-detail-hero,
-  .join-hero, .pub-hero, .contact-hero {
-    height: clamp(190px, 42vw, 380px) !important;
-    min-height: 0 !important;
-    max-height: 60vh;
-    aspect-ratio: auto !important;
-    background-repeat: no-repeat !important;
-    background-size: cover !important;
-    background-position: center center !important;
+  .about-hero, .why-hero, .team-detail-hero, .join-hero, .pub-hero, .contact-hero {
+    --H: min(clamp(190px, 42vw, 380px), 60vh);
   }
-  .about-hero   { background-position: 40% 70% !important; }
-  .why-hero     { background-position: center 50% !important; }
-  .team-detail-hero { background-position: center 30% !important; }
-  .join-hero    { background-position: center 66% !important; }
-  .pub-hero     { background-position: center 8% !important; }
-  .contact-hero { background-position: center 44% !important; }
 }
-@media (max-width: 600px) {
-  .about-hero   { background-size: 135% auto !important; background-position: 35% 92% !important; }
-  .why-hero     { background-size: 118% auto !important; background-position: center 78% !important; }
-  .team-detail-hero { background-position: center 32% !important; }
-  .join-hero    { background-size: 122% auto !important; background-position: center 60% !important; }
-  .pub-hero     { background-size: 112% auto !important; background-position: center 14% !important; }
-  .contact-hero { background-size: 112% auto !important; background-position: center 52% !important; }
-}
-}
-
-/* ── GROUP-PHOTO FRAMING ON DESKTOP (≥901px) ──
-   Heights are already equal here (60vh). These two just keep heads in frame in
-   the wide, short banner. */
-@media (min-width: 901px) {
-  .contact-hero { background-position: center 44% !important; }
-  .join-hero    { background-position: center 66% !important; }
-}
+.about-hero       { --ar: .545; --y0: .26; --bh: .64; --bw: .60; }
+.why-hero         { --ar: .685; --y0: .16; --bh: .63; --bw: .90; }
+.team-detail-hero { --ar: .667; --y0: .03; --bh: .60; --bw: 1; }
+.join-hero        { --ar: .750; --y0: .37; --bh: .42; --bw: .78; }
+.pub-hero         { --ar: .800; --y0: .06; --bh: .55; --bw: .62; }
+.contact-hero     { --ar: .667; --y0: .23; --bh: .51; --bw: .92; }
 
 /* ── MEMBER PORTAL: NOTHING HIDDEN OR CUT OFF ON ANY SCREEN ──
    "#page-portal" in front makes these win over the older rules (and the
