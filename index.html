@@ -6929,6 +6929,18 @@ html body .admin-tab-nav, html body #resources-filter, html body #leaderboard-ev
 
 /* Why UFA and Leadership heroes: the dark fade at the bottom of the photo was being shifted up along with the photo, which left a hard line across the banner on some screens; now the fade always covers the whole banner and only the photo is shifted */
 html body .about-hero, html body .why-hero { background-size: 100% 100%, var(--iw) auto !important; background-position: 0 0, 50% clamp(calc(var(--H) - var(--ar) * var(--iw)), var(--mid), 0px) !important; }
+
+/* Rows of cards, photos and logos reveal left to right (delays are set by the script) */
+html body .reveal.visible { transition-delay: var(--rd, 0s); }
+
+/* "Applications closed" pill: always one line (shorter wording on phones) */
+html body .iv-open-note { white-space: nowrap; max-width: 100%; box-sizing: border-box; overflow: hidden; text-overflow: clip; }
+html body .iv-open-note .ufa-pl-short { display: none; }
+@media (max-width: 640px) {
+  html body .iv-open-note .ufa-pl-long { display: none; }
+  html body .iv-open-note .ufa-pl-short { display: inline; }
+  html body .iv-open-note { font-size: clamp(9.5px, 3.3vw, 12.5px); letter-spacing: .04em; padding-left: clamp(10px, 3vw, 14px); padding-right: clamp(10px, 3vw, 14px); }
+}
 </style>
   
 <!-- ══════════════════════════════════
@@ -28711,6 +28723,58 @@ document.addEventListener('click', function (e) {
       row.addEventListener('touchend', end, { passive: true });
       row.addEventListener('touchcancel', end, { passive: true });
     }
+
+    /* ── 9. Left-to-right stagger for rows of cards, photos and logos ── */
+    function stagger() {
+      var seen = new Set();
+      document.querySelectorAll('.reveal').forEach(function (el) {
+        var p = el.parentElement; if (!p || seen.has(p)) return; seen.add(p);
+        var kids = [].filter.call(p.children, function (k) { return k.classList.contains('reveal') && k.offsetParent && !k.classList.contains('visible'); });
+        if (kids.length < 2) return;
+        var rows = [];
+        kids.forEach(function (k) {
+          var r = k.getBoundingClientRect(), top = r.top + window.scrollY;
+          var row = rows.find(function (x) { return Math.abs(x.top - top) < 14; });
+          if (!row) { row = { top: top, items: [] }; rows.push(row); }
+          row.items.push({ k: k, left: r.left });
+        });
+        rows.forEach(function (row) {
+          row.items.sort(function (a, b) { return a.left - b.left; });
+          row.items.forEach(function (it, i) {
+            if (row.items.length > 1) it.k.style.setProperty('--rd', Math.min(i, 6) * 110 + 'ms');
+            else it.k.style.removeProperty('--rd');
+          });
+        });
+      });
+    }
+    var stagT;
+    function stagSoon() { clearTimeout(stagT); stagT = setTimeout(stagger, 120); }
+    window.addEventListener('resize', stagSoon);
+    window.addEventListener('load', stagSoon);
+    document.addEventListener('click', stagSoon, true);
+    stagSoon(); setTimeout(stagger, 1200);
+    new MutationObserver(function (m) {   // once an item has appeared, drop its delay so hover effects are not slowed
+      m.forEach(function (n) {
+        var el = n.target;
+        if (el.classList && el.classList.contains('visible') && el.style && el.style.getPropertyValue('--rd') && !el._rdT) {
+          el._rdT = setTimeout(function () { el.style.removeProperty('--rd'); el._rdT = 0; }, 1800);
+        }
+      });
+    }).observe(document.body, { attributes: true, attributeFilter: ['class'], subtree: true });
+
+    /* ── 10. The "Applications closed" pill gets a shorter wording on phones so it stays on one line ── */
+    function pills() {
+      document.querySelectorAll('.iv-open-note--closed').forEach(function (e) {
+        if (e.dataset.ufaPl) return;
+        var t = e.textContent.trim();
+        if (!/reopening/i.test(t)) return;
+        e.dataset.ufaPl = 1;
+        e.innerHTML = '<span class="ufa-pl-long">' + t + '</span><span class="ufa-pl-short">Closed \u00b7 reopens spring 2027</span>';
+      });
+    }
+    pills();
+    window.addEventListener('load', pills);
+    document.addEventListener('click', function () { setTimeout(pills, 80); }, true);
   } catch (err) { if (window.console) console.warn('ufa-motion', err); }
 })();
 </script>
