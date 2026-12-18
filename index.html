@@ -9442,6 +9442,8 @@ html body #leaderboard-all > .lb-scroll, html body #leaderboard-tier > .lb-scrol
 html body #leaderboard-all > div:not(.lb-scroll), html body #leaderboard-tier > div:not(.lb-scroll) { flex: 0 0 auto; }
 @media (min-width: 701px) { html body #leaderboard-grid > div > div:first-child { min-height: 34px !important; display: flex !important; align-items: center !important; margin-bottom: 12px !important; box-sizing: border-box; } }
 @media (max-width: 860px) { html body #leaderboard-all, html body #leaderboard-tier { height: 330px !important; } }
+
+#portal-dashboard .ufa-card.tp-inner, html body .ufa-card.tp-inner { box-shadow: none !important; border: 0 !important; background: none !important; padding: 0 !important; margin: 0 !important; border-radius: 0 !important; }
 </style>
             <div id="att-filter-bar">
               <input id="attendance-search" type="text" placeholder="Search by name or email…" oninput="filterAdminAttendance()">
@@ -27977,6 +27979,7 @@ function ufaBoardDraw() {
       '<button type="button" class="ufa-btn set-ghost" onclick="ufaBoardRemove(' + i + ')">Remove</button></div>' +
       '</div></details>';
   }).join('');
+  var bn = document.getElementById('tp-board-n'); if (bn) bn.textContent = UFA_BOARD_DRAFT.length;
 }
 function ufaBoardAdd() { UFA_BOARD_DRAFT.push({ name: '', title: '', linkedin: '', photo: '', major: '', year: '', hometown: '', bio: '' }); UFA_BOARD_OPEN = UFA_BOARD_DRAFT.length - 1; ufaBoardDraw(); }
 function ufaBoardMove(i, d) { var j = i + d; if (j < 0 || j >= UFA_BOARD_DRAFT.length) return; var t = UFA_BOARD_DRAFT[i]; UFA_BOARD_DRAFT[i] = UFA_BOARD_DRAFT[j]; UFA_BOARD_DRAFT[j] = t; ufaBoardDraw(); }
@@ -28319,7 +28322,14 @@ function ufaTpAttach(arch) {
   ufaBoardFill(); if (typeof ufaBoardDraw === 'function') ufaBoardDraw();
   var card = ufaTpCard(); arch.parentNode.insertBefore(card, arch);
   var br = document.getElementById('set-board-rows'), bc = br && br.closest('.ufa-card');
-  if (bc) { bc.classList.add('tp-inner'); card.querySelector('#tp-pane-board').appendChild(bc); }
+  if (bc) {
+    bc.classList.add('tp-inner'); card.querySelector('#tp-pane-board').appendChild(bc);
+    // Same header as the Consulting and Investment tabs: label with a count, Add button on the right
+    var ttl = bc.querySelector('.ufa-label'), sb = ttl && ttl.nextElementSibling, aw = br.nextElementSibling;
+    if (ttl) ttl.style.display = 'none'; if (sb) sb.style.display = 'none'; if (aw && aw.querySelector('button')) aw.style.display = 'none';
+    br.insertAdjacentHTML('beforebegin', '<div class="tp-sub" style="margin-top:0;"><div><div class="ufa-label" style="margin:0;">Executive board (<span id="tp-board-n">0</span> on the page)</div><div class="tp-meta" style="margin-top:3px;">Reorder with the arrows. Changes go live on Save.</div></div><button type="button" class="ufa-btn set-ghost" onclick="ufaBoardAdd()">Add a person</button></div>');
+    var bn = document.getElementById('tp-board-n'); if (bn) bn.textContent = UFA_BOARD_DRAFT ? UFA_BOARD_DRAFT.length : 0;
+  }
   ufaTpDraw();
 }
 function ufaSaveTeams() {
