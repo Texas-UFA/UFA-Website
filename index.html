@@ -9435,6 +9435,13 @@ html body .fx-fam .fx-input, html body .fx-fam input[type="date"].fx-input { hei
 html body .fx-fam input[type="date"].fx-input { display: flex !important; align-items: center; color: #1C2B1C; }
 html body .fx-fam input[type="date"].fx-input::-webkit-date-and-time-value { text-align: left; min-height: 0; line-height: 46px; }
 html body .fx-fam input[type="date"].fx-input:focus, html body .fx-fam input[type="date"].fx-input:focus-visible { outline: none !important; border-color: #3D6B3D !important; box-shadow: 0 0 0 4px rgba(61,107,61,.16) !important; }
+
+/* Leaderboard: both columns the same height, headers aligned, lists scroll inside */
+html body #leaderboard-all, html body #leaderboard-tier { display: flex !important; flex-direction: column !important; height: 372px !important; }
+html body #leaderboard-all > .lb-scroll, html body #leaderboard-tier > .lb-scroll { flex: 1 1 auto !important; min-height: 0 !important; max-height: none !important; }
+html body #leaderboard-all > div:not(.lb-scroll), html body #leaderboard-tier > div:not(.lb-scroll) { flex: 0 0 auto; }
+@media (min-width: 701px) { html body #leaderboard-grid > div > div:first-child { min-height: 34px !important; display: flex !important; align-items: center !important; margin-bottom: 12px !important; box-sizing: border-box; } }
+@media (max-width: 860px) { html body #leaderboard-all, html body #leaderboard-tier { height: 330px !important; } }
 </style>
             <div id="att-filter-bar">
               <input id="attendance-search" type="text" placeholder="Search by name or email…" oninput="filterAdminAttendance()">
