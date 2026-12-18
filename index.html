@@ -5998,7 +5998,8 @@ input[type="date"].fx-input::-webkit-date-and-time-value { text-align: left; }
 /* Badges */
 .bd-ic { flex: none; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: #F1EFE8; color: #9AA59A; }
 .bd-ic.on { background: linear-gradient(135deg, #2E4A2E, #4F8A4F); color: #fff; }
-#badges-row { grid-template-columns: repeat(auto-fill, minmax(108px, 1fr)) !important; gap: 8px !important; }
+#badges-row { grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)) !important; gap: 8px !important; }
+#badges-row .bd-d { font-size: 10.5px; line-height: 1.3; }
 .bd { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 8px 9px; border-radius: 10px; border: 1px solid rgba(0,0,0,0.06); background: #FAFAF7; text-align: center; }
 .bd.on { border-color: rgba(46,74,46,0.2); background: #EEF5EE; }
 .bd-l { font: 600 11.5px/1.25 'DM Sans', sans-serif; color: #8A948A; }
@@ -6766,8 +6767,9 @@ html body .res-cred code { overflow-wrap: anywhere; font-size: clamp(10.5px, 3.1
 }
 
 /* Portal admin: the 13 sub-tabs sit in one swipeable row on phones and tablets, with a fade on the right edge */
-@media (max-width: 900px) {
+@media (max-width: 1500px) {
   html body #page-portal .admin-tab-nav:not(#recruit-tab-nav) {
+    padding-right: 40px !important;
     flex-wrap: nowrap !important; overflow-x: auto !important; overflow-y: hidden !important; scrollbar-width: none;
     -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity;
     -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent);
@@ -6902,10 +6904,8 @@ html body .page.active { animation-duration: .8s; }
 .ufa-rb.is-dragging { transition: none; }
 html body .admin-tab-nav, html body #resources-filter, html body #leaderboard-event-chips, html body #leaderboard-role-chips { overscroll-behavior-x: contain; }
 
-/* 10. Admin tabs in loose groups, so fewer choices are in view at once */
+/* 10. (admin tab dividers removed) */
 @media (min-width: 0px) {
-  html body #atab-announce, html body #atab-resumes, html body #atab-boardhours { margin-left: 12px; }
-  html body #atab-announce::before, html body #atab-resumes::before, html body #atab-boardhours::before { content: ""; position: absolute; left: -9px; top: 22%; height: 56%; width: 1px; background: rgba(46,74,46,.28); }
 }
 
 /* 11. Touch targets at least 44px tall on phones and tablets */
@@ -6944,6 +6944,45 @@ html body .iv-open-note .ufa-pl-short { display: none; }
 
 /* stagger delay for the Why UFA placement logos */
 html body .placement-logo-img.logo-visible { transition-delay: var(--rd, 0s) !important; }
+
+/* ── iPad and tablet pass ── */
+/* headlines: leave room for descenders (the y in "commentary") inside the reveal mask */
+html body .reveal:is(h1,h2,h3,.section-title,.hero-title) { padding-bottom: .2em !important; margin-bottom: -.2em !important; }
+/* home mission: smaller quote, closing quote mark never gets a line to itself */
+@media (min-width: 769px) { html body .mission-quote { font-size: clamp(1.3rem, 2vw, 1.9rem) !important; line-height: 1.5 !important; } }
+html body .mission-quote > span:first-child { font-size: 2.8rem !important; margin-right: 8px !important; }
+html body .mission-quote > span:nth-child(2) > span { font-size: 2.8rem !important; display: inline-block; width: 0; overflow: visible; line-height: 0; vertical-align: -.28em; white-space: nowrap; margin-left: 2px !important; }
+/* home photo strip: every photo shows in full at its own shape, so nobody is cropped */
+html body .photo-strip { display: flex !important; gap: 6px !important; height: auto !important; align-items: flex-start !important; }
+html body .photo-strip-img { height: auto !important; min-width: 0; border-radius: 8px !important; }
+html body .photo-strip-img:nth-child(1) { flex: 1.333 1 0; aspect-ratio: 4 / 3; }
+html body .photo-strip-img:nth-child(2) { flex: 1.778 1 0; aspect-ratio: 16 / 9; }
+html body .photo-strip-img:nth-child(3) { flex: 1.5 1 0; aspect-ratio: 3 / 2; }
+html body .photo-strip-img img { width: 100% !important; height: 100% !important; object-fit: cover !important; object-position: center !important; }
+/* Teams: tighter photo crops (less empty wall above heads), and the tag line fits */
+html body #page-teams .analyst-comp-photo { aspect-ratio: 2.2 / 1 !important; height: auto !important; min-height: 0 !important; }
+html body #page-teams .analyst-comp-photo img { width: 100% !important; height: 100% !important; object-fit: cover !important; object-position: 50% 88% !important; }
+html body #page-teams img[src*="consulting-header"] { aspect-ratio: 2.2 / 1; height: auto !important; object-fit: cover !important; object-position: 50% 100% !important; }
+@media (min-width: 641px) { html body #page-teams [id^="tab-"] .section-tag { font-size: clamp(10.5px, 1.05vw, 12px); letter-spacing: .1em; text-wrap: balance; } }
+/* blog shelf scrollbar: visible green on a soft track */
+html body .blog-shelf { scrollbar-width: thin; scrollbar-color: #3D6B3D rgba(46,74,46,.16); }
+html body .blog-shelf::-webkit-scrollbar { height: 8px; }
+html body .blog-shelf::-webkit-scrollbar-track { background: rgba(46,74,46,.16); border-radius: 8px; }
+html body .blog-shelf::-webkit-scrollbar-thumb { background: #3D6B3D; border-radius: 8px; }
+/* research viewer: animated loader, slightly smaller book */
+html body #pub-flipbook-wrap { max-width: 900px !important; }
+html body #pub-flipbook-loading { display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 56px 20px !important; font-weight: 500; letter-spacing: .02em; color: #3D6B3D !important; animation: ufaPulse 1.8s ease-in-out infinite; }
+html body #pub-flipbook-loading::before { content: ""; width: 54px; height: 38px; border-radius: 4px; border: 2px solid #3D6B3D; background: linear-gradient(90deg, #EEF5EE 0 49%, #3D6B3D 49% 51%, #EEF5EE 51%); position: relative; transform-origin: 50% 50%; animation: ufaBook 1.4s ease-in-out infinite; }
+html body #pub-flipbook-loading::after { content: ""; width: 150px; height: 4px; border-radius: 4px; background: linear-gradient(90deg, transparent, #3D6B3D, transparent) 0 0 / 60% 100% no-repeat, rgba(46,74,46,.14); animation: ufaBar 1.5s ease-in-out infinite; }
+@keyframes ufaPulse { 50% { opacity: .55; } }
+@keyframes ufaBook { 0%, 100% { transform: perspective(200px) rotateY(0); } 50% { transform: perspective(200px) rotateY(-28deg); } }
+@keyframes ufaBar { 0% { background-position: -90px 0, 0 0; } 100% { background-position: 150px 0, 0 0; } }
+@media (prefers-reduced-motion: reduce) { html body #pub-flipbook-loading, html body #pub-flipbook-loading::before, html body #pub-flipbook-loading::after { animation: none; } }
+/* portal: board cards wrap their buttons, analytics lists scroll to show everything */
+html body #page-portal .ufa-contact-actions { flex-wrap: wrap !important; }
+html body #page-portal .ufa-contact-actions .ufa-btn { flex: 1 1 100% !important; }
+html body #page-portal .ufa-contact-actions .ufa-btn-ghost { flex: 1 1 calc(50% - 4px) !important; }
+html body #analytics-by-event, html body #analytics-by-role { max-height: 580px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(46,74,46,.35) transparent; }
 </style>
   
 <!-- ══════════════════════════════════
@@ -9384,7 +9423,19 @@ html body .placement-logo-img.logo-visible { transition-delay: var(--rd, 0s) !im
               #att-filter-bar .att-clear { flex:none; height:38px; padding:0 14px; border:1px solid rgba(46,74,46,0.2); border-radius:4px; background:#fff; font-family:'DM Sans',sans-serif; font-size:13px; color:#3A4A3A; cursor:pointer; }
               #att-filter-bar #attendance-count-label { flex:none; white-space:nowrap; margin-left:6px; }
               @media (max-width: 900px) { #att-filter-bar { flex-wrap:wrap; } #att-filter-bar input[type=text] { flex:1 1 100%; } #att-filter-bar select { flex:1 1 140px; } }
-            </style>
+            
+/* final tablet/desktop pass */
+html body #page-portal .admin-tab-nav:not(#recruit-tab-nav){flex-wrap:nowrap !important;overflow-x:auto !important;overflow-y:hidden !important;scrollbar-width:none;padding-right:40px !important;}
+html body #page-portal .admin-tab-nav:not(#recruit-tab-nav) .admin-tab{flex:0 0 auto !important;white-space:nowrap !important;}
+html body #pub-flipbook-pagenum{display:inline-block !important;min-width:9.5em !important;text-align:center !important;font-variant-numeric:tabular-nums !important;}
+@media (max-width:380px){ html body .stats-bar .stat-label{ font-size:10px !important; letter-spacing:.04em !important; padding:0 4px !important; } }
+
+/* Family meetup form: date and note boxes share one height; clear focus ring for the date picker */
+html body .fx-fam .fx-input, html body .fx-fam input[type="date"].fx-input { height: 46px !important; min-height: 46px !important; padding: 0 14px !important; font-size: 15px !important; line-height: 46px !important; box-sizing: border-box !important; }
+html body .fx-fam input[type="date"].fx-input { display: flex !important; align-items: center; color: #1C2B1C; }
+html body .fx-fam input[type="date"].fx-input::-webkit-date-and-time-value { text-align: left; min-height: 0; line-height: 46px; }
+html body .fx-fam input[type="date"].fx-input:focus, html body .fx-fam input[type="date"].fx-input:focus-visible { outline: none !important; border-color: #3D6B3D !important; box-shadow: 0 0 0 4px rgba(61,107,61,.16) !important; }
+</style>
             <div id="att-filter-bar">
               <input id="attendance-search" type="text" placeholder="Search by name or email…" oninput="filterAdminAttendance()">
               <select id="attendance-session-filter" onchange="filterAdminAttendance()"><option value="">All events</option></select>
@@ -10169,6 +10220,7 @@ function itkInjectCss() {
 .itk-pill.closed{background:#ECEAE4;color:#7A7A70;}
 .itk-btn{display:block;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;box-sizing:border-box;width:100%;font:600 12.5px var(--font-body,sans-serif);background:#1C2B1C;color:#fff;border-radius:8px;padding:8px 14px;text-decoration:none;white-space:nowrap;}
 .itk-btn.ghost{background:#fff;color:#1C2B1C;border:1px solid rgba(46,74,46,.25);}
+@media (max-width:1360px) and (min-width:861px){.itk-head,.itk-row{grid-template-columns:minmax(0,1.4fr) 112px 92px 54px 84px 140px;gap:10px;}.itk-btn{padding-left:10px;padding-right:10px;font-size:12px;white-space:nowrap;}}
 @media (max-width:860px){.itk-head{display:none;}.itk-row{grid-template-columns:1fr 1fr;gap:10px 14px;}.itk-row>div:first-child,.itk-row>div:last-child{grid-column:1 / -1;}.itk-meta small{display:block;}}
 `;
   document.head.appendChild(st);
@@ -12321,8 +12373,8 @@ function renderAdminAttendanceTable(records) {
       var rid = ufaEsc(String(r.id));
       return '<tr style="border-bottom:1px solid rgba(46,74,46,0.06);" id="att-row-'+rid+'">'
         +'<td style="padding:10px 12px;font-weight:500;color:#1C2B1C;white-space:nowrap;">'+(ufaEsc(r.memberName)||'--')+'</td>'
-        +'<td style="padding:10px 12px;color:#6B7D6B;font-size:12px;max-width:220px;overflow-wrap:anywhere;line-height:1.35;">'+ufaEsc(r.email)+'</td>' /* full email, wraps if needed */
-        +'<td style="padding:10px 12px;color:#1C2B1C;white-space:nowrap;">'+ufaEsc(ufaMeetingName(r.meeting_name, r.event_type))+'</td>'
+        +'<td style="padding:10px 12px;color:#6B7D6B;font-size:12px;white-space:nowrap;">'+ufaEsc(r.email)+'</td>' /* full email on one line */
+        +'<td style="padding:10px 12px;color:#1C2B1C;min-width:150px;">'+ufaEsc(ufaMeetingName(r.meeting_name, r.event_type))+'</td>'
         +'<td style="padding:10px 12px;color:#6B7D6B;white-space:nowrap;">'+ufaEsc(ufaPrettyDate(r.meeting_date))+'</td>'
         +'<td style="padding:10px 12px;color:#6B7D6B;white-space:nowrap;">'+ufaEsc(r.event_type||'Meeting')+'</td>'
         +'<td style="padding:10px 12px;font-weight:600;color:#3D6B3D;">'+(r.points||1)+'</td>'
@@ -23655,10 +23707,12 @@ setTimeout(() => {
       // Surface the real reason instead of hiding it — EmailJS returns
       // { status, text } describing exactly what went wrong.
       console.error('EmailJS send failed:', err);
-      const detail = (err && (err.text || err.message)) ? ' (' + (err.text || err.message) + ')' : '';
       status.style.display = 'block';
-      status.style.color = 'red';
-      status.textContent = 'Something went wrong' + detail + '. Please email us directly at financeassociationtx@gmail.com.';
+      status.style.color = '#A33A32';
+      status.textContent = '';
+      status.appendChild(document.createTextNode('We couldn\u2019t send that just now. Please email us directly at '));
+      var mailA = document.createElement('a'); mailA.href = 'mailto:financeassociationtx@gmail.com'; mailA.textContent = 'financeassociationtx@gmail.com'; mailA.style.color = 'inherit'; mailA.style.textDecoration = 'underline';
+      status.appendChild(mailA); status.appendChild(document.createTextNode('.'));
       btn.disabled = false;
       btn.textContent = 'Send message';
     });
@@ -28346,7 +28400,7 @@ document.addEventListener('DOMContentLoaded', function () { ufaCaptureLogoDefaul
 /* ── Expandable lists: show a few rows, click to see the rest ──
    To add another long list, add one line to UFA_EXP_LISTS: [element id, rows to show, what to call them]. */
 var UFA_EXP = { open: {} };
-var UFA_EXP_LISTS = [['analytics-by-event', 6, 'events'], ['analytics-by-role', 6, 'roles'], ['past-events-list', 6, 'events'], ['act-list', 8, 'changes']];
+var UFA_EXP_LISTS = [['past-events-list', 6, 'events'], ['act-list', 8, 'changes']];
 function ufaApplyExpand() {
   UFA_EXP_LISTS.forEach(function (c) {
     var host = document.getElementById(c[0]); if (!host) return;
@@ -28781,6 +28835,44 @@ document.addEventListener('click', function (e) {
     pills();
     window.addEventListener('load', pills);
     document.addEventListener('click', function () { setTimeout(pills, 80); }, true);
+
+    /* ── 11. Home hero: headline and buttons always sit below the faces (any screen size) ── */
+    var FACE = { y0: .18, y1: .47 };   // face band of the home photo, as a share of the photo height
+    function heroFit() {
+      var hero = document.querySelector('#page-home .hero'); if (!hero) return;
+      var img = hero.querySelector('.hero-img'), eb = hero.querySelector('.hero-eyebrow'); if (!img || !eb) return;
+      ['height', 'min-height', 'max-height'].forEach(function (p) { hero.style.removeProperty(p); });
+      ['background-position', 'background-size'].forEach(function (p) { img.style.removeProperty(p); });
+      if (!hero.getClientRects().length) return;
+      var W = hero.clientWidth, h0 = hero.offsetHeight;
+      if (img.offsetHeight < h0 * .9) return;                       // stacked layout (photo above text): nothing overlaps
+      var textH = h0 - (eb.getBoundingClientRect().top - hero.getBoundingClientRect().top);
+      var AR = .667, SL = .12, Hh = h0, off = 0, imgH = 0;
+      for (var k = 0; k < 60; k++) {
+        imgH = Math.max(W * AR, Hh * (1 - SL));
+        off = Math.min(0, Math.max(Hh * (1 - SL) - imgH, 20 - FACE.y0 * imgH));
+        var need = off + FACE.y1 * imgH + 18 + textH;
+        if (need <= Hh + .5) break;
+        Hh = Math.ceil(need);
+      }
+      if (Hh > h0 + .5) {
+        hero.style.setProperty('height', Hh + 'px', 'important');
+        hero.style.setProperty('min-height', Hh + 'px', 'important');
+        hero.style.setProperty('max-height', 'none', 'important');
+      }
+      img.style.setProperty('background-size', (imgH / AR) + 'px ' + imgH + 'px', 'important');
+      img.style.setProperty('background-position', '50% ' + off + 'px', 'important');
+    }
+    var hfT;
+    function hfSoon() { clearTimeout(hfT); hfT = setTimeout(heroFit, 60); }
+    heroFit();
+    window.addEventListener('resize', hfSoon);
+    window.addEventListener('orientationchange', hfSoon);
+    window.addEventListener('load', hfSoon);
+    window.addEventListener('popstate', hfSoon);
+    document.addEventListener('click', hfSoon, true);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(hfSoon);
+    setTimeout(heroFit, 1200);
   } catch (err) { if (window.console) console.warn('ufa-motion', err); }
 })();
 </script>
