@@ -6941,6 +6941,9 @@ html body .iv-open-note .ufa-pl-short { display: none; }
   html body .iv-open-note .ufa-pl-short { display: inline; }
   html body .iv-open-note { font-size: clamp(8.5px, 3.1vw, 12.5px); letter-spacing: .02em; padding-left: clamp(8px, 2.6vw, 14px); padding-right: clamp(8px, 2.6vw, 14px); }
 }
+
+/* stagger delay for the Why UFA placement logos */
+html body .placement-logo-img.logo-visible { transition-delay: var(--rd, 0s) !important; }
 </style>
   
 <!-- ══════════════════════════════════
@@ -28727,17 +28730,18 @@ document.addEventListener('click', function (e) {
     /* ── 9. Left-to-right stagger for rows of cards, photos and logos ── */
     function stagger() {
       var seen = new Set();
-      document.querySelectorAll('.reveal').forEach(function (el) {
+      var IS = function (k) { return k.classList.contains('reveal') || k.classList.contains('placement-logo-img'); };
+      var VIS = function (k) { return k.classList.contains('visible') || k.classList.contains('logo-visible'); };
+      document.querySelectorAll('.reveal,.placement-logo-img').forEach(function (el) {
         var p = el.parentElement; if (!p || seen.has(p)) return; seen.add(p);
-        var kids = [].filter.call(p.children, function (k) { return k.classList.contains('reveal') && k.offsetParent && !k.classList.contains('visible'); });
+        var kids = [].filter.call(p.children, function (k) { return IS(k) && k.offsetParent && !VIS(k); });
         if (kids.length < 2) return;
-        var rows = [];
-        kids.forEach(function (k) {
-          var r = k.getBoundingClientRect(), top = r.top + window.scrollY;
-          var row = rows.find(function (x) { return Math.abs(x.top - top) < 14; });
-          if (!row) { row = { top: top, items: [] }; rows.push(row); }
-          row.items.push({ k: k, left: r.left });
-        });
+        var items = kids.map(function (k) { var r = k.getBoundingClientRect(); return { k: k, cy: r.top + window.scrollY + r.height / 2, left: r.left, h: r.height }; });
+        var minH = Math.min.apply(null, items.map(function (i) { return i.h || 999; }));
+        var tol = Math.max(10, minH * .6);
+        items.sort(function (a, b) { return a.cy - b.cy; });
+        var rows = [], cur = null;
+        items.forEach(function (it) { if (!cur || it.cy - cur.base > tol) { cur = { base: it.cy, items: [] }; rows.push(cur); } cur.items.push(it); });
         rows.forEach(function (row) {
           row.items.sort(function (a, b) { return a.left - b.left; });
           row.items.forEach(function (it, i) {
@@ -28747,8 +28751,10 @@ document.addEventListener('click', function (e) {
         });
       });
     }
-    var stagT;
+    var stagT, stagLast = 0;
     function stagSoon() { clearTimeout(stagT); stagT = setTimeout(stagger, 120); }
+    window.addEventListener('scroll', function () { var n = Date.now(); if (n - stagLast > 150) { stagLast = n; stagger(); } }, { passive: true });
+    window.addEventListener('popstate', stagSoon);
     window.addEventListener('resize', stagSoon);
     window.addEventListener('load', stagSoon);
     document.addEventListener('click', stagSoon, true);
@@ -28756,7 +28762,7 @@ document.addEventListener('click', function (e) {
     new MutationObserver(function (m) {   // once an item has appeared, drop its delay so hover effects are not slowed
       m.forEach(function (n) {
         var el = n.target;
-        if (el.classList && el.classList.contains('visible') && el.style && el.style.getPropertyValue('--rd') && !el._rdT) {
+        if (el.classList && (el.classList.contains('visible') || el.classList.contains('logo-visible')) && el.style && el.style.getPropertyValue('--rd') && !el._rdT) {
           el._rdT = setTimeout(function () { el.style.removeProperty('--rd'); el._rdT = 0; }, 1800);
         }
       });
