@@ -6943,7 +6943,7 @@ html body .iv-open-note .ufa-pl-short { display: none; }
 }
 
 /* stagger delay for the Why UFA placement logos */
-html body .placement-logo-img.logo-visible { transition-delay: var(--rd, 0s) !important; }
+html body .placement-logo-img.logo-visible { transition-delay: 0s !important; }
 
 /* ── iPad and tablet pass ── */
 /* headlines: leave room for descenders (the y in "commentary") inside the reveal mask */
@@ -7594,7 +7594,7 @@ html body #analytics-by-event, html body #analytics-by-role { max-height: 580px;
 <div class="join-hero"> 
     <div class="join-hero-content">
         <div class="page-eyebrow">Recruitment</div>
-        <h1 class="page-hero-title">Your path into UFA<br>starts here.</h1>
+        <h1 class="page-hero-title">Your path into UFA starts here.</h1>
     </div>
 </div>
 
@@ -9444,6 +9444,33 @@ html body #leaderboard-all > div:not(.lb-scroll), html body #leaderboard-tier > 
 @media (max-width: 860px) { html body #leaderboard-all, html body #leaderboard-tier { height: 330px !important; } }
 
 #portal-dashboard .ufa-card.tp-inner, html body .ufa-card.tp-inner { box-shadow: none !important; border: 0 !important; background: none !important; padding: 0 !important; margin: 0 !important; border-radius: 0 !important; }
+
+/* Multi-line headlines reveal top to bottom (line by line), single-line ones keep the left-to-right wipe */
+html body .reveal.ufa-ml:is(h1,h2,h3,.section-title,.hero-title) { -webkit-mask-size: 100% 0% !important; mask-size: 100% 0% !important; transition: -webkit-mask-size 1.05s cubic-bezier(.22,.61,.36,1), mask-size 1.05s cubic-bezier(.22,.61,.36,1) !important; }
+html body .reveal.ufa-ml.visible:is(h1,h2,h3,.section-title,.hero-title) { -webkit-mask-size: 100% 100% !important; mask-size: 100% 100% !important; }
+@media (prefers-reduced-motion: reduce) { html body .reveal.ufa-ml:is(h1,h2,h3,.section-title,.hero-title) { -webkit-mask-size: 100% 100% !important; mask-size: 100% 100% !important; transition: none !important; } }
+html body .page-hero-title { text-wrap: balance; }
+
+/* ── Member portal: header write-in and staggered card entrance, replayed every time a tab opens ── */
+@keyframes ufaPtWipe { from { clip-path: inset(-.12em 100% -.32em -.12em); } to { clip-path: inset(-.12em -.12em -.32em -.12em); } }
+@keyframes ufaPtIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+html body #portal-dashboard > div:nth-child(3) > div { animation: none !important; }
+html body #portal-dashboard [id^="ptab-content-"] > [role="heading"],
+html body #portal-dashboard [id^="ptab-content-"] > div > [role="heading"],
+html body #portal-dashboard [id^="ptab-content-"] .ufa-pane-title,
+html body #portal-welcome-name { width: fit-content; max-width: 100%; animation: ufaPtWipe .85s cubic-bezier(.22,.61,.36,1) .05s backwards; }
+html body #portal-dashboard [id^="ptab-content-"] > * { animation: ufaPtIn .6s cubic-bezier(.22,.61,.36,1) backwards; }
+html body #portal-dashboard [id^="ptab-content-"] > *:nth-child(1) { animation-delay: .02s; }
+html body #portal-dashboard [id^="ptab-content-"] > *:nth-child(2) { animation-delay: .09s; }
+html body #portal-dashboard [id^="ptab-content-"] > *:nth-child(3) { animation-delay: .16s; }
+html body #portal-dashboard [id^="ptab-content-"] > *:nth-child(4) { animation-delay: .23s; }
+html body #portal-dashboard [id^="ptab-content-"] > *:nth-child(5) { animation-delay: .30s; }
+html body #portal-dashboard [id^="ptab-content-"] > *:nth-child(6) { animation-delay: .37s; }
+html body #portal-dashboard [id^="ptab-content-"] > *:nth-child(n+7) { animation-delay: .44s; }
+html body #portal-dashboard [id^="atab-content-"] { animation: ufaPtIn .55s cubic-bezier(.22,.61,.36,1) backwards; }
+@media (prefers-reduced-motion: reduce) {
+  html body #portal-dashboard [id^="ptab-content-"] > *, html body #portal-dashboard [id^="atab-content-"], html body #portal-welcome-name, html body #portal-dashboard [role="heading"], html body #portal-dashboard .ufa-pane-title { animation: none !important; }
+}
 </style>
             <div id="att-filter-bar">
               <input id="attendance-search" type="text" placeholder="Search by name or email…" oninput="filterAdminAttendance()">
@@ -22665,37 +22692,34 @@ async function sendMagicLink() {
  * viewport, each logo fades in with a 200ms stagger left to right.
  * Called on DOMContentLoaded and every time Why UFA page is visited.
  */
+var _ufaLogoObs = null, _ufaLogoTimers = [];
 function initLogoAnimation() {
   const allLogos = Array.from(document.querySelectorAll('.placement-logo-img'));
   if (!allLogos.length) return;
+  if (_ufaLogoObs) _ufaLogoObs.disconnect();
+  _ufaLogoTimers.forEach(clearTimeout); _ufaLogoTimers = [];
 
-  allLogos.forEach(logo => logo.classList.remove('logo-visible'));
+  allLogos.forEach(logo => { logo.classList.remove('logo-visible'); logo._sched = false; });
 
-  const cols = () => window.innerWidth <= 768 ? 2 : 4;
-  let triggeredRows = new Set();
-
-  const logoObserver = new IntersectionObserver((entries) => {
+  /* Rows are worked out from where the logos really sit on screen (not from a fixed column count),
+     so every row fills in strictly left to right at any screen size. */
+  _ufaLogoObs = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const c = cols();
-        const index = allLogos.indexOf(entry.target);
-        const row = Math.floor(index / c);
-        if (triggeredRows.has(row)) return;
-        triggeredRows.add(row);
-
-        const rowLogos = allLogos.filter((_, i) => Math.floor(i / c) === row);
-        rowLogos.forEach((logo, i) => {
-          setTimeout(() => logo.classList.add('logo-visible'), i * 200);
-        });
-        logoObserver.unobserve(entry.target);
-      }
+      if (!entry.isIntersecting || entry.target._sched) return;
+      const cy = el => { const r = el.getBoundingClientRect(); return r.top + r.height / 2; };
+      const t = cy(entry.target);
+      const row = allLogos
+        .filter(l => l.offsetParent && !l._sched && Math.abs(cy(l) - t) < 28)
+        .sort((x, y) => x.getBoundingClientRect().left - y.getBoundingClientRect().left);
+      row.forEach((logo, i) => {
+        logo._sched = true;
+        _ufaLogoTimers.push(setTimeout(() => logo.classList.add('logo-visible'), i * 140));
+        _ufaLogoObs.unobserve(logo);
+      });
     });
   }, { threshold: 0.15, rootMargin: '0px 0px 0px 0px' });
 
-  const c = cols();
-  allLogos.forEach((logo, i) => {
-    if (i % c === 0) logoObserver.observe(logo);
-  });
+  allLogos.forEach(logo => _ufaLogoObs.observe(logo));
 }
 
 document.addEventListener('DOMContentLoaded', initLogoAnimation);
@@ -28801,9 +28825,9 @@ document.addEventListener('click', function (e) {
     /* ── 9. Left-to-right stagger for rows of cards, photos and logos ── */
     function stagger() {
       var seen = new Set();
-      var IS = function (k) { return k.classList.contains('reveal') || k.classList.contains('placement-logo-img'); };
+      var IS = function (k) { return k.classList.contains('reveal'); };
       var VIS = function (k) { return k.classList.contains('visible') || k.classList.contains('logo-visible'); };
-      document.querySelectorAll('.reveal,.placement-logo-img').forEach(function (el) {
+      document.querySelectorAll('.reveal').forEach(function (el) {
         var p = el.parentElement; if (!p || seen.has(p)) return; seen.add(p);
         var kids = [].filter.call(p.children, function (k) { return IS(k) && k.offsetParent && !VIS(k); });
         if (kids.length < 2) return;
@@ -28838,6 +28862,23 @@ document.addEventListener('click', function (e) {
         }
       });
     }).observe(document.body, { attributes: true, attributeFilter: ['class'], subtree: true });
+
+    /* ── 9b. Headlines that wrap onto several lines reveal top to bottom instead of left to right ── */
+    function markML() {
+      document.querySelectorAll('.reveal').forEach(function (h) {
+        if (!h.matches('h1,h2,h3,.section-title,.hero-title') || !h.offsetParent) return;
+        var rg = document.createRange(); rg.selectNodeContents(h);
+        var tops = [];
+        [].forEach.call(rg.getClientRects(), function (r) { if (r.width < 2 || r.height < 4) return; if (!tops.some(function (t) { return Math.abs(t - r.top) < r.height * 0.5; })) tops.push(r.top); });
+        h.classList.toggle('ufa-ml', tops.length > 1);
+      });
+    }
+    var mlT; function mlSoon() { clearTimeout(mlT); mlT = setTimeout(markML, 60); }
+    window.addEventListener('resize', mlSoon); window.addEventListener('load', mlSoon); window.addEventListener('popstate', mlSoon);
+    document.addEventListener('click', mlSoon, true); window.addEventListener('scroll', mlSoon, { passive: true });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(mlSoon);
+    mlSoon(); setTimeout(markML, 600);
+    if (typeof window.showPage === 'function' && !window.showPage._ml) { var _sp = window.showPage; window.showPage = function () { var r = _sp.apply(this, arguments); try { markML(); } catch (e) {} return r; }; window.showPage._ml = 1; }
 
     /* ── 10. The "Applications closed" pill gets a shorter wording on phones so it stays on one line ── */
     function pills() {
