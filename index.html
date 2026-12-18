@@ -6712,6 +6712,217 @@ nav .nav-links a.active:focus-visible { outline: none; }
 nav .nav-links a.nav-cta.active { box-shadow: none !important; }
 nav .nav-links a.nav-cta.outline.active { background: transparent !important; }
 </style>
+<style id="ufa-dec17-fit">
+/* ── DEC 17 FIT PASS ──
+   Loads after everything else. Each block says what it fixes. */
+
+/* Wide monitors (1700px and up): keep content in a centered 1560px column so text and cards do not stretch edge to edge */
+@media (min-width: 1700px) {
+  html body .section, html body .pub-section, html body .mission-band, html body footer, html body nav {
+    padding-left: max(72px, calc((100% - 1560px) / 2)) !important;
+    padding-right: max(72px, calc((100% - 1560px) / 2)) !important;
+  }
+  html body .hero-content, html body .about-hero-content, html body .why-hero-content, html body .teams-hero-content,
+  html body .join-hero-content, html body .pub-hero-content, html body .contact-hero-content {
+    margin-left: max(0px, calc((100vw - 1560px) / 2 - 72px)) !important;
+  }
+}
+
+/* Tablets: three program cards across; every size up to 1100px: the three team photos sit side by side instead of stacking */
+@media (min-width: 600px) and (max-width: 768px) {
+  html body .teams-grid { grid-template-columns: repeat(3, 1fr) !important; gap: 14px !important; }
+}
+@media (max-width: 1100px) {
+  html body .photo-strip { grid-template-columns: repeat(3, 1fr) !important; gap: 6px !important; height: auto !important; }
+  html body .photo-strip-img { height: clamp(150px, 38vw, 260px) !important; border-radius: 8px !important; }
+}
+
+/* Teams: "Applications closed" pill reads as one flowing line instead of splitting into two columns */
+html body .iv-open-note { display: block; max-width: 100%; box-sizing: border-box; line-height: 1.4; }
+html body .iv-open-note::before { display: inline-block; vertical-align: middle; margin: -2px 9px 0 0; }
+@media (max-width: 520px) { html body .iv-open-note { border-radius: 16px; font-size: 11.5px; letter-spacing: .05em; } }
+
+/* Teams: logo rows keep every logo inside its column on phones */
+@media (max-width: 768px) {
+  html body .iv-logos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  html body .iv-logos img, html body .iv-logos img[alt="Houlihan Lokey"] { max-width: 100%; height: auto; object-fit: contain; }
+}
+
+/* Why UFA: the placements block lines up with the other sections on phones */
+@media (max-width: 768px) {
+  html body #page-why-ufa > section.bg-white { padding-left: 24px !important; padding-right: 24px !important; }
+}
+
+/* Portal: the WSJ login rows stay inside their card */
+html body .res-wsj-creds { min-width: 0; max-width: 100%; }
+html body .res-cred { box-sizing: border-box; max-width: 100%; min-width: 0; }
+html body .res-cred > div { min-width: 0; }
+html body .res-cred code { overflow-wrap: anywhere; font-size: clamp(10.5px, 3.1vw, 15px); }
+
+/* Portal: tables scroll sideways on phones and tablets instead of crushing their columns */
+@media (max-width: 1100px) {
+  html body #page-portal table { min-width: max-content; }
+  html body #page-portal table th, html body #page-portal table td { white-space: nowrap; }
+}
+
+/* Portal admin: the 13 sub-tabs sit in one swipeable row on phones and tablets, with a fade on the right edge */
+@media (max-width: 900px) {
+  html body #page-portal .admin-tab-nav:not(#recruit-tab-nav) {
+    flex-wrap: nowrap !important; overflow-x: auto !important; overflow-y: hidden !important; scrollbar-width: none;
+    -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity;
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent);
+  }
+  html body #page-portal .admin-tab-nav:not(#recruit-tab-nav) .admin-tab { flex: 0 0 auto !important; white-space: nowrap; scroll-snap-align: start; }
+}
+
+/* Publications and Contact heroes: a little extra height so every face stays fully in view above the headline */
+@media (min-width: 901px) {
+  html body .pub-hero, html body .contact-hero { --H: calc(min(max(60vh, 400px), 46vw) + 48px); }
+}
+@media (max-width: 900px) {
+  html body .pub-hero { --H: min(clamp(250px, 66vw, 560px), 64vh); }
+  html body .contact-hero { --H: min(clamp(226px, 58vw, 500px), 64vh); }
+}
+
+/* Home hero on tablets and sideways phones (1100px and under): photo height is also capped by screen height so the buttons stay in the first screen */
+@media (max-width: 1100px) {
+  html body .hero { --Hx: min(52vw, 46vh); }
+  html body .hero .hero-img, html body .hero .hero-overlay { height: var(--Hx) !important; }
+  html body .hero .hero-img { --Hi: var(--Hx); }
+  html body .hero .hero-content { margin-top: calc(var(--Hx) - 10vw) !important; }
+}
+@media (max-width: 768px) {
+  html body .hero { --Hx: min(62vw, 50vh); }
+  html body .hero .hero-content { margin-top: calc(var(--Hx) - 12vw) !important; }
+}
+@media (max-height: 520px) and (orientation: landscape) and (max-width: 1100px) {
+  html body .hero .hero-content { margin-top: calc(var(--Hx) - 28px) !important; }
+}
+
+/* Very small phones (under 360px): the logo text shrinks so the menu button stays on screen */
+@media (max-width: 359px) {
+  html body nav { padding-left: 14px !important; padding-right: 14px !important; }
+  html body nav .nav-logo { min-width: 0; gap: 8px !important; }
+  html body nav .nav-logo-img { height: 36px !important; width: 36px !important; }
+  html body nav .nav-logo-text { font-size: 12.5px !important; }
+}
+
+/* ufa-dec17-fit part 2: portal chip swipe rows, admin attendance filters, shorter phone program photos */
+html body #att-filter-bar { flex-wrap: wrap !important; }
+html body #att-filter-bar #attendance-search { flex: 1 1 220px !important; min-width: 200px; }
+html body #att-filter-bar select { flex: 1 1 130px !important; min-width: 120px; max-width: 240px; }
+@media (max-width: 800px) {
+  html body #page-portal #leaderboard-event-chips, html body #page-portal #leaderboard-role-chips, html body #page-portal #resources-filter {
+    flex-wrap: nowrap !important; overflow-x: auto !important; overflow-y: hidden; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent);
+    padding-right: 28px;
+  }
+  html body #page-portal #leaderboard-event-chips > *, html body #page-portal #leaderboard-role-chips > *, html body #page-portal #resources-filter > * { flex: 0 0 auto !important; white-space: nowrap; }
+}
+@media (max-width: 640px) {
+  html body #page-home .team-card .team-card-img { width: 100% !important; overflow: hidden; height: clamp(110px, 30vw, 150px) !important; }
+  html body #page-home .team-card .team-card-img img { width: 100% !important; height: 100% !important; object-fit: cover !important; object-position: 50% 22% !important; }
+}
+</style>
+<style id="ufa-motion">
+/* ═══ ufa-motion: small, quick interactions (all off when the visitor prefers reduced motion) ═══ */
+@keyframes ufaFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ufaGrow { from { opacity: 0; transform: scale(.94) translateY(-6px); } to { opacity: 1; transform: none; } }
+@keyframes ufaDrop { from { opacity: 0; transform: translateY(-10px) scaleY(.94); } to { opacity: 1; transform: none; } }
+@keyframes ufaSwapIn { from { opacity: 0; filter: blur(5px); scale: .86; } to { opacity: 1; filter: blur(0); scale: 1; } }
+@keyframes ufaRing { from { opacity: .55; transform: scale(1); } to { opacity: 0; transform: scale(1.45); } }
+@keyframes ufaFill { from { width: 0; } to { width: 92%; } }
+@keyframes ufaPop { 0% { transform: scale(.6); opacity: 0; } 60% { transform: scale(1.12); opacity: 1; } 100% { transform: scale(1); } }
+
+/* 1. Sliding pill behind the active tab */
+.ufa-glide { position: relative; }
+.ufa-glide > :not(.ufa-pill) { position: relative; z-index: 1; }
+.ufa-pill { position: absolute; left: 0; top: 0; z-index: 0; pointer-events: none; opacity: 0;
+  transition: transform .34s cubic-bezier(.3,.9,.25,1), width .34s cubic-bezier(.3,.9,.25,1), height .34s cubic-bezier(.3,.9,.25,1), opacity .2s; will-change: transform, width; }
+.ufa-pill-admin { background: #1C2B1C; border-radius: 7px; box-shadow: 0 2px 6px rgba(0,0,0,.18); }
+.ufa-pill-bar { background: #D6E8D6; border-radius: 14px; }
+.ufa-pill-line { background: var(--green-dark, #1C2B1C); border-radius: 2px; }
+html body .admin-tab-nav.ufa-glide .admin-tab.active { background: transparent !important; box-shadow: none !important; }
+html body #ufa-tabbar.ufa-glide .ut-item.is-active .ut-ic { background: transparent !important; }
+html body .ufa-glide .tab-btn.active { border-bottom-color: transparent !important; }
+
+/* 2. Send button turns into a progress bar, then a check */
+#contact-submit { position: relative; overflow: hidden; transition: background-color .3s, color .3s; }
+#contact-submit:disabled:not(.is-sent) { opacity: 1 !important; cursor: progress; }
+#contact-submit.is-progress::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: rgba(255,255,255,.26); animation: ufaFill 2.8s cubic-bezier(.2,.7,.2,1) forwards; pointer-events: none; }
+#contact-submit.is-sent { background: #3D6B3D !important; border-color: #3D6B3D !important; animation: ufaPop .4s ease; }
+#contact-submit.is-sent::before { content: "✓ "; font-weight: 700; }
+
+/* 3. Icons and labels crossfade with a blur */
+.ufa-swap { display: inline-flex; align-items: center; gap: 5px; animation: ufaSwapIn .28s ease both; }
+.ufa-swap svg { width: 14px; height: 14px; }
+.ufa-ring { position: fixed; z-index: 9999; pointer-events: none; border: 2px solid #5E9A5E; animation: ufaRing .6s ease-out forwards; box-sizing: border-box; }
+
+/* 4. Hold to confirm on destructive dialogs */
+.ufa-dlg-ok.is-hold { position: relative; overflow: hidden; user-select: none; -webkit-user-select: none; touch-action: none; -webkit-touch-callout: none; }
+.ufa-dlg-ok.is-hold::before { content: ""; position: absolute; inset: 0; background: rgba(255,255,255,.3); transform-origin: left center; transform: scaleX(var(--hold, 0)); pointer-events: none; }
+.ufa-dlg-ok.is-hold > span { position: relative; }
+.ufa-hold-hint { margin-top: 10px; font: 400 12.5px 'DM Sans', sans-serif; color: #6B7D6B; text-align: center; }
+
+/* 5. Menus grow out of the thing you pressed */
+#ib-submenu { animation: ufaGrow .22s cubic-bezier(.2,.8,.2,1); }
+nav .nav-links.open { animation: ufaDrop .24s cubic-bezier(.2,.8,.2,1); transform-origin: top center; }
+@media (min-width: 901px) { nav .nav-links.open { animation: none; } }
+
+/* 6. Dim and blur everything except the thing you are working on */
+.blog-lightbox-overlay.active { animation: ufaFade .25s ease; -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.blog-lightbox-overlay.active .blog-lightbox-content { box-shadow: 0 30px 80px rgba(0,0,0,.45); }
+.ufa-dlg-back { -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); animation: ufaFade .18s ease; }
+.ufa-dlg { animation: ufaGrow .2s cubic-bezier(.2,.8,.2,1); }
+.ufa-toast-ic { animation: ufaPop .35s ease; }
+
+/* 7. Mask reveals: headlines wipe in left to right, photos wipe up from the bottom (a mask, not clip-path, so the scroll trigger still sees the element) */
+html body .reveal:is(h1, h2, h3, .section-title, .hero-title) { opacity: 1; translate: none; -webkit-mask-image: linear-gradient(#000, #000); mask-image: linear-gradient(#000, #000); -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-size: 0% 100%; mask-size: 0% 100%; -webkit-mask-position: left top; mask-position: left top; transition: -webkit-mask-size .45s cubic-bezier(.2,.7,.2,1), mask-size .45s cubic-bezier(.2,.7,.2,1); }
+html body .reveal.visible:is(h1, h2, h3, .section-title, .hero-title) { -webkit-mask-size: 100% 100%; mask-size: 100% 100%; }
+html body img.reveal { opacity: 1; translate: none; -webkit-mask-image: linear-gradient(#000, #000); mask-image: linear-gradient(#000, #000); -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-size: 100% 0%; mask-size: 100% 0%; -webkit-mask-position: left bottom; mask-position: left bottom; transition: -webkit-mask-size .6s cubic-bezier(.2,.7,.2,1), mask-size .6s cubic-bezier(.2,.7,.2,1); }
+html body img.reveal.visible { -webkit-mask-size: 100% 100%; mask-size: 100% 100%; }
+
+/* Page change fade: 1s was slow */
+html body .page.active { animation-duration: .45s; }
+
+/* 8. Search icon unrolls into the field on phones */
+@media (max-width: 640px) {
+  html body .res-toolbar .res-search { flex: 0 0 46px; width: 46px; max-width: 46px; flex-basis: 46px; transition: flex-basis .3s cubic-bezier(.2,.8,.2,1), width .3s cubic-bezier(.2,.8,.2,1), max-width .3s cubic-bezier(.2,.8,.2,1); }
+  html body .res-toolbar .res-search input { padding-left: 0; padding-right: 0; color: transparent; cursor: pointer; transition: padding .3s, color .2s; }
+  html body .res-toolbar .res-search input::placeholder { color: transparent; }
+  html body .res-toolbar .res-search:focus-within, html body .res-toolbar .res-search.has-text { flex: 1 1 100%; width: auto; max-width: none; }
+  html body .res-toolbar .res-search:focus-within input, html body .res-toolbar .res-search.has-text input { padding-left: 40px; padding-right: 14px; color: #1C2B1C; cursor: text; }
+  html body .res-toolbar .res-search:focus-within input::placeholder { color: #8A9A8A; }
+}
+
+/* 9. Swipe rows bounce back softly after a drag past the end */
+.ufa-rb { transition: translate .45s cubic-bezier(.34,1.56,.64,1); }
+.ufa-rb.is-dragging { transition: none; }
+html body .admin-tab-nav, html body #resources-filter, html body #leaderboard-event-chips, html body #leaderboard-role-chips { overscroll-behavior-x: contain; }
+
+/* 10. Admin tabs in loose groups, so fewer choices are in view at once */
+@media (min-width: 0px) {
+  html body #atab-announce, html body #atab-resumes, html body #atab-boardhours { margin-left: 12px; }
+  html body #atab-announce::before, html body #atab-resumes::before, html body #atab-boardhours::before { content: ""; position: absolute; left: -9px; top: 22%; height: 56%; width: 1px; background: rgba(46,74,46,.28); }
+}
+
+/* 11. Touch targets at least 44px tall on phones and tablets */
+@media (pointer: coarse), (max-width: 900px) {
+  html body .res-copy { min-height: 44px; min-width: 64px; }
+  html body .iv-chip, html body .gm-step-link { min-height: 44px; box-sizing: border-box; }
+  html body a.board-name, html body a.tm-name { position: relative; }
+  html body a.board-name::after, html body a.tm-name::after { content: ""; position: absolute; left: 0; right: 0; top: -14px; bottom: -14px; }
+  html body #page-portal #leaderboard-event-chips > *, html body #page-portal #leaderboard-role-chips > *, html body #page-portal #resources-filter > * { min-height: 44px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ufa-pill, .ufa-rb, .ufa-swap, .ufa-ring, .ufa-dlg, .ufa-dlg-back, #ib-submenu, nav .nav-links.open, .blog-lightbox-overlay.active, .ufa-toast-ic, #contact-submit.is-sent { animation: none !important; transition: none !important; }
+  #contact-submit.is-progress::after { animation: none; width: 60%; }
+  html body .reveal:is(h1, h2, h3, .section-title, .hero-title), html body img.reveal { -webkit-mask-size: 100% 100% !important; mask-size: 100% 100% !important; transition: none !important; }
+}
+</style>
   
 <!-- ══════════════════════════════════
      NAV
@@ -7038,7 +7249,7 @@ nav .nav-links a.nav-cta.outline.active { background: transparent !important; }
     <div id="tab-analysts" class="tab-pane active">
       <div class="two-col tab-two-col" style="margin-bottom:28px;">
         <div>
-          <div class="section-tag keep-tag">No experience required · application + interview</div>
+          <div class="section-tag keep-tag">Application + interview</div>
            <div class="iv-open-note iv-open-note--closed" data-app-note="analyst">Applications closed — reopening <span data-reopen-term>spring 2027</span></div>
           <h2 class="section-title">Analyst Program</h2>
           <p style="font-size:16px;color:var(--text-mid);line-height:1.8;margin-bottom:20px;">The Analyst Program is UFA's core training program, built on an investment banking and consulting curriculum. Analysts pitch stocks, compete in case competitions, and meet weekly for dedicated training sessions on top of the General Member meeting. It is the path into our Investment and Consulting teams.</p>
@@ -7464,12 +7675,12 @@ nav .nav-links a.nav-cta.outline.active { background: transparent !important; }
       <div class="faq-col">
         <div class="faq-item reveal">
           <button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">
-            What is the difference between analysts and associates?
+            What is the difference between the Analyst Program and the Investment and Consulting teams?
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="1.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
           </button>
           <div class="faq-a"><div class="faq-a-inner">
             <p><strong>Analysts</strong> meet weekly to build technical skills, explore different career paths, and connect with peers in a collaborative environment.</p>
-            <p style="margin-top:12px;"><strong>Associates</strong> form a smaller, selective group focused on technical interview prep, stock pitching or pro bono consulting, one-on-one mentorship, and strong recruiting outcomes.</p>
+            <p style="margin-top:12px;">The <strong>Investment and Consulting teams</strong> form a smaller, selective group focused on technical interview prep, stock pitching or pro bono consulting, one-on-one mentorship, and strong recruiting outcomes.</p>
           </div></div>
         </div>
         <div class="faq-item reveal">
@@ -7487,7 +7698,7 @@ nav .nav-links a.nav-cta.outline.active { background: transparent !important; }
         
         <div class="faq-item reveal">
           <button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">
-            How do I get into the Analyst or Associate programs?
+            How do I get into the Analyst Program or the Investment and Consulting teams?
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="1.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
           </button>
           <div class="faq-a"><div class="faq-a-inner">Show up to info sessions, meet the team, and be genuine in your application. We look for drive, curiosity and a foundation you have started building on your own, not a perfect GPA or a finance internship. General Membership needs no experience at all and is the best way to start.</div></div>
@@ -27781,7 +27992,7 @@ async function ufaTermRows(i) {
   return { t: t, rows: rows };
 }
 async function ufaViewTerm(i) {
-  var host = document.getElementById('set-term-view'); host.innerHTML = '<div style="padding:12px 0;font-size:13px;color:#6B7D6B;">Loading…</div>';
+  var host = document.getElementById('set-term-view'); host.innerHTML = (window.ufaSkel ? ufaSkel() : '<div style="padding:12px 0;font-size:13px;color:#6B7D6B;">Loading…</div>');
   try {
     var r = await ufaTermRows(i), by = {}, ev = {};
     r.rows.forEach(function (x) { by[x.email] = (by[x.email] || 0) + (+x.points || 0); ev[x.meeting_name || '-'] = 1; });
@@ -28232,6 +28443,270 @@ function ufaIdleTouch() {
 </script>
 
 
+<script>
+/* Portal admin: tapping a sub-tab slides it to the middle of the swipe row */
+document.addEventListener('click', function (e) {
+  var t = e.target.closest && e.target.closest('.admin-tab-nav .admin-tab'); if (!t) return;
+  var n = t.parentElement; if (n.scrollWidth <= n.clientWidth) return;
+  n.scrollTo({ left: n.scrollLeft + (t.getBoundingClientRect().left - n.getBoundingClientRect().left) - (n.clientWidth - t.offsetWidth) / 2, behavior: 'smooth' });
+});
+</script>
+<script id="ufa-motion-js">
+(function () {
+  'use strict';
+  try {
+    var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+    /* ── 1. Sliding pill behind the active tab ─────────────────────── */
+    var CFG = [
+      { sel: '#ufa-tabbar', active: '.ut-item.is-active', inner: '.ut-ic', cls: 'ufa-pill ufa-pill-bar' },
+      { sel: '.admin-tab-nav', active: '.admin-tab.active', cls: 'ufa-pill ufa-pill-admin' },
+      { sel: '.tab-btn', parent: true, active: '.tab-btn.active', line: true, cls: 'ufa-pill ufa-pill-line' }
+    ];
+    function place(c, animate) {
+      var g = c._ug, p = c._pill;
+      if (!p || p.parentNode !== c) {
+        p = c._pill = document.createElement('i');
+        p.className = g.cls; p.setAttribute('aria-hidden', 'true');
+        c.appendChild(p);
+        if (c._last) {   // the bar was rebuilt: start where the old pill was, then glide
+          var L = c._last;
+          p.style.transition = 'none';
+          p.style.width = L.w + 'px'; p.style.height = L.h + 'px';
+          p.style.transform = 'translate(' + L.x + 'px,' + L.y + 'px)'; p.style.opacity = 1;
+          void p.offsetWidth; p.style.transition = ''; p._set = 1;
+        }
+      }
+      var a = c.querySelector(g.active), t = a && (g.inner ? a.querySelector(g.inner) : a);
+      if (!t || !c.offsetWidth || !t.offsetWidth) { c.classList.remove('ufa-glide'); p.style.opacity = 0; return; }
+      var cr = c.getBoundingClientRect(), r = t.getBoundingClientRect();
+      var x = r.left - cr.left - c.clientLeft + c.scrollLeft;
+      var y = r.top - cr.top - c.clientTop + c.scrollTop;
+      var w = r.width, h = r.height;
+      if (g.line) { y = y + h - 2; h = 2; }
+      var snap = !p._set || animate === false || RM;
+      if (snap) p.style.transition = 'none';
+      p.style.width = w + 'px'; p.style.height = h + 'px';
+      p.style.transform = 'translate(' + x + 'px,' + y + 'px)'; p.style.opacity = 1;
+      if (snap) { void p.offsetWidth; p.style.transition = ''; }
+      p._set = 1; c._last = { x: x, y: y, w: w, h: h };
+      c.classList.add('ufa-glide');
+    }
+    function setupGlide(c, g) {
+      c._ug = g;
+      var queued = false;
+      function sched() { if (queued) return; queued = true; requestAnimationFrame(function () { queued = false; place(c); }); }
+      new MutationObserver(function (m) {
+        for (var i = 0; i < m.length; i++) {
+          var n = m[i];
+          if (n.type === 'attributes' && n.target === c._pill) continue;
+          if (n.type === 'childList' && n.addedNodes.length === 1 && n.addedNodes[0] === c._pill) continue;
+          sched(); return;
+        }
+      }).observe(c, { attributes: true, attributeFilter: ['class'], subtree: true, childList: true });
+      if (window.ResizeObserver) new ResizeObserver(function () { place(c, false); }).observe(c);
+    }
+    function scan() {
+      CFG.forEach(function (g) {
+        var set = [];
+        document.querySelectorAll(g.sel).forEach(function (n) {
+          var c = g.parent ? n.parentNode : n;
+          if (c && set.indexOf(c) < 0) set.push(c);
+        });
+        set.forEach(function (c) { if (!c._ug) setupGlide(c, g); place(c); });
+      });
+      document.querySelectorAll('#resources-filter, #leaderboard-event-chips, #leaderboard-role-chips, .admin-tab-nav').forEach(rubber);
+    }
+    var scanT;
+    function scanSoon() { clearTimeout(scanT); scanT = setTimeout(scan, 250); }
+    new MutationObserver(scanSoon).observe(document.body, { childList: true, subtree: true });
+    window.addEventListener('resize', function () { document.querySelectorAll('.ufa-glide, #ufa-tabbar').forEach(function (c) { if (c._ug) place(c, false); }); });
+    window.addEventListener('load', scanSoon);
+    document.addEventListener('click', function () { setTimeout(scan, 60); }, true);
+    scan();
+
+    /* ── 2. Pulse ring and the send button ────────────────────────── */
+    function ring(el) {
+      if (RM || !el || !el.isConnected) return;
+      var r = el.getBoundingClientRect(); if (!r.width) return;
+      var d = document.createElement('i'); d.className = 'ufa-ring';
+      d.style.cssText = 'left:' + (r.left - 2) + 'px;top:' + (r.top - 2) + 'px;width:' + (r.width + 4) + 'px;height:' + (r.height + 4) + 'px;border-radius:' + (getComputedStyle(el).borderRadius || '8px');
+      document.body.appendChild(d); setTimeout(function () { d.remove(); }, 700);
+    }
+    window.ufaPulse = ring;
+    var lastBtn = null, lastT = 0;
+    document.addEventListener('pointerdown', function (e) {
+      var b = e.target.closest && e.target.closest('button, .btn-primary, .btn-secondary');
+      if (b) { lastBtn = b; lastT = Date.now(); }
+    }, true);
+    if (typeof window.ufaNotice === 'function') {
+      var oN = window.ufaNotice;
+      window.ufaNotice = function (msg, kind) {
+        var r = oN.apply(this, arguments);
+        try {
+          var s = String(msg == null ? '' : msg);
+          var good = kind === 'ok' || /\b(saved|checked in|check-in|sent|copied|updated|approved|published|added|submitted)\b/i.test(s);
+          var bad = kind === 'err' || /error|could not|couldn't|failed|please enter|invalid/i.test(s);
+          if (good && !bad && lastBtn && Date.now() - lastT < 10000) ring(lastBtn);
+        } catch (e) {}
+        return r;
+      };
+    }
+    var cs = document.getElementById('contact-submit');
+    if (cs) {
+      var syncSend = function () {
+        var t = (cs.textContent || '').trim();
+        var sending = /^Sending/i.test(t), sent = /^Sent/i.test(t);
+        cs.classList.toggle('is-progress', sending);
+        cs.classList.toggle('is-sent', sent);
+      };
+      new MutationObserver(syncSend).observe(cs, { childList: true, characterData: true, subtree: true });
+    }
+
+    /* ── 3. Copy buttons: blur crossfade to a check ───────────────── */
+    var CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+    function swapLabel(btn, html) { btn.innerHTML = '<span class="ufa-swap">' + html + '</span>'; }
+    window.resCopy = function (id, btn) {
+      var el = document.getElementById(id);
+      var text = el ? el.textContent.trim() : '';
+      if (!text || /^(Loading|Unavailable)/.test(text)) return;
+      var old = btn ? (btn._old || btn.textContent.trim() || 'Copy') : 'Copy';
+      if (btn) btn._old = old;
+      var done = function () {
+        if (!btn) return;
+        swapLabel(btn, CHECK + 'Copied'); ring(btn);
+        clearTimeout(btn._t);
+        btn._t = setTimeout(function () { swapLabel(btn, old); }, 1500);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function () { ufaPrompt('Copy this:', text); });
+      else ufaPrompt('Copy this:', text);
+    };
+
+    /* ── 4. Hold to confirm on destructive dialogs ────────────────── */
+    var HOLD_MS = 700;
+    function armHold(back) {
+      var ok = back.querySelector('.ufa-dlg-ok.is-danger');
+      if (!ok || ok._hold) return;
+      ok._hold = true; ok.classList.add('is-hold');
+      ok.innerHTML = '<span>' + ok.innerHTML + '</span>';
+      var foot = back.querySelector('.ufa-dlg-foot');
+      if (foot) { var h = document.createElement('div'); h.className = 'ufa-hold-hint'; h.textContent = 'Press and hold the red button to confirm'; foot.parentNode.appendChild(h); }
+      var t0 = 0, raf = 0, held = false;
+      function frame(ts) {
+        if (!t0) t0 = ts;
+        var k = Math.min(1, (ts - t0) / HOLD_MS);
+        ok.style.setProperty('--hold', k);
+        if (k >= 1) { held = true; ok.click(); return; }
+        raf = requestAnimationFrame(frame);
+      }
+      function start(e) {
+        if (e.type === 'pointerdown' && e.button > 0) return;
+        if (raf || held) return;
+        t0 = 0; raf = requestAnimationFrame(frame);
+      }
+      function stop() { cancelAnimationFrame(raf); raf = 0; if (!held) ok.style.setProperty('--hold', 0); }
+      ok.addEventListener('pointerdown', start);
+      ['pointerup', 'pointerleave', 'pointercancel', 'blur'].forEach(function (ev) { ok.addEventListener(ev, stop); });
+      ok.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!e.repeat) start(e); }
+      });
+      ok.addEventListener('keyup', function (e) { if (e.key === 'Enter' || e.key === ' ') stop(); });
+      ok.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+      back.addEventListener('click', function (e) {
+        if (e.target.closest && e.target.closest('.ufa-dlg-ok.is-hold') && !held) { e.stopImmediatePropagation(); e.preventDefault(); }
+      }, true);
+    }
+    new MutationObserver(function (m) {
+      m.forEach(function (n) {
+        n.addedNodes.forEach(function (a) {
+          if (a.nodeType === 1 && a.classList && a.classList.contains('ufa-dlg-back')) armHold(a);
+        });
+      });
+    }).observe(document.body, { childList: true });
+
+    /* ── 5. Menus grow from the button you pressed ────────────────── */
+    if (typeof window.toggleIBMenu === 'function') {
+      var oIB = window.toggleIBMenu;
+      window.toggleIBMenu = function () {
+        var r = oIB.apply(this, arguments);
+        var m = document.getElementById('ib-submenu'), b = document.getElementById('rfilt-ib');
+        if (m && b && m.style.display !== 'none') {
+          var mr = m.getBoundingClientRect(), br = b.getBoundingClientRect();
+          m.style.transformOrigin = Math.max(0, br.left + br.width / 2 - mr.left) + 'px 0';
+        }
+        return r;
+      };
+    }
+    var hb = document.getElementById('hamburger-btn');
+    if (hb) {
+      var nm = document.getElementById('nav-menu');
+      if (nm) nm.style.transformOrigin = '100% 0';
+    }
+
+    /* ── 6. Search field: show a "has text" state ─────────────────── */
+    var rs = document.getElementById('res-search');
+    if (rs && rs.parentNode) {
+      var syncSearch = function () { rs.parentNode.classList.toggle('has-text', !!rs.value); };
+      rs.addEventListener('input', syncSearch);
+      new MutationObserver(syncSearch).observe(rs, { attributes: true, attributeFilter: ['value'] });
+      setInterval(syncSearch, 800);
+    }
+
+    /* ── 7. Blog cards grow into the reader ───────────────────────── */
+    var srcCard = null;
+    document.addEventListener('click', function (e) {
+      var c = e.target.closest && e.target.closest('[onclick*="openBlogLightbox"]');
+      if (c) srcCard = c;
+    }, true);
+    if (typeof window.openBlogLightbox === 'function') {
+      var oB = window.openBlogLightbox;
+      window.openBlogLightbox = function (i) {
+        var ov = document.getElementById('blog-lightbox-overlay');
+        var was = ov && ov.classList.contains('active');
+        var from = (!was && srcCard && srcCard.isConnected) ? srcCard.getBoundingClientRect() : null;
+        var r = oB.apply(this, arguments);
+        try {
+          var ct = ov && ov.querySelector('.blog-lightbox-content');
+          if (from && ct && ct.animate && !RM && from.width > 0) {
+            var to = ct.getBoundingClientRect();
+            var sx = Math.max(.15, from.width / to.width), sy = Math.max(.15, from.height / to.height);
+            ct.style.transformOrigin = '0 0';
+            ct.animate([
+              { transform: 'translate(' + (from.left - to.left) + 'px,' + (from.top - to.top) + 'px) scale(' + sx + ',' + sy + ')', opacity: .4 },
+              { transform: 'none', opacity: 1 }
+            ], { duration: 360, easing: 'cubic-bezier(.2,.8,.2,1)' });
+          }
+        } catch (e) {}
+        srcCard = null;
+        return r;
+      };
+    }
+
+    /* ── 8. Rubber band at the ends of swipe rows (not on iPhone, which already bounces) ── */
+    function rubber(row) {
+      if (RM || IOS || row._rb) return;
+      row._rb = true; row.classList.add('ufa-rb');
+      var x0 = 0, y0 = 0, on = false, locked = false, off = 0;
+      row.addEventListener('touchstart', function (e) {
+        x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; on = true; locked = false; off = 0;
+        row.classList.add('is-dragging');
+      }, { passive: true });
+      row.addEventListener('touchmove', function (e) {
+        if (!on) return;
+        var dx = e.touches[0].clientX - x0, dy = e.touches[0].clientY - y0;
+        if (!locked) { if (Math.abs(dy) > Math.abs(dx) + 4) { on = false; return; } if (Math.abs(dx) > 6) locked = true; }
+        var atL = row.scrollLeft <= 0, atR = row.scrollLeft >= row.scrollWidth - row.clientWidth - 1;
+        if ((atL && dx > 0) || (atR && dx < 0)) { off = Math.max(-34, Math.min(34, dx * .3)); row.style.translate = off + 'px 0'; }
+        else if (off) { off = 0; row.style.translate = ''; }
+      }, { passive: true });
+      function end() { on = false; row.classList.remove('is-dragging'); row.style.translate = ''; }
+      row.addEventListener('touchend', end, { passive: true });
+      row.addEventListener('touchcancel', end, { passive: true });
+    }
+  } catch (err) { if (window.console) console.warn('ufa-motion', err); }
+})();
+</script>
 </body>
 </html>
 <!-- PORTAL_SCRIPT_MARKER -->
