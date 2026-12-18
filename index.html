@@ -6925,6 +6925,9 @@ html body .admin-tab-nav, html body #resources-filter, html body #leaderboard-ev
 
 /* Join FAQ: every question row the same height, whether the question takes one line or two */
 @media (min-width: 901px) { html body #page-join [onclick*="toggleFaq"] { min-height: 88px; box-sizing: border-box; } }
+
+/* Why UFA and Leadership heroes: the dark fade at the bottom of the photo was being shifted up along with the photo, which left a hard line across the banner on some screens; now the fade always covers the whole banner and only the photo is shifted */
+html body .about-hero, html body .why-hero { background-size: 100% 100%, var(--iw) auto !important; background-position: 0 0, 50% clamp(calc(var(--H) - var(--ar) * var(--iw)), var(--mid), 0px) !important; }
 </style>
   
 <!-- ══════════════════════════════════
