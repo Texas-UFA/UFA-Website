@@ -6879,13 +6879,13 @@ nav .nav-links.open { animation: ufaDrop .24s cubic-bezier(.2,.8,.2,1); transfor
 .ufa-toast-ic { animation: ufaPop .35s ease; }
 
 /* 7. Mask reveals: headlines wipe in left to right, photos wipe up from the bottom (a mask, not clip-path, so the scroll trigger still sees the element) */
-html body .reveal:is(h1, h2, h3, .section-title, .hero-title) { opacity: 1; translate: none; -webkit-mask-image: linear-gradient(#000, #000); mask-image: linear-gradient(#000, #000); -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-size: 0% 100%; mask-size: 0% 100%; -webkit-mask-position: left top; mask-position: left top; transition: -webkit-mask-size .6s cubic-bezier(.25,.7,.25,1), mask-size .6s cubic-bezier(.25,.7,.25,1); }
+html body .reveal:is(h1, h2, h3, .section-title, .hero-title) { opacity: 1; translate: none; -webkit-mask-image: linear-gradient(#000, #000); mask-image: linear-gradient(#000, #000); -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-size: 0% 100%; mask-size: 0% 100%; -webkit-mask-position: left top; mask-position: left top; transition: -webkit-mask-size .85s cubic-bezier(.22,.61,.36,1), mask-size .85s cubic-bezier(.22,.61,.36,1); }
 html body .reveal.visible:is(h1, h2, h3, .section-title, .hero-title) { -webkit-mask-size: 100% 100%; mask-size: 100% 100%; }
-html body img.reveal { opacity: 1; translate: none; -webkit-mask-image: linear-gradient(#000, #000); mask-image: linear-gradient(#000, #000); -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-size: 100% 0%; mask-size: 100% 0%; -webkit-mask-position: left bottom; mask-position: left bottom; transition: -webkit-mask-size .75s cubic-bezier(.25,.7,.25,1), mask-size .75s cubic-bezier(.25,.7,.25,1); }
+html body img.reveal { opacity: 1; translate: none; -webkit-mask-image: linear-gradient(#000, #000); mask-image: linear-gradient(#000, #000); -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-size: 100% 0%; mask-size: 100% 0%; -webkit-mask-position: left bottom; mask-position: left bottom; transition: -webkit-mask-size 1s cubic-bezier(.22,.61,.36,1), mask-size 1s cubic-bezier(.22,.61,.36,1); }
 html body img.reveal.visible { -webkit-mask-size: 100% 100%; mask-size: 100% 100%; }
 
 /* Page change fade: 1s was slow */
-html body .page.active { animation-duration: .6s; }
+html body .page.active { animation-duration: .8s; }
 
 /* 8. Search icon unrolls into the field on phones */
 @media (max-width: 640px) {
