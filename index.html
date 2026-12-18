@@ -5556,7 +5556,7 @@ input[type="date"].fx-input::-webkit-date-and-time-value { text-align: left; }
   /* Bottom tab bar: solid, so the footer never ghosts through it, and readable labels */
   #ufa-portal-wrap.ufa-shell-on #ufa-tabbar { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; }
   .ut-item { font-size: 11.5px; }
-  body:has(#ufa-portal-wrap.ufa-shell-on) footer { padding-bottom: calc(var(--ufa-nav-h) + 28px + env(safe-area-inset-bottom, 0px)) !important; }
+  body:has(#page-portal.active #ufa-portal-wrap.ufa-shell-on) footer { padding-bottom: calc(var(--ufa-nav-h) + 28px + env(safe-area-inset-bottom, 0px)) !important; }
 
   /* Sub-tabs (Admin + Recruiting): one swipeable row instead of ragged wrapped pills */
   .admin-tab-nav { display: flex !important; flex-wrap: nowrap !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity; }
@@ -6827,6 +6827,74 @@ html body #att-filter-bar select { flex: 1 1 130px !important; min-width: 120px;
   html body #page-home .team-card .team-card-img { width: 100% !important; overflow: hidden; height: clamp(110px, 30vw, 150px) !important; }
   html body #page-home .team-card .team-card-img img { width: 100% !important; height: 100% !important; object-fit: cover !important; object-position: 50% 22% !important; }
 }
+
+/* ── iPhone audit pass ── */
+/* Teams tab row: the sliding underline overflowed by 1px and made a tiny vertical scrollbar (the green line) */
+html body .tabs, html body .tabs.ufa-glide { overflow-y: hidden !important; }
+/* Admin session code buttons: never wrap their labels; 2x2 on narrow phones */
+html body .ufa-sess-actions button { white-space: nowrap !important; flex: 0 0 auto; line-height: 1.2; }
+html body .ufa-sess-actions { flex-wrap: wrap; }
+@media (max-width: 560px) {
+  html body .ufa-sess-actions { display: grid !important; grid-template-columns: 1fr 1fr; gap: 8px; justify-content: stretch; }
+  html body .ufa-sess-actions button { width: 100%; padding: 9px 8px !important; }
+}
+/* Home program cards on phones: shorter, tighter, faces always inside the frame */
+@media (max-width: 640px) {
+  html body #page-home .teams-grid { gap: 14px !important; }
+  html body #page-home .team-card .team-card-img { height: clamp(150px, 46vw, 200px) !important; }
+  html body #page-home .team-card .team-card-img img { transform: none !important; }
+  html body #page-home .team-card .team-card-img img.img-frame-analyst { object-position: 50% 82% !important; }
+  html body #page-home .teams-grid > .team-card:nth-child(2) .team-card-img img { object-position: 50% 8% !important; }
+  html body #page-home .team-card .team-card-img img.img-frame-consulting { object-position: 50% 55% !important; }
+  html body #page-home .team-card .team-card-body { padding: 16px 18px 18px !important; }
+  html body #page-home .team-card .team-card-title { margin-bottom: 6px !important; }
+  html body #page-home .team-card .team-card-desc { flex-grow: 0 !important; margin-bottom: 0 !important; line-height: 1.55 !important; font-size: 14px !important; }
+  html body #page-home .team-card .team-card-link { margin-top: 10px !important; }
+  /* Join closed cards */
+  html body .join-programs { gap: 12px !important; }
+  html body .join-programs .membership-card { padding: 16px 18px !important; }
+  html body .join-programs .membership-desc { margin-bottom: 12px !important; }
+  html body .join-programs .btn-primary { padding: 10px 16px !important; font-size: 13.5px !important; }
+}
+
+/* Mock interview: clearer, smoother feedback on every click */
+@keyframes ufaMockIn { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: none; } }
+@keyframes ufaMockPop { 0% { transform: scale(.3); opacity: 0; } 60% { transform: scale(1.22); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
+@keyframes ufaMockBar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes ufaMockRing { 0% { box-shadow: 0 0 0 0 rgba(61,107,61,.35); } 100% { box-shadow: 0 0 0 10px rgba(61,107,61,0); } }
+@media (prefers-reduced-motion: no-preference) {
+  html body .ufa-track, html body .ufa-level, html body .ufa-subfilter, html body .ufa-selectall, html body .ufa-topic, html body #mock-start-btn {
+    transition: transform .22s cubic-bezier(.34,1.4,.64,1), box-shadow .28s ease, border-color .22s ease, background-color .28s ease, color .22s ease, opacity .25s ease !important;
+  }
+  html body .ufa-track:active, html body .ufa-level:active, html body .ufa-subfilter:active, html body .ufa-topic:active, html body #mock-start-btn:not(:disabled):active { transform: scale(.97) !important; transition-duration: .08s !important; }
+  html body .ufa-track.is-on { transform: translateY(-2px); }
+  html body .ufa-track.is-on .ufa-track-check { animation: ufaMockPop .42s cubic-bezier(.34,1.4,.64,1) both; }
+  html body .ufa-track.is-on { animation: ufaMockRing .6s ease-out; }
+  html body .ufa-track::before { transform-origin: left center; transition: transform .35s ease, opacity .25s ease; }
+  html body .ufa-track:not(.is-on)::before { opacity: .55; }
+  html body .ufa-track.is-on::before { opacity: 1; animation: ufaMockBar .45s ease-out both; }
+  html body .ufa-track-bar > div { transform-origin: left center; animation: ufaMockBar .8s .1s cubic-bezier(.22,.8,.3,1) both; }
+  html body .ufa-level .ufa-level-dot { transition: transform .25s cubic-bezier(.34,1.4,.64,1), background-color .25s ease; }
+  html body .ufa-level.is-on .ufa-level-dot { transform: scale(1.25); }
+  html body .ufa-subfilter.is-on, html body .ufa-level.is-on { animation: ufaMockRing .55s ease-out; }
+  html body #mock-topics > *, html body #mock-levels > .ufa-level:not(.is-disabled) { animation: ufaMockIn .36s cubic-bezier(.22,.8,.3,1) both; }
+  html body #mock-topics > *:nth-child(2) { animation-delay: .04s; } html body #mock-topics > *:nth-child(3) { animation-delay: .08s; }
+  html body #mock-topics > *:nth-child(4) { animation-delay: .12s; } html body #mock-topics > *:nth-child(5) { animation-delay: .16s; }
+  html body #mock-topics > *:nth-child(6) { animation-delay: .2s; } html body #mock-topics > *:nth-child(n+7) { animation-delay: .24s; }
+  html body #mock-topics-card, html body #mock-qtype-card, html body #mock-config-grid { animation: ufaMockIn .4s cubic-bezier(.22,.8,.3,1) both; }
+  html body #mock-setup-note { animation: ufaMockIn .3s ease both; }
+  html body #mock-start-btn:not(:disabled) { animation: ufaMockRing .7s ease-out; }
+}
+
+/* Investment "Build Lasting Friendships" photo: framed to the group only, at every size */
+html body .iv-social-photo-frame:has(.iv-social-friendship-photo) { height: auto !important; min-height: 0 !important; aspect-ratio: 2.4 / 1 !important; overflow: hidden !important; }
+html body .iv-social-photo-frame img.iv-social-friendship-photo, html body .iv-social-photo-frame img.iv-social-friendship-photo.reveal, html body .iv-social-photo-frame img.iv-social-friendship-photo.reveal.visible {
+  width: 100% !important; height: 100% !important; max-height: none !important; transform: none !important; object-fit: cover !important; object-position: 50% 33% !important; }
+html body #page-teams #tab-consulting .consult-header-photo, html body #page-teams img[src*="consulting-header"] { object-position: 50% 68% !important; }
+@media (min-width:641px) and (max-width:1100px){html body .about-dinner-frame{height:auto !important;aspect-ratio:1 / 1 !important;min-height:0 !important}}
+@media (max-width:1100px){html body .iv-social img.cs-social-photo{transform:scale(1.04) !important}}
+@media (min-width:641px){html body div:has(> label > .apv-chk){flex-wrap:nowrap !important} html body label:has(> .apv-chk){flex:1 1 0 !important;min-width:0 !important}}
+html body #bp-grid-contact { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)) !important; }
 </style>
 <style id="ufa-motion">
 /* ═══ ufa-motion: small, quick interactions (all off when the visitor prefers reduced motion) ═══ */
@@ -6947,7 +7015,7 @@ html body .placement-logo-img.logo-visible { transition-delay: 0s !important; }
 
 /* ── iPad and tablet pass ── */
 /* headlines: leave room for descenders (the y in "commentary") inside the reveal mask */
-html body .reveal:is(h1,h2,h3,.section-title,.hero-title) { padding-bottom: .2em !important; margin-bottom: -.2em !important; }
+html body .reveal:is(h1,h2,h3,.section-title,.hero-title) { padding-bottom: .2em !important; }
 /* home mission: smaller quote, closing quote mark never gets a line to itself */
 @media (min-width: 769px) { html body .mission-quote { font-size: clamp(1.3rem, 2vw, 1.9rem) !important; line-height: 1.5 !important; } }
 html body .mission-quote > span:first-child { font-size: 2.8rem !important; margin-right: 8px !important; }
@@ -7649,20 +7717,20 @@ html body #analytics-by-event, html body #analytics-by-role { max-height: 580px;
         <div class="membership-card">
           <div class="membership-badge closed" data-app-badge="analyst">Reopens <span data-reopen-term>spring 2027</span></div>
           <div class="membership-title">Analyst</div>
-          <p class="membership-desc">Our core training program, with an investment banking and consulting curriculum, stock pitches, and case competitions. Applications open each fall and spring semester.</p>
+          <p class="membership-desc">Our core training program, with an investment banking and consulting curriculum, stock pitches, and case competitions.</p>
           <div class="membership-price">$30 / semester <span class="price-plus">+ GM dues</span></div>
           <a href="https://www.instagram.com/texasufa/" target="_blank" rel="noopener noreferrer" class="btn-primary" data-app-card-btn="analyst">Follow @texasufa for updates</a>
         </div>
         <div class="membership-card">
           <div class="membership-badge closed" data-app-badge="investment">Reopens <span data-reopen-term>spring 2027</span></div>
           <div class="membership-title">Investment Team</div>
-          <p class="membership-desc">A selective, application-based track with deep technical training, one-on-one mentorship, and strong recruiting outcomes. Applications open each fall and spring semester.</p>
+          <p class="membership-desc">A selective, application-based track with deep technical training, one-on-one mentorship, and strong recruiting outcomes.</p>
           <a href="https://www.instagram.com/texasufa/" target="_blank" rel="noopener noreferrer" class="btn-primary" data-app-card-btn="investment">Follow @texasufa for updates</a>
         </div>
         <div class="membership-card">
           <div class="membership-badge closed" data-app-badge="consulting">Reopens <span data-reopen-term>spring 2027</span></div>
           <div class="membership-title">Consulting Team</div>
-          <p class="membership-desc">A selective, application-based track focused on real client engagements, case-study training, and developing the structured thinking top firms look for. Applications open each fall and spring semester.</p>
+          <p class="membership-desc">A selective, application-based track focused on real client engagements, case-study training, and developing the structured thinking top firms look for.</p>
           <a href="https://www.instagram.com/texasufa/" target="_blank" rel="noopener noreferrer" class="btn-primary" data-app-card-btn="consulting">Follow @texasufa for updates</a>
         </div>
       </div>
@@ -9471,6 +9539,7 @@ html body #portal-dashboard [id^="atab-content-"] { animation: ufaPtIn .55s cubi
 @media (prefers-reduced-motion: reduce) {
   html body #portal-dashboard [id^="ptab-content-"] > *, html body #portal-dashboard [id^="atab-content-"], html body #portal-welcome-name, html body #portal-dashboard [role="heading"], html body #portal-dashboard .ufa-pane-title { animation: none !important; }
 }
+
 </style>
             <div id="att-filter-bar">
               <input id="attendance-search" type="text" placeholder="Search by name or email…" oninput="filterAdminAttendance()">
@@ -23919,6 +23988,7 @@ setTimeout(() => {
   var FRAMES = [
     // [ selector, keep, object-position Y, frame IS the <img>, zoom ]
     ['.mission-band-img',                         .90, '62%', false, 1.22],
+    ['.iv-social-photo-frame:not(:has(.iv-social-friendship-photo))', 0.83, '60%', false, 1.04],
     ['.team-photo-tall.analyst-comp-photo',       0.78, '98%', false, 1.02],
     ['.team-photo-tall:not(.analyst-comp-photo)', 0.82, '45%', false, 1.00],
     ['.consult-split-photo',                      0.80, '60%', false, 1.15],
@@ -23926,7 +23996,6 @@ setTimeout(() => {
     ['.team-card-img.consulting-card-img',        0.86, '100%', false, 1.00],
     ['.team-card-img.analyst-card-img',           0.62, '100%', false, 1.00],
     ['.why-photo',                                .80, '48%', false, 1.85],
-    ['.iv-social-photo-frame',                    0.83, '60%', false, 1.30],
     ['.invest-header-photo',                      0.84, '40%', true,  1.00],
     ['.about-dinner-photo',                       0.84, '88%', true,  1.18]
   ];
@@ -27941,7 +28010,7 @@ async function ufaRenderSettings() {
   var h = '<div class="ufa-pane-sub" style="margin-bottom:16px;">Everything that changes each term lives here, so no code edits are ever needed. Each section saves on its own and the public pages update right away.</div>';
 
   h += ufaSetCard('Current term', 'Used for the term label on profiles and new sign-ups. Automatic follows the calendar: January through June is Spring, July through December is Fall.',
-    '<label style="display:flex;align-items:center;gap:10px;font-size:14px;margin-bottom:12px;"><input type="checkbox" id="set-term-auto" ' + (t.auto === false ? '' : 'checked') + ' onchange="document.getElementById(\'set-term-val\').disabled=this.checked" style="width:18px;height:18px;margin:0;"> Follow the calendar automatically (now: <strong>' + ufaAutoTerm() + '</strong>)</label>' +
+    '<label style="display:flex;align-items:center;gap:10px;font-size:14px;margin-bottom:12px;"><input type="checkbox" id="set-term-auto" ' + (t.auto === false ? '' : 'checked') + ' onchange="document.getElementById(\'set-term-val\').disabled=this.checked" style="width:18px;height:18px;margin:0;flex:0 0 auto;"> <span>Follow the calendar automatically (now: <strong>' + ufaAutoTerm() + '</strong>)</span></label>' +
     '<div style="max-width:260px;">' + ufaSetField('set-term-val', 'Manual term name', t.value || '', { ph: 'Fall 2026', w: 200 }) + '</div>', 'set-alert-term', 'ufaSaveTermSet()');
   if (t.auto !== false) setTimeout(function () { var i = document.getElementById('set-term-val'); if (i) i.disabled = true; }, 0);
 
