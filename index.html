@@ -6939,7 +6939,7 @@ html body .iv-open-note .ufa-pl-short { display: none; }
 @media (max-width: 640px) {
   html body .iv-open-note .ufa-pl-long { display: none; }
   html body .iv-open-note .ufa-pl-short { display: inline; }
-  html body .iv-open-note { font-size: clamp(9.5px, 3.3vw, 12.5px); letter-spacing: .04em; padding-left: clamp(10px, 3vw, 14px); padding-right: clamp(10px, 3vw, 14px); }
+  html body .iv-open-note { font-size: clamp(8.5px, 3.1vw, 12.5px); letter-spacing: .02em; padding-left: clamp(8px, 2.6vw, 14px); padding-right: clamp(8px, 2.6vw, 14px); }
 }
 </style>
   
@@ -28769,7 +28769,7 @@ document.addEventListener('click', function (e) {
         var t = e.textContent.trim();
         if (!/reopening/i.test(t)) return;
         e.dataset.ufaPl = 1;
-        e.innerHTML = '<span class="ufa-pl-long">' + t + '</span><span class="ufa-pl-short">Closed \u00b7 reopens spring 2027</span>';
+        e.innerHTML = '<span class="ufa-pl-long">' + t + '</span><span class="ufa-pl-short">Applications closed \u00b7 reopens spring 2027</span>';
       });
     }
     pills();
