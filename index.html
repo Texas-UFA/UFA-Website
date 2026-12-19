@@ -7180,10 +7180,34 @@ html body [id^="atab-content-"][data-ufa-loading]::before { content: ""; positio
 /* Status badges (Confirmed, Approved and the like) were being hidden by the sliding tab-indicator rule that shares the same class name */
 html body :is(span, div, b, a, button).ufa-pill { position: static; left: auto; top: auto; z-index: auto; opacity: 1; pointer-events: auto; will-change: auto; }
 
-/* Section headings (not the page heroes) write in more slowly so they can be read as they appear */
-html body .reveal:is(h2, h3, .section-title):not(.page-hero-title):not(.hero-title) { transition: -webkit-mask-size 1.6s cubic-bezier(.35,.1,.3,1), mask-size 1.6s cubic-bezier(.35,.1,.3,1); }
+/* Left-to-right heading write-in: the wipe box hugs the text (desktop), and each heading's speed is set from its length (--hw, written by the script) so short and long headings both read at a comfortable pace */
+@media (min-width: 901px) { html body .reveal:is(h1, h2, h3, .section-title, .hero-title):not(.ufa-ml) { width: fit-content; max-width: 100%; padding-right: .12em; margin-right: -.12em; box-sizing: content-box; } }
+html body .reveal:is(h1, h2, h3, .section-title, .hero-title):not(.ufa-ml) { transition: -webkit-mask-size var(--hw, 1.3s) cubic-bezier(.4,.2,.3,1), mask-size var(--hw, 1.3s) cubic-bezier(.4,.2,.3,1); }
 html body .reveal.ufa-ml:is(h2, h3, .section-title):not(.page-hero-title):not(.hero-title) { transition: -webkit-mask-size 1.5s cubic-bezier(.35,.1,.3,1), mask-size 1.5s cubic-bezier(.35,.1,.3,1) !important; }
-@media (prefers-reduced-motion: reduce) { html body .reveal:is(h2, h3, .section-title) { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { html body .reveal:is(h1, h2, h3, .section-title, .hero-title) { transition: none !important; } }
+
+/* Home hero: the intro holds until the layout is final, and the eyebrow, sub-line and buttons fade in place (no rising) so only the headline wipe moves */
+@keyframes ufaHeroFade { from { opacity: 0; } to { opacity: 1; } }
+html body #page-home .hero .hero-eyebrow, html body #page-home .hero .hero-sub, html body #page-home .hero .hero-btns { animation-name: ufaHeroFade; animation-timing-function: ease-out; }
+html body #page-home .hero .hero-eyebrow { animation-duration: .6s; animation-delay: .05s; }
+html body #page-home .hero .hero-sub { animation-duration: .7s; animation-delay: .8s; }
+html body #page-home .hero .hero-btns { animation-duration: .7s; animation-delay: 1s; }
+html.ufa-hold #page-home .hero .hero-eyebrow, html.ufa-hold #page-home .hero .hero-eyebrow::before, html.ufa-hold #page-home .hero h1, html.ufa-hold #page-home .hero .hero-sub, html.ufa-hold #page-home .hero .hero-btns { animation-play-state: paused !important; }
+
+/* No hop on buttons, option cards, tracks or guide choosers: pressing dips slightly and releasing eases back with no overshoot */
+@keyframes ufaUp { 0% { scale: .975; } 100% { scale: 1; } }
+@keyframes ufaUpSm { 0% { scale: .985; } 100% { scale: 1; } }
+@keyframes ufaSelPop { 0% { scale: .985; } 100% { scale: 1; } }
+
+/* Board Hours directory: cards slide in from the left, column by column */
+@keyframes ufaBoardIn { from { opacity: 0; translate: -34px 0; } to { opacity: 1; translate: 0 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  html body .ufa-board-grid > .ufa-board-card { animation: ufaBoardIn .7s cubic-bezier(.22,.61,.36,1) backwards; }
+  html body .ufa-board-grid > .ufa-board-card:nth-child(4n+1) { animation-delay: .05s; }
+  html body .ufa-board-grid > .ufa-board-card:nth-child(4n+2) { animation-delay: .17s; }
+  html body .ufa-board-grid > .ufa-board-card:nth-child(4n+3) { animation-delay: .29s; }
+  html body .ufa-board-grid > .ufa-board-card:nth-child(4n+4) { animation-delay: .41s; }
+}
 
 </style>
 <style id="ufa-motion">
@@ -26572,18 +26596,7 @@ function learnGuideSelect(slideId, boxKey) {
   learnGuide.box = boxKey || s.boxes[0].key;
   learnGuide.open = !!boxKey && !(fxPhone() && wasOpen);
   learnGuideDraw();
-  if (boxKey && learnGuide.open) {
-    if (fxPhone()) {
-      var on = document.querySelector('#learn-guide-body .fx-tile.on');
-      if (on) { var rt = on.getBoundingClientRect(); if (rt.top < 70 || rt.top > window.innerHeight * 0.5) window.scrollBy({ top: rt.top - 90, behavior: 'smooth' }); }
-    } else {
-      var t = document.getElementById('learn-terms');
-      if (t) {
-        var r = t.getBoundingClientRect();
-        if (r.top > window.innerHeight * 0.55) window.scrollBy({ top: r.top - 140, behavior: 'smooth' });
-      }
-    }
-  }
+  /* No automatic scrolling: the page stays exactly where it is when a box is tapped */
 }
 function learnGuideSearch(v) { learnGuide.q = v || ''; learnGuideDraw(); }
 
@@ -28985,6 +28998,24 @@ function ufaApplyExpand() {
     window.addEventListener('load',function(){init();setTimeout(init,800);});
   }catch(e){}
 })();
+/* ── Heading write-in speed: set from the number of characters ── */
+(function(){
+  try{
+    function fit(){
+      var list=document.querySelectorAll('.reveal');
+      for(var i=0;i<list.length;i++){
+        var e=list[i];
+        if(!e.matches('h1,h2,h3,.section-title,.hero-title'))continue;
+        var n=(e.textContent||'').replace(/\s+/g,' ').trim().length;
+        var d=Math.min(1.5,Math.max(.9,.55+.03*n));
+        e.style.setProperty('--hw',d.toFixed(2)+'s');
+      }
+    }
+    fit();
+    document.addEventListener('DOMContentLoaded',fit);
+    window.addEventListener('load',function(){fit();setTimeout(fit,1200);});
+  }catch(e){}
+})();
 /* ── Mock Interview: stop counting when nobody is there ── */
 var UFA_IDLE = { grace: 180000, limit: 420000, last: Date.now(), lost: 0, on: false, timer: null };
 function ufaIdleTouch() {
@@ -29556,7 +29587,19 @@ document.addEventListener('click', function (e) {
     document.addEventListener('click', hfSoon, true);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(hfSoon);
     setTimeout(heroFit, 1200);
-  } catch (err) { if (window.console) console.warn('ufa-motion', err); }
+    /* Hero intro waits until fonts have loaded and the hero height is final, so nothing shifts while it plays */
+    var heroRel = false;
+    function heroRelease() {
+      if (heroRel) return; heroRel = true;
+      heroFit();
+      requestAnimationFrame(function () { requestAnimationFrame(function () { document.documentElement.classList.remove('ufa-hold'); }); });
+    }
+    function heroWhenReady() {
+      var f = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
+      f.then(heroRelease, heroRelease);
+    }
+    if (document.readyState === 'complete') heroWhenReady(); else window.addEventListener('load', heroWhenReady);
+  } catch (err) { if (window.console) console.warn('ufa-motion', err); document.documentElement.classList.remove('ufa-hold'); }
 })();
 
 /* ── Leaderboard member panel ───────────────────────────────────────
@@ -29768,4 +29811,5 @@ document.addEventListener('click', function (e) {
 </script>
 </body>
 </html>
-<!-- PORTAL_SCRIPT_MARKER -->
+<!-- PORTAL_SCRIPT_MARKER -->try{ document.documentElement.classList.add('ufa-hold'); setTimeout(function(){ document.documentElement.classList.remove('ufa-hold'); },1800); }catch(e){}
+
