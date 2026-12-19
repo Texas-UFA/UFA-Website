@@ -6895,6 +6895,127 @@ html body #page-teams #tab-consulting .consult-header-photo, html body #page-tea
 @media (max-width:1100px){html body .iv-social img.cs-social-photo{transform:scale(1.04) !important}}
 @media (min-width:641px){html body div:has(> label > .apv-chk){flex-wrap:nowrap !important} html body label:has(> .apv-chk){flex:1 1 0 !important;min-width:0 !important}}
 html body #bp-grid-contact { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)) !important; }
+
+/* Home hero: the headline wipes in top to bottom, line by line, like the Teams headlines; the eyebrow leads and the sub-line and buttons follow (animation is left non-important so showPage can reset it and replay on every visit) */
+@keyframes ufaHeroWipeDown { from { clip-path: inset(-.12em -.12em 100% -.12em); } to { clip-path: inset(-.12em -.12em -.32em -.12em); } }
+html body #page-home .hero h1 { opacity: 1; animation: ufaHeroWipeDown 1.05s cubic-bezier(.22,.61,.36,1) .15s both; }
+html body #page-home .hero .hero-sub { animation-duration: .6s; animation-delay: .55s; }
+html body #page-home .hero .hero-btns { animation-duration: .6s; animation-delay: .7s; }
+
+/* Teams "Where it leads" logos fade up left to right, row by row, once their row scrolls into view (delays set by the script) */
+html body .iv-logos > * { opacity: 0; translate: 0 16px; transition: opacity .8s ease, translate .8s ease; }
+html body .iv-row.visible .iv-logos > img { opacity: .85; translate: 0 0; transition-delay: var(--ld, 0s); }
+html body .iv-row.visible .iv-logos > :not(img) { opacity: 1; translate: 0 0; transition-delay: var(--ld, 0s); }
+
+@media (prefers-reduced-motion: reduce) {
+  html body #page-home .hero .hero-eyebrow, html body #page-home .hero h1, html body #page-home .hero .hero-sub, html body #page-home .hero .hero-btns { animation: none; opacity: 1; clip-path: none; }
+  html body .iv-logos > img { opacity: .85; translate: none; transition: none; }
+  html body .iv-logos > :not(img) { opacity: 1; translate: none; transition: none; }
+}
+
+/* ── Left-to-right reveals ── */
+/* Teams Analyst steps 01 to 03 */
+html body .analyst-steps-grid > div { opacity: 0; translate: -22px 0; transition: opacity .7s ease, translate .8s cubic-bezier(.22,.61,.36,1); }
+html body .reveal.visible > .analyst-steps-grid > div { opacity: 1; translate: 0 0; }
+html body .reveal.visible > .analyst-steps-grid > div:nth-child(2) { transition-delay: .15s; }
+html body .reveal.visible > .analyst-steps-grid > div:nth-child(3) { transition-delay: .3s; }
+/* Investment fund timeline 01 to 05 */
+html body .iv-flow > .iv-step { opacity: 0; translate: -22px 0; transition: opacity .7s ease, translate .8s cubic-bezier(.22,.61,.36,1); }
+html body .iv-fund.visible .iv-flow > .iv-step { opacity: 1; translate: 0 0; }
+html body .iv-fund.visible .iv-flow > .iv-step:nth-child(1) { transition-delay: .15s; }
+html body .iv-fund.visible .iv-flow > .iv-step:nth-child(2) { transition-delay: .29s; }
+html body .iv-fund.visible .iv-flow > .iv-step:nth-child(3) { transition-delay: .43s; }
+html body .iv-fund.visible .iv-flow > .iv-step:nth-child(4) { transition-delay: .57s; }
+html body .iv-fund.visible .iv-flow > .iv-step:nth-child(n+5) { transition-delay: .71s; }
+/* Publications blog covers (the script adds .reveal; the stagger script sets the delays) */
+html body .blog-shelf-item.reveal { opacity: 0; translate: -26px 0; transition: opacity .7s ease, translate .8s cubic-bezier(.22,.61,.36,1), transform .3s ease, box-shadow .3s ease; }
+html body .blog-shelf-item.reveal.visible { opacity: 1; translate: 0 0; }
+/* Portal overview stat cards */
+@keyframes ufaStatIn { from { opacity: 0; translate: -22px 0; } to { opacity: 1; translate: 0 0; } }
+html body #ptab-content-overview > div[data-ov="stats"] > div { animation: ufaStatIn .7s cubic-bezier(.22,.61,.36,1) backwards; }
+html body #ptab-content-overview > div[data-ov="stats"] > div:nth-child(1) { animation-delay: .12s; }
+html body #ptab-content-overview > div[data-ov="stats"] > div:nth-child(2) { animation-delay: .24s; }
+html body #ptab-content-overview > div[data-ov="stats"] > div:nth-child(3) { animation-delay: .36s; }
+html body #ptab-content-overview > div[data-ov="stats"] > div:nth-child(n+4) { animation-delay: .48s; }
+
+/* ── Leaderboard: rows slide in left to right, medals pop, gold shimmers, your row flashes, points count up (script) ── */
+@keyframes ufaLbRow { from { opacity: 0; translate: -18px 0; } to { opacity: 1; translate: 0 0; } }
+@keyframes ufaMedal { 0% { scale: 0; rotate: -120deg; } 70% { scale: 1.25; rotate: 12deg; } 100% { scale: 1; rotate: 0deg; } }
+@keyframes ufaShine { 0%, 55% { background-position: 160% 0; } 100% { background-position: -60% 0; } }
+@keyframes ufaLbMe { 0%, 35% { box-shadow: inset 0 0 0 2px #3D6B3D, 0 0 0 0 rgba(61,107,61,.35); } 100% { box-shadow: inset 0 0 0 0 transparent, 0 0 0 14px rgba(61,107,61,0); } }
+html body :is(#leaderboard-all, #leaderboard-tier) .lb-scroll > div { animation: ufaLbRow .55s cubic-bezier(.22,.61,.36,1) backwards; transition: background-color .2s ease, box-shadow .2s ease, translate .2s ease; }
+html body :is(#leaderboard-all, #leaderboard-tier) .lb-scroll > div:nth-child(1) { animation-delay: .03s; }
+html body :is(#leaderboard-all, #leaderboard-tier) .lb-scroll > div:nth-child(2) { animation-delay: .07s; }
+html body :is(#leaderboard-all, #leaderboard-tier) .lb-scroll > div:nth-child(3) { animation-delay: .11s; }
+html body :is(#leaderboard-all, #leaderboard-tier) .lb-scroll > div:nth-child(4) { animation-delay: .15s; }
+html body :is(#leaderboard-all, #leaderboard-tier) .lb-scroll > div:nth-child(5) { animation-delay: .19s; }
+html body :is(#leaderboard-all, #leaderboard-tier) .lb-scroll > div:nth-child(6) { animation-delay: .23s; }
+html body :is(#leaderboard-all, #leaderboard-tier) .lb-scroll > div:nth-child(7) { animation-delay: .27s; }
+html body :is(#leaderboard-all, #leaderboard-tier) .lb-scroll > div:nth-child(8) { animation-delay: .31s; }
+html body :is(#leaderboard-all, #leaderboard-tier) .lb-scroll > div:nth-child(n+9) { animation-delay: .35s; }
+html body :is(#leaderboard-all, #leaderboard-tier) .lb-scroll > div:hover { background-color: #F3F8F3; box-shadow: inset 3px 0 0 #3D6B3D; translate: 3px 0; }
+html body :is(#leaderboard-all, #leaderboard-tier) .lb-scroll > div[style*="background:#EEF5EE"] { animation: ufaLbRow .55s cubic-bezier(.22,.61,.36,1) backwards, ufaLbMe 1.8s ease-out .7s backwards; }
+html body .ufa-medal { animation: ufaMedal .75s cubic-bezier(.34,1.56,.64,1) .35s backwards; }
+html body .ufa-medal-1 { background-image: linear-gradient(110deg, transparent 35%, rgba(255,255,255,.8) 50%, transparent 65%); background-size: 250% 100%; background-repeat: no-repeat; animation: ufaMedal .75s cubic-bezier(.34,1.56,.64,1) .35s backwards, ufaShine 3.4s ease-in-out 1.3s infinite; }
+
+/* ── FAQ: springy plus, tinted open row with a growing accent bar, answer slides up, rows press in ── */
+@keyframes ufaFaqIn { from { opacity: 0; translate: 0 -8px; } to { opacity: 1; translate: 0 0; } }
+html body .faq-item { transition: background-color .3s ease, box-shadow .35s ease; }
+html body .faq-item.open { background-color: rgba(46,74,46,.045); box-shadow: inset 4px 0 0 var(--green-accent); }
+html body .faq-q svg { transition: transform .55s cubic-bezier(.34,1.56,.64,1), stroke .2s ease; }
+html body .faq-item.open .faq-q svg { transform: rotate(45deg) scale(1.2); stroke: var(--green-dark); }
+html body .faq-item.open .faq-q { color: var(--green-dark); }
+html body .faq-item.open .faq-a-inner { animation: ufaFaqIn .5s cubic-bezier(.22,.61,.36,1) .08s backwards; }
+
+/* ── Pills, tabs and cards: press down, spring back on release, pop when picked ── */
+@keyframes ufaDown { to { scale: .94; } }
+@keyframes ufaUp { 0% { scale: .94; } 45% { scale: 1.06; } 75% { scale: .99; } 100% { scale: 1; } }
+@keyframes ufaDownSm { to { scale: .975; } }
+@keyframes ufaUpSm { 0% { scale: .975; } 50% { scale: 1.012; } 100% { scale: 1; } }
+@keyframes ufaSelPop { 0% { scale: .9; } 55% { scale: 1.08; } 100% { scale: 1; } }
+html body :is(.iv-chips .iv-chip.is-active, .ufa-track.is-on, .ufa-level.is-on, .ufa-topic.is-on, .ufa-seg .ufa-subfilter.is-on, #recruit-tab-nav .admin-tab.active) { animation: ufaSelPop .5s cubic-bezier(.34,1.56,.64,1); }
+html body .ufa-pr { animation: ufaDown .1s ease-out forwards !important; }
+html body .ufa-rel { animation: ufaUp .5s cubic-bezier(.34,1.56,.64,1) !important; }
+html body :is(.ufa-track, .blog-shelf-item, .faq-q).ufa-pr { animation-name: ufaDownSm !important; }
+html body :is(.ufa-track, .blog-shelf-item, .faq-q).ufa-rel { animation-name: ufaUpSm !important; }
+
+/* ── Recruiting tabs: full-width segmented control with icons, gradient active tab ── */
+html body #recruit-tab-nav { display: flex !important; flex-wrap: nowrap; width: 100%; box-sizing: border-box; gap: 6px; padding: 5px; border-radius: 14px; background: linear-gradient(180deg, rgba(46,74,46,.11), rgba(46,74,46,.06)); box-shadow: inset 0 1px 2px rgba(28,43,28,.1); overflow: visible; }
+html body #recruit-tab-nav .admin-tab { flex: 1 1 0; min-width: 0; display: inline-flex; align-items: center; justify-content: center; padding: 13px 14px !important; font-size: 14px !important; border-radius: 10px !important; transition: background .25s ease, color .25s ease, box-shadow .25s ease, translate .2s ease !important; }
+html body #recruit-tab-nav :is(#rtab-resources, #rtab-internships, #rtab-resume)::before { content: ""; width: 16px; height: 16px; margin-right: 8px; flex: none; background: currentColor; -webkit-mask: var(--rt-ic) center / contain no-repeat; mask: var(--rt-ic) center / contain no-repeat; transition: rotate .4s cubic-bezier(.34,1.56,.64,1); }
+html body #recruit-tab-nav .admin-tab:hover:not(.active) { translate: 0 -1px; background: rgba(255,255,255,.75) !important; color: #1C2B1C !important; }
+html body #recruit-tab-nav .admin-tab:hover::before { rotate: -10deg; }
+html body #recruit-tab-nav:not(.ufa-glide) .admin-tab.active { background: linear-gradient(135deg, #1C2B1C, #2E4A2E) !important; box-shadow: 0 6px 16px -4px rgba(28,43,28,.45), inset 0 1px 0 rgba(255,255,255,.12) !important; }
+html body #recruit-tab-nav .ufa-pill-admin { background: linear-gradient(135deg, #1C2B1C, #2E4A2E); border-radius: 10px; box-shadow: 0 6px 16px -4px rgba(28,43,28,.45), inset 0 1px 0 rgba(255,255,255,.12); transition: transform .5s cubic-bezier(.34,1.35,.64,1), width .5s cubic-bezier(.34,1.35,.64,1), height .5s cubic-bezier(.34,1.35,.64,1), opacity .2s; }
+html body #rtab-resources { --rt-ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 19.5A2.5 2.5 0 0 1 6.5 17H20'/%3E%3Cpath d='M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z'/%3E%3C/svg%3E"); }
+html body #rtab-internships { --rt-ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='7' width='20' height='14' rx='2'/%3E%3Cpath d='M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16'/%3E%3C/svg%3E"); }
+html body #rtab-resume { --rt-ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'/%3E%3Cpath d='M14 2v6h6M16 13H8M16 17H8M10 9H8'/%3E%3C/svg%3E"); }
+@media (max-width: 420px) { html body #recruit-tab-nav .admin-tab { padding: 12px 6px !important; font-size: 13px !important; } html body #recruit-tab-nav .admin-tab::before { display: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html body .analyst-steps-grid > div, html body .iv-flow > .iv-step, html body .blog-shelf-item.reveal { opacity: 1; translate: none; transition: none; }
+  html body #ptab-content-overview > div[data-ov="stats"] > div, html body :is(#leaderboard-all, #leaderboard-tier) .lb-scroll > div, html body .ufa-medal, html body .faq-item.open .faq-a-inner, html body .ufa-pr, html body .ufa-rel { animation: none !important; }
+  html body .ufa-medal-1 { background-image: none; }
+}
+
+/* ── Underline sweep: the line draws in from the left on hover and leaves out the right ── */
+html body .footer-links a, html body .contact-info a:not(.btn-primary):not(.btn-outline) { background-image: linear-gradient(currentColor, currentColor); background-repeat: no-repeat; background-origin: content-box; background-position: right 100%; background-size: 0% 1.5px; transition: all .3s ease, background-size .35s cubic-bezier(.22,.61,.36,1); }
+html body .footer-links a:hover, html body .contact-info a:not(.btn-primary):not(.btn-outline):hover { background-position: left 100%; background-size: 100% 1.5px; }
+@media (min-width: 901px) {
+  html body nav .nav-links a:not(.nav-cta):not(.btn-primary):not(.btn-outline) { background-image: linear-gradient(var(--green-pale), var(--green-pale)); background-repeat: no-repeat; background-origin: content-box; background-position: right 100%; background-size: 0% 2px; transition: color .15s, background-color .15s, background-size .35s cubic-bezier(.22,.61,.36,1); }
+  html body nav .nav-links a:not(.nav-cta):not(.btn-primary):not(.btn-outline):hover, html body nav .nav-links a.active:not(.nav-cta) { background-position: left 100%; background-size: 100% 2px; }
+}
+
+/* ── Badge pop: counts bounce when they change ── */
+@keyframes ufaBadgePop { 0% { scale: .3; } 60% { scale: 1.45; } 100% { scale: 1; } }
+html body .ufa-bp { display: inline-block; animation: ufaBadgePop .55s cubic-bezier(.34,1.56,.64,1); }
+
+/* ── Accordion glide: the answer's height eases open and closed instead of jumping to a fixed max ── */
+html body .faq-a { display: grid; grid-template-rows: 0fr; max-height: none; opacity: 0; transition: grid-template-rows .5s cubic-bezier(.22,.61,.36,1), opacity .35s ease; }
+html body :is(.faq-item.open, .contact-item.open) .faq-a { grid-template-rows: 1fr; max-height: none; opacity: 1; }
+html body .faq-a > .faq-a-inner { min-height: 0; overflow: hidden; padding-bottom: 0; }
+html body .faq-a > .faq-a-inner::after { content: ""; display: block; height: 24px; }
+@media (prefers-reduced-motion: reduce) { html body .faq-a { transition: none; } html body .ufa-bp { animation: none; } html body .footer-links a, html body .contact-info a { transition: none; } }
 </style>
 <style id="ufa-motion">
 /* ═══ ufa-motion: small, quick interactions (all off when the visitor prefers reduced motion) ═══ */
@@ -8134,7 +8255,7 @@ html body #analytics-by-event, html body #analytics-by-role { max-height: 580px;
         </div>
       </div>
 
-      <div class="contact-form-area">
+      <div class="contact-form-area reveal">
         <div style="margin-bottom:24px;">
           <div style="font-family:var(--font-display);font-size:20px;font-weight:500;margin-bottom:6px;">Send us a message</div>
           <p style="font-size:14px;color:var(--text-muted);">We'll get back to you as soon as we can.</p>
@@ -10920,10 +11041,10 @@ async function renderLeaderboard(useCache) {
     return '<div style="padding:12px 16px;border-bottom:1px solid rgba(46,74,46,0.08);display:flex;align-items:center;gap:12px;'+(isMe?'background:#EEF5EE;':'')+'">'
       +'<div style="width:28px;text-align:center;font-size:16px;">'+medal+'</div>'
       +'<div style="flex:1;">'
-        +'<div style="font-size:13px;font-weight:'+(isMe?'600':'500')+';color:#1C2B1C;">'+(m.name||m.email)+(isMe?' (you)':'')+'</div>'
-        +'<div style="font-size:11px;color:#6B7D6B;">'+(m.role||'Member')+'</div>'
+        +'<div style="font-size:13px;font-weight:'+(isMe?'600':'500')+';color:#1C2B1C;">'+ufaEsc(m.name||m.email)+(isMe?' (you)':'')+'</div>'
+        +'<div style="font-size:11px;color:#6B7D6B;">'+ufaEsc(m.role||'Member')+'</div>'
       +'</div>'
-      +'<div style="font-size:14px;font-weight:600;color:#3D6B3D;">'+m.points+' pt'+(m.points!==1?'s':'')+'</div>'
+      +'<div style="font-size:14px;font-weight:600;color:#3D6B3D;">'+Number(m.points||0)+' pt'+(m.points!==1?'s':'')+'</div>'
     +'</div>';
   }
 
@@ -28947,6 +29068,113 @@ document.addEventListener('click', function (e) {
     document.addEventListener('click', mlSoon, true); window.addEventListener('scroll', mlSoon, { passive: true });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(mlSoon);
     mlSoon(); setTimeout(markML, 600);
+
+    /* ── 9c. Teams "Where it leads" logos: left-to-right delay per row ── */
+    function logoStag() {
+      document.querySelectorAll('.iv-logos').forEach(function (box) {
+        var it = [].filter.call(box.children, function (k) { return k.offsetParent; }).map(function (k) { var r = k.getBoundingClientRect(); return { k: k, cy: r.top + r.height / 2, left: r.left }; });
+        if (!it.length) return;
+        it.sort(function (a, b) { return a.cy - b.cy; });
+        var rows = [], cur = null;
+        it.forEach(function (x) { if (!cur || x.cy - cur.base > 24) { cur = { base: x.cy, items: [] }; rows.push(cur); } cur.items.push(x); });
+        rows.forEach(function (row, ri) {
+          row.items.sort(function (a, b) { return a.left - b.left; });
+          row.items.forEach(function (x, ci) { x.k.style.setProperty('--ld', (ri * .15 + ci * .11).toFixed(2) + 's'); });
+        });
+      });
+    }
+    var lgT; function lgSoon() { clearTimeout(lgT); lgT = setTimeout(logoStag, 80); }
+    ['resize', 'load', 'popstate'].forEach(function (ev) { window.addEventListener(ev, lgSoon); });
+    window.addEventListener('scroll', lgSoon, { passive: true });
+    document.addEventListener('click', lgSoon, true);
+    lgSoon(); setTimeout(logoStag, 1200); setTimeout(logoStag, 3500);
+
+    /* ── 9d. Blog covers get the left-to-right reveal; every button, pill and card gets a press-and-spring ── */
+    function tagBlog() {
+      document.querySelectorAll('.blog-shelf-item:not(.reveal)').forEach(function (el) {
+        el.classList.add('reveal');
+        if (typeof observer !== 'undefined') { try { observer.observe(el); } catch (e) {} }
+      });
+    }
+    tagBlog(); window.addEventListener('load', tagBlog); setTimeout(tagBlog, 1200); setTimeout(tagBlog, 3500);
+    var PRESS = 'button:not(:disabled):not(.hamburger), [role="tab"], a.btn-primary, a.btn-outline, .iv-chip, .ufa-track, .ufa-level, .ufa-topic, .faq-q, .blog-shelf-item';
+    document.addEventListener('pointerdown', function (e) {
+      var t = e.target.closest && e.target.closest(PRESS); if (!t) return;
+      t.classList.remove('ufa-rel'); t.classList.add('ufa-pr');
+      function up() {
+        window.removeEventListener('pointerup', up, true); window.removeEventListener('pointercancel', up, true);
+        t.classList.remove('ufa-pr'); t.classList.add('ufa-rel');
+        setTimeout(function () { t.classList.remove('ufa-rel'); }, 520);
+      }
+      window.addEventListener('pointerup', up, true); window.addEventListener('pointercancel', up, true);
+    }, true);
+
+    /* ── 9e. Leaderboard points count up whenever the lists are redrawn ── */
+    function lbCount(box) {
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      box.querySelectorAll('.lb-scroll > div').forEach(function (row) {
+        var el = row.lastElementChild; if (!el || el.dataset.cu) return;
+        var m = /^(-?\d+(?:\.\d+)?) pts?$/.exec(el.textContent.trim()); if (!m) return;
+        el.dataset.cu = '1';
+        var end = parseFloat(m[1]), dec = (m[1].split('.')[1] || '').length, t0 = performance.now(), dur = 900;
+        (function step(now) {
+          var k = Math.min(1, (now - t0) / dur), v = end * (1 - Math.pow(1 - k, 3));
+          el.textContent = v.toFixed(dec) + ' pt' + (end !== 1 ? 's' : '');
+          if (k < 1) requestAnimationFrame(step); else el.textContent = m[1] + ' pt' + (end !== 1 ? 's' : '');
+        })(t0);
+      });
+    }
+    ['leaderboard-all', 'leaderboard-tier'].forEach(function (id) {
+      var box = document.getElementById(id); if (!box) return;
+      new MutationObserver(function () { lbCount(box); }).observe(box, { childList: true });
+    });
+
+    /* ── 9f. Badge pop, and portal Resources cards glide to their new spots when a filter or search changes ── */
+    function ufaPop(el) { el.classList.remove('ufa-bp'); void el.offsetWidth; el.classList.add('ufa-bp'); el.addEventListener('animationend', function f() { el.classList.remove('ufa-bp'); el.removeEventListener('animationend', f); }); }
+    ['roster-badge', 'approvals-badge', 'bh-badge', 'fam-badge'].forEach(function (id) {
+      var el = document.getElementById(id); if (!el) return;
+      var last = el.textContent + '|' + (el.style.display === 'none');
+      new MutationObserver(function () {
+        var k = el.textContent + '|' + (el.style.display === 'none');
+        if (k !== last) { last = k; if (el.style.display !== 'none' && el.textContent.trim()) ufaPop(el); }
+      }).observe(el, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ['style'] });
+    });
+    if (typeof window.ufaSetBadge === 'function' && !window.ufaSetBadge._pop) {
+      var _sb = window.ufaSetBadge;
+      window.ufaSetBadge = function (tab, n) {
+        var prev = (window.UFA_BADGES || {})[tab], r = _sb.apply(this, arguments), done = false;
+        if (n && n !== prev) [60, 240, 600].forEach(function (ms) {
+          setTimeout(function () {
+            if (done) return;
+            var els = document.querySelectorAll('.us-item[data-tab="' + tab + '"] .us-badge');
+            if (els.length) { done = true; [].forEach.call(els, ufaPop); }
+          }, ms);
+        });
+        return r;
+      };
+      window.ufaSetBadge._pop = 1;
+    }
+    if (typeof window.renderResources === 'function' && !window.renderResources._fl) {
+      var _rr = window.renderResources;
+      window.renderResources = function () {
+        var g = document.getElementById('resources-grid'), old = {};
+        if (g) [].forEach.call(g.querySelectorAll('.res-card'), function (c) { var t = c.querySelector('.res-title'); if (t) old[t.textContent] = c.getBoundingClientRect(); });
+        var r = _rr.apply(this, arguments);
+        if (g && g.animate && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+          [].forEach.call(g.querySelectorAll('.res-card'), function (c, i) {
+            var t = c.querySelector('.res-title'), o = t && old[t.textContent], n = c.getBoundingClientRect();
+            if (o && o.width) {
+              var dx = o.left - n.left, dy = o.top - n.top;
+              if (Math.abs(dx) > 1 || Math.abs(dy) > 1) c.animate([{ transform: 'translate(' + dx + 'px,' + dy + 'px)' }, { transform: 'none' }], { duration: 480, easing: 'cubic-bezier(.22,.61,.36,1)' });
+            } else {
+              c.animate([{ opacity: 0, transform: 'translateY(10px) scale(.97)' }, { opacity: 1, transform: 'none' }], { duration: 420, delay: Math.min(i, 8) * 40, easing: 'cubic-bezier(.22,.61,.36,1)', fill: 'backwards' });
+            }
+          });
+        }
+        return r;
+      };
+      window.renderResources._fl = 1;
+    }
     if (typeof window.showPage === 'function' && !window.showPage._ml) { var _sp = window.showPage; window.showPage = function () { var r = _sp.apply(this, arguments); try { markML(); } catch (e) {} return r; }; window.showPage._ml = 1; }
 
     /* ── 10. The "Applications closed" pill gets a shorter wording on phones so it stays on one line ── */
