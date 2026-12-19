@@ -6896,9 +6896,11 @@ html body #page-teams #tab-consulting .consult-header-photo, html body #page-tea
 @media (min-width:641px){html body div:has(> label > .apv-chk){flex-wrap:nowrap !important} html body label:has(> .apv-chk){flex:1 1 0 !important;min-width:0 !important}}
 html body #bp-grid-contact { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)) !important; }
 
-/* Home hero: the headline wipes in top to bottom, line by line, like the Teams headlines; the eyebrow leads and the sub-line and buttons follow (animation is left non-important so showPage can reset it and replay on every visit) */
-@keyframes ufaHeroWipeDown { from { clip-path: inset(-.12em -.12em 100% -.12em); } to { clip-path: inset(-.12em -.12em -.32em -.12em); } }
-html body #page-home .hero h1 { opacity: 1; animation: ufaHeroWipeDown 1.05s cubic-bezier(.22,.61,.36,1) .15s both; }
+/* Home hero: the headline eases up out of a soft blur, the line before the eyebrow draws in from the left, then the sub-line and buttons follow (animation is left non-important so showPage can reset it and replay on every visit) */
+@keyframes ufaHeroRise { from { opacity: 0; translate: 0 26px; filter: blur(8px); } to { opacity: 1; translate: 0 0; filter: blur(0); } }
+@keyframes ufaHeroLine { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+html body #page-home .hero h1 { opacity: 1; animation: ufaHeroRise 1s cubic-bezier(.22,.61,.36,1) .18s both; }
+html body #page-home .hero .hero-eyebrow::before { transform-origin: left center; animation: ufaHeroLine .8s cubic-bezier(.22,.61,.36,1) .1s both; }
 html body #page-home .hero .hero-sub { animation-duration: .6s; animation-delay: .55s; }
 html body #page-home .hero .hero-btns { animation-duration: .6s; animation-delay: .7s; }
 
@@ -6908,7 +6910,7 @@ html body .iv-row.visible .iv-logos > img { opacity: .85; translate: 0 0; transi
 html body .iv-row.visible .iv-logos > :not(img) { opacity: 1; translate: 0 0; transition-delay: var(--ld, 0s); }
 
 @media (prefers-reduced-motion: reduce) {
-  html body #page-home .hero .hero-eyebrow, html body #page-home .hero h1, html body #page-home .hero .hero-sub, html body #page-home .hero .hero-btns { animation: none; opacity: 1; clip-path: none; }
+  html body #page-home .hero .hero-eyebrow, html body #page-home .hero h1, html body #page-home .hero .hero-sub, html body #page-home .hero .hero-btns { animation: none; opacity: 1; clip-path: none; filter: none; translate: none; }
   html body .iv-logos > img { opacity: .85; translate: none; transition: none; }
   html body .iv-logos > :not(img) { opacity: 1; translate: none; transition: none; }
 }
@@ -7016,6 +7018,83 @@ html body :is(.faq-item.open, .contact-item.open) .faq-a { grid-template-rows: 1
 html body .faq-a > .faq-a-inner { min-height: 0; overflow: hidden; padding-bottom: 0; }
 html body .faq-a > .faq-a-inner::after { content: ""; display: block; height: 24px; }
 @media (prefers-reduced-motion: reduce) { html body .faq-a { transition: none; } html body .ufa-bp { animation: none; } html body .footer-links a, html body .contact-info a { transition: none; } }
+/* ── Leaderboard member panel ── board opens anyone, members open their own row ── */
+html body :is(#leaderboard-all, #leaderboard-tier) .ufa-lb-open { cursor: pointer; }
+html body :is(#leaderboard-all, #leaderboard-tier) .ufa-lb-open::after { content: "\203A"; flex: none; margin-left: 2px; font-size: 22px; line-height: 1; color: #6B7D6B; opacity: .35; transition: opacity .2s ease, transform .25s cubic-bezier(.34,1.4,.64,1); }
+html body :is(#leaderboard-all, #leaderboard-tier) .ufa-lb-open:hover::after { opacity: .9; transform: translateX(3px); }
+html body :is(#leaderboard-all, #leaderboard-tier) .ufa-lb-open:focus-visible { outline: 2px solid #3D6B3D; outline-offset: -2px; }
+html.ufa-lbp-lock, html.ufa-lbp-lock body { overflow: hidden; }
+#ufa-lbp { position: fixed; inset: 0; z-index: 10050; display: none; }
+#ufa-lbp.is-open { display: block; }
+#ufa-lbp .lbp-back { position: absolute; inset: 0; background: rgba(20,32,20,.44); opacity: 0; transition: opacity .3s ease; }
+#ufa-lbp.is-in .lbp-back { opacity: 1; }
+#ufa-lbp .lbp-panel { position: absolute; top: 0; right: 0; bottom: 0; width: min(460px, 100%); background: #FBFAF6; box-shadow: -18px 0 50px rgba(20,32,20,.22); display: flex; flex-direction: column; transform: translateX(104%); transition: transform .5s cubic-bezier(.22,1,.36,1); outline: none; }
+#ufa-lbp.is-in .lbp-panel { transform: none; }
+#ufa-lbp .lbp-head { flex: none; display: flex; align-items: center; gap: 14px; padding: 22px 22px 18px; border-bottom: 1px solid rgba(46,74,46,.1); }
+#ufa-lbp .lbp-av { flex: none; width: 48px; height: 48px; border-radius: 50%; background: #3D6B3D; color: #fff; display: grid; place-items: center; font-weight: 600; font-size: 16px; letter-spacing: .02em; }
+#ufa-lbp .lbp-who { min-width: 0; flex: 1; }
+#ufa-lbp .lbp-name { font-family: 'Playfair Display', Georgia, serif; font-size: 22px; line-height: 1.2; color: #1C2B1C; overflow-wrap: anywhere; }
+#ufa-lbp .lbp-role { margin-top: 3px; font-size: 12.5px; color: #6B7D6B; }
+#ufa-lbp .lbp-x { flex: none; width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(46,74,46,.18); background: #fff; color: #1C2B1C; font-size: 20px; line-height: 1; cursor: pointer; transition: background-color .2s ease, transform .25s cubic-bezier(.34,1.4,.64,1); }
+#ufa-lbp .lbp-x:hover { background: #EEF5EE; transform: rotate(90deg); }
+#ufa-lbp .lbp-body { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 18px 22px calc(28px + env(safe-area-inset-bottom)); }
+#ufa-lbp .lbp-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 22px; }
+#ufa-lbp .lbp-tile { background: #fff; border: 1px solid rgba(46,74,46,.1); border-radius: 12px; padding: 12px 12px 11px; min-width: 0; }
+#ufa-lbp .lbp-tile b { display: block; font-size: 20px; line-height: 1.15; color: #1C2B1C; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#ufa-lbp .lbp-tile.is-cat b { font-size: 15px; line-height: 1.25; white-space: normal; overflow-wrap: anywhere; }
+#ufa-lbp .lbp-tile span { display: block; margin-top: 3px; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: #6B7D6B; }
+#ufa-lbp .lbp-sec { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #6B7D6B; margin: 0 0 10px; }
+#ufa-lbp .lbp-bars { margin-bottom: 24px; }
+#ufa-lbp .lbp-bar { margin-bottom: 11px; }
+#ufa-lbp .lbp-bar-top { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; color: #1C2B1C; margin-bottom: 5px; }
+#ufa-lbp .lbp-bar-top span:last-child { color: #3D6B3D; font-weight: 600; white-space: nowrap; }
+#ufa-lbp .lbp-bar-top small { color: #6B7D6B; font-size: 12px; margin-left: 6px; }
+#ufa-lbp .lbp-track { height: 8px; border-radius: 99px; background: rgba(46,74,46,.1); overflow: hidden; }
+#ufa-lbp .lbp-fill { height: 100%; width: var(--w); border-radius: 99px; background: linear-gradient(90deg, #3D6B3D, #5E9A5E); transform-origin: left; transform: scaleX(0); }
+#ufa-lbp.is-in .lbp-fill { animation: ufaLbpBar .7s cubic-bezier(.22,1,.36,1) calc(.25s + var(--i) * .06s) forwards; }
+@keyframes ufaLbpBar { to { transform: scaleX(1); } }
+#ufa-lbp .lbp-ev { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid rgba(46,74,46,.08); }
+#ufa-lbp .lbp-ev:last-child { border-bottom: 0; }
+#ufa-lbp .lbp-ev-main { min-width: 0; flex: 1; }
+#ufa-lbp .lbp-ev-name { font-size: 13.5px; color: #1C2B1C; overflow-wrap: anywhere; }
+#ufa-lbp .lbp-ev-sub { margin-top: 2px; font-size: 12px; color: #6B7D6B; }
+#ufa-lbp .lbp-ev-pts { flex: none; font-size: 13.5px; font-weight: 600; color: #3D6B3D; white-space: nowrap; }
+#ufa-lbp .lbp-note { padding: 28px 8px; text-align: center; font-size: 13.5px; color: #6B7D6B; }
+@media (max-width: 768px) {
+  #ufa-lbp .lbp-panel { top: auto; left: 0; right: 0; width: 100%; max-height: 88vh; border-radius: 20px 20px 0 0; box-shadow: 0 -18px 50px rgba(20,32,20,.25); transform: translateY(104%); transition: transform .55s cubic-bezier(.34,1.18,.64,1); }
+  #ufa-lbp.is-in .lbp-panel { transform: none; }
+  #ufa-lbp .lbp-head { padding: 18px 18px 14px; }
+  #ufa-lbp .lbp-body { padding: 16px 18px calc(24px + env(safe-area-inset-bottom)); }
+  #ufa-lbp .lbp-name { font-size: 20px; }
+}
+@media (max-width: 380px) { #ufa-lbp .lbp-tile b { font-size: 17px; } #ufa-lbp .lbp-tiles { gap: 8px; } }
+@media (prefers-reduced-motion: reduce) {
+  #ufa-lbp .lbp-panel, #ufa-lbp .lbp-back, #ufa-lbp .lbp-x { transition: none; }
+  #ufa-lbp.is-in .lbp-fill { animation: none; transform: scaleX(1); }
+}
+
+/* Team photos load in left to right, row by row, once the grid scrolls into view (delays set by the script; cards stay visible if the script never runs) */
+html body .tm-js .tm-card { opacity: 0; translate: 0 18px; transition: opacity .7s ease, translate .85s cubic-bezier(.22,.61,.36,1); }
+html body .tm-js.tm-vis .tm-card { opacity: 1; translate: 0 0; transition-delay: var(--ld, 0s); }
+
+/* Research Journal: the book rises and un-tilts into place, the arrows slide in from each side, then the spine, page count and slider follow. Starts when the card scrolls into view and the PDF is ready (the script adds pub-ready) */
+@keyframes ufaPubBook { from { opacity: 0; transform: perspective(1700px) rotateX(9deg) rotateY(-11deg) translateY(36px) scale(.93); } 55% { opacity: 1; } to { opacity: 1; transform: none; } }
+@keyframes ufaPubFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ufaPubIn { from { opacity: 0; translate: var(--fx, 0) var(--fy, 18px); } to { opacity: 1; translate: 0 0; } }
+html body #pub-flipbook-card.visible.pub-ready #pub-flipbook { transform-origin: 50% 70%; animation: ufaPubBook 1.15s cubic-bezier(.22,.8,.3,1) .05s both; }
+html body #pub-flipbook-card.visible.pub-ready #pub-flipbook-spine { animation: ufaPubFade .7s ease .95s both; }
+html body #pub-flipbook-card.visible.pub-ready #pub-flipbook-wrap > button { animation: ufaPubIn .7s cubic-bezier(.22,.61,.36,1) .6s both; --fy: 0px; }
+html body #pub-flipbook-card.visible.pub-ready #pub-flipbook-wrap > button[aria-label="Previous page"] { --fx: -28px; }
+html body #pub-flipbook-card.visible.pub-ready #pub-flipbook-wrap > button[aria-label="Next page"] { --fx: 28px; }
+html body #pub-flipbook-card.visible.pub-ready #pub-flipbook-controls > * { animation: ufaPubIn .7s cubic-bezier(.22,.61,.36,1) both; --fx: 0px; }
+html body #pub-flipbook-card.visible.pub-ready #pub-flipbook-controls > :nth-child(1) { animation-delay: 1s; }
+html body #pub-flipbook-card.visible.pub-ready #pub-flipbook-controls > :nth-child(2) { animation-delay: 1.1s; }
+html body #pub-flipbook-card.visible.pub-ready #pub-flipbook-controls > :nth-child(3) { animation-delay: 1.2s; }
+@media (prefers-reduced-motion: reduce) {
+  html body .tm-js .tm-card { opacity: 1; translate: none; transition: none; }
+  html body #pub-flipbook-card.pub-ready #pub-flipbook, html body #pub-flipbook-card.pub-ready #pub-flipbook-spine, html body #pub-flipbook-card.pub-ready #pub-flipbook-wrap > button, html body #pub-flipbook-card.pub-ready #pub-flipbook-controls > * { animation: none; }
+}
+
 </style>
 <style id="ufa-motion">
 /* ═══ ufa-motion: small, quick interactions (all off when the visitor prefers reduced motion) ═══ */
@@ -9221,7 +9300,8 @@ html body #analytics-by-event, html body #analytics-by-role { max-height: 580px;
           <!-- Setup screen -->
           <div id="mock-setup">
             <div class="ufa-card">
-              <div class="ufa-label">Choose a track</div>
+              <div class="ufa-label">Choose one or more tracks</div>
+              <div class="ufa-track-hint" style="font-size:12.5px;color:#6B7D6B;line-height:1.5;margin:-4px 0 14px;">Pick two or more to mix their questions in one session. Worked Cases runs on its own.</div>
               <div id="mock-industries" class="ufa-tracks"></div>
             </div>
 
@@ -11037,8 +11117,13 @@ async function renderLeaderboard(useCache) {
   document.getElementById('leaderboard-tier-label').textContent = effectiveTier || 'Your Tier';
 
   function buildRow(m, i, isMe) {
+    // Board can open anyone's breakdown; everyone else can open only their own row.
+    var canOpen = isMe || (typeof ufaIsBoard === 'function' && ufaIsBoard());
+    var openAttrs = canOpen
+      ? ' class="ufa-lb-open" role="button" tabindex="0" data-lb-email="' + ufaEsc(m.email) + '" aria-label="View attendance for ' + ufaEsc(m.name || m.email) + '"'
+      : '';
     var medal = (i<3 && m.points>0)?'<span class="ufa-medal ufa-medal-'+(i+1)+'">'+(i+1)+'</span>':'<span style="font-size:13px;color:#6B7D6B;font-weight:600;">'+(i+1)+'</span>';
-    return '<div style="padding:12px 16px;border-bottom:1px solid rgba(46,74,46,0.08);display:flex;align-items:center;gap:12px;'+(isMe?'background:#EEF5EE;':'')+'">'
+    return '<div' + openAttrs + ' style="padding:12px 16px;border-bottom:1px solid rgba(46,74,46,0.08);display:flex;align-items:center;gap:12px;'+(isMe?'background:#EEF5EE;':'')+'">'
       +'<div style="width:28px;text-align:center;font-size:16px;">'+medal+'</div>'
       +'<div style="flex:1;">'
         +'<div style="font-size:13px;font-weight:'+(isMe?'600':'500')+';color:#1C2B1C;">'+ufaEsc(m.name||m.email)+(isMe?' (you)':'')+'</div>'
@@ -20705,7 +20790,8 @@ function toggleCasePause() {
 }
 
 var MOCK = {
-  track: null,
+  track: null,        // one track id, 'mix' when several are picked, or null
+  tracks: [],         // every picked track (Worked Cases is always alone)
   levels: [],
   topics: [],
   qtype: 'all',
@@ -20724,6 +20810,45 @@ var MOCK = {
   topicsTouched: false, // true once the member clicks a Focus chip themselves
   autoTopics: false     // true while the Easy default is in charge of Focus
 };
+
+/* ── Multi-track ───────────────────────────────────────────────────
+   MOCK.tracks holds every picked track. MOCK.track stays a single string so
+   the rest of this file keeps working: it is the track id when one is
+   picked, 'mix' when two or more are, and null when none are. MOCK_BANK.mix
+   is a live view of the picked tracks' questions, and every question carries
+   its own track id (_tr) so labels, topics and progress still resolve to the
+   right track. Question ids are unique across tracks. */
+(function () {
+  Object.keys(MOCK_BANK).forEach(function (id) {
+    MOCK_BANK[id].forEach(function (q) { q._tr = id; });
+  });
+  Object.defineProperty(MOCK_BANK, 'mix', {
+    configurable: true, enumerable: false,
+    get: function () {
+      return [].concat.apply([], MOCK.tracks.map(function (id) { return MOCK_BANK[id] || []; }));
+    }
+  });
+})();
+
+function mockTrackLabel() {
+  var names = MOCK.tracks.map(function (id) {
+    var t = MOCK_TRACKS.filter(function (x) { return x.id === id; })[0];
+    return t ? t.label : id;
+  });
+  if (names.length < 2) return names[0] || '';
+  return names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1];
+}
+
+/* Seen, mastered and review lists across every picked track. */
+function mockProgressView() {
+  if (MOCK.track !== 'mix') return MOCK.progress[MOCK.track] || {};
+  var out = { seen_ids: [], mastered_ids: [], review_ids: [] };
+  MOCK.tracks.forEach(function (id) {
+    var p = MOCK.progress[id] || {};
+    ['seen_ids', 'mastered_ids', 'review_ids'].forEach(function (k) { out[k] = out[k].concat(p[k] || []); });
+  });
+  return out;
+}
 
 /* ── Randomized-number questions ───────────────────────────────────
    A question may carry a `gen` function instead of fixed numbers. It
@@ -20770,7 +20895,7 @@ function mockMaterialize(q) {
   Object.keys(vars).forEach(function (k) {
     if (typeof vars[k] === 'number') vars[k] = mockNum(vars[k]);
   });
-  var out = { id: q.id, d: q.d, t: q.t, q: mockFill(q.q, vars), f: mockFill(q.f, vars) };
+  var out = { id: q.id, d: q.d, t: q.t, _tr: q._tr, q: mockFill(q.q, vars), f: mockFill(q.f, vars) };
   if (q.h) out.h = mockFill(q.h, vars);
   if (q.fu) out.fu = q.fu.map(function (x) { return mockFill(x, vars); });
   return out;
@@ -21003,7 +21128,7 @@ function updateMockSetupNote() {
       '<span class="ufa-sub">The number of questions in play will show here.</span>';
     return 0;
   }
-  var t = MOCK_TRACKS.filter(function (x) { return x.id === MOCK.track; })[0];
+  var t = { label: mockTrackLabel() };
   var levels = {};
   mockActiveLevels().forEach(function (d) { levels[d] = true; });
   var topicFilter = {};
@@ -21011,7 +21136,7 @@ function updateMockSetupNote() {
   var pool = MOCK_BANK[MOCK.track].filter(function (q) {
     return levels[q.d] && (!MOCK.topics.length || topicFilter[q.t]) && mockMatchesQType(q);
   });
-  var p = MOCK.progress[MOCK.track] || {};
+  var p = mockProgressView();
   var mastered = {}; (p.mastered_ids || []).forEach(function (id) { mastered[id] = true; });
   var review = {}; (p.review_ids || []).forEach(function (id) { review[id] = true; });
   var reviewCount = pool.filter(function (q) { return review[q.id]; }).length;
@@ -21035,6 +21160,13 @@ function updateMockSetupNote() {
     subs.push(mockTopicDefs(MOCK.track)
       .filter(function (d) { return topicFilter[d.id]; })
       .map(function (d) { return d.label; }).join(', '));
+  }
+  if (MOCK.track === 'mix') {
+    var perTrack = MOCK.tracks.map(function (id) {
+      var tt = MOCK_TRACKS.filter(function (x) { return x.id === id; })[0];
+      return (tt ? tt.label : id) + ' ' + pool.filter(function (q) { return q._tr === id; }).length;
+    });
+    subs.push('Mixed: ' + perTrack.join(', '));
   }
   if (MOCK.qtype !== 'all') subs.push(MOCK.qtype === 'quant' ? 'Quantitative only' : 'Qualitative only');
   if (reviewCount) subs.push(reviewCount + ' coming back from earlier sessions');
@@ -21072,7 +21204,7 @@ function renderMockTracks() {
     var total = MOCK_BANK[t.id].length;
     var pct = total ? Math.round(seen / total * 100) : 0;
     var meta = MOCK_TRACK_META[t.id] || { mono: '?', color: '#3D6B3D' };
-    return '<button type="button" class="ufa-track' + (MOCK.track === t.id ? ' is-on' : '') + '" style="--track:' + meta.color + ';" ' +
+    return '<button type="button" class="ufa-track' + (MOCK.tracks.indexOf(t.id) !== -1 ? ' is-on' : '') + '" aria-pressed="' + (MOCK.tracks.indexOf(t.id) !== -1 ? 'true' : 'false') + '" style="--track:' + meta.color + ';" ' +
       'data-track="' + t.id + '" onclick="pickMockTrack(\'' + t.id + '\')">' +
       '<div class="ufa-track-head"><span class="ufa-track-mono">' + meta.mono + '</span><span class="ufa-track-check" aria-hidden="true">&#10003;</span></div>' +
       '<div class="ufa-track-name">' + t.label + '</div>' +
@@ -21083,7 +21215,28 @@ function renderMockTracks() {
   }).join('');
 }
 
+/* Tapping a track adds it to, or removes it from, the session. Worked Cases is
+   a long walkthrough rather than a question pool, so it never mixes: picking it
+   clears the others, and picking any other track clears it. */
 function pickMockTrack(id) {
+  if (id === 'cases') {
+    MOCK.tracks = MOCK.tracks.indexOf('cases') === -1 ? ['cases'] : [];
+  } else {
+    MOCK.tracks = MOCK.tracks.filter(function (x) { return x !== 'cases'; });
+    var i = MOCK.tracks.indexOf(id);
+    if (i === -1) MOCK.tracks.push(id); else MOCK.tracks.splice(i, 1);
+  }
+  mockApplyTracks();
+}
+
+/* Jump straight to one track (used by "Continue"). */
+function mockSelectOnly(id) {
+  MOCK.tracks = [id];
+  mockApplyTracks();
+}
+
+function mockApplyTracks() {
+  var id = MOCK.tracks.length === 0 ? null : (MOCK.tracks.length === 1 ? MOCK.tracks[0] : 'mix');
   MOCK.track = id;
   MOCK.topics = [];
   MOCK.topicsTouched = false;
@@ -21109,7 +21262,9 @@ function pickMockTrack(id) {
     if (caseNote) caseNote.style.display = 'none';
   }
   Array.prototype.forEach.call(document.querySelectorAll('#mock-industries [data-track]'), function (el) {
-    el.classList.toggle('is-on', el.dataset.track === id);
+    var on = MOCK.tracks.indexOf(el.dataset.track) !== -1;
+    el.classList.toggle('is-on', on);
+    el.setAttribute('aria-pressed', on ? 'true' : 'false');
   });
   updateMockStartReadiness();
 }
@@ -21141,7 +21296,7 @@ function startMock() {
     // never show a question already marked "got it", always surface anything
     // flagged "review again" first, then fill with whatever is still fresh,
     // then anything else already seen but never judged either way.
-    var p = MOCK.progress[MOCK.track] || {};
+    var p = mockProgressView();
     var mastered = {}; (p.mastered_ids || []).forEach(function (id) { mastered[id] = true; });
     var review = {}; (p.review_ids || []).forEach(function (id) { review[id] = true; });
     var seen = {}; (p.seen_ids || []).forEach(function (id) { seen[id] = true; });
@@ -21187,8 +21342,9 @@ function showMockQuestion() {
   var topBefore = (cardEl && cardEl.offsetParent !== null) ? cardEl.getBoundingClientRect().top : null;
 
   document.getElementById('mock-q-text').textContent = q.q;
-  var trackLabel = (MOCK_TRACKS.filter(function (t) { return t.id === MOCK.track; })[0] || {}).label || '';
-  var topicLabel = mockTopicLabel(MOCK.track, q.t);
+  var qTrack = q._tr || MOCK.track;
+  var trackLabel = (MOCK_TRACKS.filter(function (t) { return t.id === qTrack; })[0] || {}).label || '';
+  var topicLabel = mockTopicLabel(qTrack, q.t);
   document.getElementById('mock-q-meta').innerHTML =
     '<span class="ufa-pill ufa-diff-' + q.d + '">' + mockLevelPill(q.d) + '</span>' +
     '<span style="font-size:12px;color:#6B7D6B;">' + trackLabel + '</span>' +
@@ -21342,7 +21498,7 @@ function renderMockBrowser() {
   var html = MOCK.queue.map(function (q, i) {
     var st = mockQStatus(q, i);
     if (MOCK_BROWSER.filter !== 'all' && st !== MOCK_BROWSER.filter) return '';
-    var topic = mockTopicLabel(MOCK.track, q.t) || '';
+    var topic = mockTopicLabel(q._tr || MOCK.track, q.t) || '';
     if (needle && (q.q + ' ' + topic).toLowerCase().indexOf(needle) === -1) return '';
     return '<button type="button" class="mqb-item st-' + st + (st === 'current' ? ' is-current' : '') + '" onclick="jumpMockQuestion(' + i + ')">' +
       '<span class="mqb-n">' + (i + 1) + '</span>' +
@@ -21458,30 +21614,43 @@ async function endMock(early) {
   // this session's "got it" / "flag for review" verdicts. A question can
   // only carry one verdict at a time, so a fresh verdict this session
   // overrides whatever it was marked as before.
-  var prev = MOCK.progress[MOCK.track] || { seen_ids: [], mastered_ids: [], review_ids: [], sessions: 0, total_sec: 0 };
-  var merged = {};
-  (prev.seen_ids || []).forEach(function (id) { merged[id] = true; });
-  MOCK.sessionSeen.slice(0, answered).forEach(function (id) { merged[id] = true; });
+  // Progress is saved against each question's own track, so a mixed session
+  // updates every track it touched and the per-track bars stay accurate.
+  var tracksUsed = MOCK.track === 'mix' ? MOCK.tracks.slice() : [MOCK.track];
+  var qTrackOf = {};
+  MOCK.queue.forEach(function (q) { qTrackOf[q.id] = q._tr || MOCK.track; });
+  var seenNow = MOCK.sessionSeen.slice(0, answered);
+  for (var ti = 0; ti < tracksUsed.length; ti++) {
+    var tr = tracksUsed[ti];
+    var mine = function (id) { return (qTrackOf[id] || MOCK.track) === tr; };
+    var mySeen = seenNow.filter(mine);
+    if (tracksUsed.length > 1 && !mySeen.length) continue;
+    var share = tracksUsed.length > 1 ? mySeen.length / Math.max(1, seenNow.length) : 1;
+    var prev = MOCK.progress[tr] || { seen_ids: [], mastered_ids: [], review_ids: [], sessions: 0, total_sec: 0 };
+    var merged = {};
+    (prev.seen_ids || []).forEach(function (id) { merged[id] = true; });
+    mySeen.forEach(function (id) { merged[id] = true; });
 
-  var mastered = {};
-  (prev.mastered_ids || []).forEach(function (id) { mastered[id] = true; });
-  var review = {};
-  (prev.review_ids || []).forEach(function (id) { review[id] = true; });
-  MOCK.sessionMastered.forEach(function (id) { mastered[id] = true; delete review[id]; });
-  MOCK.sessionReview.forEach(function (id) { review[id] = true; delete mastered[id]; });
+    var mastered = {};
+    (prev.mastered_ids || []).forEach(function (id) { mastered[id] = true; });
+    var review = {};
+    (prev.review_ids || []).forEach(function (id) { review[id] = true; });
+    MOCK.sessionMastered.filter(mine).forEach(function (id) { mastered[id] = true; delete review[id]; });
+    MOCK.sessionReview.filter(mine).forEach(function (id) { review[id] = true; delete mastered[id]; });
 
-  var row = {
-    email: ufaEmail(),
-    industry: MOCK.track,
-    seen_ids: Object.keys(merged),
-    mastered_ids: Object.keys(mastered),
-    review_ids: Object.keys(review),
-    sessions: (prev.sessions || 0) + 1,
-    total_sec: (prev.total_sec || 0) + secs,
-    last_used: new Date().toISOString()
-  };
-  await sb.from('mock_progress').upsert(row, { onConflict: 'email,industry' });
-  MOCK.progress[MOCK.track] = row;
+    var row = {
+      email: ufaEmail(),
+      industry: tr,
+      seen_ids: Object.keys(merged),
+      mastered_ids: Object.keys(mastered),
+      review_ids: Object.keys(review),
+      sessions: (prev.sessions || 0) + 1,
+      total_sec: (prev.total_sec || 0) + Math.round(secs * share),
+      last_used: new Date().toISOString()
+    };
+    await sb.from('mock_progress').upsert(row, { onConflict: 'email,industry' });
+    MOCK.progress[tr] = row;
+  }
   renderMockTracks();
   renderMockStats();
   ufaFinishMockSession(secs, answered);
@@ -21500,7 +21669,7 @@ function resetMock() {
   document.getElementById('mock-setup').style.display = '';
   document.getElementById('mock-stats-card').style.display = '';
   renderMockTracks();
-  if (MOCK.track) pickMockTrack(MOCK.track);
+  if (MOCK.track) mockApplyTracks();
 }
 
 /* Session summary: how many were nailed, shaky, or missed, and which
@@ -21517,7 +21686,7 @@ function mockRenderDoneBreakdown(answered) {
     if (!r) return;
     tally[r]++;
     if (r !== 'nailed') {
-      var label = mockTopicLabel(MOCK.track, byId[id] && byId[id].t);
+      var label = mockTopicLabel((byId[id] && byId[id]._tr) || MOCK.track, byId[id] && byId[id].t);
       if (label) weak[label] = (weak[label] || 0) + 1;
     }
   });
@@ -21557,7 +21726,7 @@ function reviewMockSession() {
     }
     var r = MOCK.ratings[q.id];
     var rateNames = { nailed: 'Nailed it', shaky: 'Shaky', missed: 'Missed it' };
-    var topicLabel = mockTopicLabel(MOCK.track, q.t);
+    var topicLabel = mockTopicLabel(q._tr || MOCK.track, q.t);
     return '<div class="ufa-card">' +
       '<div class="ufa-q-meta"><span class="ufa-pill ufa-diff-' + q.d + '">' + mockLevelPill(q.d) + '</span>' +
         '<span style="font-size:12px;color:#6B7D6B;">Question ' + (i + 1) + '</span>' +
@@ -25394,13 +25563,29 @@ async function ufaFinishMockSession(secs, answered) {
     var r = MOCK.ratings || {};
     var ids = function (v) { return Object.keys(r).filter(function (k) { return r[k] === v; }); };
     var n = ids('nailed'), sh = ids('shaky'), mi = ids('missed');
-    await sb.from('mock_sessions').insert({
-      email: ufaEmail(), industry: MOCK.track, kind: 'session',
-      duration_sec: secs, answered: answered,
-      worked: MOCK.track === 'cases' ? answered : n.length + sh.length + mi.length,
-      levels: (MOCK.levels || []).slice(),
-      nailed_ids: n, shaky_ids: sh, missed_ids: mi
-    });
+    // One row per track the session touched, with time and counts split to
+    // match, so the Engagement tab and the credit totals stay right.
+    var tracksUsed = MOCK.track === 'mix' ? MOCK.tracks.slice() : [MOCK.track];
+    var qT = {};
+    MOCK.queue.forEach(function (q) { qT[q.id] = q._tr || MOCK.track; });
+    var seenNow = (MOCK.sessionSeen || []).slice(0, answered);
+    for (var ti = 0; ti < tracksUsed.length; ti++) {
+      var tr = tracksUsed[ti];
+      var mine = function (id) { return (qT[id] || MOCK.track) === tr; };
+      var multi = tracksUsed.length > 1;
+      var mySeen = seenNow.filter(mine);
+      if (multi && !mySeen.length) continue;
+      var tn = n.filter(mine), tsh = sh.filter(mine), tmi = mi.filter(mine);
+      var cnt = multi ? mySeen.length : answered;
+      await sb.from('mock_sessions').insert({
+        email: ufaEmail(), industry: tr, kind: 'session',
+        duration_sec: multi ? Math.round(secs * mySeen.length / Math.max(1, seenNow.length)) : secs,
+        answered: cnt,
+        worked: tr === 'cases' ? cnt : tn.length + tsh.length + tmi.length,
+        levels: (MOCK.levels || []).slice(),
+        nailed_ids: tn, shaky_ids: tsh, missed_ids: tmi
+      });
+    }
   } catch (e) { console.error('log mock session', e); }
   var st = await ufaSyncCredits();
   var el = document.getElementById('mock-done-stats');
@@ -27926,7 +28111,7 @@ async function ufaMockExtras(refetch) {
 }
 function ufaMockContinue(id) {
   try {
-    pickMockTrack(id);
+    mockSelectOnly(id);
     var t = document.querySelector('#mock-industries [data-track="' + id + '"]');
     if (t && t.scrollIntoView) t.scrollIntoView({ behavior: 'smooth', block: 'center' });
   } catch (e) { console.error(e); }
@@ -29229,6 +29414,213 @@ document.addEventListener('click', function (e) {
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(hfSoon);
     setTimeout(heroFit, 1200);
   } catch (err) { if (window.console) console.warn('ufa-motion', err); }
+})();
+
+/* ── Leaderboard member panel ───────────────────────────────────────
+   Board members can open any row; everyone else can open only their own.
+   Totals and bars come from the member's attendance rows, fetched when the
+   panel opens. This limit is in the page, not the database: the attendance
+   table is already readable by signed-in members for the leaderboard. */
+(function () {
+  try {
+    var esc = function (x) { return (typeof ufaEsc === 'function') ? ufaEsc(x) : String(x == null ? '' : x).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); };
+    var fmt = function (v) { return String(Math.round((Number(v) || 0) * 10) / 10); };
+    var host = null, lastFocus = null, token = 0;
+
+    function build() {
+      if (host) return host;
+      host = document.createElement('div');
+      host.id = 'ufa-lbp';
+      host.setAttribute('aria-hidden', 'true');
+      host.innerHTML = '<div class="lbp-back"></div>' +
+        '<div class="lbp-panel" role="dialog" aria-modal="true" aria-label="Member attendance" tabindex="-1">' +
+        '<div class="lbp-head"></div><div class="lbp-body"></div></div>';
+      document.body.appendChild(host);
+      host.querySelector('.lbp-back').addEventListener('click', close);
+      return host;
+    }
+
+    function canOpen(email) {
+      var me = (typeof ufaEmail === 'function' ? ufaEmail() : '') || '';
+      return (typeof ufaIsBoard === 'function' && ufaIsBoard()) ||
+        (!!me && String(email).toLowerCase() === String(me).toLowerCase());
+    }
+
+    function close() {
+      if (!host || !host.classList.contains('is-open')) return;
+      token++;
+      host.classList.remove('is-in');
+      host.setAttribute('aria-hidden', 'true');
+      document.documentElement.classList.remove('ufa-lbp-lock');
+      var h = host;
+      setTimeout(function () { if (!h.classList.contains('is-in')) h.classList.remove('is-open'); }, 380);
+      if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (_) {} }
+    }
+
+    function dateText(d) {
+      if (!d) return 'No date';
+      var dt = new Date(String(d).slice(0, 10) + 'T12:00:00');
+      if (isNaN(dt)) return String(d);
+      return dt.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+    }
+
+    async function open(email) {
+      if (!email || !canOpen(email)) return;
+      var h = build();
+      var my = ++token;
+      lastFocus = document.activeElement;
+      var mem = null;
+      if (typeof LB_CACHE !== 'undefined' && LB_CACHE && LB_CACHE.members) {
+        mem = LB_CACHE.members.filter(function (m) { return m.email === email; })[0] || null;
+      }
+      var name = (mem && mem.name) || email;
+      var initials = name.split(/\s+/).filter(Boolean).slice(0, 2).map(function (w) { return w.charAt(0).toUpperCase(); }).join('') || '?';
+      h.querySelector('.lbp-head').innerHTML =
+        '<div class="lbp-av">' + esc(initials) + '</div>' +
+        '<div class="lbp-who"><div class="lbp-name">' + esc(name) + '</div>' +
+        '<div class="lbp-role">' + esc((mem && mem.role) || 'Member') + '</div></div>' +
+        '<button type="button" class="lbp-x" aria-label="Close">&times;</button>';
+      h.querySelector('.lbp-x').addEventListener('click', close);
+      var body = h.querySelector('.lbp-body');
+      body.innerHTML = '<div class="lbp-note">Loading attendance\u2026</div>';
+      body.scrollTop = 0;
+      h.classList.add('is-open');
+      h.setAttribute('aria-hidden', 'false');
+      document.documentElement.classList.add('ufa-lbp-lock');
+      void h.offsetWidth;
+      h.classList.add('is-in');
+      var panel = h.querySelector('.lbp-panel');
+      if (panel && panel.focus) panel.focus({ preventScroll: true });
+
+      var res;
+      try {
+        res = await sb.from('attendance').select('meeting_name, meeting_date, event_type, points').eq('email', email);
+      } catch (e) { res = { error: e }; }
+      if (my !== token) return;
+      if (!res || res.error) { body.innerHTML = '<div class="lbp-note">Could not load attendance. Try again in a moment.</div>'; return; }
+      var rows = (res.data || []).slice();
+      if (!rows.length) { body.innerHTML = '<div class="lbp-note">No attendance logged yet.</div>'; return; }
+
+      var key = function (r) { return (typeof lbEventKey === 'function') ? lbEventKey(r) : (r.event_type || 'General Meeting'); };
+      var cats = {}, total = 0;
+      rows.forEach(function (r) {
+        var k = key(r), pts = Number(r.points) || 0;
+        total += pts;
+        (cats[k] = cats[k] || { pts: 0, n: 0 });
+        cats[k].pts += pts; cats[k].n += 1;
+      });
+      var catList = Object.keys(cats).sort(function (a, b) { return cats[b].pts - cats[a].pts || a.localeCompare(b); });
+      var max = Math.max.apply(null, catList.map(function (k) { return cats[k].pts; })) || 1;
+      rows.sort(function (a, b) {
+        var da = a.meeting_date || '', db = b.meeting_date || '';
+        if (!da && db) return 1;
+        if (da && !db) return -1;
+        return da < db ? 1 : da > db ? -1 : 0;
+      });
+
+      body.innerHTML =
+        '<div class="lbp-tiles">' +
+          '<div class="lbp-tile"><b>' + fmt(total) + '</b><span>Points</span></div>' +
+          '<div class="lbp-tile"><b>' + rows.length + '</b><span>Events</span></div>' +
+          '<div class="lbp-tile is-cat"><b>' + esc(catList[0]) + '</b><span>Most points</span></div>' +
+        '</div>' +
+        '<div class="lbp-sec">Points by event type</div>' +
+        '<div class="lbp-bars">' + catList.map(function (k, i) {
+          return '<div class="lbp-bar"><div class="lbp-bar-top"><span>' + esc(k) + '<small>' + cats[k].n + (cats[k].n === 1 ? ' event' : ' events') + '</small></span><span>' + fmt(cats[k].pts) + ' pts</span></div>' +
+            '<div class="lbp-track"><div class="lbp-fill" style="--w:' + Math.max(3, Math.round(cats[k].pts / max * 100)) + '%;--i:' + i + ';"></div></div></div>';
+        }).join('') + '</div>' +
+        '<div class="lbp-sec">Every event</div>' +
+        '<div class="lbp-evs">' + rows.map(function (r) {
+          var k = key(r);
+          return '<div class="lbp-ev"><div class="lbp-ev-main"><div class="lbp-ev-name">' + esc(r.meeting_name || k) + '</div>' +
+            '<div class="lbp-ev-sub">' + esc(dateText(r.meeting_date)) + ' \u00b7 ' + esc(k) + '</div></div>' +
+            '<div class="lbp-ev-pts">' + fmt(r.points) + ' pt' + ((Number(r.points) || 0) === 1 ? '' : 's') + '</div></div>';
+        }).join('') + '</div>';
+    }
+
+    window.ufaLbOpen = open;
+    document.addEventListener('click', function (e) {
+      var el = e.target && e.target.closest ? e.target.closest('.ufa-lb-open') : null;
+      if (el) open(el.getAttribute('data-lb-email'));
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { close(); return; }
+      if ((e.key === 'Enter' || e.key === ' ') && e.target && e.target.classList && e.target.classList.contains('ufa-lb-open')) {
+        e.preventDefault(); open(e.target.getAttribute('data-lb-email'));
+      }
+    });
+  } catch (err) { if (window.console) console.warn('ufa-lb-panel', err); }
+})();
+
+/* ── Team photo load-in and Research Journal entrance ── */
+(function () {
+  try {
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* Team grids: left to right, row by row; the two directors lead. */
+    if (!reduce && 'IntersectionObserver' in window) {
+      var stag = function (box) {
+        var cards = [].filter.call(box.children, function (c) { return c.classList.contains('tm-card'); });
+        if (box.classList.contains('tm-dirs')) {
+          cards.forEach(function (c, i) { c.style.setProperty('--ld', (i * 0.14).toFixed(2) + 's'); });
+          return;
+        }
+        var base = box.parentElement && box.parentElement.querySelector('.tm-dirs') ? 0.3 : 0;
+        var rows = [];
+        cards.forEach(function (c) {
+          var r = c.getBoundingClientRect();
+          var row = rows.filter(function (x) { return Math.abs(x.top - r.top) < 24; })[0];
+          if (!row) { row = { top: r.top, items: [] }; rows.push(row); }
+          row.items.push({ c: c, left: r.left });
+        });
+        rows.sort(function (a, b) { return a.top - b.top; });
+        rows.forEach(function (row, ri) {
+          row.items.sort(function (a, b) { return a.left - b.left; });
+          row.items.forEach(function (it, ci) { it.c.style.setProperty('--ld', (base + ri * 0.16 + ci * 0.06).toFixed(2) + 's'); });
+        });
+      };
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          stag(e.target);
+          e.target.classList.add('tm-vis');
+          io.unobserve(e.target);
+        });
+      }, { threshold: 0.12 });
+      var prep = function (box) {
+        if (box.dataset.tmJs) return;
+        box.dataset.tmJs = '1';
+        box.classList.add('tm-js');
+        io.observe(box);
+      };
+      var scan = function () { [].forEach.call(document.querySelectorAll('.tm-grid, .tm-dirs'), prep); };
+      var replay = function () {
+        var boxes = [].slice.call(document.querySelectorAll('.tm-js'));
+        boxes.forEach(function (b) { b.classList.remove('tm-vis'); io.unobserve(b); });
+        requestAnimationFrame(function () { boxes.forEach(function (b) { io.observe(b); }); });
+      };
+      scan(); setInterval(scan, 1000);
+      ['showPage', 'switchTab'].forEach(function (name) {
+        var f = window[name];
+        if (typeof f !== 'function' || f._tm) return;
+        var w = function () { var r = f.apply(this, arguments); replay(); return r; };
+        w._tm = true;
+        window[name] = w;
+      });
+    }
+
+    /* Research Journal: tell the CSS when the PDF viewer is actually on screen. */
+    var wrap = document.getElementById('pub-flipbook-wrap');
+    var card = document.getElementById('pub-flipbook-card');
+    if (wrap && card) {
+      var sync = function () {
+        var on = wrap.style.display !== 'none' && wrap.style.visibility === 'visible';
+        card.classList.toggle('pub-ready', on);
+      };
+      new MutationObserver(sync).observe(wrap, { attributes: true, attributeFilter: ['style'] });
+      sync();
+    }
+  } catch (err) { if (window.console) console.warn('ufa-team-pub', err); }
 })();
 </script>
 </body>
