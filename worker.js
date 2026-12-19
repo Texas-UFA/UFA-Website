@@ -63,6 +63,27 @@ const PAGES = {
   },
 };
 
+// Security headers added to every page this Worker serves.
+// - frame-ancestors / X-Frame-Options: other sites cannot embed texasufa.org in a
+//   hidden frame (clickjacking). Your own pages can still frame themselves.
+// - base-uri, object-src, form-action: block three common injection tricks. They
+//   do NOT restrict which scripts, images or APIs the page loads, so Supabase,
+//   EmailJS, Google Analytics and the CDN keep working.
+// - nosniff: browsers must trust the declared file type.
+// - Referrer-Policy: other sites see only "texasufa.org", never the full page path.
+// - HSTS: browsers refuse plain http for a year. Left without includeSubDomains so
+//   subdomains are unaffected.
+// - Permissions-Policy: camera, microphone, location and payment are switched off
+//   (the site uses none of them).
+const SECURITY_HEADERS = {
+  'Content-Security-Policy': "frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'",
+  'X-Frame-Options': 'SAMEORIGIN',
+  'X-Content-Type-Options': 'nosniff',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'Strict-Transport-Security': 'max-age=31536000',
+  'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=(), usb=()',
+};
+
 class SetAttr {
   constructor(attr, value) { this.attr = attr; this.value = value; }
   element(el) { el.setAttribute(this.attr, this.value); }
@@ -95,6 +116,7 @@ function rewrite(response, path, page) {
 function label(response, note) {
   const out = new Response(response.body, response);
   out.headers.set('x-ufa-seo', note);
+  for (const [name, value] of Object.entries(SECURITY_HEADERS)) out.headers.set(name, value);
   return out;
 }
 
