@@ -7125,6 +7125,61 @@ html body #iv-chips.iv-chips .iv-chip.is-active { animation: none; }
   html body .insta-grid > .insta-card.reveal { translate: -34px 0; transition: opacity .7s ease, translate .8s cubic-bezier(.22,.61,.36,1), box-shadow .3s ease, transform .3s ease, border-color .3s ease; }
   html body .insta-grid > .insta-card.reveal.visible { translate: 0 0; transition-delay: calc(var(--rd, 0s) * 1.6); }
 }
+/* ── Portal polish (Dec 18) ── */
+
+/* ── Portal polish (Dec 18) ── */
+/* Leaderboard tier picker: a clean pill instead of the plain browser select */
+html body #leaderboard-tier-select { -webkit-appearance: none; appearance: none; color-scheme: light; height: auto; min-width: 150px; font: 500 13px/1.2 'DM Sans', sans-serif !important; color: #1C2B1C; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%233D6B3D' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center / 12px 12px !important; border: 1px solid rgba(46,74,46,.2) !important; border-radius: 999px !important; padding: 9px 38px 9px 16px !important; cursor: pointer; box-shadow: 0 1px 2px rgba(28,43,28,.06); transition: border-color .18s ease, box-shadow .18s ease; }
+html body #leaderboard-tier-select:hover { border-color: rgba(46,74,46,.4) !important; box-shadow: 0 3px 10px rgba(28,43,28,.09); }
+html body #leaderboard-tier-select:focus-visible { outline: 2px solid var(--green-accent); outline-offset: 2px; }
+
+/* Mock Interview tracks: no bounce when a track loads or is picked, just a quick press and settle */
+@keyframes ufaUpFlat { from { scale: .975; } to { scale: 1; } }
+html body #page-portal .ufa-tracks .ufa-track.is-on { animation: none; }
+html body #page-portal .ufa-tracks .ufa-track.ufa-rel { animation: ufaUpFlat .22s ease-out !important; }
+
+/* Learn: Macro and Equities switch is a pill with a sliding highlight and icons */
+html body #learn-guide-tabs .fx-seg { position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; gap: 0; padding: 5px; border-radius: 999px; background: linear-gradient(180deg, #E8E4D8, #EEEADF); box-shadow: inset 0 1px 3px rgba(28,43,28,.14), 0 1px 0 rgba(255,255,255,.7); }
+html body #learn-guide-tabs .fx-seg::before { content: ""; position: absolute; top: 5px; bottom: 5px; left: 5px; width: calc((100% - 10px) / 2); border-radius: 999px; background: #fff; box-shadow: 0 3px 10px -3px rgba(28,43,28,.3), 0 0 0 1px rgba(46,74,46,.07); transition: translate .35s cubic-bezier(.22,.61,.36,1); }
+html body #learn-guide-tabs .fx-seg:has(> button:nth-child(2)[aria-selected="true"])::before { translate: 100% 0; }
+html body #learn-guide-tabs .fx-seg > button { position: relative; z-index: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 150px; padding: 10px 26px; border: 0; border-radius: 999px; background: transparent !important; box-shadow: none !important; font: 600 14px 'DM Sans', sans-serif; color: #6B7D6B; cursor: pointer; transform: none !important; filter: none !important; transition: color .25s ease; }
+html body #learn-guide-tabs .fx-seg > button:hover { color: #1C2B1C; }
+html body #learn-guide-tabs .fx-seg > button[aria-selected="true"] { color: #1C2B1C; }
+html body #learn-guide-tabs .fx-seg > button::before { content: ""; width: 16px; height: 16px; flex: none; background: currentColor; -webkit-mask: var(--sg-ic) center / contain no-repeat; mask: var(--sg-ic) center / contain no-repeat; opacity: .85; }
+html body #learn-guide-tabs .fx-seg > button[data-s="macro"] { --sg-ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18'/%3E%3C/svg%3E"); }
+html body #learn-guide-tabs .fx-seg > button[data-s="equities"] { --sg-ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 17l6-6 4 4 8-8M15 7h6v6'/%3E%3C/svg%3E"); }
+@media (max-width: 520px) { html body #learn-guide-tabs .fx-seg { display: grid; width: 100%; } html body #learn-guide-tabs .fx-seg > button { min-width: 0; padding: 10px 12px; } }
+
+/* Admin tab bar: no blank gap after the last tab once you reach the end */
+html body #page-portal .admin-tab-nav:not(#recruit-tab-nav)[data-end] { padding-right: 4px !important; -webkit-mask-image: none !important; mask-image: none !important; }
+
+/* Admin Analytics: Attendance and Points by Role are the same height, and every role row fits */
+html body #analytics-by-event, html body #analytics-by-role { height: 620px !important; max-height: 620px !important; box-sizing: border-box; overflow-y: auto; }
+html body #analytics-by-event > div:not(.ufa-exp-hide), html body #analytics-by-role > div:not(.ufa-exp-hide) { min-height: 60px; }
+@media (max-width: 900px) { html body #analytics-by-event, html body #analytics-by-role { height: 480px !important; max-height: 480px !important; } }
+
+/* Admin Families: icons line up with the card padding */
+html body #fam-admin-body .fx-famcard-head > div:last-child { margin-right: -6px; }
+
+/* Admin Board Hours: tidy confirmed list, calm empty state, clear gap before the board card */
+html body #bh-confirm-card { padding: 24px 26px; margin-bottom: 36px; }
+html body #bh-confirm-list > .ufa-empty { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 20px 16px !important; background: #F4F8F2; border: 1px dashed rgba(46,74,46,.24); border-radius: 12px; color: #4C5E4C; }
+html body #bh-confirm-list > .ufa-empty::before { content: ""; width: 18px; height: 18px; flex: none; background: #3D6B3D; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat; }
+html body #bh-confirm-list > .ufa-label { margin: 24px 0 12px !important; padding-top: 22px; border-top: 1px solid rgba(46,74,46,.1); }
+html body #bh-confirm-list > .ufa-empty + .ufa-label { margin-top: 24px !important; }
+html body #bh-confirm-list > .ufa-booking-row { align-items: center; gap: 16px; padding: 12px 16px; margin-bottom: 8px; background: #fff; border: 1px solid rgba(46,74,46,.13) !important; border-radius: 12px; }
+html body #bh-confirm-list > .ufa-booking-row:last-child { margin-bottom: 0; }
+html body #bh-confirm-list > .ufa-booking-row .ufa-booking-when { flex: none; min-width: 112px; padding: 7px 12px; border-radius: 8px; background: #EEF3EA; color: #2E4A2E; font-size: 13px; font-weight: 600; text-align: center; text-decoration: none; }
+html body #bp-card-title { padding-top: 4px; }
+
+/* Admin loading: a thin bar while a tab refreshes */
+html body [id^="atab-content-"][data-ufa-loading] { position: relative; }
+html body [id^="atab-content-"][data-ufa-loading]::before { content: ""; position: absolute; left: 0; right: 0; top: -10px; height: 3px; border-radius: 3px; background: linear-gradient(90deg, transparent, #3D6B3D, transparent) no-repeat; background-size: 40% 100%; animation: ufaLoadBar .9s ease-in-out infinite; pointer-events: none; }
+@keyframes ufaLoadBar { from { background-position: -40% 0; } to { background-position: 140% 0; } }
+
+/* Status badges (Confirmed, Approved and the like) were being hidden by the sliding tab-indicator rule that shares the same class name */
+html body :is(span, div, b, a, button).ufa-pill { position: static; left: auto; top: auto; z-index: auto; opacity: 1; pointer-events: auto; will-change: auto; }
+
 </style>
 <style id="ufa-motion">
 /* ═══ ufa-motion: small, quick interactions (all off when the visitor prefers reduced motion) ═══ */
@@ -28874,6 +28929,57 @@ function ufaApplyExpand() {
   };
 })();
 
+/* ── Admin panel: end-gap flag, cached tab loads, loading bar ── */
+(function(){
+  try{
+    var TTL=60000,mode='act',last={},warmed=false;
+    var MAP={loadRoster:'roster',loadAdminAttendance:'attendance',loadAnalytics:'analytics',loadApprovals:'approvals',loadResumeAdmin:'resumes',loadBoardHoursAdmin:'boardhours',loadEngagement:'engagement',loadFamiliesAdmin:'families',loadPitchAdmin:'pitches',loadActivity:'activity'};
+    function host(n){return document.getElementById('atab-content-'+n);}
+    function wrapOne(fn,tab){
+      var orig=window[fn];
+      if(typeof orig!=='function'||orig.__ufaW)return;
+      var w=function(){
+        var h=host(tab),args=arguments,m=mode;
+        if(m==='tab'&&last[tab]&&Date.now()-last[tab]<TTL&&h&&h.children.length)return Promise.resolve();
+        if(m==='act')last={};
+        var r;try{r=orig.apply(this,args);}catch(e){throw e;}
+        if(h&&m!=='warm'){h.setAttribute('data-ufa-loading','');}
+        return Promise.resolve(r).then(function(v){last[tab]=Date.now();return v;},function(e){throw e;}).finally(function(){if(h)h.removeAttribute('data-ufa-loading');});
+      };
+      w.__ufaW=true;window[fn]=w;
+    }
+    function wrapAll(){Object.keys(MAP).forEach(function(k){wrapOne(k,MAP[k]);});}
+    function setEnd(){
+      var n=document.querySelector('.admin-tab-nav:not(#recruit-tab-nav)');if(!n)return;
+      if(n.scrollLeft+n.clientWidth>=n.scrollWidth-3)n.setAttribute('data-end','');else n.removeAttribute('data-end');
+    }
+    function warm(){
+      if(warmed)return;warmed=true;
+      var q=['loadRoster','loadAdminAttendance','loadBoardHoursAdmin','loadFamiliesAdmin','loadResumeAdmin','loadApprovals'];
+      q.forEach(function(f,i){setTimeout(function(){
+        var p=mode;mode='warm';try{var r=window[f]&&window[f]();if(r&&r.catch)r.catch(function(){});}catch(e){}mode=p;
+      },i*450);});
+    }
+    function hookTab(){
+      var o=window.switchAdminTab;
+      if(typeof o!=='function'||o.__ufaT)return;
+      var w=function(){
+        mode='tab';var r;
+        try{r=o.apply(this,arguments);}finally{mode='act';}
+        setTimeout(setEnd,60);setTimeout(setEnd,400);
+        setTimeout(warm,1500);
+        return r;
+      };
+      w.__ufaT=true;window.switchAdminTab=w;
+    }
+    document.addEventListener('scroll',function(e){var t=e.target;if(t&&t.classList&&t.classList.contains('admin-tab-nav'))setEnd();},true);
+    window.addEventListener('resize',setEnd);
+    function init(){wrapAll();hookTab();setEnd();}
+    init();
+    document.addEventListener('DOMContentLoaded',init);
+    window.addEventListener('load',function(){init();setTimeout(init,800);});
+  }catch(e){}
+})();
 /* ── Mock Interview: stop counting when nobody is there ── */
 var UFA_IDLE = { grace: 180000, limit: 420000, last: Date.now(), lost: 0, on: false, timer: null };
 function ufaIdleTouch() {
