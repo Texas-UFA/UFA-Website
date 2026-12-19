@@ -121,6 +121,27 @@
     <!-- Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-9R4QWLHHT5"></script>
     <script>
+      /* A refresh starts at the top of the page (no scroll restore), so every section animates in again as it is scrolled to. Runs first, before the browser restores the scroll position. */
+      try {
+        var navEnt = performance.getEntriesByType('navigation')[0];
+        if (navEnt && navEnt.type === 'reload') {
+          history.scrollRestoration = 'manual'; window.scrollTo(0, 0);
+          var ufaTouched = false;
+          ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(function (ev) { window.addEventListener(ev, function () { ufaTouched = true; }, { passive: true, capture: true, once: true }); });
+          var ufaTop = function () {
+            if (ufaTouched) return;
+            if (window.scrollY > 0) window.scrollTo(0, 0);
+            if (typeof observer === 'undefined') return;
+            /* anything below the fold that was revealed while the browser held the old scroll position gets hidden again, so it animates in when scrolled to */
+            document.querySelectorAll('.reveal.visible').forEach(function (el) {
+              if (el.closest('.board-card, .blog-card-new, .hero, .tab-pane:not(.active)')) return;
+              if (el.getBoundingClientRect().top > window.innerHeight) { el.classList.remove('visible'); try { observer.observe(el); } catch (e) {} }
+            });
+          };
+          document.addEventListener('DOMContentLoaded', ufaTop); window.addEventListener('load', ufaTop);
+          [150, 600, 1500].forEach(function (t) { setTimeout(ufaTop, t); });
+        }
+      } catch (e) {}
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
@@ -7099,6 +7120,11 @@ html body #pub-flipbook-card.visible.pub-ready #pub-flipbook-controls > :nth-chi
 html body .iv-chip.ufa-pr { animation-name: ufaDownSm !important; }
 html body .iv-chip.ufa-rel { animation-name: ufaUpSm !important; }
 html body #iv-chips.iv-chips .iv-chip.is-active { animation: none; }
+/* Instagram posts slide in from the left, one after another (rows are staggered by the script through --rd) */
+@media (prefers-reduced-motion: no-preference) {
+  html body .insta-grid > .insta-card.reveal { translate: -34px 0; transition: opacity .7s ease, translate .8s cubic-bezier(.22,.61,.36,1), box-shadow .3s ease, transform .3s ease, border-color .3s ease; }
+  html body .insta-grid > .insta-card.reveal.visible { translate: 0 0; transition-delay: calc(var(--rd, 0s) * 1.6); }
+}
 </style>
 <style id="ufa-motion">
 /* ═══ ufa-motion: small, quick interactions (all off when the visitor prefers reduced motion) ═══ */
