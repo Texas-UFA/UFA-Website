@@ -6917,10 +6917,10 @@ html body #page-teams #tab-consulting .consult-header-photo, html body #page-tea
 @media (min-width:641px){html body div:has(> label > .apv-chk){flex-wrap:nowrap !important} html body label:has(> .apv-chk){flex:1 1 0 !important;min-width:0 !important}}
 html body #bp-grid-contact { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)) !important; }
 
-/* Home hero: the headline fades and rises into place, the line before the eyebrow draws in from the left, then the sub-line and buttons follow (animation is left non-important so showPage can reset it and replay on every visit) */
-@keyframes ufaHeroRise { from { opacity: 0; translate: 0 26px; } to { opacity: 1; translate: 0 0; } }
+/* Home hero: the headline wipes in line by line, top to bottom, exactly like the Teams hero, the line before the eyebrow draws in from the left, then the sub-line and buttons follow (animation is left non-important so showPage can reset it and replay on every visit) */
+@keyframes ufaHeroWipe { from { -webkit-mask-size: 100% 0%; mask-size: 100% 0%; } to { -webkit-mask-size: 100% 100%; mask-size: 100% 100%; } }
 @keyframes ufaHeroLine { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-html body #page-home .hero h1 { opacity: 1; animation: ufaHeroRise 1s cubic-bezier(.22,.61,.36,1) .18s both; }
+html body #page-home .hero h1 { opacity: 1; padding-bottom: .14em; margin-bottom: -.14em; -webkit-mask-image: linear-gradient(#000, #000); mask-image: linear-gradient(#000, #000); -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: left top; mask-position: left top; animation: ufaHeroWipe 1.05s cubic-bezier(.22,.61,.36,1) .18s both; }
 html body #page-home .hero .hero-eyebrow::before { transform-origin: left center; animation: ufaHeroLine .8s cubic-bezier(.22,.61,.36,1) .1s both; }
 html body #page-home .hero .hero-sub { animation-duration: .6s; animation-delay: .55s; }
 html body #page-home .hero .hero-btns { animation-duration: .6s; animation-delay: .7s; }
@@ -6931,7 +6931,7 @@ html body .iv-row.visible .iv-logos > img { opacity: .85; translate: 0 0; transi
 html body .iv-row.visible .iv-logos > :not(img) { opacity: 1; translate: 0 0; transition-delay: var(--ld, 0s); }
 
 @media (prefers-reduced-motion: reduce) {
-  html body #page-home .hero .hero-eyebrow, html body #page-home .hero h1, html body #page-home .hero .hero-sub, html body #page-home .hero .hero-btns { animation: none; opacity: 1; clip-path: none; filter: none; translate: none; }
+  html body #page-home .hero .hero-eyebrow, html body #page-home .hero h1, html body #page-home .hero .hero-sub, html body #page-home .hero .hero-btns { animation: none; opacity: 1; clip-path: none; filter: none; translate: none; -webkit-mask-image: none; mask-image: none; }
   html body .iv-logos > img { opacity: .85; translate: none; transition: none; }
   html body .iv-logos > :not(img) { opacity: 1; translate: none; transition: none; }
 }
@@ -7179,6 +7179,11 @@ html body [id^="atab-content-"][data-ufa-loading]::before { content: ""; positio
 
 /* Status badges (Confirmed, Approved and the like) were being hidden by the sliding tab-indicator rule that shares the same class name */
 html body :is(span, div, b, a, button).ufa-pill { position: static; left: auto; top: auto; z-index: auto; opacity: 1; pointer-events: auto; will-change: auto; }
+
+/* Section headings (not the page heroes) write in more slowly so they can be read as they appear */
+html body .reveal:is(h2, h3, .section-title):not(.page-hero-title):not(.hero-title) { transition: -webkit-mask-size 1.6s cubic-bezier(.35,.1,.3,1), mask-size 1.6s cubic-bezier(.35,.1,.3,1); }
+html body .reveal.ufa-ml:is(h2, h3, .section-title):not(.page-hero-title):not(.hero-title) { transition: -webkit-mask-size 1.5s cubic-bezier(.35,.1,.3,1), mask-size 1.5s cubic-bezier(.35,.1,.3,1) !important; }
+@media (prefers-reduced-motion: reduce) { html body .reveal:is(h2, h3, .section-title) { transition: none !important; } }
 
 </style>
 <style id="ufa-motion">
