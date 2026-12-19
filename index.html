@@ -6896,8 +6896,8 @@ html body #page-teams #tab-consulting .consult-header-photo, html body #page-tea
 @media (min-width:641px){html body div:has(> label > .apv-chk){flex-wrap:nowrap !important} html body label:has(> .apv-chk){flex:1 1 0 !important;min-width:0 !important}}
 html body #bp-grid-contact { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)) !important; }
 
-/* Home hero: the headline eases up out of a soft blur, the line before the eyebrow draws in from the left, then the sub-line and buttons follow (animation is left non-important so showPage can reset it and replay on every visit) */
-@keyframes ufaHeroRise { from { opacity: 0; translate: 0 26px; filter: blur(8px); } to { opacity: 1; translate: 0 0; filter: blur(0); } }
+/* Home hero: the headline fades and rises into place, the line before the eyebrow draws in from the left, then the sub-line and buttons follow (animation is left non-important so showPage can reset it and replay on every visit) */
+@keyframes ufaHeroRise { from { opacity: 0; translate: 0 26px; } to { opacity: 1; translate: 0 0; } }
 @keyframes ufaHeroLine { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 html body #page-home .hero h1 { opacity: 1; animation: ufaHeroRise 1s cubic-bezier(.22,.61,.36,1) .18s both; }
 html body #page-home .hero .hero-eyebrow::before { transform-origin: left center; animation: ufaHeroLine .8s cubic-bezier(.22,.61,.36,1) .1s both; }
@@ -7095,6 +7095,10 @@ html body #pub-flipbook-card.visible.pub-ready #pub-flipbook-controls > :nth-chi
   html body #pub-flipbook-card.pub-ready #pub-flipbook, html body #pub-flipbook-card.pub-ready #pub-flipbook-spine, html body #pub-flipbook-card.pub-ready #pub-flipbook-wrap > button, html body #pub-flipbook-card.pub-ready #pub-flipbook-controls > * { animation: none; }
 }
 
+/* Investment pills: one small press-and-settle instead of a shrink, an overshoot and a selection pop stacked together */
+html body .iv-chip.ufa-pr { animation-name: ufaDownSm !important; }
+html body .iv-chip.ufa-rel { animation-name: ufaUpSm !important; }
+html body #iv-chips.iv-chips .iv-chip.is-active { animation: none; }
 </style>
 <style id="ufa-motion">
 /* ═══ ufa-motion: small, quick interactions (all off when the visitor prefers reduced motion) ═══ */
@@ -23320,6 +23324,7 @@ let observerLocked = false;
 // ── IntersectionObserver for reveal elements ──
 const observer = new IntersectionObserver((entries) => {
   if (observerLocked) return;
+  if (window.ufaStagger && entries.some(e => e.isIntersecting)) { try { window.ufaStagger(); } catch (err) {} }
   entries.forEach(entry => {
     if (entry.isIntersecting) {
       entry.target.classList.add('visible');
@@ -29221,6 +29226,7 @@ document.addEventListener('click', function (e) {
         });
       });
     }
+    window.ufaStagger = stagger;   // the scroll observer calls this first, so a refresh that restores the scroll position still reveals rows left to right
     var stagT, stagLast = 0;
     function stagSoon() { clearTimeout(stagT); stagT = setTimeout(stagger, 120); }
     window.addEventListener('scroll', function () { var n = Date.now(); if (n - stagLast > 150) { stagLast = n; stagger(); } }, { passive: true });
