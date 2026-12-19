@@ -8021,7 +8021,7 @@ html body #analytics-by-event, html body #analytics-by-role { max-height: 580px;
             <p>Yes, you must be a dues-paying General Member to attend weekly meetings and events. Membership is open year-round with no application required, and your first meeting is free, so you can see what UFA is like before you pay.</p>
             <p style="margin-top:12px;">Dues are paid by Venmo to <a href="https://venmo.com/u/UT-UFA" target="_blank" rel="noopener noreferrer" style="color:var(--green-accent);font-weight:600;">@UT-UFA</a>. Please include your <strong>full name and UT EID</strong> in the payment note. That is how the board matches your payment to your member portal account.</p>
             <p style="margin-top:12px;" id="dues-faq-rates">Dues are <strong>$95 for the year or $55 for the semester</strong>. An early annual rate of $85 is offered through the second general meeting of each semester. Semester dues have no early rate. You can join at any point in the year, but the early rate is not extended.</p>
-            <p style="margin-top:12px;">Dues assistance is available to any student for whom cost is a barrier: email <a href="mailto:financeassociationtx@gmail.com" style="color:var(--green-accent);font-weight:600;">financeassociationtx@gmail.com</a> and it will be handled privately by the treasurer.</p>
+            <p style="margin-top:12px;">Dues assistance is available to any student for whom cost is a barrier: email <a href="mailto:contact@texasufa.org" style="color:var(--green-accent);font-weight:600;">contact@texasufa.org</a> and it will be handled privately by the treasurer.</p>
           </div></div>
         </div>
         
@@ -8284,7 +8284,7 @@ html body #analytics-by-event, html body #analytics-by-role { max-height: 580px;
           <div class="contact-row reveal">
             <div>
               <div class="contact-row-label">General email</div>
-              <div class="contact-row-val"><a href="mailto:financeassociationtx@gmail.com">financeassociationtx@gmail.com</a></div>
+              <div class="contact-row-val"><a href="mailto:contact@texasufa.org">contact@texasufa.org</a></div>
             </div>
           </div>
 
@@ -8575,7 +8575,7 @@ html body #analytics-by-event, html body #analytics-by-role { max-height: 580px;
 
     <h2 class="legal-h">Contact</h2>
     <p class="legal-p">Questions about this policy, or requests about your data, can go to
-    <a href="mailto:financeassociationtx@gmail.com" class="legal-link">financeassociationtx@gmail.com</a>.</p>
+    <a href="mailto:contact@texasufa.org" class="legal-link">contact@texasufa.org</a>.</p>
   </div>
 </div><!-- /privacy -->
 
@@ -20191,7 +20191,7 @@ async function ufaSendEmail(toEmail, subject, message, ics) {
     subject: subject,
     message: message,
     from_name: emailCfg.from_name || 'UFA',
-    reply_to: 'financeassociationtx@gmail.com'
+    reply_to: 'contact@texasufa.org'
   };
   if (ics && ics.content) {
     // EmailJS dynamic attachments want base64. btoa() only handles Latin1,
@@ -22105,7 +22105,7 @@ async function toggleVisibility(uiKey, settingKey, turnOn) {
   <div class="footer-bottom">
     <span class="footer-bottom-text">© <span id="copyright-year"></span> University Finance Association · The University of Texas at Austin</span>
     <div class="footer-bottom-links">
-      <a href="mailto:financeassociationtx@gmail.com">financeassociationtx@gmail.com</a>
+      <a href="mailto:contact@texasufa.org">contact@texasufa.org</a>
     </div>
   </div>
 </footer>
@@ -24067,7 +24067,7 @@ setTimeout(() => {
     if (typeof emailjs === 'undefined' || !emailjs.send) {
       status.style.display = 'block';
       status.style.color = 'red';
-      status.textContent = 'Our message service failed to load (an ad blocker or privacy extension may be blocking it). Please email us directly at financeassociationtx@gmail.com.';
+      status.textContent = 'Our message service failed to load (an ad blocker or privacy extension may be blocking it). Please email us directly at contact@texasufa.org.';
       btn.disabled = false;
       btn.textContent = 'Send message';
       return;
@@ -24103,7 +24103,7 @@ setTimeout(() => {
       status.style.color = '#A33A32';
       status.textContent = '';
       status.appendChild(document.createTextNode('We couldn\u2019t send that just now. Please email us directly at '));
-      var mailA = document.createElement('a'); mailA.href = 'mailto:financeassociationtx@gmail.com'; mailA.textContent = 'financeassociationtx@gmail.com'; mailA.style.color = 'inherit'; mailA.style.textDecoration = 'underline';
+      var mailA = document.createElement('a'); mailA.href = 'mailto:contact@texasufa.org'; mailA.textContent = 'contact@texasufa.org'; mailA.style.color = 'inherit'; mailA.style.textDecoration = 'underline';
       status.appendChild(mailA); status.appendChild(document.createTextNode('.'));
       btn.disabled = false;
       btn.textContent = 'Send message';
