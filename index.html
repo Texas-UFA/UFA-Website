@@ -7211,6 +7211,150 @@ html.ufa-hold #page-home .hero .hero-eyebrow, html.ufa-hold #page-home .hero .he
 @keyframes ufaDlSlide { from { translate: -100% 0; } to { translate: 270% 0; } }
 @media (prefers-reduced-motion: reduce) { #ufa-dl, #ufa-dl .ufa-dl-fill { transition: none; } #ufa-dl.is-indet .ufa-dl-fill { animation: none; width: 100% !important; opacity: .6; } }
 
+/* Headings that fade in place instead of writing in (all sub-headings, plus the About intro and the Contact heading) */
+html body .reveal:is(h3, #page-contact h2.section-title, #page-about h2.section-title.ufa-ml, .legal-h3) { -webkit-mask-image: none !important; mask-image: none !important; width: auto !important; padding-right: 0 !important; margin-right: 0 !important; opacity: 0; translate: none; transition: opacity .7s ease !important; }
+html body .reveal.visible:is(h3, #page-contact h2.section-title, #page-about h2.section-title.ufa-ml, .legal-h3) { opacity: 1; }
+
+/* Resources: category filters become quiet text tabs with an underline that draws in, in each category's colour */
+html body #resources-filter { gap: 2px 28px !important; margin-bottom: 14px !important; border-bottom: 1px solid rgba(46,74,46,.14); }
+html body #resources-filter .res-filter { position: relative; background: transparent !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; padding: 10px 1px 13px !important; font-size: 14.5px; font-weight: 500; color: #6B7D6B !important; transform: none !important; filter: none !important; transition: color .2s ease !important; }
+html body #resources-filter .res-filter::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; border-radius: 2px; background: var(--rc, #3D6B3D); transform: scaleX(0); transform-origin: left center; transition: transform .28s cubic-bezier(.22,.61,.36,1); }
+html body #resources-filter .res-filter:hover { color: #1C2B1C !important; }
+html body #resources-filter .res-filter.active { color: var(--rc, #1C2B1C) !important; font-weight: 600; }
+html body #resources-filter .res-filter.active::after { transform: scaleX(1); }
+html body #resources-filter .res-filter .res-n { margin-left: 4px; font-size: 12px; font-weight: 500; opacity: .55; background: none !important; padding: 0 !important; }
+html body #rfilt-resume { --rc: #2C5F2E; } html body #rfilt-recruiting { --rc: #8A5A3D; } html body #rfilt-ib { --rc: #3D6B3D; } html body #rfilt-consulting { --rc: #6B3D6B; } html body #rfilt-pe { --rc: #3D5A8A; } html body #rfilt-hf { --rc: #8A3D3D; }
+
+/* IB guides "by depth": three radio cards, the chosen one filled */
+html body #ib-submenu { background: transparent !important; border: 0 !important; padding: 0 !important; margin: 2px 0 20px !important; }
+html body #ib-submenu > div:first-child { margin-bottom: 10px !important; }
+html body #ib-submenu > div:nth-child(2) { gap: 12px !important; }
+html body #ib-submenu .ufa-subfilter { position: relative; padding: 15px 18px 15px 54px !important; border: 1px solid rgba(46,74,46,.16) !important; border-radius: 14px !important; background: #fff !important; box-shadow: 0 1px 2px rgba(28,43,28,.04) !important; transform: none !important; filter: none !important; transition: background-color .22s ease, border-color .22s ease, box-shadow .22s ease, color .22s ease !important; }
+html body #ib-submenu .ufa-subfilter::before { content: ""; position: absolute; left: 20px; top: 50%; width: 18px; height: 18px; margin-top: -9px; border-radius: 50%; border: 2px solid #B6C5B6; box-sizing: border-box; transition: border-color .22s ease, background-color .22s ease; }
+html body #ib-submenu .ufa-subfilter::after { content: ""; position: absolute; left: 25px; top: 50%; width: 8px; height: 8px; margin-top: -4px; border-radius: 50%; background: #8FD08F; transform: scale(0); transition: transform .22s ease; }
+html body #ib-submenu .ufa-subfilter:hover { border-color: rgba(46,74,46,.38) !important; box-shadow: 0 6px 16px -10px rgba(28,43,28,.4) !important; }
+html body #ib-submenu .ufa-subfilter.is-on { background: #1C2B1C !important; border-color: #1C2B1C !important; box-shadow: 0 10px 22px -12px rgba(28,43,28,.6) !important; animation: none !important; }
+html body #ib-submenu .ufa-subfilter.is-on::before { border-color: #8FD08F; }
+html body #ib-submenu .ufa-subfilter.is-on::after { transform: scale(1); }
+html body #ib-submenu .ufa-subfilter.is-on .ufa-subfilter-name { color: #fff !important; }
+html body #ib-submenu .ufa-subfilter.is-on .ufa-subfilter-sub { color: #B7C9B7 !important; }
+html body #ib-submenu .ufa-subfilter-name { font-size: 14.5px !important; }
+html body #ib-submenu .ufa-subfilter-sub { font-size: 12px !important; margin-top: 3px !important; }
+
+/* WSJ card: Copy sits flush on the right edge of each field, full height; Visit WSJ gets a hover */
+html body .res-cred { padding: 0 0 0 14px !important; align-items: stretch !important; gap: 0 !important; overflow: hidden; }
+html body .res-cred > div:first-child { padding: 10px 14px 10px 0; align-self: center; }
+html body .res-cred .res-copy { align-self: stretch; min-height: 0 !important; border-radius: 0 !important; background: rgba(255,255,255,.07) !important; border-left: 1px solid rgba(255,255,255,.14) !important; padding: 0 18px !important; font-size: 13px; transition: background-color .2s ease !important; }
+html body .res-cred .res-copy:hover { background: rgba(255,255,255,.2) !important; }
+html body .res-wsj-btn { transition: background-color .2s ease, box-shadow .2s ease, translate .2s ease; }
+html body .res-wsj-btn:hover { background: #E4EFE4; box-shadow: 0 8px 20px -8px rgba(0,0,0,.5); translate: 0 -2px; }
+html body .res-wsj-btn:active { translate: 0 0; box-shadow: none; }
+html body a[href*="docs.google.com/spreadsheets/d/1Uct8"] { transition: background-color .2s ease, box-shadow .2s ease, translate .2s ease; }
+html body a[href*="docs.google.com/spreadsheets/d/1Uct8"]:hover { background: #2E4A2E !important; box-shadow: 0 8px 18px -8px rgba(28,43,28,.6); translate: 0 -2px; }
+html body a[href*="docs.google.com/spreadsheets/d/1Uct8"]:active { translate: 0 0; box-shadow: none; }
+
+/* Investment team skill chips: text tabs with a drawn underline instead of pills */
+html body .iv-chips { gap: 4px 30px !important; border-top: 0 !important; padding-top: 6px !important; margin-top: 28px !important; border-bottom: 1px solid var(--border); }
+html body .iv-chips .iv-chip, html body .iv-chips .iv-chip:hover, html body .iv-chips .iv-chip.is-active { background: transparent !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; transform: none !important; animation: none !important; padding: 12px 1px 15px !important; position: relative; color: var(--text-mid, #5B6C5B) !important; font-size: 15px; }
+html body .iv-chips .iv-chip::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; border-radius: 2px; background: var(--green-accent, #3D6B3D); transform: scaleX(0); transform-origin: left center; transition: transform .28s cubic-bezier(.22,.61,.36,1); }
+html body .iv-chips .iv-chip:hover { color: var(--green-dark, #1C2B1C) !important; }
+html body #iv-chips.iv-chips .iv-chip.is-active { color: var(--green-dark, #1C2B1C) !important; font-weight: 600; }
+html body .iv-chips .iv-chip.is-active::after { transform: scaleX(1); }
+
+/* Admin: each tab gets its own accent, cards get a coloured top edge and a soft wash, labels and tables pick up the accent */
+html body #ptab-content-admin [id^="atab-content-"] { --ac: #3D6B3D; --aw: #EEF5EE; }
+html body #atab-content-sessions { --ac: #3D6B3D; --aw: #EEF5EE; }
+html body #atab-content-roster { --ac: #2F6F6A; --aw: #E8F3F2; }
+html body #atab-content-attendance { --ac: #3D5A8A; --aw: #EAF0F8; }
+html body #atab-content-analytics { --ac: #6B3D8A; --aw: #F2ECF7; }
+html body #atab-content-announce { --ac: #B0702A; --aw: #FAF1E4; }
+html body #atab-content-approvals { --ac: #B0452E; --aw: #FAEDE9; }
+html body #atab-content-resumes { --ac: #2C5F2E; --aw: #EAF3EA; }
+html body #atab-content-boardhours { --ac: #8A5A3D; --aw: #F6EEE8; }
+html body #atab-content-engagement { --ac: #3D6B3D; --aw: #EEF5EE; }
+html body #atab-content-families { --ac: #A0457A; --aw: #F8ECF3; }
+html body #atab-content-settings { --ac: #4A5A6A; --aw: #EDF0F3; }
+html body #atab-content-pitches { --ac: #2C6E8A; --aw: #E8F2F6; }
+html body #atab-content-activity { --ac: #5A5A5A; --aw: #F0F0EE; }
+html body #ptab-content-admin :is(.ufa-card, .trend-card, .eng-card, .pv-card) { position: relative; background: linear-gradient(180deg, var(--aw, #F3F8F3) 0, #fff 76px) !important; border: 1px solid rgba(46,74,46,.1) !important; border-top: 3px solid var(--ac, #3D6B3D) !important; border-radius: 14px !important; box-shadow: 0 10px 24px -18px rgba(28,43,28,.45) !important; }
+html body #ptab-content-admin :is(.ufa-label, .eng-card h3, .trend-card h3) { color: var(--ac, #3D6B3D) !important; }
+html body #ptab-content-admin .ufa-label { display: flex; align-items: center; gap: 7px; }
+html body #ptab-content-admin .ufa-label::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--ac, #3D6B3D); opacity: .85; }
+html body #ptab-content-admin table thead th, html body #ptab-content-admin table th { background: var(--aw, #F3F8F3) !important; color: var(--ac, #3D6B3D) !important; border-bottom: 1px solid rgba(46,74,46,.12) !important; }
+html body #ptab-content-admin table tbody tr { transition: background-color .15s ease; }
+html body #ptab-content-admin table tbody tr:hover { background: var(--aw, #F3F8F3) !important; }
+html body #ptab-content-admin :is(.act-row, .eng-row, .pv-lrow):hover { background: var(--aw, #F3F8F3); }
+html body #ptab-content-admin .ufa-btn:not(.ufa-btn-ghost) { background: var(--ac, #1C2B1C) !important; border-color: var(--ac, #1C2B1C) !important; color: #fff !important; }
+html body #ptab-content-admin .ufa-btn:not(.ufa-btn-ghost):hover { filter: brightness(1.12); }
+html body #ptab-content-admin .att-chip { background: var(--aw) !important; color: var(--ac) !important; border: 1px solid transparent !important; }
+html body #ptab-content-admin .act-tag { border-radius: 6px; }
+html body #ptab-content-admin [style*="background:#fff"][style*="rgba(46,74,46,0.12)"], html body #ptab-content-admin [style*="background: rgb(255, 255, 255)"][style*="rgba(46, 74, 46, 0.12)"] { border-radius: 14px !important; border-top: 3px solid var(--ac, #3D6B3D) !important; box-shadow: 0 10px 24px -18px rgba(28,43,28,.45); }
+html body #analytics-stat-grid > div { background: linear-gradient(180deg, var(--aw), #fff 80%) !important; }
+html body #analytics-stat-grid > div:nth-child(2) { border-top-color: #3D5A8A !important; --aw: #EAF0F8; }
+html body #analytics-stat-grid > div:nth-child(3) { border-top-color: #B0702A !important; --aw: #FAF1E4; }
+html body #analytics-stat-grid > div:nth-child(2) [id] { color: #3D5A8A !important; }
+html body #analytics-stat-grid > div:nth-child(3) [id] { color: #B0702A !important; }
+html body #analytics-stat-grid > div:nth-child(1) [id] { color: #6B3D8A !important; }
+
+/* Learn: term cards, takeaway strip, collapsed Going Deeper, optional practice question, small charts */
+html body #learn-terms dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 10px; margin-top: 14px; align-items: start; }
+html body #learn-terms, html body #learn-terms .fx-term { min-width: 0; max-width: 100%; box-sizing: border-box; }
+html body .fx-tile { position: relative; }
+html body #learn-terms .fx-tc-c svg { max-width: 100%; height: auto; }
+html body #learn-terms .fx-term { border: 1px solid rgba(46,74,46,.14); border-radius: 12px; background: #fff; padding: 13px 15px; margin: 0; position: relative; transition: border-color .2s ease, background-color .2s ease; }
+html body #learn-terms .fx-term dt { font-weight: 600; font-size: 14px; color: #1C2B1C; margin: 0 0 4px; padding-right: 22px; }
+html body #learn-terms .fx-term dd { margin: 0; font-size: 13px; line-height: 1.55; color: #4A5A4A; }
+html body #learn-terms .fx-tc { cursor: pointer; }
+html body #learn-terms .fx-tc:hover { border-color: rgba(46,74,46,.36); }
+html body #learn-terms .fx-tc:focus-visible { outline: 2px solid #3D6B3D; outline-offset: 2px; }
+html body #learn-terms .fx-tc.open { grid-column: 1 / -1; background: #F3F8F3; border-color: rgba(46,74,46,.3); }
+html body #learn-terms .fx-tc-chev { position: absolute; right: 14px; top: 17px; width: 7px; height: 7px; border-right: 1.6px solid #6B7D6B; border-bottom: 1.6px solid #6B7D6B; transform: rotate(45deg); transition: transform .2s ease; }
+html body #learn-terms .fx-tc.open .fx-tc-chev { transform: rotate(-135deg); top: 21px; }
+html body #learn-terms .fx-tc-m { display: none; }
+html body #learn-terms .fx-tc.open .fx-tc-m { display: block; margin-top: 8px; }
+html body #learn-terms .fx-tc-r { display: block; }
+html body #learn-terms .fx-tc-c { display: block; width: fit-content; max-width: 100%; margin-top: 12px; padding: 12px 14px; background: #fff; border: 1px solid rgba(46,74,46,.12); border-radius: 10px; }
+html body #learn-terms .fx-take { margin: 14px 0 0; padding: 11px 14px; background: #EAF3EA; border-radius: 10px; font-size: 13.5px; line-height: 1.5; color: #1C3A1C; }
+html body #learn-terms .fx-take b { display: block; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #3D6B3D; font-weight: 600; margin-bottom: 2px; }
+html body #learn-terms .fx-meta { display: flex; align-items: center; gap: 12px 16px; flex-wrap: wrap; margin-top: 12px; font-size: 12.5px; color: #6B7D6B; }
+html body #learn-terms .fx-prog-w { display: inline-flex; align-items: center; gap: 8px; }
+html body #learn-terms .fx-prog { width: 70px; height: 5px; border-radius: 99px; background: #E2EAE2; overflow: hidden; display: inline-block; }
+html body #learn-terms .fx-prog i { display: block; height: 100%; width: 0; background: #3D6B3D; border-radius: 99px; transition: width .3s ease; }
+html body #learn-terms .fx-acts { margin-left: auto; display: inline-flex; gap: 8px; }
+html body #learn-terms .fx-btn2 { font: 500 12.5px 'DM Sans', sans-serif; padding: 6px 12px; border-radius: 99px; border: 1px solid rgba(46,74,46,.22); background: #fff; color: #2E4A2E; cursor: pointer; transition: background-color .2s ease, border-color .2s ease, color .2s ease; transform: none !important; box-shadow: none !important; filter: none !important; }
+html body #learn-terms .fx-btn2:hover { background: #EEF5EE; border-color: rgba(46,74,46,.4); }
+html body #learn-terms .fx-btn2.on { background: #3D6B3D; border-color: #3D6B3D; color: #fff; }
+html body #learn-terms .fx-quiz { display: none; margin-top: 12px; padding: 14px 16px; border: 1px solid rgba(46,74,46,.16); border-radius: 12px; background: #fff; }
+html body #learn-terms .fx-quiz.open { display: block; }
+html body #learn-terms .fx-qq { margin: 0 0 10px; font-weight: 600; font-size: 14px; color: #1C2B1C; }
+html body #learn-terms .fx-qo { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+html body #learn-terms .fx-opt { font: 500 13px 'DM Sans', sans-serif; text-align: left; padding: 9px 12px; border-radius: 10px; border: 1px solid rgba(46,74,46,.2); background: #fff; color: #1C2B1C; cursor: pointer; transform: none !important; box-shadow: none !important; filter: none !important; transition: background-color .2s ease, border-color .2s ease; }
+html body #learn-terms .fx-opt:hover { background: #F3F8F3; }
+html body #learn-terms .fx-opt.ok { background: #E4F2E4; border-color: #3D6B3D; color: #1C4A1C; }
+html body #learn-terms .fx-opt.no { background: #FBEAEA; border-color: #A33D3D; color: #7A2222; }
+html body #learn-terms .fx-qf { margin: 10px 0 0; font-size: 12.5px; color: #4A5A4A; min-height: 16px; }
+html body #learn-terms .fx-deeper .fx-dtoggle { width: 100%; display: flex; align-items: center; gap: 6px; text-align: left; background: transparent; border: 0; padding: 14px 0 6px; cursor: pointer; position: relative; font: inherit; color: inherit; transform: none !important; box-shadow: none !important; filter: none !important; }
+html body #learn-terms .fx-deeper .fx-dtoggle .fx-tc-chev { top: 20px; right: 4px; }
+html body #learn-terms .fx-deeper.open .fx-dtoggle .fx-tc-chev { transform: rotate(-135deg); top: 24px; }
+html body #learn-terms .fx-dn { margin-left: 4px; font-size: 11px; padding: 1px 8px; border-radius: 99px; background: #EEF5EE; color: #3D6B3D; }
+html body #learn-terms .fx-deeper > dl { display: none; }
+html body #learn-terms .fx-deeper.open > dl { display: grid; }
+html body .fx-tile.read::after { content: ""; position: absolute; top: 10px; right: 12px; width: 7px; height: 11px; border-right: 2px solid #3D6B3D; border-bottom: 2px solid #3D6B3D; transform: rotate(45deg); }
+
+/* Admin: dark-green summary band, icon chips on section labels, avatars and soft rows in member tables */
+html body .adm-band { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 14px 20px; background: #1C2B1C; color: #F2F7F2; border-radius: 14px; padding: 16px 20px; margin: 0 0 18px; }
+html body .adm-band small { display: block; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #9FB89F; margin-bottom: 3px; }
+html body .adm-band span { font: 500 26px 'Playfair Display', Georgia, serif; }
+html body .adm-band span.warn { color: #F5C98A; }
+html body .adm-ic { flex: none; width: 26px; height: 26px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; background: var(--aw, #EEF5EE); color: var(--ac, #3D6B3D); margin-right: 8px; vertical-align: middle; }
+html body #ptab-content-admin .ufa-label[data-ic]::before { display: none; }
+html body #ptab-content-admin .ufa-label[data-ic] { display: flex; align-items: center; gap: 0; }
+html body .adm-nm { display: flex; align-items: center; gap: 10px; }
+html body .adm-av { flex: none; width: 28px; height: 28px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; }
+html body #ptab-content-admin #roster-table tbody tr:nth-child(even), html body #ptab-content-admin #resume-admin-table tbody tr:nth-child(even) { background-color: rgba(46,74,46,.035); }
+html body #ptab-content-admin #roster-table tbody tr:hover, html body #ptab-content-admin #resume-admin-table tbody tr:hover { background-color: var(--aw, #F3F8F3) !important; }
+html body #ptab-content-admin #roster-table td, html body #ptab-content-admin #resume-admin-table td { padding-top: 11px; padding-bottom: 11px; }
+
 </style>
 <style id="ufa-motion">
 /* ═══ ufa-motion: small, quick interactions (all off when the visitor prefers reduced motion) ═══ */
@@ -26444,6 +26588,7 @@ var GUIDE = [
       ['Core CPI', 'CPI without food and energy, which swing a lot. It shows the underlying trend.'],
       ['YoY vs. MoM', 'Year over year compares to the same month last year. Month over month compares to the previous month. "3.7% YoY" means prices are 3.7% higher than a year ago.'],
       ['10-year Treasury yield', 'The interest rate on 10-year US government debt. It is a benchmark: when it rises, mortgage and business loan rates tend to follow.'],
+      ['Yield curve', 'A line connecting yields on US government debt, from short to long maturities. It normally slopes up, because longer loans pay more. When short yields rise above long ones the curve is inverted, which has often come before slowdowns.'],
       ['Mortgage rates', 'Home-loan rates, which move roughly in step with the 10-year Treasury yield.'],
       ['Bond sell-off', 'When investors dump bonds, prices fall and yields rise. A bond\u2019s price and its yield move in opposite directions.'],
       ['PCE and core PCE', 'Another inflation measure, and the one the Fed officially prefers for its 2% target. Core PCE strips out food and energy.', true],
@@ -26575,8 +26720,72 @@ function fxTitleCase(str) {
   }).join('');
 }
 
+var FX_TAKE = {
+  fed: 'The Fed moves rates to balance inflation and jobs, and markets react to what it signals next as much as to what it did.',
+  econ: 'Each report is a snapshot of jobs, spending or output, and markets move on how it compares with expectations.',
+  rates: 'Inflation shapes the Fed\u2019s next move and Treasury yields set borrowing costs, so these two numbers drive a lot.',
+  world: 'Events overseas reach markets mainly through oil, trade and appetite for risk.',
+  ahead: 'Earnings and Fed dates are the calendar events most likely to move the market.',
+  market: 'Indexes show the mood of the market, while breadth and volatility show how healthy it is.',
+  sectors: 'Sectors rise and fall with rates, growth and policy, so leaders change as conditions change.',
+  news: 'Deals and leadership changes move single stocks, so read them for what they signal about strategy.',
+  comm: 'Oil, gold, the dollar and yields pull on one another, so read them together.'
+};
+var FX_QUIZ = {
+  fed: ['A Fed official described as hawkish most likely favors…', ['Higher rates to fight inflation', 'Lower rates to boost growth', 'Never changing rates'], 0, 'Hawks worry most about inflation, so they lean toward higher rates.'],
+  econ: ['A PMI reading of 48 means manufacturers, on balance, are…', ['Expanding', 'Contracting', 'Unchanged'], 1, 'Below 50 means contraction and above 50 means expansion.'],
+  rates: ['If the 10-year Treasury yield jumps, mortgage rates usually…', ['Fall', 'Stay fixed', 'Rise'], 2, 'Mortgage rates move roughly in step with the 10-year yield.'],
+  world: ['A supply shock that cuts oil output most directly pushes oil prices…', ['Up', 'Down', 'Nowhere'], 0, 'Less supply with the same demand lifts prices.'],
+  ahead: ['A company reports EPS above analyst estimates. That is called a…', ['Miss', 'Beat', 'Guidance cut'], 1, 'Beating the consensus estimate is a beat.'],
+  market: ['A 20% drop from a recent high is usually called a…', ['Correction', 'Pullback', 'Bear market'], 2, 'A correction is about 10%, and a bear market is 20% or more.'],
+  sectors: ['Which sector is usually seen as defensive?', ['Utilities', 'Airlines', 'Semiconductors'], 0, 'Utilities sell things people buy in any economy, so they hold up better in slowdowns.'],
+  news: ['In an M&A deal, one company…', ['Buys or merges with another', 'Sells shares to the public for the first time', 'Raises its dividend'], 0, 'M&A stands for mergers and acquisitions.'],
+  comm: ['When Treasuries pay 5%, holding gold, which pays nothing, has a higher…', ['Credit rating', 'Dividend yield', 'Opportunity cost'], 2, 'Opportunity cost is the return you give up by holding something else.']
+};
+var FX_SVG_O = '<svg viewBox="0 0 320 130" width="100%" style="max-width:420px;display:block" role="img" aria-label="';
+var FX_CHART = {
+  'Yield curve': FX_SVG_O + 'Normal and inverted yield curves"><line x1="30" y1="104" x2="300" y2="104" stroke="#C9D3C9"/><path d="M40 86 Q120 70 180 52 T290 30" fill="none" stroke="#3D6B3D" stroke-width="2.5"/><path d="M40 26 Q120 40 180 62 T290 92" fill="none" stroke="#A33D3D" stroke-width="2.5"/><text x="292" y="22" font-size="11" fill="#3D6B3D" text-anchor="end">Normal</text><text x="292" y="80" font-size="11" fill="#A33D3D" text-anchor="end">Inverted</text><text x="165" y="122" font-size="11" fill="#6B7D6B" text-anchor="middle">Short maturity to long maturity</text></svg>',
+  'Bond sell-off': FX_SVG_O + 'Bond price falls as yield rises"><line x1="30" y1="104" x2="300" y2="104" stroke="#C9D3C9"/><path d="M40 90 Q120 84 170 62 T290 24" fill="none" stroke="#A33D3D" stroke-width="2.5"/><path d="M40 28 Q120 34 170 56 T290 94" fill="none" stroke="#3D6B3D" stroke-width="2.5"/><text x="292" y="16" font-size="11" fill="#A33D3D" text-anchor="end">Yield rises</text><text x="292" y="120" font-size="11" fill="#3D6B3D" text-anchor="end">Price falls</text><text x="40" y="122" font-size="11" fill="#6B7D6B">During a sell-off</text></svg>',
+  'Correction and bear market': FX_SVG_O + 'Index falling through a correction then a bear market"><path d="M40 20 L120 26 Q170 52 200 66 T270 98" fill="none" stroke="#1C2B1C" stroke-width="2.5"/><line x1="30" y1="42" x2="300" y2="42" stroke="#C98A2B" stroke-dasharray="4 4"/><line x1="30" y1="64" x2="300" y2="64" stroke="#A33D3D" stroke-dasharray="4 4"/><text x="298" y="38" font-size="11" fill="#C98A2B" text-anchor="end">10% down: correction</text><text x="298" y="80" font-size="11" fill="#A33D3D" text-anchor="end">20% down: bear market</text><text x="40" y="12" font-size="11" fill="#6B7D6B">Recent high</text></svg>',
+  'PMI / ISM index (the 50 line)': FX_SVG_O + 'PMI crossing the 50 line"><line x1="30" y1="62" x2="300" y2="62" stroke="#6B7D6B" stroke-dasharray="4 4"/><path d="M40 78 Q80 96 120 80 T200 40 T290 56" fill="none" stroke="#3D6B3D" stroke-width="2.5"/><text x="298" y="14" font-size="11" fill="#3D6B3D" text-anchor="end">Above 50: expanding</text><text x="298" y="116" font-size="11" fill="#A33D3D" text-anchor="end">Below 50: contracting</text><text x="40" y="58" font-size="11" fill="#6B7D6B">50</text></svg>'
+};
+function fxStore(k, v) {
+  try { var o = JSON.parse(localStorage.getItem('ufa_learn_read') || '{}'); if (v === undefined) return !!o[k]; if (v) o[k] = 1; else delete o[k]; localStorage.setItem('ufa_learn_read', JSON.stringify(o)); } catch (e) {}
+  return v === undefined ? false : !!v;
+}
+function fxSplit(txt) {
+  var m = txt.match(/^(.+?[.!?]["\u201D]?)\s+(?=[A-Z"\u201C])([\s\S]+)$/);
+  return m ? [m[1], m[2]] : [txt, ''];
+}
 function learnTermRow(t) {
-  return '<div class="fx-term"><dt>' + ufaEsc(fxTitleCase(t[0])) + '</dt><dd>' + ufaEsc(t[1]) + '</dd></div>';
+  var sp = fxSplit(t[1]), chart = FX_CHART[t[0]] || '';
+  if (!sp[1] && !chart) return '<div class="fx-term"><dt>' + ufaEsc(fxTitleCase(t[0])) + '</dt><dd>' + ufaEsc(t[1]) + '</dd></div>';
+  return '<div class="fx-term fx-tc" role="button" tabindex="0" aria-expanded="false" onclick="fxTc(this)" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();fxTc(this)}">' +
+    '<dt>' + ufaEsc(fxTitleCase(t[0])) + '<span class="fx-tc-chev" aria-hidden="true"></span></dt><dd>' + ufaEsc(sp[0]) +
+    '<span class="fx-tc-m">' + (sp[1] ? '<span class="fx-tc-r">' + ufaEsc(sp[1]) + '</span>' : '') + (chart ? '<span class="fx-tc-c">' + chart + '</span>' : '') + '</span></dd></div>';
+}
+function fxTc(el) { var o = el.classList.toggle('open'); el.setAttribute('aria-expanded', o ? 'true' : 'false'); }
+function fxDeep(b) { var d = b.parentNode, o = d.classList.toggle('open'); b.setAttribute('aria-expanded', o ? 'true' : 'false'); }
+function fxMark(btn) {
+  var k = btn.dataset.k, on = !fxStore(k);
+  fxStore(k, on);
+  btn.classList.toggle('on', on); btn.textContent = on ? 'Read' : 'Mark as read';
+  var tile = document.querySelector('.fx-tile.t-' + k.split(':')[1]); if (tile) tile.classList.toggle('read', on);
+  fxProgress();
+}
+function fxProgress() {
+  var el = document.getElementById('fx-prog'); if (!el) return;
+  var sid = el.dataset.s, s = learnGuideFind(sid), n = 0;
+  s.boxes.forEach(function (b) { if (fxStore(sid + ':' + b.key)) n++; });
+  el.textContent = n + ' of ' + s.boxes.length + ' sections read';
+  var bar = document.getElementById('fx-prog-bar'); if (bar) bar.style.width = (100 * n / s.boxes.length) + '%';
+}
+function fxQuiz(btn) { var p = btn.parentNode.parentNode.querySelector('.fx-quiz'); var o = p.classList.toggle('open'); btn.setAttribute('aria-expanded', o ? 'true' : 'false'); }
+function fxAns(b) {
+  var q = b.closest('.fx-quiz'), key = q.dataset.k, d = FX_QUIZ[key], ok = +b.dataset.i === d[2];
+  q.querySelectorAll('.fx-opt').forEach(function (x) { x.classList.remove('ok', 'no'); });
+  b.classList.add(ok ? 'ok' : 'no');
+  q.querySelector('.fx-qf').textContent = ok ? 'Correct. ' + d[3] : 'Not quite. Try another answer.';
 }
 
 function learnGuideDraw() {
@@ -26615,17 +26824,25 @@ function learnGuideDraw() {
 
   var basics = box.terms.filter(function (t) { return !t[2]; });
   var deeper = box.terms.filter(function (t) { return t[2]; });
+  var words = box.terms.reduce(function (n, t) { return n + (t[0] + ' ' + t[1]).split(/\s+/).length; }, 0);
+  var mins = Math.max(1, Math.round(words / 200)), rk = slide.id + ':' + box.key, isRead = fxStore(rk);
+  var qd = FX_QUIZ[box.key];
+  var strip = '<div class="fx-take"><b>Key takeaway</b>' + ufaEsc(FX_TAKE[box.key] || box.blurb) + '</div>' +
+    '<div class="fx-meta"><span class="fx-rt">' + mins + ' min read</span><span class="fx-prog-w"><span class="fx-prog"><i id="fx-prog-bar"></i></span><span id="fx-prog" data-s="' + slide.id + '"></span></span>' +
+    '<span class="fx-acts">' + (qd ? '<button type="button" class="fx-btn2" aria-expanded="false" onclick="fxQuiz(this)">Practice question</button>' : '') +
+    '<button type="button" class="fx-btn2 fx-mark' + (isRead ? ' on' : '') + '" data-k="' + rk + '" onclick="fxMark(this)">' + (isRead ? 'Read' : 'Mark as read') + '</button></span></div>' +
+    (qd ? '<div class="fx-quiz" data-k="' + box.key + '"><p class="fx-qq">' + ufaEsc(qd[0]) + '</p><div class="fx-qo">' + qd[1].map(function (o, i) { return '<button type="button" class="fx-opt" data-i="' + i + '" onclick="fxAns(this)">' + ufaEsc(o) + '</button>'; }).join('') + '</div><p class="fx-qf" aria-live="polite"></p></div>' : '');
   var termsPanel = '<div class="fx-terms" id="learn-terms">' +
     '<div class="fx-terms-head">' + (box.n ? '<span class="fx-badge">' + box.n + '</span>' : '') +
-      '<div><h4 class="fx-h3">' + ufaEsc(fxTitleCase(box.title)) + '</h4><p class="fx-sub" style="margin:2px 0 0;">' + ufaEsc(box.blurb) + '</p></div></div>' +
+      '<div><h4 class="fx-h3">' + ufaEsc(fxTitleCase(box.title)) + '</h4><p class="fx-sub" style="margin:2px 0 0;">' + ufaEsc(box.blurb) + '</p></div></div>' + strip +
     '<dl>' + basics.map(learnTermRow).join('') + '</dl>' +
-    (deeper.length ? '<div class="fx-deeper"><div class="fx-deeper-label">' + fxIcon('sparkle', 15) + ' Going Deeper</div><dl>' + deeper.map(learnTermRow).join('') + '</dl></div>' : '') +
+    (deeper.length ? '<div class="fx-deeper"><button type="button" class="fx-deeper-label fx-dtoggle" aria-expanded="false" onclick="fxDeep(this)">' + fxIcon('sparkle', 15) + ' Going Deeper <span class="fx-dn">' + deeper.length + '</span><span class="fx-tc-chev" aria-hidden="true"></span></button><dl>' + deeper.map(learnTermRow).join('') + '</dl></div>' : '') +
     '</div>';
 
   var phone = fxPhone();
   var tiles = slide.boxes.map(function (b) {
     var isOn = b.key === box.key && (!phone || learnGuide.open);
-    return '<button class="fx-tile t-' + b.key + (isOn ? ' on' : '') + '" aria-pressed="' + isOn + '" aria-expanded="' + (phone ? isOn : 'false') + '" data-s="' + slide.id + '" data-b="' + b.key + '" onclick="learnGuideSelect(this.dataset.s,this.dataset.b)">' +
+    return '<button class="fx-tile t-' + b.key + (isOn ? ' on' : '') + (fxStore(slide.id + ':' + b.key) ? ' read' : '') + '" aria-pressed="' + isOn + '" aria-expanded="' + (phone ? isOn : 'false') + '" data-s="' + slide.id + '" data-b="' + b.key + '" onclick="learnGuideSelect(this.dataset.s,this.dataset.b)">' +
       '<span class="fx-badge">' + b.n + '</span><span class="fx-tile-t">' + ufaEsc(fxTitleCase(b.title)) + '</span><span class="fx-tile-d">' + ufaEsc(b.blurb) + '</span></button>' +
       (phone && isOn ? termsPanel : '');
   }).join('');
@@ -26635,6 +26852,7 @@ function learnGuideDraw() {
   body.innerHTML = tabs + '<div class="fx-gd">' +
     '<div class="fx-slide s-' + slide.id + '"><div class="fx-slide-top"><span>' + ufaEsc(slide.heading) + '</span><em>' + ufaEsc(slide.sub) + '</em></div><div class="fx-slide-grid">' + tiles + '</div></div>' +
     (phone ? '' : termsPanel) + '</div>';
+  fxProgress();
 }
 
 /* Phones: a tapped section opens right under its tile (one at a time, tap again to close). */
@@ -27882,7 +28100,6 @@ async function fdRemove(id) {
     { id: 'mock10',  label: 'Warm-Up',          desc: 'Answer 10 mock questions',    icon: 'mic',    goal: 10,  cur: function (c) { return c.mockQs; } },
     { id: 'mock100', label: 'Interview Ready',  desc: 'Answer 100 mock questions',   icon: 'medal',    goal: 100, cur: function (c) { return c.mockQs; } },
     { id: 'bh1',     label: 'Open Door',        desc: 'Meet with a board member',    icon: 'chat',   goal: 1,   cur: function (c) { return c.boardMet; } },
-    { id: 'bh3',     label: 'Well Connected',   desc: 'Meet with 3 board members',   icon: 'network',   goal: 3,   cur: function (c) { return c.boardMet; } },
     { id: 'resume',  label: 'Resume Ready',     desc: 'Upload your resume',          icon: 'file',   goal: 1,   cur: function (c) { return c.resume; } },
     { id: 'vote',    label: 'Voice Heard',      desc: 'Vote on a pitch',             icon: 'pie',    goal: 1,   cur: function (c) { return c.votes; } },
     { id: 'fam',     label: 'Family Time',      desc: 'Join a family meetup',        icon: 'home',   goal: 1,   cur: function (c) { return c.famMeet; } },
@@ -29004,7 +29221,7 @@ function ufaApplyExpand() {
 /* ── Admin panel: end-gap flag, cached tab loads, loading bar ── */
 (function(){
   try{
-    var TTL=60000,mode='act',last={},warmed=false;
+    var TTL=300000,mode='act',last={},warmed=false;
     var MAP={loadRoster:'roster',loadAdminAttendance:'attendance',loadAnalytics:'analytics',loadApprovals:'approvals',loadResumeAdmin:'resumes',loadBoardHoursAdmin:'boardhours',loadEngagement:'engagement',loadFamiliesAdmin:'families',loadPitchAdmin:'pitches',loadActivity:'activity'};
     function host(n){return document.getElementById('atab-content-'+n);}
     function wrapOne(fn,tab){
@@ -29027,10 +29244,29 @@ function ufaApplyExpand() {
     }
     function warm(){
       if(warmed)return;warmed=true;
-      var q=['loadRoster','loadAdminAttendance','loadBoardHoursAdmin','loadFamiliesAdmin','loadResumeAdmin','loadApprovals'];
-      q.forEach(function(f,i){setTimeout(function(){
-        var p=mode;mode='warm';try{var r=window[f]&&window[f]();if(r&&r.catch)r.catch(function(){});}catch(e){}mode=p;
-      },i*450);});
+      var q=[['loadRoster','roster'],['loadAdminAttendance','attendance'],['loadApprovals','approvals'],['loadBoardHoursAdmin','boardhours'],['loadFamiliesAdmin','families'],['loadResumeAdmin','resumes'],['loadAnalytics','analytics'],['loadEngagement','engagement'],['loadPitchAdmin','pitches'],['loadActivity','activity']];
+      q.forEach(function(x,i){setTimeout(function(){
+        var f=x[0],h=host(x[1]),btn=document.getElementById('atab-'+x[1]);
+        var hidden=h&&h.style.display==='none';
+        var saved=h?h.getAttribute('style'):null;
+        if(hidden){h.style.cssText='display:block;position:absolute;left:-99999px;top:0;width:1000px;visibility:hidden;pointer-events:none;';}
+        function done(){
+          if(!h||!hidden)return;
+          if(btn&&btn.classList.contains('active')){h.style.cssText='';return;}
+          h.style.cssText=saved||'';h.style.display='none';
+        }
+        var p=mode;mode='warm';var r;
+        try{r=window[f]&&window[f]();}catch(e){}
+        mode=p;
+        Promise.resolve(r).then(done,done);
+      },i*350);});
+    }
+    function armWarm(){
+      var n=0,iv=setInterval(function(){
+        n++;var b=document.getElementById('ptab-admin');
+        if(b&&b.offsetParent!==null&&document.getElementById('atab-content-roster')){clearInterval(iv);setTimeout(warm,600);}
+        else if(n>90)clearInterval(iv);
+      },1000);
     }
     function hookTab(){
       var o=window.switchAdminTab;
@@ -29039,7 +29275,7 @@ function ufaApplyExpand() {
         mode='tab';var r;
         try{r=o.apply(this,arguments);}finally{mode='act';}
         setTimeout(setEnd,60);setTimeout(setEnd,400);
-        setTimeout(warm,1500);
+        setTimeout(warm,200);
         return r;
       };
       w.__ufaT=true;window.switchAdminTab=w;
@@ -29047,6 +29283,7 @@ function ufaApplyExpand() {
     document.addEventListener('scroll',function(e){var t=e.target;if(t&&t.classList&&t.classList.contains('admin-tab-nav'))setEnd();},true);
     window.addEventListener('resize',setEnd);
     function init(){wrapAll();hookTab();setEnd();}
+    armWarm();
     init();
     document.addEventListener('DOMContentLoaded',init);
     window.addEventListener('load',function(){init();setTimeout(init,800);});
@@ -29089,7 +29326,7 @@ function ufaApplyExpand() {
         put((0).toFixed(dec));
         function step(ts){
           if(t0===null)t0=ts;
-          var p=Math.min(1,(ts-t0)/1000),e=1-Math.pow(1-p,3);
+          var p=Math.min(1,(ts-t0)/1400),e=1-Math.pow(1-p,3);
           if(p<1){put((target*e).toFixed(dec));raf=requestAnimationFrame(step);}
           else{put(t);busy=false;}
         }
@@ -29099,6 +29336,90 @@ function ufaApplyExpand() {
     }
     function init(){IDS.forEach(function(id){var el=document.getElementById(id);if(el)watch(el);});}
     init();document.addEventListener('DOMContentLoaded',init);window.addEventListener('load',init);
+  }catch(e){}
+})();
+/* ── Admin: summary band, icon chips on section labels, avatar initials in member tables ── */
+(function(){
+  try{
+    var root=null;
+    function svg(p){return '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';}
+    var IC={
+      cal:svg('<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>'),
+      trophy:svg('<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M9 20h6"/>'),
+      users:svg('<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 2.7-5 6-5s6 2 6 5M16 5a3 3 0 0 1 0 6M18 15c2 .6 3 2.2 3 5"/>'),
+      bell:svg('<path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15zM10 21h4"/>'),
+      clock:svg('<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>'),
+      file:svg('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5"/>'),
+      heart:svg('<path d="M12 20s-7-4.3-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.7-7 10-7 10z"/>'),
+      chart:svg('<path d="M5 20V10M12 20V4M19 20v-7"/>'),
+      mail:svg('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>'),
+      gear:svg('<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>'),
+      dot:svg('<circle cx="12" cy="12" r="3"/>')
+    };
+    function pick(t){
+      t=t.toLowerCase();
+      if(/attend|event|session|calendar|date|booking/.test(t))return 'cal';
+      if(/point|role|leader|rank/.test(t))return 'trophy';
+      if(/member|roster|people|student|who/.test(t))return 'users';
+      if(/announce|notif|alert|banner/.test(t))return 'bell';
+      if(/hour|time|slot|availab|cycle|semester/.test(t))return 'clock';
+      if(/resume|file|upload|document/.test(t))return 'file';
+      if(/famil|mentor|big|little/.test(t))return 'heart';
+      if(/engage|trend|analytic|count|total/.test(t))return 'chart';
+      if(/email|mail|message/.test(t))return 'mail';
+      if(/setting|config|site/.test(t))return 'gear';
+      return 'dot';
+    }
+    function chips(){
+      if(!root)return;
+      var list=root.querySelectorAll('.ufa-label:not([data-ic]), #atab-content-analytics div[style*="grid-template-columns:1fr 1fr"] > div > div:first-child:not([data-ic])');
+      for(var i=0;i<list.length;i++){
+        var el=list[i];el.setAttribute('data-ic','1');
+        if(el.closest('[data-ic-skip]'))continue;
+        var sp=document.createElement('span');sp.className='adm-ic';sp.innerHTML=IC[pick(el.textContent||'')];
+        el.insertBefore(sp,el.firstChild);
+      }
+    }
+    var PAL=[['#E1F5EE','#085041'],['#FBEAF0','#72243E'],['#EEEDFE','#3C3489'],['#E6F1FB','#0C447C'],['#FAEEDA','#633806']];
+    function avatars(){
+      var cells=document.querySelectorAll('#roster-table tbody td:first-child:not([data-av]), #resume-admin-table tbody td:first-child:not([data-av])');
+      for(var i=0;i<cells.length;i++){
+        var c=cells[i];c.setAttribute('data-av','1');
+        if(c.colSpan>1||c.children.length)continue;
+        var nm=(c.textContent||'').trim();if(nm.length<2||nm.length>60)continue;
+        var parts=nm.split(/\s+/),ini=(parts[0][0]+(parts.length>1?parts[parts.length-1][0]:'')).toUpperCase();
+        var h=0;for(var k=0;k<nm.length;k++)h=(h*31+nm.charCodeAt(k))>>>0;
+        var p=PAL[h%PAL.length];
+        c.innerHTML='<div class="adm-nm"><span class="adm-av" style="background:'+p[0]+';color:'+p[1]+'">'+ini+'</span><span>'+nm.replace(/</g,'&lt;')+'</span></div>';
+      }
+    }
+    function band(){
+      if(document.getElementById('ufa-adm-band')||!root)return;
+      var b=document.createElement('div');b.id='ufa-adm-band';b.className='adm-band';
+      b.innerHTML='<div><small>Members</small><span id="ab-m">&mdash;</span></div><div><small>Check-ins</small><span id="ab-c">&mdash;</span></div><div><small>Avg points</small><span id="ab-a">&mdash;</span></div><div><small>Pending approvals</small><span id="ab-p" class="warn">&mdash;</span></div>';
+      root.insertBefore(b,root.children[1]||null);
+    }
+    function val(id){var e=document.getElementById(id);var t=e?(e.textContent||'').trim():'';return t;}
+    function setv(id,t){var e=document.getElementById(id);if(e&&t&&e.textContent!==t)e.textContent=t;}
+    function tick(){
+      root=document.getElementById('ptab-content-admin');if(!root)return;
+      band();chips();avatars();
+      if(root.offsetParent===null)return;
+      setv('ab-m',val('analytics-total-members'));
+      setv('ab-c',val('analytics-total-checkins'));
+      setv('ab-a',val('analytics-avg-points'));
+      var pb=document.getElementById('approvals-badge');
+      var pt=pb&&pb.style.display!=='none'?(pb.textContent||'').trim():'0';
+      setv('ab-p',pt||'0');
+    }
+    var raf=0;
+    function soon(){cancelAnimationFrame(raf);raf=requestAnimationFrame(tick);}
+    function start(){
+      root=document.getElementById('ptab-content-admin');if(!root)return;
+      new MutationObserver(soon).observe(root,{childList:true,subtree:true,characterData:true});
+      tick();setInterval(tick,2000);
+    }
+    if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
   }catch(e){}
 })();
 /* ── Mock Interview: stop counting when nobody is there ── */
@@ -29560,7 +29881,7 @@ document.addEventListener('click', function (e) {
         var el = row.lastElementChild; if (!el || el.dataset.cu) return;
         var m = /^(-?\d+(?:\.\d+)?) pts?$/.exec(el.textContent.trim()); if (!m) return;
         el.dataset.cu = '1';
-        var end = parseFloat(m[1]), dec = (m[1].split('.')[1] || '').length, t0 = performance.now(), dur = 900;
+        var end = parseFloat(m[1]), dec = (m[1].split('.')[1] || '').length, t0 = performance.now(), dur = 1300;
         (function step(now) {
           var k = Math.min(1, (now - t0) / dur), v = end * (1 - Math.pow(1 - k, 3));
           el.textContent = v.toFixed(dec) + ' pt' + (end !== 1 ? 's' : '');
