@@ -7436,15 +7436,15 @@ html body:not(#u) .ufa-notag { padding-top: 38px !important; }
   to { -webkit-mask-image: linear-gradient(90deg, #000 44%, transparent 56%); mask-image: linear-gradient(90deg, #000 44%, transparent 56%); -webkit-mask-position: 16% 0; mask-position: 16% 0; }
 }
 html body:not(#u) .reveal.page-hero-title { width: fit-content; max-width: 100%; box-sizing: content-box; padding-right: .12em; margin-right: -.12em; opacity: 1; translate: none; transition: none !important; -webkit-mask-size: 300% 100% !important; mask-size: 300% 100% !important; -webkit-mask-repeat: no-repeat !important; mask-repeat: no-repeat !important; -webkit-mask-image: linear-gradient(90deg, #000 44%, transparent 56%); mask-image: linear-gradient(90deg, #000 44%, transparent 56%); -webkit-mask-position: 100% 0; mask-position: 100% 0; }
-html body:not(#u) .reveal.visible.page-hero-title { -webkit-mask-image: none; mask-image: none; -webkit-mask-position: 0% 0; mask-position: 0% 0; animation: ufaSoftWipe 1.1s cubic-bezier(.35,.3,.35,1) backwards; }
+html body:not(#u) .reveal.visible.page-hero-title { -webkit-mask-image: none; mask-image: none; -webkit-mask-position: 0% 0; mask-position: 0% 0; animation: ufaSoftWipe 1.4s cubic-bezier(.35,.3,.35,1) backwards; }
 /* Home hero headline: the same soft wipe in place of the fade-up (still held by ufa-hold until the layout is final) */
-html body #page-home .hero h1 { opacity: 1; transform: none; width: fit-content; max-width: 100%; -webkit-mask-size: 300% 100%; mask-size: 300% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; animation: ufaSoftWipe .9s cubic-bezier(.35,.3,.35,1) .1s backwards; }
+html body #page-home .hero h1 { opacity: 1; transform: none; width: fit-content; max-width: 100%; -webkit-mask-size: 300% 100%; mask-size: 300% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; animation: ufaSoftWipe 1.4s cubic-bezier(.35,.3,.35,1) .1s backwards; }
 /* The caption and buttons follow the headline instead of arriving before it */
-html body #page-home .hero .hero-sub { animation-delay: .5s; }
-html body #page-home .hero .hero-btns { animation-delay: .65s; }
+html body #page-home .hero .hero-sub { animation-delay: .9s; }
+html body #page-home .hero .hero-btns { animation-delay: 1.05s; }
 /* Content under a hero waits for the headline: held while the page is settling, then a short delay on arrival */
 html.ufa-hold .reveal:not(.page-hero-title):not(.page-eyebrow) { opacity: 0 !important; }
-html body.ufa-entering:not(#u) .reveal:not(.page-hero-title):not(.page-eyebrow):not(#u) { transition-delay: calc(.35s + var(--rd, 0s) * .9) !important; }
+html body.ufa-entering:not(#u) .reveal:not(.page-hero-title):not(.page-eyebrow):not(#u) { transition-delay: .35s !important; }
 /* Section headings no longer wipe in: they fade in place like the paragraphs around them */
 html body:not(#u) .reveal:is(h1, h2, .section-title):not(.page-hero-title):not(.hero-title) { -webkit-mask-image: none !important; mask-image: none !important; width: auto !important; padding-right: 0 !important; margin-right: 0 !important; opacity: 0; translate: none; transition: opacity .7s ease !important; }
 html body:not(#u) .reveal.visible:is(h1, h2, .section-title):not(.page-hero-title):not(.hero-title) { opacity: 1; }
@@ -7745,7 +7745,7 @@ html body .admin-tab-nav, html body #resources-filter, html body #leaderboard-ev
 html body .about-hero, html body .why-hero { background-size: 100% 100%, var(--iw) auto !important; background-position: 0 0, 50% clamp(calc(var(--H) - var(--ar) * var(--iw)), var(--mid), 0px) !important; }
 
 /* Rows of cards, photos and logos reveal left to right (delays are set by the script) */
-html body .reveal.visible { transition-delay: calc(var(--rd, 0s) * .9); }
+html body .reveal.visible { transition-delay: calc(var(--rd, 0s) * .55); }
 
 /* "Applications closed" pill: always one line (shorter wording on phones) */
 html body .iv-open-note { white-space: nowrap; max-width: 100%; box-sizing: border-box; overflow: hidden; text-overflow: clip; }
@@ -7806,8 +7806,6 @@ html body #page-portal .ufa-contact-actions .ufa-btn-ghost { flex: 1 1 calc(50% 
   html body:not(#u) nav .nav-logo-short { display: inline; font-family: var(--font-display); font-size: 21px; font-weight: 500; letter-spacing: .04em; line-height: 1; color: #fff; }
 }
 @media (min-width: 1280px) and (max-width: 1365.98px) { html body:not(#u) nav { padding-left: 32px !important; padding-right: 32px !important; } }
-/* Teams "Applications closed" pill: fades in just after the label above it instead of showing before everything else (a CSS animation, so it can never get stuck hidden) */
-@media (prefers-reduced-motion: no-preference) { html body #page-teams.active .iv-open-note { animation: ufaFade .4s ease .45s backwards; } }
 /* Home stat labels on phones and tablets: 12px (shown at about 10.8px after the 90% phone text scale) instead of 10px, wrapping onto a second line rather than shrinking */
 @media (max-width: 768px) { html body .stats-bar .stat-label { font-size: 12px !important; letter-spacing: .05em !important; white-space: normal !important; text-wrap: balance; line-height: 1.35 !important; } }
 /* Home stats on phones: more room inside each cell, and the numbers scale down a little on the narrowest phones so they never crowd the screen edge or the dividers */
@@ -7817,8 +7815,6 @@ html body #page-portal .ufa-contact-actions .ufa-btn-ghost { flex: 1 1 calc(50% 
 }
 /* narrow phones: all three labels break the same way (Active / members, Placement / firms, Began as / analysts) instead of one staying on a line */
 @media (max-width: 480px) { html body .stats-bar .stat-label { max-width: 7.6em; margin-left: auto !important; margin-right: auto !important; } }
-/* Home stats wait for the hero: when the page arrives they fade in after the hero buttons (0.65s + 0.4s), left to right, instead of before the caption and buttons above them */
-html body.ufa-entering:not(#u) #page-home .stats-bar .stat-cell.reveal:not(#u) { transition-delay: calc(.7s + var(--rd, 0s) * .9) !important; }
 /* Home mission quote on phones and tablets: the closing quote mark hangs past the text, so the text stops a little short on the right and the mark stays inside the page margin */
 @media (max-width: 768px) { html body .mission-quote { padding-right: 20px !important; box-sizing: border-box; } }
 /* Footer sponsor heading: one line; "Supported by" when "Proudly supported by" would wrap (the script below decides) */
@@ -30676,51 +30672,6 @@ document.addEventListener('click', function (e) {
       sync();
     }
   } catch (err) { if (window.console) console.warn('ufa-team-pub', err); }
-})();
-</script>
-<script>
-/* ── Dec 22: home stats count up from 0 each time the stats bar comes into view ── */
-(function () {
-  try {
-    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    function finalText(el) { return (el.getAttribute('data-target') || '') + (el.getAttribute('data-suffix') || ''); }
-    function run(cell) {
-      var el = cell.querySelector('.stat-num[data-target]'); if (!el) return;
-      var target = parseFloat(el.getAttribute('data-target'));
-      if (reduce || !isFinite(target) || target <= 0) { el.textContent = finalText(el); return; }
-      cancelAnimationFrame(el._cuRaf);
-      var suffix = el.getAttribute('data-suffix') || '', t0 = null, dur = 1100;
-      el.textContent = '0' + suffix;
-      function step(ts) {
-        if (t0 === null) t0 = ts;
-        var p = Math.min(1, (ts - t0) / dur), e = 1 - Math.pow(1 - p, 3);
-        if (p < 1) { el.textContent = Math.round(target * e) + suffix; el._cuRaf = requestAnimationFrame(step); }
-        else el.textContent = finalText(el);    // site settings may have changed the number mid-count
-      }
-      el._cuRaf = requestAnimationFrame(step);
-    }
-    // start counting when the cell actually starts fading in (it may be waiting for the hero above it)
-    function later(cell) {
-      clearTimeout(cell._cuT);
-      var d = parseFloat(getComputedStyle(cell).transitionDelay) || 0;
-      var el = cell.querySelector('.stat-num[data-target]');
-      if (el && d > 0 && !reduce) el.textContent = '0' + (el.getAttribute('data-suffix') || '');
-      cell._cuT = setTimeout(function () { run(cell); }, d * 1000);
-    }
-    function wire() {
-      document.querySelectorAll('.stats-bar .stat-cell').forEach(function (cell) {
-        if (cell._cuW) return; cell._cuW = 1;
-        var was = cell.classList.contains('visible');
-        if (was) later(cell);
-        new MutationObserver(function () {
-          var now = cell.classList.contains('visible');
-          if (now && !was) later(cell);
-          was = now;
-        }).observe(cell, { attributes: true, attributeFilter: ['class'] });
-      });
-    }
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire); else wire();
-  } catch (e) { if (window.console) console.warn('ufa-stat-count', e); }
 })();
 </script>
 <script>
