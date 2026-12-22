@@ -7566,6 +7566,41 @@ html body nav .nav-logo-short, html body nav .nav-join-m { display: none; }
 html body:not(#u) .footer-bottom-text, html body:not(#u) .footer-bottom-links a { font-size: 13px !important; color: rgba(255,255,255,.72) !important; }
 html body:not(#u) .footer-bottom-links a:hover { color: #fff !important; }
 html body:not(#u) .board-role { font-size: 13.5px; color: #3A4A3A; }
+
+/* ══ Dec 22: lighter heroes. The flat tint layers are gone; only a soft shade at the bottom stays, so the white text still reads ══ */
+@media (min-width: 1101px) {
+  html body:not(#u) #page-home .hero .hero-overlay { background: linear-gradient(to top, rgba(20,24,20,.92) 0%, rgba(20,24,20,.4) 28%, rgba(20,24,20,0) 58%), linear-gradient(to right, rgba(20,24,20,.6) 0%, rgba(20,24,20,.3) 34%, rgba(20,24,20,0) 55%) !important; }
+}
+html body:not(#u) .about-hero-overlay { background: linear-gradient(to top, rgba(20,36,20,.5) 0%, rgba(20,36,20,.12) 45%, rgba(20,36,20,0) 75%) !important; }
+html body:not(#u) .why-hero-overlay { background: transparent !important; }
+html body:not(#u) .teams-hero-overlay { background: linear-gradient(to top, rgba(20,36,20,.6) 0%, rgba(20,36,20,.2) 40%, rgba(20,36,20,0) 70%), linear-gradient(to right, rgba(20,36,20,.5) 0%, rgba(20,36,20,.18) 40%, rgba(20,36,20,0) 60%) !important; }
+html body:not(#u) .join-hero::after { background: linear-gradient(to top, rgba(20,36,20,.7) 0%, rgba(20,36,20,.32) 35%, rgba(20,36,20,0) 70%) !important; }
+html body:not(#u) :is(.about-hero, .why-hero, .team-detail-hero, .join-hero, .pub-hero, .contact-hero) :is(.page-eyebrow, .page-hero-title, p) { text-shadow: 0 1px 14px rgba(10,18,10,.35); }
+
+/* Page heroes (all but Home) share one height at every screen size: Publications and Contact no longer get extra height */
+@media (min-width: 901px) { html body:not(#u) :is(.pub-hero, .contact-hero) { --H: min(max(60vh, 400px), 46vw); } }
+@media (max-width: 900px) { html body:not(#u) :is(.pub-hero, .contact-hero) { --H: min(clamp(190px, 42vw, 380px), 60vh); } }
+
+/* Hero text lines up with the logo and page content on wide monitors (the old rule measured with the scrollbar included, 8px off) */
+@media (min-width: 1700px) {
+  html body:not(#u) :is(.hero-content, .about-hero-content, .why-hero-content, .teams-hero-content, .join-hero-content, .pub-hero-content, .contact-hero-content) { margin-left: max(0px, calc((100% - 1560px) / 2 - 72px)) !important; }
+}
+/* Same space under the hero text on every page: 42px, and 24px on phones */
+html body:not(#u) #page-home .hero .hero-content { padding-bottom: 42px !important; }
+@media (max-width: 768px) {
+  html body:not(#u) #page-home .hero .hero-content, html body:not(#u) .contact-hero-content { padding-bottom: 24px !important; }
+}
+/* Photos framed by the people-first script keep their gentle zoom on hover */
+html body .team-card:hover img[data-ufa-focus] { --ufa-hz: 1.04; }
+
+/* Home stats count up: digits keep a fixed width so the number does not wobble while it counts */
+html body .stat-num[data-target] { font-variant-numeric: tabular-nums; }
+/* Home program cards, three across on tablets (600–768px): one frame shape for all three photos.
+   The phone framing script gives each image its own ratio, which left the Analyst photo much shorter. */
+@media (min-width: 600px) and (max-width: 768px) {
+  html body:not(#u) .teams-grid .team-card-img { aspect-ratio: 5 / 3 !important; height: auto !important; }
+  html body:not(#u) .teams-grid .team-card-img img { width: 100% !important; height: 100% !important; }
+}
 </style>
 <style id="ufa-motion">
 /* ═══ ufa-motion: small, quick interactions (all off when the visitor prefers reduced motion) ═══ */
@@ -30524,6 +30559,154 @@ document.addEventListener('click', function (e) {
       sync();
     }
   } catch (err) { if (window.console) console.warn('ufa-team-pub', err); }
+})();
+</script>
+<script>
+/* ── Dec 22: home stats count up from 0 each time the stats bar comes into view ── */
+(function () {
+  try {
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function finalText(el) { return (el.getAttribute('data-target') || '') + (el.getAttribute('data-suffix') || ''); }
+    function run(cell) {
+      var el = cell.querySelector('.stat-num[data-target]'); if (!el) return;
+      var target = parseFloat(el.getAttribute('data-target'));
+      if (reduce || !isFinite(target) || target <= 0) { el.textContent = finalText(el); return; }
+      cancelAnimationFrame(el._cuRaf);
+      var suffix = el.getAttribute('data-suffix') || '', t0 = null, dur = 1600;
+      el.textContent = '0' + suffix;
+      function step(ts) {
+        if (t0 === null) t0 = ts;
+        var p = Math.min(1, (ts - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+        if (p < 1) { el.textContent = Math.round(target * e) + suffix; el._cuRaf = requestAnimationFrame(step); }
+        else el.textContent = finalText(el);    // site settings may have changed the number mid-count
+      }
+      el._cuRaf = requestAnimationFrame(step);
+    }
+    function wire() {
+      document.querySelectorAll('.stats-bar .stat-cell').forEach(function (cell) {
+        if (cell._cuW) return; cell._cuW = 1;
+        var was = cell.classList.contains('visible');
+        if (was) run(cell);
+        new MutationObserver(function () {
+          var now = cell.classList.contains('visible');
+          if (now && !was) run(cell);
+          was = now;
+        }).observe(cell, { attributes: true, attributeFilter: ['class'] });
+      });
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire); else wire();
+  } catch (e) { if (window.console) console.warn('ufa-stat-count', e); }
+})();
+</script>
+<script>
+/* ── Dec 22: people-first photo framing at every screen size ──
+   Each photo lists where its people are, as fractions of the photo: [left, top of heads, right, lowest part that must show].
+   At any frame size the script picks the zoom and position that keep the whole group in view, leave natural room above
+   the heads (head share of the frame), and trim empty background around them. Zoom is capped so photos never go soft. */
+(function () {
+  try {
+    var PHOTOS = [
+      // [ selector, [x0, headTop, x1, mustShowTo], room above heads, max zoom, (optional) nothing below this line shows ]
+      ['img[src*="teams-card-analyst"]',             [0.03, 0.46, 0.97, 0.84], 0.13, 1.7],
+      ['img[src*="teams-card-consulting"]',          [0.03, 0.29, 0.97, 0.72], 0.13, 1.7],
+      ['img[src*="home-strip-board-dinner-right"]',  [0.19, 0.40, 0.98, 0.82], 0.12, 1.7],
+      ['img[src*="analyst-case-competition"]',       [0.03, 0.48, 0.97, 0.84], 0.13, 1.7],
+      ['img[src*="consulting-split"]',               [0.06, 0.33, 0.96, 0.64], 0.13, 1.6],
+      ['img[src*="home-board-dinner-2"]',            [0.00, 0.32, 1.00, 0.86], 0.10, 1.5],
+      // Original skating photo: the frame always ends above the person seated at the front (her hair starts at 73%).
+      // The re-cropped upload (wider than 2:1) already ends above her, so it uses the second set of numbers.
+      // (more skyline above the heads on the original keeps the zoom low enough that nobody at the sides is cut)
+      ['img[src*="investment-social"]',              [0.08, 0.31, 0.92, 0.66], 0.20, 1.8, 0.72, [[0.08, 0.43, 0.92, 0.96], 0.12]],
+      ['.join-hero',                                 [0.11, 0.41, 0.86, 0.80], 0.12, 1.6]
+    ];
+    var nat = {};
+    function natural(u, cb) {
+      if (nat[u]) return cb(nat[u]);
+      var i = new Image();
+      i.onload = function () { nat[u] = [i.naturalWidth, i.naturalHeight]; cb(nat[u]); };
+      i.src = u;
+    }
+    function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+    // Source window (in image pixels) and scale for a W x H frame
+    function solve(W, H, nw, nh, f, room, maxZ, lim) {
+      var c = Math.max(W / nw, H / nh);
+      var sW = W / ((f[2] - f[0]) * nw * 1.04);
+      var sH = H * (1 - room) / ((f[3] - f[1]) * nh);
+      var s = Math.min(sW, sH);
+      if (lim) s = Math.max(s, H * (1 - room) / ((lim - f[1]) * nh));
+      s = clamp(s, c, c * maxZ);
+      var sw = W / s, sh = H / s;
+      var sx = clamp((f[0] + f[2]) / 2 * nw - sw / 2, 0, nw - sw);
+      var sy = clamp(f[1] * nh - room * sh, 0, nh - sh);
+      if (lim && sy + sh > lim * nh) sy = Math.max(0, lim * nh - sh);   // keep the bottom edge above the line, even if heads sit higher
+      return { c: c, s: s, sx: sx, sy: sy, sw: sw, sh: sh };
+    }
+    var mo;
+    // writes only real changes, then drops this script's own change notices so the watcher never loops
+    function put(el, map) {
+      Object.keys(map).forEach(function (k) {
+        if (el.style.getPropertyValue(k) !== map[k] || el.style.getPropertyPriority(k) !== 'important') el.style.setProperty(k, map[k], 'important');
+      });
+      if (mo) mo.takeRecords();
+    }
+    function frameImg(img, f, room, maxZ, lim) {
+      var W = img.clientWidth, H = img.clientHeight, nw = img.naturalWidth, nh = img.naturalHeight;
+      if (!W || !H || !nw || !nh) return;
+      var r = solve(W, H, nw, nh, f, room, maxZ, lim);
+      var cw = W / r.c, ch = H / r.c;
+      var cx = clamp(r.sx + r.sw / 2 - cw / 2, 0, nw - cw), cy = clamp(r.sy + r.sh / 2 - ch / 2, 0, nh - ch);
+      var k = r.s / r.c, dx = (r.sx - cx) * r.c, dy = (r.sy - cy) * r.c;
+      if (!img.hasAttribute('data-ufa-focus')) img.setAttribute('data-ufa-focus', '');
+      put(img, {
+        'object-fit': 'cover',
+        'object-position': (-cx * r.c).toFixed(1) + 'px ' + (-cy * r.c).toFixed(1) + 'px',
+        'transform-origin': '0px 0px',
+        // the hover zoom (--ufa-hz) scales around the frame's centre
+        'transform': 'translate(' + (W / 2) + 'px, ' + (H / 2) + 'px) scale(var(--ufa-hz, 1)) translate(' + (-W / 2) + 'px, ' + (-H / 2) + 'px) translate(' + (-k * dx).toFixed(1) + 'px, ' + (-k * dy).toFixed(1) + 'px) scale(' + k.toFixed(4) + ')'
+      });
+    }
+    function frameBg(el, f, room, maxZ, lim) {
+      var m = getComputedStyle(el).backgroundImage.match(/url\("?([^")]+)"?\)/);
+      if (!m) return;
+      var W = el.clientWidth, H = el.clientHeight;
+      if (!W || !H) return;
+      natural(m[1], function (n) {
+        var r = solve(W, H, n[0], n[1], f, room, maxZ, lim);
+        put(el, {
+          'background-size': (n[0] * r.s).toFixed(1) + 'px auto',
+          'background-position': (-r.sx * r.s).toFixed(1) + 'px ' + (-r.sy * r.s).toFixed(1) + 'px'
+        });
+      });
+    }
+    function one(el, p) {
+      if (el.tagName === 'IMG') {
+        if (!el.complete) return;
+        if (p[5] && el.naturalWidth && el.naturalHeight / el.naturalWidth < 0.55) frameImg(el, p[5][0], p[5][1], p[3], 0);
+        else frameImg(el, p[1], p[2], p[3], p[4]);
+      } else frameBg(el, p[1], p[2], p[3], p[4]);
+    }
+    var ro = window.ResizeObserver ? new ResizeObserver(function (es) { es.forEach(function (e) { if (e.target._ufaP) one(e.target, e.target._ufaP); }); }) : null;
+    mo = new MutationObserver(function (ms) { ms.forEach(function (m) { var t = m.target; if (t._ufaP) one(t, t._ufaP); }); });
+    function all() {
+      PHOTOS.forEach(function (p) {
+        document.querySelectorAll(p[0]).forEach(function (el) {
+          if (!el._ufaP) {
+            el._ufaP = p;
+            if (ro) ro.observe(el);
+            mo.observe(el, { attributes: true, attributeFilter: ['style'] });   // other framing scripts rewrite style; reapply after them
+            if (el.tagName === 'IMG') el.addEventListener('load', function () { one(el, p); });
+          }
+          one(el, p);
+        });
+      });
+    }
+    var t;
+    function soon() { clearTimeout(t); t = setTimeout(all, 60); }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', all); else all();
+    window.addEventListener('load', soon);
+    window.addEventListener('resize', soon);
+    document.addEventListener('click', soon, true);   // page and tab switches
+  } catch (e) { if (window.console) console.warn('ufa-photo-focus', e); }
 })();
 </script>
 </body>
