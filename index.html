@@ -494,7 +494,7 @@
    get clipped at the edge of the window in that in-between range,
    collapse to the hamburger menu earlier. The true mobile breakpoint
    below still applies its own (more specific) sizing on top of this. */
-@media (max-width: 1330px) {
+@media (max-width: 1079.98px) {
   .hamburger {
     display: flex !important;
     flex-direction: column;
@@ -3619,10 +3619,10 @@ button[onclick="pubFlipbookNext()"]:hover {
    highlighted forever — navigate to Publications and "Why UFA" still looked
    selected. Neutralise hover wherever there's no real pointer; .active (set
    by showPage) now provides the genuine current-page indicator instead. */
-/* Scoped to the drawer breakpoint too — above 1330px the nav is a horizontal
+/* Scoped to the drawer breakpoint too — above 1079px the nav is a horizontal
    bar with its own padding, and a touch laptop/tablet shouldn't inherit the
    drawer's 28px indent. */
-@media (hover: none) and (max-width: 1330px) {
+@media (hover: none) and (max-width: 1079.98px) {
   .nav-links a:hover {
     background: transparent;
     padding-left: 28px;
@@ -3636,7 +3636,7 @@ button[onclick="pubFlipbookNext()"]:hover {
 
 /* Current-page marker in the mobile drawer. Scoped to the drawer breakpoint so
    the desktop nav keeps its existing, subtler treatment. */
-@media (max-width: 1330px) {
+@media (max-width: 1079.98px) {
   .nav-links a.active {
     color: #fff;
     background: rgba(255,255,255,0.10);
@@ -3754,7 +3754,7 @@ button[onclick="pubFlipbookNext()"]:hover {
 .contact-hero     { --ar: .667; --y0: .23; --bh: .51; --bw: .92; }
 
 /* ── HAMBURGER: bigger and bolder, and grows a little on tablets so it is never tiny ── */
-@media (max-width: 1330px) {
+@media (max-width: 1079.98px) {
   .hamburger { --hw: clamp(30px, 3.6vw, 42px); width: var(--hw) !important; height: calc(var(--hw) * .72) !important; min-width: 30px; }
   .hamburger span { height: 3px !important; }
   .hamburger.open span:nth-child(1) { transform: translateY(calc((var(--hw) * .72 - 3px) / 2)) rotate(45deg) !important; }
@@ -5246,8 +5246,8 @@ button[onclick="pubFlipbookNext()"]:hover {
    between two separator lines. Vertical rhythm is unchanged because the
    links already carry 14px of their own top/bottom padding.
 
-   The desktop bar (>1330px) keeps its 16px gap and is untouched. --------- */
-@media (max-width: 1330px) {
+   The desktop bar (>1079px) keeps its 16px gap and is untouched. --------- */
+@media (max-width: 1079.98px) {
   nav .nav-links {
     gap: 0 !important;
     row-gap: 0 !important;
@@ -7398,7 +7398,7 @@ html body #ptab-content-admin #roster-table td { font-size: 12.5px !important; }
 html body #ptab-content-admin #roster-table select { max-width: 132px !important; }
 
 /* Round 2c: slimmer, evenly spaced hamburger and a clean X; no boxed outline; no full-width underline inside the open menu */
-@media (max-width: 1330px) {
+@media (max-width: 1079.98px) {
   html body .hamburger { --hw: 28px; width: 28px !important; min-width: 28px; height: 18px !important; border-radius: 4px; -webkit-tap-highlight-color: transparent; }
   html body .hamburger span { height: 2px !important; border-radius: 2px; }
   html body .hamburger.open span:nth-child(1) { transform: translateY(8px) rotate(45deg) !important; }
@@ -7412,7 +7412,7 @@ html body #ptab-content-admin #roster-table select { max-width: 132px !important
 html body #ptab-content-admin #roster-table :is(td, th) { padding-left: 5px !important; padding-right: 5px !important; }
 html body #ptab-content-admin #roster-table select { max-width: 116px !important; }
 
-@media (min-width: 768px) and (max-width: 1330px) {
+@media (min-width: 768px) and (max-width: 1079.98px) {
   html body .hamburger { --hw: 32px; width: 32px !important; min-width: 32px; height: 20px !important; }
   html body .hamburger.open span:nth-child(1) { transform: translateY(9px) rotate(45deg) !important; }
   html body .hamburger.open span:nth-child(3) { transform: translateY(-9px) rotate(-45deg) !important; }
@@ -7436,7 +7436,7 @@ html body:not(#u) .ufa-notag { padding-top: 38px !important; }
   to { -webkit-mask-image: linear-gradient(90deg, #000 44%, transparent 56%); mask-image: linear-gradient(90deg, #000 44%, transparent 56%); -webkit-mask-position: 16% 0; mask-position: 16% 0; }
 }
 html body:not(#u) .reveal.page-hero-title { width: fit-content; max-width: 100%; box-sizing: content-box; padding-right: .12em; margin-right: -.12em; opacity: 1; translate: none; transition: none !important; -webkit-mask-size: 300% 100% !important; mask-size: 300% 100% !important; -webkit-mask-repeat: no-repeat !important; mask-repeat: no-repeat !important; -webkit-mask-image: linear-gradient(90deg, #000 44%, transparent 56%); mask-image: linear-gradient(90deg, #000 44%, transparent 56%); -webkit-mask-position: 100% 0; mask-position: 100% 0; }
-html body:not(#u) .reveal.visible.page-hero-title { -webkit-mask-image: none; mask-image: none; -webkit-mask-position: 0% 0; mask-position: 0% 0; animation: ufaSoftWipe 1.4s cubic-bezier(.35,.3,.35,1) backwards; }
+html body:not(#u) .reveal.visible.page-hero-title { -webkit-mask-image: none; mask-image: none; -webkit-mask-position: 0% 0; mask-position: 0% 0; animation: ufaSoftWipe 1.1s cubic-bezier(.35,.3,.35,1) backwards; }
 /* Home hero headline: the same soft wipe in place of the fade-up (still held by ufa-hold until the layout is final) */
 html body #page-home .hero h1 { opacity: 1; transform: none; width: fit-content; max-width: 100%; -webkit-mask-size: 300% 100%; mask-size: 300% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; animation: ufaSoftWipe 1.4s cubic-bezier(.35,.3,.35,1) .1s backwards; }
 /* The caption and buttons follow the headline instead of arriving before it */
@@ -7444,7 +7444,7 @@ html body #page-home .hero .hero-sub { animation-delay: .9s; }
 html body #page-home .hero .hero-btns { animation-delay: 1.05s; }
 /* Content under a hero waits for the headline: held while the page is settling, then a short delay on arrival */
 html.ufa-hold .reveal:not(.page-hero-title):not(.page-eyebrow) { opacity: 0 !important; }
-html body.ufa-entering:not(#u) .reveal:not(.page-hero-title):not(.page-eyebrow):not(#u) { transition-delay: .35s !important; }
+html body.ufa-entering:not(#u) .reveal:not(.page-hero-title):not(.page-eyebrow):not(#u) { transition-delay: calc(.35s + var(--rd, 0s) * .9) !important; }
 /* Section headings no longer wipe in: they fade in place like the paragraphs around them */
 html body:not(#u) .reveal:is(h1, h2, .section-title):not(.page-hero-title):not(.hero-title) { -webkit-mask-image: none !important; mask-image: none !important; width: auto !important; padding-right: 0 !important; margin-right: 0 !important; opacity: 0; translate: none; transition: opacity .7s ease !important; }
 html body:not(#u) .reveal.visible:is(h1, h2, .section-title):not(.page-hero-title):not(.hero-title) { opacity: 1; }
@@ -7551,10 +7551,10 @@ html body:not(#u) #placements-section .placement-logo-img.logo-visible { opacity
 html body:not(#u) #placements-section .placement-logo-img.logo-visible:hover { opacity: 1 !important; filter: none; transition: opacity .25s ease, translate .8s ease, filter .25s ease !important; }
 
 /* Nav: Join is the filled button and Member Portal the outlined one; each link keeps room for its bold width so nothing shifts */
-@media (min-width: 1331px) {
+@media (min-width: 1080px) {
   html body:not(#u) nav .nav-links > li > a.nav-cta:not(.outline) { padding: 11px 17px !important; }
   html body:not(#u) nav .nav-links > li > a[data-t] { display: inline-grid !important; justify-items: center; }
-  html body:not(#u) nav .nav-links > li > a[data-t]::after { content: attr(data-t); font-weight: 600; height: 0; overflow: hidden; visibility: hidden; pointer-events: none; user-select: none; }
+  html body:not(#u) nav .nav-links > li > a[data-t]::after { content: attr(data-t); font-weight: 700; height: 0; overflow: hidden; min-width: max-content; visibility: hidden; pointer-events: none; user-select: none; }
   html body:not(#u) nav .nav-links > li > a.nav-cta[data-t]::after { font-weight: 700; }
 }
 /* Phone header: seal, UFA and a Join button beside the menu */
@@ -7604,8 +7604,8 @@ html body nav .nav-links a.active:not(.nav-cta) { font-weight: 700 !important; }
   html body:not(#u) :is(#page-join p a, #page-contact .contact-row-val a, #page-home .section-subtitle a, #page-about .board-name)::after { content: ''; position: absolute; left: -6px; right: -6px; top: 50%; height: 44px; transform: translateY(-50%); }
 }
 @media (max-width: 768px) {
-  /* Page hero titles: bigger on phones and tablets */
-  html body:not(#u) .page-hero-title { font-size: clamp(30px, 7.6vw, 40px) !important; line-height: 1.12 !important; }
+  /* Page hero titles on phones and tablets: scaled to the short phone banners (26px on the narrowest phones, up to 40px on tablets; section headings below stay a step smaller) */
+  html body:not(#u) .page-hero-title { font-size: clamp(26px, 7.4vw, 40px) !important; line-height: 1.12 !important; }
 }
 html body:not(#u) :is(.hero-eyebrow, .page-eyebrow) { color: #fff !important; font-weight: 700 !important; text-shadow: none !important; }
 /* The Home eyebrow was hidden at 768px and narrower by an old rule; it shows at every width now, like the other pages */
@@ -7745,7 +7745,7 @@ html body .admin-tab-nav, html body #resources-filter, html body #leaderboard-ev
 html body .about-hero, html body .why-hero { background-size: 100% 100%, var(--iw) auto !important; background-position: 0 0, 50% clamp(calc(var(--H) - var(--ar) * var(--iw)), var(--mid), 0px) !important; }
 
 /* Rows of cards, photos and logos reveal left to right (delays are set by the script) */
-html body .reveal.visible { transition-delay: calc(var(--rd, 0s) * .55); }
+html body .reveal.visible { transition-delay: calc(var(--rd, 0s) * .9); }
 
 /* "Applications closed" pill: always one line (shorter wording on phones) */
 html body .iv-open-note { white-space: nowrap; max-width: 100%; box-sizing: border-box; overflow: hidden; text-overflow: clip; }
@@ -7753,7 +7753,7 @@ html body .iv-open-note .ufa-pl-short { display: none; }
 @media (max-width: 640px) {
   html body .iv-open-note .ufa-pl-long { display: none; }
   html body .iv-open-note .ufa-pl-short { display: inline; }
-  html body .iv-open-note { font-size: clamp(8.5px, 3.1vw, 12.5px); letter-spacing: .02em; padding-left: clamp(8px, 2.6vw, 14px); padding-right: clamp(8px, 2.6vw, 14px); }
+  html body .iv-open-note { font-size: clamp(11.5px, 3.6vw, 13px); letter-spacing: .02em; padding-left: clamp(8px, 2.6vw, 14px); padding-right: clamp(8px, 2.6vw, 14px); }
 }
 
 /* stagger delay for the Why UFA placement logos */
@@ -7796,6 +7796,55 @@ html body #pub-flipbook-loading::after { content: ""; width: 150px; height: 4px;
 html body #page-portal .ufa-contact-actions { flex-wrap: wrap !important; }
 html body #page-portal .ufa-contact-actions .ufa-btn { flex: 1 1 100% !important; }
 html body #page-portal .ufa-contact-actions .ufa-btn-ghost { flex: 1 1 calc(50% - 4px) !important; }
+/* Laptop nav (1080-1440px): the full link bar shows instead of the hamburger. Links sit a little closer, and below 1280px the logo is the seal and "UFA" (as on phones) so all eight links fit */
+@media (min-width: 1080px) and (max-width: 1440.98px) {
+  html body:not(#u) nav .nav-links { gap: 10px !important; }
+  html body:not(#u) nav .nav-links > li > a[data-t]:not(.nav-cta) { padding-left: 7px !important; padding-right: 7px !important; }
+}
+@media (min-width: 1080px) and (max-width: 1279.98px) {
+  html body:not(#u) nav .nav-logo-text { display: none !important; }
+  html body:not(#u) nav .nav-logo-short { display: inline; font-family: var(--font-display); font-size: 21px; font-weight: 500; letter-spacing: .04em; line-height: 1; color: #fff; }
+}
+@media (min-width: 1280px) and (max-width: 1365.98px) { html body:not(#u) nav { padding-left: 32px !important; padding-right: 32px !important; } }
+/* Teams "Applications closed" pill: fades in just after the label above it instead of showing before everything else (a CSS animation, so it can never get stuck hidden) */
+@media (prefers-reduced-motion: no-preference) { html body #page-teams.active .iv-open-note { animation: ufaFade .4s ease .45s backwards; } }
+/* Home stat labels on phones and tablets: 12px (shown at about 10.8px after the 90% phone text scale) instead of 10px, wrapping onto a second line rather than shrinking */
+@media (max-width: 768px) { html body .stats-bar .stat-label { font-size: 12px !important; letter-spacing: .05em !important; white-space: normal !important; text-wrap: balance; line-height: 1.35 !important; } }
+/* Home stats on phones: more room inside each cell, and the numbers scale down a little on the narrowest phones so they never crowd the screen edge or the dividers */
+@media (max-width: 768px) {
+  html body .stats-bar .stat-cell { padding: 22px 10px 22px !important; }
+  html body .stats-bar .stat-num { font-size: clamp(27px, 10.4vw, 34px) !important; }
+}
+/* narrow phones: all three labels break the same way (Active / members, Placement / firms, Began as / analysts) instead of one staying on a line */
+@media (max-width: 480px) { html body .stats-bar .stat-label { max-width: 7.6em; margin-left: auto !important; margin-right: auto !important; } }
+/* Home stats wait for the hero: when the page arrives they fade in after the hero buttons (1.05s + 0.4s), left to right, instead of before the caption and buttons above them */
+html body.ufa-entering:not(#u) #page-home .stats-bar .stat-cell.reveal:not(#u) { transition-delay: calc(1.15s + var(--rd, 0s) * .9) !important; }
+/* Home mission quote on phones and tablets: the closing quote mark hangs past the text, so the text stops a little short on the right and the mark stays inside the page margin */
+@media (max-width: 768px) { html body .mission-quote { padding-right: 20px !important; box-sizing: border-box; } }
+/* Footer sponsor heading: one line; "Supported by" when "Proudly supported by" would wrap (the script below decides) */
+html body footer .ufa-sup-title { white-space: nowrap; }
+html body footer .ufa-sup-title .sup-short, html body footer .ufa-sup-title.is-short .sup-long { display: none; }
+html body footer .ufa-sup-title.is-short .sup-short { display: inline; }
+/* Footer copyright line and small headings: when they wrap, split them into even lines instead of leaving a word or two alone */
+html body footer .footer-bottom-text, html body .section-title, html body .page-hero-title, html body .section-subtitle { text-wrap: balance; }
+/* Contact page on phones: the column can shrink to the screen, so nothing runs into the right margin on the narrowest phones; very long email addresses may break */
+@media (max-width: 768px) { html body #page-contact .contact-grid { grid-template-columns: minmax(0, 1fr) !important; } html body #page-contact .contact-row-val { overflow-wrap: anywhere; } }
+/* Section headings on narrow phones: a step smaller than the page title above them (they were 28px, larger than the shortened page titles) */
+@media (max-width: 480px) { html body .section-title { font-size: clamp(23px, 6.6vw, 28px); } }
+/* Contact "Send message" button: label on one line */
+html body #contact-submit { white-space: nowrap; }
+/* Home hero on phones and small tablets: caption above the buttons, as on desktop (the older rule put the buttons first) */
+@media (max-width: 768px) { html body #page-home .hero .hero-sub { order: 1; margin: 10px 0 20px !important; } html body #page-home .hero .hero-btns { order: 2; margin-top: 0 !important; } }
+/* Home hero buttons: the label never wraps; on the narrowest phones the side padding shrinks so "Become a General Member" fits on one line */
+html body #page-home .hero .hero-btns a { white-space: nowrap; }
+@media (max-width: 359.98px) { html body #page-home .hero .hero-btns a { padding-left: 14px !important; padding-right: 14px !important; } }
+/* footer Instagram / LinkedIn buttons: stack on the narrowest phones so they don't run off the edge */
+@media (max-width: 330px) { html body footer .social-links { grid-template-columns: 1fr !important; } html body footer .social-link { min-width: 0; } }
+/* home eyebrow: always one line; the short wording is swapped in by the script when the full one would not fit */
+html body #page-home .hero .hero-eyebrow { white-space: nowrap !important; }
+html body #page-home .hero .hero-eyebrow .eb-short { display: none; }
+html body #page-home .hero .hero-eyebrow.is-short .eb-long { display: none; }
+html body #page-home .hero .hero-eyebrow.is-short .eb-short { display: inline; }
 html body #analytics-by-event, html body #analytics-by-role { max-height: 580px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(46,74,46,.35) transparent; }
 </style>
   
@@ -7838,7 +7887,7 @@ html body #analytics-by-event, html body #analytics-by-role { max-height: 580px;
     <div class="hero-overlay"></div>
     <div class="hero-content">
       <div class="hero-top">
-        <div class="hero-eyebrow">McCombs School of Business · UT Austin</div>
+        <div class="hero-eyebrow"><span class="eb-long">McCombs School of Business · UT Austin</span><span class="eb-short">McCombs · UT Austin</span></div>
         <h1>Break into finance.<br>Build your network.<br>Launch your career.</h1>
       </div>
       <div class="hero-bottom">
@@ -7891,7 +7940,7 @@ html body #analytics-by-event, html body #analytics-by-role { max-height: 580px;
   <span style="font-size: 4rem; font-family: var(--font-display); line-height: 1; margin-top: -10px; margin-right: 10px; flex-shrink: 0;">&ldquo;</span>
   
   <span>
-    To develop the next generation of finance professionals at UT, fostering a welcoming community, and empowering students to excel through hands-on experience, technical education, and meaningful industry relationships.
+    To develop the next generation of finance professionals at UT, fostering a welcoming community, and empowering students to excel through <bdi style="white-space:nowrap">hands-on</bdi> experience, technical education, and meaningful industry relationships.
     <span style="font-size: 4rem; font-family: var(--font-display); line-height: 0; vertical-align: -0.4em; margin-left: 4px;">&rdquo;</span>
   </span>
 
@@ -10225,7 +10274,7 @@ html body #analytics-by-event, html body #analytics-by-role { max-height: 580px;
 html body #page-portal .admin-tab-nav:not(#recruit-tab-nav){flex-wrap:nowrap !important;overflow-x:auto !important;overflow-y:hidden !important;scrollbar-width:none;padding-right:40px !important;}
 html body #page-portal .admin-tab-nav:not(#recruit-tab-nav) .admin-tab{flex:0 0 auto !important;white-space:nowrap !important;}
 html body #pub-flipbook-pagenum{display:inline-block !important;min-width:9.5em !important;text-align:center !important;font-variant-numeric:tabular-nums !important;}
-@media (max-width:380px){ html body .stats-bar .stat-label{ font-size:10px !important; letter-spacing:.04em !important; padding:0 4px !important; } }
+@media (max-width:380px){ html body .stats-bar .stat-label{ letter-spacing:.04em !important; padding:0 4px !important; } }
 
 /* Family meetup form: date and note boxes share one height; clear focus ring for the date picker */
 html body .fx-fam .fx-input, html body .fx-fam input[type="date"].fx-input { height: 46px !important; min-height: 46px !important; padding: 0 14px !important; font-size: 15px !important; line-height: 46px !important; box-sizing: border-box !important; }
@@ -22677,7 +22726,7 @@ async function toggleVisibility(uiKey, settingKey, turnOn) {
     </div>
     <!-- SPONSORS: to add one, copy the <a class="sponsor-logo-link"> below -->
     <div class="footer-sponsor">
-      <div class="footer-col-title">Proudly supported by</div>
+      <div class="footer-col-title ufa-sup-title"><span class="sup-long">Proudly supported by</span><span class="sup-short">Supported by</span></div>
       <div class="sponsor-logos">
         <a class="sponsor-logo-link" href="https://equitable.com" target="_blank" rel="noopener noreferrer">
           <img loading="lazy" src="https://cdn.texasufa.org/logos/equitable.png" alt="Equitable Advisors">
@@ -30335,7 +30384,7 @@ document.addEventListener('click', function (e) {
         var long = document.createElement('span'); long.className = 'ufa-pl-long';
         while (e.firstChild) long.appendChild(e.firstChild);
         var short = document.createElement('span'); short.className = 'ufa-pl-short';
-        short.appendChild(document.createTextNode('Applications closed \u00b7 reopens '));
+        short.appendChild(document.createTextNode('Closed \u00b7 reopens '));
         var st = document.createElement('span'); st.setAttribute('data-reopen-term', ''); st.textContent = term;
         short.appendChild(st);
         e.appendChild(long); e.appendChild(short);
@@ -30344,6 +30393,8 @@ document.addEventListener('click', function (e) {
     pills();
     window.addEventListener('load', pills);
     document.addEventListener('click', function () { setTimeout(pills, 80); }, true);
+    // Dec 22: site settings rewrite the note after load; re-apply the short phone wording whenever that happens
+    try { document.querySelectorAll('.iv-open-note--closed').forEach(function (n) { new MutationObserver(function () { setTimeout(pills, 0); }).observe(n, { childList: true }); }); } catch (e) {}
 
     /* ── 11. Home hero: headline and buttons always sit below the faces (any screen size) ── */
     var FACE = { y0: .18, y1: .47 };   // face band of the home photo, as a share of the photo height
@@ -30648,14 +30699,22 @@ document.addEventListener('click', function (e) {
       }
       el._cuRaf = requestAnimationFrame(step);
     }
+    // start counting when the cell actually starts fading in (it may be waiting for the hero above it)
+    function later(cell) {
+      clearTimeout(cell._cuT);
+      var d = parseFloat(getComputedStyle(cell).transitionDelay) || 0;
+      var el = cell.querySelector('.stat-num[data-target]');
+      if (el && d > 0 && !reduce) el.textContent = '0' + (el.getAttribute('data-suffix') || '');
+      cell._cuT = setTimeout(function () { run(cell); }, d * 1000);
+    }
     function wire() {
       document.querySelectorAll('.stats-bar .stat-cell').forEach(function (cell) {
         if (cell._cuW) return; cell._cuW = 1;
         var was = cell.classList.contains('visible');
-        if (was) run(cell);
+        if (was) later(cell);
         new MutationObserver(function () {
           var now = cell.classList.contains('visible');
-          if (now && !was) run(cell);
+          if (now && !was) later(cell);
           was = now;
         }).observe(cell, { attributes: true, attributeFilter: ['class'] });
       });
@@ -30791,6 +30850,33 @@ document.addEventListener('click', function (e) {
   window.addEventListener('load', sync);
   setTimeout(sync, 400);
   window.addEventListener('popstate', function () { setTimeout(sync, 60); });
+})();
+</script>
+<script>
+/* Dec 22: home eyebrow and footer sponsor heading stay on one line; each switches to its shorter wording when the full text would not fit */
+(function () {
+  function fit() {
+    var ft = document.querySelector('footer .ufa-sup-title');
+    if (ft && ft.getClientRects().length) {
+      ft.classList.remove('is-short');
+      // the column stretches to fit unwrapped text, so measure against the footer grid it sits in (and the screen)
+      var fl = ft.querySelector('.sup-long'), grid = ft.parentElement && ft.parentElement.parentElement;
+      if (fl && grid) {
+        var gr = grid.getBoundingClientRect(), gcs = getComputedStyle(grid);
+        var limit = Math.min(gr.right - parseFloat(gcs.paddingRight), document.documentElement.clientWidth - 16);
+        if (fl.getBoundingClientRect().right > limit + .5 || grid.scrollWidth > grid.clientWidth + 1) ft.classList.add('is-short');
+      }
+    }
+    var eb = document.querySelector('#page-home .hero .hero-eyebrow'); if (!eb) return;
+    var long = eb.querySelector('.eb-long'), box = eb.parentElement; if (!long || !box || !box.getClientRects().length) return;
+    eb.classList.remove('is-short');
+    var cs = getComputedStyle(box), room = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    if (long.getBoundingClientRect().width > room + .5) eb.classList.add('is-short');
+  }
+  fit();
+  window.addEventListener('resize', fit);
+  window.addEventListener('load', fit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 })();
 </script>
 </body>
