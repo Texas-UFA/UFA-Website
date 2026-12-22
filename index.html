@@ -7438,10 +7438,10 @@ html body:not(#u) .ufa-notag { padding-top: 38px !important; }
 html body:not(#u) .reveal.page-hero-title { width: fit-content; max-width: 100%; box-sizing: content-box; padding-right: .12em; margin-right: -.12em; opacity: 1; translate: none; transition: none !important; -webkit-mask-size: 300% 100% !important; mask-size: 300% 100% !important; -webkit-mask-repeat: no-repeat !important; mask-repeat: no-repeat !important; -webkit-mask-image: linear-gradient(90deg, #000 44%, transparent 56%); mask-image: linear-gradient(90deg, #000 44%, transparent 56%); -webkit-mask-position: 100% 0; mask-position: 100% 0; }
 html body:not(#u) .reveal.visible.page-hero-title { -webkit-mask-image: none; mask-image: none; -webkit-mask-position: 0% 0; mask-position: 0% 0; animation: ufaSoftWipe 1.1s cubic-bezier(.35,.3,.35,1) backwards; }
 /* Home hero headline: the same soft wipe in place of the fade-up (still held by ufa-hold until the layout is final) */
-html body #page-home .hero h1 { opacity: 1; transform: none; width: fit-content; max-width: 100%; -webkit-mask-size: 300% 100%; mask-size: 300% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; animation: ufaSoftWipe 1.4s cubic-bezier(.35,.3,.35,1) .1s backwards; }
+html body #page-home .hero h1 { opacity: 1; transform: none; width: fit-content; max-width: 100%; -webkit-mask-size: 300% 100%; mask-size: 300% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; animation: ufaSoftWipe .9s cubic-bezier(.35,.3,.35,1) .1s backwards; }
 /* The caption and buttons follow the headline instead of arriving before it */
-html body #page-home .hero .hero-sub { animation-delay: .9s; }
-html body #page-home .hero .hero-btns { animation-delay: 1.05s; }
+html body #page-home .hero .hero-sub { animation-delay: .5s; }
+html body #page-home .hero .hero-btns { animation-delay: .65s; }
 /* Content under a hero waits for the headline: held while the page is settling, then a short delay on arrival */
 html.ufa-hold .reveal:not(.page-hero-title):not(.page-eyebrow) { opacity: 0 !important; }
 html body.ufa-entering:not(#u) .reveal:not(.page-hero-title):not(.page-eyebrow):not(#u) { transition-delay: calc(.35s + var(--rd, 0s) * .9) !important; }
@@ -7817,8 +7817,8 @@ html body #page-portal .ufa-contact-actions .ufa-btn-ghost { flex: 1 1 calc(50% 
 }
 /* narrow phones: all three labels break the same way (Active / members, Placement / firms, Began as / analysts) instead of one staying on a line */
 @media (max-width: 480px) { html body .stats-bar .stat-label { max-width: 7.6em; margin-left: auto !important; margin-right: auto !important; } }
-/* Home stats wait for the hero: when the page arrives they fade in after the hero buttons (1.05s + 0.4s), left to right, instead of before the caption and buttons above them */
-html body.ufa-entering:not(#u) #page-home .stats-bar .stat-cell.reveal:not(#u) { transition-delay: calc(1.15s + var(--rd, 0s) * .9) !important; }
+/* Home stats wait for the hero: when the page arrives they fade in after the hero buttons (0.65s + 0.4s), left to right, instead of before the caption and buttons above them */
+html body.ufa-entering:not(#u) #page-home .stats-bar .stat-cell.reveal:not(#u) { transition-delay: calc(.7s + var(--rd, 0s) * .9) !important; }
 /* Home mission quote on phones and tablets: the closing quote mark hangs past the text, so the text stops a little short on the right and the mark stays inside the page margin */
 @media (max-width: 768px) { html body .mission-quote { padding-right: 20px !important; box-sizing: border-box; } }
 /* Footer sponsor heading: one line; "Supported by" when "Proudly supported by" would wrap (the script below decides) */
@@ -30689,7 +30689,7 @@ document.addEventListener('click', function (e) {
       var target = parseFloat(el.getAttribute('data-target'));
       if (reduce || !isFinite(target) || target <= 0) { el.textContent = finalText(el); return; }
       cancelAnimationFrame(el._cuRaf);
-      var suffix = el.getAttribute('data-suffix') || '', t0 = null, dur = 1600;
+      var suffix = el.getAttribute('data-suffix') || '', t0 = null, dur = 1100;
       el.textContent = '0' + suffix;
       function step(ts) {
         if (t0 === null) t0 = ts;
