@@ -7574,14 +7574,43 @@ html body:not(#u) .board-role { font-size: 13.5px; color: #3A4A3A; }
 
 /* ══ Dec 22: lighter heroes. The flat tint layers are gone; only a soft shade at the bottom stays, so the white text still reads ══ */
 @media (min-width: 1101px) {
-  html body:not(#u) #page-home .hero .hero-overlay { background: linear-gradient(to top, rgba(20,24,20,.92) 0%, rgba(20,24,20,.4) 28%, rgba(20,24,20,0) 58%)  !important; }
-  html body:not(#u) #page-home .hero .hero-content :is(.hero-eyebrow, h1, p) { text-shadow: 0 1px 16px rgba(10,18,10,.5); }
+  html body:not(#u) #page-home .hero .hero-overlay { background: linear-gradient(to top, rgba(20,24,20,.92) 0%, rgba(20,24,20,.4) 28%, rgba(20,24,20,0) 58%), radial-gradient(ellipse 60% 38% at 0% 66%, rgba(20,24,20,.42) 0%, rgba(20,24,20,.2) 55%, rgba(20,24,20,0) 100%) !important; }
+  html body:not(#u) #page-home .hero .hero-content :is(.hero-eyebrow, h1, p) { text-shadow: 0 1px 14px rgba(10,18,10,.35); }
 }
 html body:not(#u) .about-hero-overlay { background: linear-gradient(to top, rgba(20,36,20,.5) 0%, rgba(20,36,20,.12) 45%, rgba(20,36,20,0) 75%) !important; }
 html body:not(#u) .why-hero-overlay { background: transparent !important; }
 html body:not(#u) .teams-hero-overlay { background: linear-gradient(to top, rgba(20,36,20,.6) 0%, rgba(20,36,20,.2) 40%, rgba(20,36,20,0) 70%), linear-gradient(to right, rgba(20,36,20,.5) 0%, rgba(20,36,20,.18) 40%, rgba(20,36,20,0) 60%) !important; }
 html body:not(#u) .join-hero::after { background: linear-gradient(to top, rgba(20,36,20,.7) 0%, rgba(20,36,20,.32) 35%, rgba(20,36,20,0) 70%) !important; }
+/* Mission quote: no decorative quote marks from the old pseudo-elements (moved here from a style tag inside the quote) */
+.mission-quote::before, .mission-quote::after { content: none !important; }
 html body:not(#u) :is(.about-hero, .why-hero, .team-detail-hero, .join-hero, .pub-hero, .contact-hero) :is(.page-eyebrow, .page-hero-title, p) { text-shadow: 0 1px 14px rgba(10,18,10,.35); }
+/* Dec 22: hero eyebrows (the small caps line above each title) are white, a touch bolder, with a darker shadow so they read over light photos */
+/* Dec 22: the page you are on is bolder in the nav (700, up from 600; resting links are 500) */
+html body nav .nav-links a.active:not(.nav-cta) { font-weight: 700 !important; }
+
+/* Dec 22: phones and tablets. Small print in the portal is at least 11-12px, text links get a bigger tap area, and page hero titles are larger. */
+@media (max-width: 768px) {
+  /* Portal: anything set smaller than 12px inline or by class comes up to 12px (pills, avatars and tab labels to 11px) */
+  html body #page-portal :is([style*="font-size:9px"], [style*="font-size: 9px"], [style*="font-size:9.5px"], [style*="font-size:10px"], [style*="font-size: 10px"], [style*="font-size:10.5px"], [style*="font-size:11px"], [style*="font-size: 11px"]) { font-size: 12px !important; }
+  html body #page-portal :is(.ufa-btn-ghost.ufa-btn-sm, .ufa-btn.ufa-btn-sm, .bd-l, .bd-p, .portal-field-label, .portal-field-note, .ufa-track-mono, .ufa-track-check, .res-n, .res-tag, .ep-pts, .bh-step-n, .pf-section, .mx-eyebrow, .ufa-set-sub, .fx-fam-kicker, .ufa-label, small) { font-size: 12px !important; }
+  html body #page-portal :is(.ufa-board-role, .fx-av, .ufa-medal, .pv-pill) { font-size: 11px !important; }
+  html body #ufa-tabbar .ut-t { font-size: 11px !important; }
+  /* Board Hours buttons: taller to tap */
+  html body #page-portal :is(.ufa-btn-ghost.ufa-btn-sm, .ufa-btn.ufa-btn-sm) { min-height: 36px; }
+  /* Board Hours cards have their own compact button rule (28px tall, 11.5px); this one wins on phones and tablets */
+  html body #portal-dashboard #board-directory .ufa-board-card :is(.ufa-btn, .ufa-btn-ghost) { min-height: 36px !important; font-size: 12px !important; }
+  /* Text links in the page body: invisible hit area around them, no change in layout */
+  html body:not(#u) :is(#page-join p a, #page-contact .contact-row-val a, #page-publications a[href], #page-home .section-subtitle a, #page-about .board-name) { position: relative; }
+  html body:not(#u) :is(#page-join p a, #page-contact .contact-row-val a, #page-home .section-subtitle a, #page-about .board-name)::after { content: ''; position: absolute; left: -6px; right: -6px; top: 50%; height: 44px; transform: translateY(-50%); }
+}
+@media (max-width: 768px) {
+  /* Page hero titles: bigger on phones and tablets */
+  html body:not(#u) .page-hero-title { font-size: clamp(30px, 7.6vw, 40px) !important; line-height: 1.12 !important; }
+}
+html body:not(#u) :is(.hero-eyebrow, .page-eyebrow) { color: #fff !important; font-weight: 700 !important; text-shadow: none !important; }
+/* The Home eyebrow was hidden at 768px and narrower by an old rule; it shows at every width now, like the other pages */
+@media (max-width: 768px) { html body:not(#u) #page-home .hero .hero-eyebrow { display: flex !important; font-size: 13px !important; margin-bottom: 10px !important; } }
+@media (max-width: 480px) { html body:not(#u) #page-home .hero .hero-eyebrow { font-size: 11.5px !important; letter-spacing: .1em !important; } }
 
 /* Page heroes (all but Home) share one height at every screen size: Publications and Contact no longer get extra height */
 @media (min-width: 901px) { html body:not(#u) :is(.pub-hero, .contact-hero) { --H: min(max(60vh, 400px), 46vw); } }
@@ -7866,7 +7895,6 @@ html body #analytics-by-event, html body #analytics-by-role { max-height: 580px;
     <span style="font-size: 4rem; font-family: var(--font-display); line-height: 0; vertical-align: -0.4em; margin-left: 4px;">&rdquo;</span>
   </span>
 
-  <style>.mission-quote::before, .mission-quote::after { content: none !important; }</style>
 </p>
 <p class="mission-attr">University Finance Association, Est. 1951</p>
       <div style="margin-top:24px;">
@@ -7910,7 +7938,7 @@ html body #analytics-by-event, html body #analytics-by-role { max-height: 580px;
         <div class="team-card-body">
           <div class="team-card-tag">Selective</div>
           <div class="team-card-title">Consulting Team</div>
-          <p class="team-card-desc">Pro bono consulting for real local businesses. Apply strategic frameworks and build client-ready deliverables.</p>
+          <p class="team-card-desc">Pro bono consulting for real local businesses. Apply strategic frameworks, build client-ready deliverables, and sharpen your problem-solving.</p>
           <span class="team-card-link">Explore the team <span class="iv-link-arrow">→</span></span>
         </div>
       </a>
@@ -7972,7 +8000,7 @@ html body #analytics-by-event, html body #analytics-by-role { max-height: 580px;
       <div class="story-text">
         <div class="section-tag keep-tag">Our story</div>
         <h2 class="section-title" style="margin-bottom:24px;">UT Austin's oldest and largest finance organization</h2>
-        <p style="font-size:16px;color:var(--text-mid);line-height:1.8;margin-bottom:16px;">Founded in 1951, what started as a small group of students passionate about finance has grown into a community of 200+ members with alumni at the world's top firms.</p>
+        <p style="font-size:16px;color:var(--text-mid);line-height:1.8;margin-bottom:16px;">Founded in 1951, what started as a small group of students passionate about finance has grown into a community with alumni at the world's top firms.</p>
         <p style="font-size:16px;color:var(--text-mid);line-height:1.8;margin-bottom:24px;">Our mission remains unchanged: to provide a welcoming, high-impact environment where any student, regardless of background or experience, can explore their curiosity about finance and build the skills to act on it.</p>
         <div class="about-join-cta" style="margin-top:24px;">
           <a href="/join" onclick="showPage('join');return false;" class="btn-primary" style="padding:16px 36px;font-size:15px;">Join UFA today</a>
@@ -8021,7 +8049,7 @@ html body #analytics-by-event, html body #analytics-by-role { max-height: 580px;
         </div>
         <div class="board-card reveal">
           <div class="board-photo"><a href="https://www.linkedin.com/in/sam-jung-b5ab261ba/" target="_blank" rel="noopener noreferrer" class="board-photo-link" tabindex="-1" aria-hidden="true"><img loading="lazy" src="https://cdn.texasufa.org/headshots/board/seyoon-jung.jpg" alt="Seyoon (Sam) Jung" onerror="this.style.display='none'"></a></div>
-          <a class="board-name" href="https://www.linkedin.com/in/sam-jung-b5ab261ba/" target="_blank" rel="noopener noreferrer"><span>Seyoon (Sam) Jung</span></a>
+          <a class="board-name" href="https://www.linkedin.com/in/sam-jung-b5ab261ba/" target="_blank" rel="noopener noreferrer"><span>Sam Jung</span></a>
           <div class="board-role">Director of Consulting</div>
         </div>
         <div class="board-card reveal">
@@ -8100,8 +8128,8 @@ html body #analytics-by-event, html body #analytics-by-role { max-height: 580px;
            <div class="iv-open-note iv-open-note--closed" data-app-note="analyst">Applications closed — reopening <span data-reopen-term>spring 2027</span></div>
           <h2 class="section-title">Analyst Program</h2>
           <p style="font-size:16px;color:var(--text-mid);line-height:1.8;margin-bottom:20px;">The Analyst Program is UFA's core training program, built on an investment banking and consulting curriculum. Analysts pitch stocks, compete in case competitions, and meet weekly for dedicated training sessions on top of the General Member meeting. It is the path into our Investment and Consulting teams.</p>
-          <p style="font-size:16px;color:var(--text-mid);line-height:1.8;margin-bottom:24px;">Each week, our Directors of Investments and Consulting lead sessions on accounting, valuation, financial modeling, and market analysis.</p>
-          <div class="team-btn-group"><a href="https://www.instagram.com/texasufa/" target="_blank" rel="noopener noreferrer" class="btn-primary reveal app-follow-btn" data-app-btn="analyst" style="text-align:center;">Follow @texasufa for dates →</a></div>
+          <p style="font-size:16px;color:var(--text-mid);line-height:1.8;margin-bottom:24px;">Each week, our Directors of Investment and Consulting lead sessions on accounting, valuation, financial modeling, and market analysis.</p>
+          <div class="team-btn-group"><a href="/join" onclick="showPage('join');return false;" class="iv-link" data-app-btn="analyst">How to apply <span class="iv-link-arrow">&rarr;</span></a></div>
         </div>
          <div class="team-photo-tall analyst-comp-photo" style="border-radius:12px; overflow:hidden; height:400px;">
   <img loading="lazy" src="https://cdn.texasufa.org/photos/analyst-case-competition.jpg" 
@@ -8134,7 +8162,7 @@ html body #analytics-by-event, html body #analytics-by-role { max-height: 580px;
 
       
       <h2 class="section-title" style="margin-bottom:8px;">Analyst Competitions</h2>
-      <p style="font-size:16px;color:var(--text-mid);line-height:1.8;margin-bottom:24px;">Every analyst competes in the fall and the spring.</p>
+      <p style="font-size:16px;color:var(--text-mid);line-height:1.8;margin-bottom:24px;">Every analyst competes in the fall and the spring. Both competitions open with a Round 1 for all analyst teams, the top 6 advance to finals, and the $1,000 prize pool is split across 1st, 2nd, and 3rd place.</p>
 
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:24px;">
 
@@ -8145,19 +8173,11 @@ html body #analytics-by-event, html body #analytics-by-role { max-height: 580px;
           <div style="display:flex;flex-direction:column;gap:14px;">
             <div style="display:flex;align-items:flex-start;gap:12px;">
               <div style="width:6px;height:6px;border-radius:50%;background:var(--green-pale);flex-shrink:0;margin-top:8px;"></div>
-              <div style="font-size:14px;color:rgba(255,255,255,0.75);line-height:1.65;"><span style="font-weight:500;color:var(--white);">Format:</span> Round 1 open to all analyst teams. Top 6 advance to finals.</div>
-            </div>
-            <div style="display:flex;align-items:flex-start;gap:12px;">
-              <div style="width:6px;height:6px;border-radius:50%;background:var(--green-pale);flex-shrink:0;margin-top:8px;"></div>
               <div style="font-size:14px;color:rgba(255,255,255,0.75);line-height:1.65;"><span style="font-weight:500;color:var(--white);">Universe:</span> Any stock listed on a U.S. exchange. Team selects the company.</div>
             </div>
             <div style="display:flex;align-items:flex-start;gap:12px;">
               <div style="width:6px;height:6px;border-radius:50%;background:var(--green-pale);flex-shrink:0;margin-top:8px;"></div>
               <div style="font-size:14px;color:rgba(255,255,255,0.75);line-height:1.65;"><span style="font-weight:500;color:var(--white);">Judges:</span> UFA upperclassmen and finance alumni.</div>
-            </div>
-            <div style="display:flex;align-items:flex-start;gap:12px;">
-              <div style="width:6px;height:6px;border-radius:50%;background:var(--green-pale);flex-shrink:0;margin-top:8px;"></div>
-              <div style="font-size:14px;color:rgba(255,255,255,0.75);line-height:1.65;"><span style="font-weight:500;color:var(--white);">Prize pool:</span> $1,000 split across 1st, 2nd, and 3rd place.</div>
             </div>
           </div>
         </div>
@@ -8169,19 +8189,11 @@ html body #analytics-by-event, html body #analytics-by-role { max-height: 580px;
           <div style="display:flex;flex-direction:column;gap:14px;">
             <div style="display:flex;align-items:flex-start;gap:12px;">
               <div style="width:6px;height:6px;border-radius:50%;background:var(--green-pale);flex-shrink:0;margin-top:8px;"></div>
-              <div style="font-size:14px;color:rgba(255,255,255,0.75);line-height:1.65;"><span style="font-weight:500;color:var(--white);">Format:</span> Round 1 open to all analyst teams. Top 6 advance to finals.</div>
-            </div>
-            <div style="display:flex;align-items:flex-start;gap:12px;">
-              <div style="width:6px;height:6px;border-radius:50%;background:var(--green-pale);flex-shrink:0;margin-top:8px;"></div>
               <div style="font-size:14px;color:rgba(255,255,255,0.75);line-height:1.65;"><span style="font-weight:500;color:var(--white);">Client:</span> A real corporation. Case details released one week before presentations.</div>
             </div>
             <div style="display:flex;align-items:flex-start;gap:12px;">
               <div style="width:6px;height:6px;border-radius:50%;background:var(--green-pale);flex-shrink:0;margin-top:8px;"></div>
               <div style="font-size:14px;color:rgba(255,255,255,0.75);line-height:1.65;"><span style="font-weight:500;color:var(--white);">Judges:</span> Active industry professionals from the finance and business community.</div>
-            </div>
-            <div style="display:flex;align-items:flex-start;gap:12px;">
-              <div style="width:6px;height:6px;border-radius:50%;background:var(--green-pale);flex-shrink:0;margin-top:8px;"></div>
-              <div style="font-size:14px;color:rgba(255,255,255,0.75);line-height:1.65;"><span style="font-weight:500;color:var(--white);">Prize pool:</span> $1,000 split across 1st, 2nd, and 3rd place.</div>
             </div>
           </div>
         </div>
@@ -8202,7 +8214,7 @@ html body #analytics-by-event, html body #analytics-by-role { max-height: 580px;
           <p style="font-size:16px;color:var(--text-mid);line-height:1.8;margin-bottom:16px;">The Investment Team is where serious finance preparation meets a tight-knit community. You'll build the technical skills recruiters want and the relationships that last long after graduation.</p>
           <p style="font-size:16px;color:var(--text-mid);line-height:1.8;margin-bottom:24px;">The technical training is rigorous. But ask any Investment Team member what they remember most, and they'll tell you it's the people.</p>
           <div class="team-btn-group" style="display:flex;gap:12px;flex-wrap:wrap;">
-          <a href="https://www.instagram.com/texasufa/" target="_blank" rel="noopener noreferrer" class="btn-primary reveal app-follow-btn" data-app-btn="investment" style="text-align:center;">Follow @texasufa for dates →</a>
+          <a href="/join" onclick="showPage('join');return false;" class="iv-link" data-app-btn="investment">How to apply <span class="iv-link-arrow">&rarr;</span></a>
           </div>
         </div>
         <img loading="lazy" class="invest-header-photo" src="https://cdn.texasufa.org/photos/investment-header.jpg"
@@ -8313,7 +8325,7 @@ html body #analytics-by-event, html body #analytics-by-role { max-height: 580px;
         Outside the casework, you'll find a group that loves to spend time together.
       </p>
       <div class="team-btn-group" style="display:flex;gap:12px;flex-wrap:wrap;">
-        <a href="https://www.instagram.com/texasufa/" target="_blank" rel="noopener noreferrer" class="btn-primary reveal app-follow-btn" data-app-btn="consulting" style="text-align:center;">Follow @texasufa for dates →</a>
+        <a href="/join" onclick="showPage('join');return false;" class="iv-link" data-app-btn="consulting">How to apply <span class="iv-link-arrow">&rarr;</span></a>
       </div>
     </div>
     <img loading="lazy" src="https://cdn.texasufa.org/photos/consulting-header.jpg" class="consult-header-photo"
@@ -8350,7 +8362,7 @@ html body #analytics-by-event, html body #analytics-by-role { max-height: 580px;
     <div>
       <div class="section-tag">Beyond career prep</div>
       <h4>Build Lasting Friendships</h4>
-      <p>Team dinners, game nights, and socials mean the people you practice cases with become the people you lean on. Learn from the people who came before you, and show up for the ones who come after.</p>
+      <p>Team dinners, game nights, and socials mean the people you practice cases with become the people you lean on. Late nights on a deliverable turn into friendships that last well past graduation.</p>
     </div>
     <div class="iv-social-photo-frame">
       <img loading="lazy" class="cs-social-photo" src="https://cdn.texasufa.org/photos/consulting-split.jpg" alt="UFA Consulting Team members at a social event">
@@ -8930,7 +8942,7 @@ html body #analytics-by-event, html body #analytics-by-role { max-height: 580px;
 
       <div class="why-col reveal">
         <h3>We bring the industry to you</h3>
-        <p>From bulge-bracket bankers to Big 4 accountants, we bring real practitioners into the room so you do not have to cold-email your way into a conversation.</p>
+        <p>From bulge-bracket bankers to Big 4 accountants, we bring real practitioners into the room so you don't have to cold-email your way into a conversation.</p>
       </div>
 
       <div class="why-col reveal">
@@ -8940,7 +8952,7 @@ html body #analytics-by-event, html body #analytics-by-role { max-height: 580px;
 
       <div class="why-col reveal">
         <h3>A community every week</h3>
-        <p>Every Wednesday we share a catered meal after the meeting. Showing up is easy, and it is part of what makes UFA feel like a community rather than just another club.</p>
+        <p>Every Wednesday we share a catered meal after the meeting. Showing up is easy, and it's part of what makes UFA feel like a community rather than just another club.</p>
       </div>
 
     </div>
@@ -8957,10 +8969,6 @@ html body #analytics-by-event, html body #analytics-by-role { max-height: 580px;
         <li class="why-step"><span class="why-step-dot" aria-hidden="true"></span><div class="why-step-name">Investment or Consulting Team</div><p class="why-step-text">Selective, application-based tracks. You can apply directly.</p></li>
         <li class="why-step"><span class="why-step-dot" aria-hidden="true"></span><div class="why-step-name">Board</div><p class="why-step-text">Start as a Freshman Liaison, then lead programs, speakers and the brand.</p></li>
       </ol>
-      <div class="why-stat">
-        <div class="why-stat-num">75%</div>
-        <p class="why-stat-text">of Investment and Consulting Team members began in the Analyst Program, a proven pipeline for those who want it.</p>
-      </div>
     </div>
 
   </section>
@@ -19511,7 +19519,7 @@ const DAY_ABBR = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
 const UFA_BOARD_ORDER = [
   'Caden Warner', 'Alika Frankovska',
   'Nathan Li', 'Emily Liu',
-  'Shreyas Sripurushottam', 'Seyoon (Sam) Jung',
+  'Shreyas Sripurushottam', 'Seyoon (Sam) Jung', 'Sam Jung',
   'Nikhil Parida', 'Grace Miller',
   'Layne Nguyen', 'Emma Nowotny',
   'Varsha Ravi',
@@ -22589,6 +22597,9 @@ async function renderVisibilityToggle(uiKey, settingKey) {
   var on = !!(cur && cur.members);
   var enforced = DB_ENFORCED_FEATURES.indexOf(settingKey) !== -1;
 
+  // Once a feature is visible to everyone there is nothing to show here, so the banner and its button go away
+  if (on) { box.innerHTML = ''; return; }
+
   var hiddenNote = enforced
     ? 'Members cannot see this yet — not just hidden in the menu, the database refuses to return it. Publish when you are ready.'
     : 'Hidden from the members menu. There is no sensitive data behind this one, so the tab is simply not shown. Publish when you are ready.';
@@ -24486,8 +24497,8 @@ setTimeout(() => {
     { id: '1PDV-3I0M8TM8p_iEhnt2eSWFrKWdeeVr', title: 'The Illusion of Stability', author: 'Neil Kaushik, Investment Team, Energy Industry', date: '02/18/2026' },
     { id: '1fBm3bNq7IcNGXoXtQFxCyM_TIjbwrZJV', title: 'The Private Credit Takeover', author: 'Joya Trivedi, Head of Industrials Industry Group', date: '11/24/2025' },
     { id: '1x9ZDjMDJzaWFO1DKPZcqT6xgf-coDCZf', title: 'Why AI Will Cause One of the Worst Crashes in History', author: 'Farzad Hussain, Investment Associate', date: '11/17/2025' },
-    { id: '13MHlsWXPnN934olg7zos26FT7hDWISHT', title: 'The Lone Star Takes on Wall Street', author: 'Caden Warner, Director of Investments', date: '11/10/2025' },
-    { id: '1zN0JbTc6cR6drrZnFRR2N7M2Eto3bwO7', title: 'The SPAC is Back', author: 'Nathan Li, Director of Investments', date: '10/27/2025' },
+    { id: '13MHlsWXPnN934olg7zos26FT7hDWISHT', title: 'The Lone Star Takes on Wall Street', author: 'Caden Warner, Director of Investment', date: '11/10/2025' },
+    { id: '1zN0JbTc6cR6drrZnFRR2N7M2Eto3bwO7', title: 'The SPAC is Back', author: 'Nathan Li, Director of Investment', date: '10/27/2025' },
     { id: '1g1sUtSdg5kwIj7JGgoYMuviBTSNFIvKd', title: 'UBS Under Siege', author: 'Derek Flores, Head of Financial Industry Group', date: '10/03/2025' },
     { id: '1X0eSKyFIf9v7jQKVHihddA1wh_uT5Vkl', title: 'The Brain Drain Campaign', author: 'Adam Ageeb, Investment Associate', date: '09/26/2025' }
   ];
@@ -24776,8 +24787,28 @@ setTimeout(() => {
       .trim();
     if (!raw) return '';
     const first = raw.split(/[.!?\u2022|\u2014]/)[0].trim();
-    return first.length > 58 ? first.slice(0, 55).trim() + '\u2026' : first;
+    return first;   // the whole first sentence; fitCaptions() below trims it to the card, always after a whole word
   }
+
+  // Trim each caption to fit its card, dropping whole words and ending with an ellipsis, so a caption never breaks mid-word.
+  function fitCaptions() {
+    document.querySelectorAll('.insta-cap').forEach(function (el) {
+      if (!el.hasAttribute('data-full')) el.setAttribute('data-full', el.textContent.trim());
+      var full = el.getAttribute('data-full');
+      el.textContent = full;
+      if (!el.clientWidth) return;                       // hidden card (phones show only the newest): fit again when it shows
+      if (el.scrollWidth <= el.clientWidth + 1) return;  // the whole caption fits
+      var words = full.split(' ');
+      while (words.length > 1) {
+        words.pop();
+        el.textContent = words.join(' ').replace(/[\s,;:\-\u2013\u2014]+$/, '') + '\u2026';
+        if (el.scrollWidth <= el.clientWidth + 1) break;
+      }
+    });
+  }
+  var fitTimer;
+  window.addEventListener('resize', function () { clearTimeout(fitTimer); fitTimer = setTimeout(fitCaptions, 150); });
+  window.addEventListener('load', fitCaptions);
 
   // Videos have no usable mediaUrl for an <img>, so prefer the thumbnail.
   // `sizes` is Premium-only on FeedFramer and is keyed by pixel width
@@ -24827,6 +24858,7 @@ setTimeout(() => {
       }).filter(Boolean);
 
       if (cards.length) grid.innerHTML = cards.join('');
+      fitCaptions();
     })
     .catch(function (err) {
       // Keep the hand-coded fallback cards on screen.
@@ -27978,7 +28010,7 @@ function fdRender() {
   var body = document.getElementById('fund-body'); if (!body) return;
   var board = ufaIsBoard();
   var head = board
-    ? ''
+    ? '<div style="display:flex;justify-content:flex-end;margin-bottom:14px;"><button class="ufa-btn" onclick="fdOpen()">Add a position</button></div>'
     : '';
   if (!FD.rows.length) {
     body.innerHTML = '<div id="fund-alert" style="display:none;margin-bottom:14px;"></div>' + head +
@@ -28835,7 +28867,7 @@ function ufaApplySiteConfig() {
         nb.style.textAlign = 'center';
         nb.target = '_blank'; nb.rel = 'noopener noreferrer';
         if (open) { nb.className = 'btn-primary'; nb.href = a.link; nb.textContent = 'Apply now →'; }
-        else { nb.className = 'btn-primary reveal visible app-follow-btn'; nb.href = 'https://www.instagram.com/texasufa/'; nb.textContent = 'Follow @texasufa for dates →'; }
+        else { nb.className = 'iv-link'; nb.removeAttribute('target'); nb.removeAttribute('rel'); nb.style.textAlign = ''; nb.href = '/join'; nb.onclick = function () { showPage('join'); return false; }; nb.innerHTML = 'How to apply <span class="iv-link-arrow">&rarr;</span>'; }
         btn.replaceWith(nb);
       }
       var badge = document.querySelector('[data-app-badge="' + t + '"]');
@@ -30406,11 +30438,32 @@ document.addEventListener('click', function (e) {
       if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (_) {} }
     }
 
+    // Attendance dates are typed by hand ("september 9th", "Oct 28", "Dec 2") as well as ISO, so read them all into real dates.
+    // With no year, the most recent past occurrence is used (a month later than this month belongs to last year).
+    var MONTHS = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11 };
+    function dateInfo(d) {
+      var s = String(d == null ? '' : d).trim(); if (!s) return null;
+      var iso = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+      if (iso) return { t: new Date(+iso[1], +iso[2] - 1, +iso[3], 12).getTime(), year: true };
+      var now = new Date();
+      var m = s.toLowerCase().match(/([a-z]{3})[a-z]*\.?\s+(\d{1,2})(?:st|nd|rd|th)?(?:,?\s+(\d{4}))?/);
+      if (m && MONTHS[m[1]] !== undefined) {
+        var mo = MONTHS[m[1]], yr = m[3] ? +m[3] : (mo <= now.getMonth() ? now.getFullYear() : now.getFullYear() - 1);
+        return { t: new Date(yr, mo, +m[2], 12).getTime(), year: !!m[3] };
+      }
+      var us = s.match(/^(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?$/);
+      if (us) {
+        var yy = us[3] ? (+us[3] < 100 ? 2000 + +us[3] : +us[3]) : (+us[1] - 1 <= now.getMonth() ? now.getFullYear() : now.getFullYear() - 1);
+        return { t: new Date(yy, +us[1] - 1, +us[2], 12).getTime(), year: !!us[3] };
+      }
+      var n = Date.parse(s);
+      return isNaN(n) ? null : { t: n, year: true };
+    }
     function dateText(d) {
       if (!d) return 'No date';
-      var dt = new Date(String(d).slice(0, 10) + 'T12:00:00');
-      if (isNaN(dt)) return String(d);
-      return dt.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+      var info = dateInfo(d);
+      if (!info) return String(d);
+      return new Date(info.t).toLocaleDateString('en-US', info.year ? { month: 'short', day: 'numeric', year: 'numeric' } : { month: 'short', day: 'numeric' });
     }
 
     async function open(email) {
@@ -30460,11 +30513,13 @@ document.addEventListener('click', function (e) {
       });
       var catList = Object.keys(cats).sort(function (a, b) { return cats[b].pts - cats[a].pts || a.localeCompare(b); });
       var max = Math.max.apply(null, catList.map(function (k) { return cats[k].pts; })) || 1;
+      // Newest first, by the real date (undated events go last)
       rows.sort(function (a, b) {
-        var da = a.meeting_date || '', db = b.meeting_date || '';
-        if (!da && db) return 1;
-        if (da && !db) return -1;
-        return da < db ? 1 : da > db ? -1 : 0;
+        var ia = dateInfo(a.meeting_date), ib = dateInfo(b.meeting_date);
+        if (!ia && ib) return 1;
+        if (ia && !ib) return -1;
+        if (!ia && !ib) return 0;
+        return ib.t - ia.t;
       });
 
       body.innerHTML =
@@ -30718,6 +30773,24 @@ document.addEventListener('click', function (e) {
     window.addEventListener('resize', soon);
     document.addEventListener('click', soon, true);   // page and tab switches
   } catch (e) { if (window.console) console.warn('ufa-photo-focus', e); }
+})();
+</script>
+<script>
+/* Dec 22: nav marks the current page on first load (it only did so after a click before) */
+(function () {
+  function sync() {
+    var pg = document.querySelector('.page.active'); if (!pg || pg.id.indexOf('page-') !== 0) return;
+    var id = pg.id.slice(5);
+    document.querySelectorAll('.nav-links a[onclick]').forEach(function (a) {
+      var m = (a.getAttribute('onclick') || '').match(/showPage\('([^']+)'\)/);
+      if (m) a.classList.toggle('active', m[1] === id);
+    });
+  }
+  sync();
+  document.addEventListener('DOMContentLoaded', sync);
+  window.addEventListener('load', sync);
+  setTimeout(sync, 400);
+  window.addEventListener('popstate', function () { setTimeout(sync, 60); });
 })();
 </script>
 </body>
