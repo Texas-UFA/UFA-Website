@@ -7574,7 +7574,8 @@ html body:not(#u) .board-role { font-size: 13.5px; color: #3A4A3A; }
 
 /* ══ Dec 22: lighter heroes. The flat tint layers are gone; only a soft shade at the bottom stays, so the white text still reads ══ */
 @media (min-width: 1101px) {
-  html body:not(#u) #page-home .hero .hero-overlay { background: linear-gradient(to top, rgba(20,24,20,.92) 0%, rgba(20,24,20,.4) 28%, rgba(20,24,20,0) 58%), linear-gradient(to right, rgba(20,24,20,.6) 0%, rgba(20,24,20,.3) 34%, rgba(20,24,20,0) 55%) !important; }
+  html body:not(#u) #page-home .hero .hero-overlay { background: linear-gradient(to top, rgba(20,24,20,.92) 0%, rgba(20,24,20,.4) 28%, rgba(20,24,20,0) 58%), linear-gradient(to right, rgba(20,24,20,.32) 0%, rgba(20,24,20,.14) 34%, rgba(20,24,20,0) 52%) !important; }
+  html body:not(#u) #page-home .hero .hero-content :is(.hero-eyebrow, h1, p) { text-shadow: 0 1px 16px rgba(10,18,10,.5); }
 }
 html body:not(#u) .about-hero-overlay { background: linear-gradient(to top, rgba(20,36,20,.5) 0%, rgba(20,36,20,.12) 45%, rgba(20,36,20,0) 75%) !important; }
 html body:not(#u) .why-hero-overlay { background: transparent !important; }
@@ -7597,6 +7598,11 @@ html body:not(#u) #page-home .hero .hero-content { padding-bottom: 42px !importa
 }
 /* Photos framed by the people-first script keep their gentle zoom on hover */
 html body .team-card:hover img[data-ufa-focus] { --ufa-hz: 1.04; }
+
+/* Dec 22: mission photo is lifted a little, most on the left where the doorway shadow made it look muddy */
+html body .mission-band-img { position: relative; }
+html body .mission-band-img img { filter: brightness(1.12) contrast(1.03) !important; }
+html body .mission-band-img::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to right, rgba(255,255,255,.16) 0%, rgba(255,255,255,.07) 40%, rgba(255,255,255,0) 70%); mix-blend-mode: soft-light; }
 
 /* Home stats count up: digits keep a fixed width so the number does not wobble while it counts */
 html body .stat-num[data-target] { font-variant-numeric: tabular-nums; }
@@ -7904,7 +7910,7 @@ html body #analytics-by-event, html body #analytics-by-role { max-height: 580px;
         <div class="team-card-body">
           <div class="team-card-tag">Selective</div>
           <div class="team-card-title">Consulting Team</div>
-          <p class="team-card-desc">Pro bono consulting for real local businesses. Apply strategic frameworks, build client-ready deliverables, and develop the problem-solving skills top firms look for.</p>
+          <p class="team-card-desc">Pro bono consulting for real local businesses. Apply strategic frameworks and build client-ready deliverables.</p>
           <span class="team-card-link">Explore the team <span class="iv-link-arrow">→</span></span>
         </div>
       </a>
@@ -30614,7 +30620,7 @@ document.addEventListener('click', function (e) {
       // [ selector, [x0, headTop, x1, mustShowTo], room above heads, max zoom, (optional) nothing below this line shows ]
       ['img[src*="teams-card-analyst"]',             [0.03, 0.46, 0.97, 0.84], 0.13, 1.7],
       ['img[src*="teams-card-consulting"]',          [0.03, 0.29, 0.97, 0.72], 0.13, 1.7],
-      ['img[src*="home-strip-board-dinner-right"]',  [0.19, 0.40, 0.98, 0.82], 0.12, 1.7],
+      ['img[src*="home-strip-board-dinner-right"]',  [0.17, 0.36, 0.89, 0.80], 0.10, 1.5],
       ['img[src*="analyst-case-competition"]',       [0.03, 0.48, 0.97, 0.84], 0.13, 1.7],
       ['img[src*="consulting-split"]',               [0.06, 0.33, 0.96, 0.64], 0.13, 1.6],
       ['img[src*="home-board-dinner-2"]',            [0.00, 0.32, 1.00, 0.86], 0.10, 1.5],
