@@ -7818,10 +7818,6 @@ html body #page-portal .ufa-contact-actions .ufa-btn-ghost { flex: 1 1 calc(50% 
 @media (max-width: 480px) { html body .stats-bar .stat-label { max-width: 7.6em; margin-left: auto !important; margin-right: auto !important; } }
 /* Home mission quote on phones and tablets: the closing quote mark hangs past the text, so the text stops a little short on the right and the mark stays inside the page margin */
 @media (max-width: 768px) { html body .mission-quote { padding-right: 20px !important; box-sizing: border-box; } }
-/* Footer sponsor heading: one line; "Supported by" when "Proudly supported by" would wrap (the script below decides) */
-html body footer .ufa-sup-title { white-space: nowrap; }
-html body footer .ufa-sup-title .sup-short, html body footer .ufa-sup-title.is-short .sup-long { display: none; }
-html body footer .ufa-sup-title.is-short .sup-short { display: inline; }
 /* Footer copyright line and small headings: when they wrap, split them into even lines instead of leaving a word or two alone */
 html body footer .footer-bottom-text, html body .section-title, html body .page-hero-title, html body .section-subtitle { text-wrap: balance; }
 /* Contact page on phones: the column can shrink to the screen, so nothing runs into the right margin on the narrowest phones; very long email addresses may break */
@@ -7843,6 +7839,24 @@ html body #page-home .hero .hero-eyebrow .eb-short { display: none; }
 html body #page-home .hero .hero-eyebrow.is-short .eb-long { display: none; }
 html body #page-home .hero .hero-eyebrow.is-short .eb-short { display: inline; }
 html body #analytics-by-event, html body #analytics-by-role { max-height: 580px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(46,74,46,.35) transparent; }
+/* Very wide monitors (2200px and up): the Join banner gets a little more height so the group's feet are not cropped */
+@media (min-width: 2200px) { html body:not(#u) .join-hero { --H: min(33vw, 78vh); } }
+
+/* ── Dec 22: very wide screens (wider than 1920px) ──
+   Instead of leaving the page at its 1920px size with empty margins, the whole page grows with the screen, so content, nav,
+   footer and hero text keep the same proportions as on a 1920px screen. --z is the screen width divided by 1920 (set by the
+   script at the bottom of the page). The hero photos themselves already stretch to the screen, so only the hero text is scaled;
+   the Member Portal is left alone because it has drag and chart code that expects normal sizes. */
+:root { --z: 1; --zt: 1; }
+@media (min-width: 1921px) {
+  html body { padding-top: calc(80px * var(--z)); }
+  html body nav, html body footer, html body .page:not(#page-portal) > :not([class*="hero"]) { zoom: var(--z); }
+  html body:not(#u) :is(.hero-content, .about-hero-content, .why-hero-content, .teams-hero-content, .join-hero-content, .pub-hero-content, .contact-hero-content) { margin-left: calc((100% - 1560px * var(--z)) / 2 - 72px) !important; max-width: calc(820px * var(--zt)) !important; }
+  html body:not(#u) :is(.hero h1, .page-hero-title) { font-size: calc(56px * var(--zt)) !important; }
+  html body:not(#u) :is(.hero .hero-eyebrow, .page-eyebrow) { font-size: calc(14px * var(--zt)) !important; }
+  html body:not(#u) .hero .hero-sub { font-size: calc(17px * var(--zt)) !important; max-width: calc(480px * var(--zt)) !important; }
+  html body:not(#u) .hero .hero-btns a { font-size: calc(16px * var(--zt)) !important; padding: calc(14px * var(--zt)) calc(28px * var(--zt)) !important; }
+}
 </style>
   
 <!-- ══════════════════════════════════
@@ -22723,7 +22737,7 @@ async function toggleVisibility(uiKey, settingKey, turnOn) {
     </div>
     <!-- SPONSORS: to add one, copy the <a class="sponsor-logo-link"> below -->
     <div class="footer-sponsor">
-      <div class="footer-col-title ufa-sup-title"><span class="sup-long">Proudly supported by</span><span class="sup-short">Supported by</span></div>
+      <div class="footer-col-title">Sponsored by</div>
       <div class="sponsor-logos">
         <a class="sponsor-logo-link" href="https://equitable.com" target="_blank" rel="noopener noreferrer">
           <img loading="lazy" src="https://cdn.texasufa.org/logos/equitable.png" alt="Equitable Advisors">
@@ -23405,12 +23419,14 @@ body.ufa-bios-on .board-card:hover .board-photo{transform:translateY(-4px);box-s
       if (el.closest('.board-card') || el.closest('.blog-card-new')) return;
       el.classList.remove('visible');
       observer.unobserve(el);
+      const isStat = !!el.closest('.stats-bar');
+      if (isStat) statsObserver.unobserve(el);
       const rect = el.getBoundingClientRect();
-      if (rect.top < window.innerHeight && rect.bottom > 0) {
+      if (isStat ? statCellOnScreen(el) : (rect.top < window.innerHeight && rect.bottom > 0)) {
         setTimeout(() => el.classList.add('visible'), idx * (window.innerWidth <= 768 ? 50 : 80));
         idx++;
       } else {
-        observer.observe(el);
+        (isStat ? statsObserver : observer).observe(el);
       }
     });
   }, 50);
@@ -23957,6 +23973,23 @@ const observer = new IntersectionObserver((entries) => {
   });
 }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
 
+// Home stats sit right at the bottom edge of the hero, so on most screens they start only partly on screen.
+// They fade in left to right once most of the bar is on screen (on load if it already is, otherwise as it is scrolled to).
+const statsObserver = new IntersectionObserver((entries) => {
+  if (observerLocked) return;
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    const el = entry.target;
+    statsObserver.unobserve(el);
+    const i = Array.prototype.indexOf.call(el.parentElement.children, el);
+    setTimeout(() => el.classList.add('visible'), Math.max(0, i) * 130);
+  });
+}, { threshold: 0.6 });
+function statCellOnScreen(el) {
+  const r = el.getBoundingClientRect();
+  return r.bottom > 0 && r.top < window.innerHeight - r.height * 0.6;
+}
+
 document.querySelectorAll('.page, .stats-bar').forEach(page => {
   page.querySelectorAll(
     'h1, h2, h3, h4, h5, h6, ' +
@@ -24054,7 +24087,10 @@ document.querySelectorAll('.blog-card-new').forEach(card => {
 function reObserveReveals(page) {
   page.querySelectorAll('.reveal').forEach(el => {
     const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight) {
+    if (el.closest('.stats-bar')) {
+      // the stats bar waits until most of it is on screen, then fades in (see statsObserver)
+      if (!el.classList.contains('visible')) statsObserver.observe(el);
+    } else if (rect.top < window.innerHeight) {
       el.classList.add('visible');
     } else {
       observer.observe(el);
@@ -24158,6 +24194,7 @@ setTimeout(() => {
   let idx = 0;
   allReveal.forEach(el => {
     if (el.closest('.board-card') || el.closest('.blog-card-new') || el.closest('.hero')) return;
+    if (el.closest('.stats-bar')) return;   // the stats bar is handled below
     const rect = el.getBoundingClientRect();
     if (rect.top < window.innerHeight && rect.bottom > 0) {
       setTimeout(() => el.classList.add('visible'), idx * (window.innerWidth <= 768 ? 50 : 80));
@@ -24171,11 +24208,10 @@ setTimeout(() => {
   });
   // Stats via reveal system — staggered fade-in when scrolled into view
   document.querySelectorAll('.stats-bar .reveal').forEach((el, i) => {
-    const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight && rect.bottom > 0) {
+    if (statCellOnScreen(el)) {
       setTimeout(() => el.classList.add('visible'), 300 + i * 150);
     } else {
-      observer.observe(el);
+      statsObserver.observe(el);
     }
   });
 }, 50);
@@ -30805,20 +30841,9 @@ document.addEventListener('click', function (e) {
 })();
 </script>
 <script>
-/* Dec 22: home eyebrow and footer sponsor heading stay on one line; each switches to its shorter wording when the full text would not fit */
+/* Dec 22: home eyebrow stays on one line; it switches to its shorter wording when the full text would not fit */
 (function () {
   function fit() {
-    var ft = document.querySelector('footer .ufa-sup-title');
-    if (ft && ft.getClientRects().length) {
-      ft.classList.remove('is-short');
-      // the column stretches to fit unwrapped text, so measure against the footer grid it sits in (and the screen)
-      var fl = ft.querySelector('.sup-long'), grid = ft.parentElement && ft.parentElement.parentElement;
-      if (fl && grid) {
-        var gr = grid.getBoundingClientRect(), gcs = getComputedStyle(grid);
-        var limit = Math.min(gr.right - parseFloat(gcs.paddingRight), document.documentElement.clientWidth - 16);
-        if (fl.getBoundingClientRect().right > limit + .5 || grid.scrollWidth > grid.clientWidth + 1) ft.classList.add('is-short');
-      }
-    }
     var eb = document.querySelector('#page-home .hero .hero-eyebrow'); if (!eb) return;
     var long = eb.querySelector('.eb-long'), box = eb.parentElement; if (!long || !box || !box.getClientRects().length) return;
     eb.classList.remove('is-short');
@@ -30829,6 +30854,16 @@ document.addEventListener('click', function (e) {
   window.addEventListener('resize', fit);
   window.addEventListener('load', fit);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+})();
+/* Very wide screens: --z is the screen width divided by 1920 (the CSS above uses it above 1920px; 1 below that) */
+(function () {
+  function z() {
+    var s = document.documentElement.style, w = Math.max(1, window.innerWidth / 1920);
+    s.setProperty('--z', w.toFixed(4));
+    s.setProperty('--zt', Math.max(1, Math.min(w, window.innerHeight / 1000)).toFixed(4));   // hero text: also limited by screen height so it never outgrows the hero
+  }
+  z();
+  window.addEventListener('resize', z);
 })();
 </script>
 </body>
