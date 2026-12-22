@@ -96,9 +96,22 @@ class SetText {
   element(el) { el.setInnerContent(this.value); }
 }
 
+// Every URL gets the whole site in one file, so Google could quote another page's
+// hidden text in this page's result (it once showed Privacy Policy text under Teams).
+// data-nosnippet tells Google not to quote a section; visitors see no difference.
+class OnlyThisPageQuotable {
+  constructor(id) { this.id = id; }
+  element(el) {
+    if (el.getAttribute('id') === this.id) el.removeAttribute('data-nosnippet');
+    else el.setAttribute('data-nosnippet', '');
+  }
+}
+
 function rewrite(response, path, page) {
   const url = SITE + path; // home becomes https://texasufa.org/ (matches sitemap.xml)
+  const pageId = 'page-' + (path.slice(1) || 'home');
   return new HTMLRewriter()
+    .on('div.page[id^="page-"]', new OnlyThisPageQuotable(pageId))
     .on('title', new SetText(page.title))
     .on('meta[name="description"]', new SetAttr('content', page.description))
     .on('link[rel="canonical"]', new SetAttr('href', url))
