@@ -5728,10 +5728,7 @@ input[type="date"].fx-input::-webkit-date-and-time-value { text-align: left; }
 /* Start bar: part of the page, not stuck to the screen */
 .ufa-startbar { position: static !important; }
 
-/* Events (phones): date block runs the full height of the row, centred on the left */
-@media (max-width: 640px) {
-}
-}
+
 
 /* Learn guide on phones: one tile per row, the opened section sits right under its tile */
 @media (max-width: 640px) {
@@ -8190,21 +8187,24 @@ html body #analytics-by-event, html body #analytics-by-role { max-height: 580px;
 </div>
       </div>
       <div class="reveal" style="border-top:1px solid var(--border);margin-top:8px;">
-        <div class="analyst-steps-grid" style="display:grid;grid-template-columns:1fr 1fr 1fr;border-bottom:1px solid var(--border);">
-          <div style="padding:24px 28px 24px 0;border-right:1px solid var(--border);">
-            <div style="font-family:var(--font-display);font-size:48px;font-weight:500;color:var(--green-accent);line-height:1;margin-bottom:12px;">01</div>
-            <div style="font-family:var(--font-display);font-size:18px;font-weight:500;color:var(--text-dark);margin-bottom:10px;">Explore Both Paths</div>
-            <p style="font-size:15px;color:var(--text-muted);line-height:1.7;">Gain exposure to high finance and consulting through lectures and assignments that build knowledge from the ground up.</p>
+        <div class="analyst-steps-grid">
+          <div>
+            <div class="as-num">1</div>
+            <h3>Explore Both Paths</h3>
+            <p>Build finance and consulting knowledge from the ground up.</p>
+            <ul><li>Lectures</li><li>Assignments</li></ul>
           </div>
-          <div style="padding:24px 28px;border-right:1px solid var(--border);">
-            <div style="font-family:var(--font-display);font-size:48px;font-weight:500;color:var(--green-accent);line-height:1;margin-bottom:12px;">02</div>
-            <div style="font-family:var(--font-display);font-size:18px;font-weight:500;color:var(--text-dark);margin-bottom:10px;">Engage and Apply</div>
-            <p style="font-size:15px;color:var(--text-muted);line-height:1.7;">Participate in stock pitches, case exercises, and projects, turning technical concepts into practical experience.</p>
+          <div>
+            <div class="as-num">2</div>
+            <h3>Engage and Apply</h3>
+            <p>Turn technical concepts into practical experience.</p>
+            <ul><li>Stock pitches</li><li>Case exercises</li><li>Projects</li></ul>
           </div>
-          <div style="padding:24px 0 24px 28px;">
-            <div style="font-family:var(--font-display);font-size:48px;font-weight:500;color:var(--green-accent);line-height:1;margin-bottom:12px;">03</div>
-            <div style="font-family:var(--font-display);font-size:18px;font-weight:500;color:var(--text-dark);margin-bottom:10px;">Grow Your Network</div>
-            <p style="font-size:15px;color:var(--text-muted);line-height:1.7;">Connect with a community of like-minded peers while receiving insights on recruiting, resume formatting, and networking.</p>
+          <div>
+            <div class="as-num">3</div>
+            <h3>Grow Your Network</h3>
+            <p>Connect with like-minded peers and get recruiting guidance.</p>
+            <ul><li>Recruiting</li><li>Resume formatting</li><li>Networking</li></ul>
           </div>
         </div>
       </div>
@@ -8513,7 +8513,7 @@ html body #analytics-by-event, html body #analytics-by-role { max-height: 580px;
         <div class="membership-card">
           <div class="membership-badge closed" data-app-badge="consulting">Reopens <span data-reopen-term>spring 2027</span></div>
           <div class="membership-title">Consulting Team</div>
-          <p class="membership-desc">A selective, application-based track focused on real client engagements, case-study training, and developing the structured thinking top firms look for.</p>
+          <p class="membership-desc">A selective, application-based track with real client engagements, case-study training, and structured problem-solving.</p>
           <div class="membership-price">+ team dues</div>
           <a href="https://www.instagram.com/texasufa/" target="_blank" rel="noopener noreferrer" class="btn-primary" data-app-card-btn="consulting">Follow @texasufa for dates <span class="ufa-int-ar" aria-hidden="true">→</span></a>
         </div>
@@ -9498,13 +9498,14 @@ html body #analytics-by-event, html body #analytics-by-role { max-height: 580px;
           <div role="heading" aria-level="2" style="font-family:'Playfair Display',Georgia,serif;font-size:22px;font-weight:500;color:#1C2B1C;margin-bottom:4px;">Events</div>
           <div style="font-size:13px;color:#6B7D6B;margin-bottom:24px;">Upcoming meetings, and materials from past ones</div>
 
-          <!-- Families: only shown to members who belong to a family (see loadMyFamily) -->
-          <div id="my-family-box" style="display:none;margin-bottom:32px;"></div>
 
           <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:#6B7D6B;margin-bottom:10px;">Upcoming</div>
           <div id="upcoming-events-list" style="background:#fff;border:1px solid rgba(46,74,46,0.12);border-radius:8px;overflow:hidden;margin-bottom:32px;">
             <div class="ufa-skel-list" role="status" aria-label="Loading"><i></i><i></i><i></i></div>
           </div>
+
+          <!-- Families: only shown to members who belong to a family (see loadMyFamily) -->
+          <div id="my-family-box" style="display:none;margin-bottom:32px;"></div>
 
           <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:#6B7D6B;margin-bottom:10px;">Past events — click one to view or add materials</div>
           <div id="past-events-list" style="background:#fff;border:1px solid rgba(46,74,46,0.12);border-radius:8px;overflow:hidden;">
@@ -11551,7 +11552,7 @@ function showPendingBanner(show) {
 }
 
 function updateStats(attended) {
-  const totalPoints = attended.reduce(function(s,r){ return s + (r.points||1); }, 0);
+  const totalPoints = attended.reduce(function(s,r){ return s + ((r.points==null?1:+r.points)); }, 0);
   // Legacy rows from before the Analyst/General split are still tagged
   // plain "Meeting" -- count those as General Meetings so a member's
   // history doesn't lose points just because it predates the split.
@@ -11567,7 +11568,7 @@ function updateStats(attended) {
 // ── Breakdown pills ──
 function renderBreakdown(attended) {
   var breakdown = {};
-  attended.forEach(function(r) { var t = r.event_type||'Meeting'; breakdown[t] = (breakdown[t]||0) + (r.points||1); });
+  attended.forEach(function(r) { var t = r.event_type||'Meeting'; breakdown[t] = (breakdown[t]||0) + ((r.points==null?1:+r.points)); });
   var el = document.getElementById('points-breakdown');
   var keys = Object.keys(breakdown);
   if (!keys.length) { el.innerHTML = '<span style="font-size:12px;color:#6B7D6B;">No events attended yet</span>'; return; }
@@ -11584,8 +11585,8 @@ var BADGES = [
   { id:'m5',     label:'5 Meetings',        icon:'📅', desc:'Attended 5 meetings',        test: function(a){ return a.filter(function(r){ return ufaIsMeetingType(r.event_type); }).length >= 5; } },
   { id:'m10',    label:'10 Meetings',       icon:'🏆', desc:'Attended 10 meetings',       test: function(a){ return a.filter(function(r){ return ufaIsMeetingType(r.event_type); }).length >= 10; } },
   { id:'social', label:'Social Butterfly',  icon:'🎉', desc:'Attended a social event',    test: function(a){ return a.some(function(r){ return r.event_type==='Social'; }); } },
-  { id:'pt10',   label:'10 Points',         icon:'⭐', desc:'Earned 10 total points',     test: function(a){ return a.reduce(function(s,r){ return s+(r.points||1); },0) >= 10; } },
-  { id:'pt25',   label:'25 Points',         icon:'🌟', desc:'Earned 25 total points',     test: function(a){ return a.reduce(function(s,r){ return s+(r.points||1); },0) >= 25; } },
+  { id:'pt10',   label:'10 Points',         icon:'⭐', desc:'Earned 10 total points',     test: function(a){ return a.reduce(function(s,r){ return s+((r.points==null?1:+r.points)); },0) >= 10; } },
+  { id:'pt25',   label:'25 Points',         icon:'🌟', desc:'Earned 25 total points',     test: function(a){ return a.reduce(function(s,r){ return s+((r.points==null?1:+r.points)); },0) >= 25; } },
   { id:'streak', label:'Well-Rounded',      icon:'🔥', desc:'Attended 3+ event types',   test: function(a){ var s=new Set(a.filter(function(r){ return !ufaIsBonusType(r.event_type); }).map(function(r){ return ufaIsMeetingType(r.event_type) ? 'Meeting' : (r.event_type||'Meeting'); })); return s.size >= 3; } },
 ];
 
@@ -11717,7 +11718,7 @@ async function renderLeaderboard(useCache) {
   var pointsMap = {};
   allAttendance.forEach(function(r) {
     if (LB_EVENT_FILTER.length && LB_EVENT_FILTER.indexOf(lbEventKey(r)) === -1) return;
-    pointsMap[r.email] = (pointsMap[r.email]||0) + (r.points||1);
+    pointsMap[r.email] = (pointsMap[r.email]||0) + ((r.points==null?1:+r.points));
   });
 
   var ranked = allMembers.map(function(m) {
@@ -11970,7 +11971,7 @@ async function checkIn() {
   var session = rpc.data;
 
   err.style.display='none';
-  var pts = session.points||1;
+  var pts = (session.points==null?1:+session.points);
   document.getElementById('checkin-detail').textContent = ufaPrettyDate(session.meeting_date)+' - '+ufaMeetingName(session.meeting_name, session.event_type)+' (+'+pts+' pt'+(pts!==1?'s':'')+')';
   succ.style.display='block';
   document.getElementById('session-code').value='';   // success message stays until the next check-in
@@ -12013,6 +12014,7 @@ function ufaParseSessionDate(meetingDateStr) {
   if (isNaN(guess.getTime())) return null;
   var diffDays = (guess - now) / 86400000;
   if (diffDays > 60) guess.setFullYear(now.getFullYear() - 1);
+  else if (diffDays < -300) guess.setFullYear(now.getFullYear() + 1);
   return guess;
 }
 
@@ -12080,7 +12082,7 @@ async function renderUpcoming() {
   var fileCounts = await getEventFileCounts(past.map(function (s) { return s.code; }));
 
   function rowHtml(s, clickable) {
-    var type = s.event_type || 'Meeting', pts = s.points || 1;
+    var type = s.event_type || 'Meeting', pts = (s.points==null?1:+s.points);
     var clr = TYPE_COLORS[type] || TYPE_COLORS['Meeting'];
     var active = s.active === 'true' || s.active === true;
     var done = s.checked_in || checkedCodes.has(s.code);
@@ -12093,7 +12095,7 @@ async function renderUpcoming() {
     // genuinely parsed, confirmed-past date -- never on a guess.
     var canOpenMaterials = clickable && !!s._parsedDate;
     var onclick = canOpenMaterials
-      ? " onclick=\"openEventFilesModal('" + s.code + "','" + encodeURIComponent(s.meeting_name || 'Event') + "','" + encodeURIComponent(s.meeting_date || '') + "')\""
+      ? " onclick=\"openEventFilesModal('" + s.code + "','" + encodeURIComponent(s.meeting_name || 'Event').replace(/'/g,'%27') + "','" + encodeURIComponent(s.meeting_date || '').replace(/'/g,'%27') + "')\""
       : '';
 
     // The date box is a fixed 40px numeral in the normal case ("16" / "SEP").
@@ -12346,7 +12348,8 @@ function ufaDateKey(d) {
   if (mon === undefined) return null;
   var now = new Date();
   var t = new Date(now.getFullYear(), mon, parseInt(m[2], 10));
-  if ((t - now) / 86400000 > 60) t.setFullYear(now.getFullYear() - 1);  // same rule as ufaParseSessionDate
+  if ((t - now) / 86400000 > 60) t.setFullYear(now.getFullYear() - 1);
+  else if ((t - now) / 86400000 < -300) t.setFullYear(now.getFullYear() + 1);  // same rule as ufaParseSessionDate
   return t.getTime();
 }
 function ufaNewestFirst(a, b) {
@@ -12382,7 +12385,7 @@ function ufaMeetingName(name, type) {
 }
 
 function ufaHistRow(r) {
-  var type=r.event_type||'Meeting', pts=r.points||1;
+  var type=r.event_type||'Meeting', pts=(r.points==null?1:+r.points);
   var clr=TYPE_COLORS[type]||TYPE_COLORS['Meeting'];
   return '<div style="padding:14px 16px;border-bottom:1px solid rgba(46,74,46,0.08);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-shrink:0;">'
     +'<div>'
@@ -12467,7 +12470,7 @@ function renderProfile() {
   document.getElementById('profile-email').value = currentMember.email || '';
   // Set dropdown to current role (fall back to General Member if not found)
   var roleSelect = document.getElementById('profile-role');
-  var role = currentMember.role || 'General Member';
+  var role = (currentMember.role || 'General Member').replace('-Pending','');
   var found = Array.from(roleSelect.options).some(function(o){ return o.value === role; });
   roleSelect.value = found ? role : 'General Member';
   if (typeof profileFillExtras === 'function') profileFillExtras();
@@ -12534,7 +12537,7 @@ async function saveProfile() {
   }
 
   // No email change — update local state normally
-  await saveProfileExtras();   // optional fields (major, grad year, LinkedIn), saved separately from the core profile
+  var extrasOk = await saveProfileExtras();   // optional fields (major, grad year, LinkedIn), saved separately from the core profile
   currentMember.name = name; currentMember.eid = eid; currentMember.role = roleToSave;
   document.getElementById('portal-welcome-name').textContent = name;
   document.getElementById('portal-welcome-team').textContent = roleToSave + ' - ' + (currentCycle || 'this semester');
@@ -12547,6 +12550,7 @@ async function saveProfile() {
     msg.textContent = 'Role change requested, pending board approval.';
     document.getElementById('profile-role').value = selectedRole;
   } else {
+    if (extrasOk === false) return;
     msg.style.display='block'; msg.style.color='#2e6b2e'; msg.textContent='Profile saved!';
   }
 
@@ -12636,11 +12640,11 @@ async function loadAdminSessions() {
         +'<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">'
           +'<span style="font-size:11px;color:#6B7D6B;">'+(s.meeting_date ? ufaPrettyDate(s.meeting_date) : '—')+'</span>'
           +'<span style="font-size:11px;font-weight:500;background:'+tc[0]+';color:'+tc[1]+';padding:2px 8px;border-radius:3px;">'+type+'</span>'
-          +'<span style="font-size:11px;font-weight:600;color:#3D6B3D;background:#EEF5EE;padding:2px 8px;border-radius:3px;">+'+(s.points||1)+' pt</span>'
+          +'<span style="font-size:11px;font-weight:600;color:#3D6B3D;background:#EEF5EE;padding:2px 8px;border-radius:3px;">+'+((s.points==null?1:+s.points))+' pt</span>'
         +'</div>'
         +'<div class="ufa-sess-actions">'
           +'<button onclick="editSession(\''+s.code+'\')" style="font-size:13px;padding:8px 14px;border:1px solid rgba(46,74,46,0.2);border-radius:4px;background:#fff;cursor:pointer;color:#3A4A3A;">Edit Name/Date</button>'
-          +'<button onclick="editPoints(\''+s.code+'\','+(s.points||1)+')" style="font-size:13px;padding:8px 14px;border:1px solid rgba(46,74,46,0.2);border-radius:4px;background:#fff;cursor:pointer;color:#3A4A3A;">Edit Pts</button>'
+          +'<button onclick="editPoints(\''+s.code+'\','+((s.points==null?1:+s.points))+')" style="font-size:13px;padding:8px 14px;border:1px solid rgba(46,74,46,0.2);border-radius:4px;background:#fff;cursor:pointer;color:#3A4A3A;">Edit Pts</button>'
           +'<button onclick="toggleSession(\''+s.code+'\','+active+')" style="font-size:13px;padding:8px 14px;border:1px solid rgba(46,74,46,0.2);border-radius:4px;background:#fff;cursor:pointer;color:#3A4A3A;">'+(active?'Deactivate':'Activate')+'</button>'
           +'<button onclick="deleteSession(\''+s.code+'\')" style="font-size:13px;padding:8px 14px;border:1px solid rgba(200,50,50,0.3);border-radius:4px;background:#fff;cursor:pointer;color:#c0392b;">Delete</button>'
         +'</div>'
@@ -12659,11 +12663,11 @@ async function loadAdminSessions() {
           +'<div style="font-size:13px;color:#3A4A3A;padding-right:14px;line-height:1.35;">'+ufaMeetingName(s.meeting_name||'', s.event_type)+'</div>'
           +'<div style="font-size:12px;color:#6B7D6B;white-space:nowrap;">'+ufaPrettyDate(s.meeting_date)+'</div>'
           +'<div style="font-size:12px;color:#6B7D6B;">'+(s.event_type||'Meeting')+'</div>'
-          +'<div style="font-size:13px;color:#3D6B3D;font-weight:600;">'+(s.points||1)+'</div>'
+          +'<div style="font-size:13px;color:#3D6B3D;font-weight:600;">'+((s.points==null?1:+s.points))+'</div>'
           +'<div><span style="font-size:11px;font-weight:600;padding:2px 8px;border-radius:3px;background:'+(active?'#e6f4e6':'#f5f5f5')+';color:'+(active?'#2e6b2e':'#888')+'">'+(active?'Live':'Off')+'</span></div>'
           +'<div style="display:flex;gap:4px;">'
           +'<button onclick="editSession(\''+s.code+'\')" style="font-size:11px;padding:4px 10px;border:1px solid rgba(46,74,46,0.2);border-radius:3px;background:#fff;cursor:pointer;">Edit</button>'
-          +'<button onclick="editPoints(\''+s.code+'\','+(s.points||1)+')" style="font-size:11px;padding:4px 10px;border:1px solid rgba(46,74,46,0.2);border-radius:3px;background:#fff;cursor:pointer;">Pts</button>'
+          +'<button onclick="editPoints(\''+s.code+'\','+((s.points==null?1:+s.points))+')" style="font-size:11px;padding:4px 10px;border:1px solid rgba(46,74,46,0.2);border-radius:3px;background:#fff;cursor:pointer;">Pts</button>'
           +'<button onclick="toggleSession(\''+s.code+'\','+active+')" style="font-size:11px;padding:4px 10px;border:1px solid rgba(46,74,46,0.2);border-radius:3px;background:#fff;cursor:pointer;">'+(active?'Off':'Live')+'</button>'
           +'<button onclick="deleteSession(\''+s.code+'\')" style="font-size:11px;padding:4px 10px;border:1px solid rgba(200,50,50,0.3);border-radius:3px;background:#fff;cursor:pointer;color:#c0392b;">Del</button>'
           +'</div>'
@@ -12746,7 +12750,7 @@ async function editSession(code) {
     + '<div id="se-date-note" style="font-size:11px;color:#6B7D6B;margin-top:4px;">' + (ufaDateToInput(s.meeting_date) ? '' : 'Current date "' + ufaEsc(s.meeting_date || '') + '" can\'t be read as a date. Pick one, or leave it to keep it as is.') + '</div>'
     + '<label style="' + lab + '">Type</label><select id="se-type" style="' + inp + '">'
       + types.map(function (t) { return '<option value="' + ufaEsc(t) + '"' + (t === (s.event_type || '') ? ' selected' : '') + '>' + ufaEsc(t) + '</option>'; }).join('') + '</select>'
-    + '<label style="' + lab + '">Points</label><input id="se-points" type="number" min="0.5" step="0.5" value="' + (s.points || 1) + '" style="' + inp + '">'
+    + '<label style="' + lab + '">Points</label><input id="se-points" type="number" min="0.5" step="0.5" value="' + ((s.points==null?1:+s.points)) + '" style="' + inp + '">'
     + '<div id="se-msg" style="display:none;margin-top:12px;font-size:13px;color:#8b2e2e;"></div>'
     + '<div style="display:flex;gap:8px;justify-content:flex-end;margin-top:20px;">'
       + '<button type="button" id="se-cancel" style="padding:9px 16px;border:1px solid rgba(46,74,46,0.2);border-radius:6px;background:#fff;cursor:pointer;font-family:\'DM Sans\',sans-serif;font-size:14px;color:#3A4A3A;">Cancel</button>'
@@ -12773,7 +12777,7 @@ async function editSession(code) {
     var a1 = await sb.from('attendance').update(patch).eq('code_used', code);
     var warn = a1.error ? a1.error.message : '';
     if (s.meeting_name) {
-      var a2 = await sb.from('attendance').update(patch).is('code_used', null).eq('meeting_name', s.meeting_name);
+      var a2 = await sb.from('attendance').update(patch).is('code_used', null).eq('meeting_name', s.meeting_name).eq('meeting_date', s.meeting_date || date);
       if (a2.error && !warn) warn = a2.error.message;
     }
     close();
@@ -12817,14 +12821,14 @@ async function loadApprovals() {
     </div>`;
   list.innerHTML = apvHead + data.map(m => `
     <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid rgba(46,74,46,0.08);flex-wrap:wrap;gap:10px;">
-      <label style="display:flex;align-items:center;gap:14px;cursor:pointer;min-width:0;"><input type="checkbox" class="apv-chk" value="${m.email}" onchange="apvSync()" style="margin:0;flex:none;width:18px;height:18px;">
+      <label style="display:flex;align-items:center;gap:14px;cursor:pointer;min-width:0;"><input type="checkbox" class="apv-chk" value="${ufaEsc(m.email)}" onchange="apvSync()" style="margin:0;flex:none;width:18px;height:18px;">
       <div>
-        <div style="font-size:14px;font-weight:500;color:#1C2B1C;">${m.name || '—'}</div>
-        <div style="font-size:12px;color:#6B7D6B;margin-top:2px;">${m.email}${m.phone ? ' · ' + m.phone : ''} · ${m.role || '—'} · ${m.major || '—'} · Class of ${m.grad_year || '—'}</div>
+        <div style="font-size:14px;font-weight:500;color:#1C2B1C;">${ufaEsc(m.name || '—')}</div>
+        <div style="font-size:12px;color:#6B7D6B;margin-top:2px;">${ufaEsc(m.email)}${m.phone ? ' · ' + ufaEsc(m.phone) : ''} · ${ufaEsc(m.role || '—')} · ${ufaEsc(m.major || '—')} · Class of ${ufaEsc(m.grad_year || '—')}</div>
       </div></label>
       <div style="display:flex;gap:8px;flex-shrink:0;">
-        <button onclick="approveMember('${m.email}')" style="background:#1C2B1C;color:#fff;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;padding:7px 16px;border-radius:4px;border:none;cursor:pointer;">Approve</button>
-        <button onclick="denyMember('${m.email}')" style="background:#fff;border:1px solid #f0b4b0;color:#8b2e2e;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;padding:7px 16px;border-radius:4px;cursor:pointer;">Deny</button>
+        <button data-email="${ufaEsc(m.email)}" onclick="approveMember(this.dataset.email)" style="background:#1C2B1C;color:#fff;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;padding:7px 16px;border-radius:4px;border:none;cursor:pointer;">Approve</button>
+        <button data-email="${ufaEsc(m.email)}" onclick="denyMember(this.dataset.email)" style="background:#fff;border:1px solid #f0b4b0;color:#8b2e2e;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;padding:7px 16px;border-radius:4px;cursor:pointer;">Deny</button>
       </div>
     </div>
   `).join('');
@@ -12913,7 +12917,7 @@ async function loadRoster() {
   var members = (r1.data || []).filter(function(m){ return m.status !== 'pending'; });
   var allAtt  = r2.data || [];
   var pointsMap = {};
-  allAtt.forEach(function(r){ pointsMap[r.email]=(pointsMap[r.email]||0)+(r.points||1); });
+  allAtt.forEach(function(r){ pointsMap[r.email]=(pointsMap[r.email]||0)+((r.points==null?1:+r.points)); });
   allRosterData = members.map(function(m){ return Object.assign({}, m, { totalPoints: pointsMap[m.email]||0 }); });
   // Update roster badge with pending role count
   var pendingRoleCount = members.filter(function(m){ return m.role && m.role.indexOf('-Pending') !== -1; }).length;
@@ -12980,12 +12984,12 @@ function renderRosterTable(members) {
       var rowBg     = isPending ? 'background:#fffbe6;' : '';
       var roleBg    = isPending ? '#fde68a' : (isBoard ? '#fde8cc' : '#EEF5EE');
       var roleColor = isPending ? '#78450a' : (isBoard ? '#7a3e00' : '#2e6b2e');
-      var roleSelect = '<select onchange="changeMemberRole(\''+m.email+'\',this.value)" style="padding:5px 6px;border:1px solid rgba(46,74,46,0.2);border-radius:4px;font-family:\'DM Sans\',sans-serif;font-size:11px;background:#F7F4EE;color:#1C2B1C;cursor:pointer;max-width:'+(isMobile?'120px':'160px')+';">'
+      var roleSelect = '<select onchange="changeMemberRole(this.dataset.email,this.value)" data-email="'+ufaEsc(m.email)+'" style="padding:5px 6px;border:1px solid rgba(46,74,46,0.2);border-radius:4px;font-family:\'DM Sans\',sans-serif;font-size:11px;background:#F7F4EE;color:#1C2B1C;cursor:pointer;max-width:'+(isMobile?'120px':'160px')+';">'
         + ROLES.map(function(r){ return '<option value="'+r+'"'+(r===m.role?' selected':'')+'>'+r+'</option>'; }).join('')
         + '</select>';
-      var nameCell = '<td style="padding:10px 12px;font-weight:'+(isPending?'600':'500')+';color:#1C2B1C;white-space:nowrap;">'+(isPending?ufaIcon('clock', 13)+' ':'')+(m.name||'--')+(!isMobile && m.linkedin && /^https?:\/\//i.test(m.linkedin) ? ' <a href="'+ufaEsc(m.linkedin)+'" target="_blank" rel="noopener noreferrer" title="LinkedIn" style="font-size:11px;color:#3D6B3D;margin-left:6px;">in</a>' : '')+'</td>';
-      var emailCell = '<td style="padding:10px 12px;color:#6B7D6B;font-size:12px;max-width:'+(isMobile?'160px':'220px')+';overflow-wrap:anywhere;line-height:1.35;">'+(m.email||'--')+'</td>'; // full email, wraps if needed
-      var roleCell  = '<td style="padding:10px 12px;"><span style="font-size:11px;font-weight:600;padding:2px 8px;border-radius:3px;background:'+roleBg+';color:'+roleColor+';white-space:nowrap;">'+(m.role||'--')+'</span></td>';
+      var nameCell = '<td style="padding:10px 12px;font-weight:'+(isPending?'600':'500')+';color:#1C2B1C;white-space:nowrap;">'+(isPending?ufaIcon('clock', 13)+' ':'')+ufaEsc(m.name||'--')+(!isMobile && m.linkedin && /^https?:\/\//i.test(m.linkedin) ? ' <a href="'+ufaEsc(m.linkedin)+'" target="_blank" rel="noopener noreferrer" title="LinkedIn" style="font-size:11px;color:#3D6B3D;margin-left:6px;">in</a>' : '')+'</td>';
+      var emailCell = '<td style="padding:10px 12px;color:#6B7D6B;font-size:12px;max-width:'+(isMobile?'160px':'220px')+';overflow-wrap:anywhere;line-height:1.35;">'+ufaEsc(m.email||'--')+'</td>'; // full email, wraps if needed
+      var roleCell  = '<td style="padding:10px 12px;"><span style="font-size:11px;font-weight:600;padding:2px 8px;border-radius:3px;background:'+roleBg+';color:'+roleColor+';white-space:nowrap;">'+ufaEsc(m.role||'--')+'</span></td>';
       var ptsCell   = '<td style="padding:10px 12px;font-weight:600;color:#3D6B3D;">'+m.totalPoints+'</td>';
       var selectCell= '<td style="padding:10px 12px;">'+roleSelect+'</td>';
 
@@ -12998,9 +13002,9 @@ function renderRosterTable(members) {
           +'<td style="padding:10px 12px;color:#6B7D6B;white-space:nowrap;">'+(m.phone ? ufaEsc(ufaFormatPhone(m.phone)) : '--')+'</td>'
           +'<td style="padding:10px 8px;color:#6B7D6B;font-family:monospace;font-size:12px;width:1%;white-space:nowrap;">'+(ufaEsc(ufaCleanEid(m.eid))||'--')+'</td>'
           +roleCell
-          +'<td style="padding:10px 12px;color:#6B7D6B;">'+(m.semester||'--')+'</td>'
+          +'<td style="padding:10px 12px;color:#6B7D6B;">'+ufaEsc(m.semester||'--')+'</td>'
           +'<td style="padding:10px 12px;color:#6B7D6B;max-width:180px;min-width:140px;line-height:1.35;">'+(m.major ? ufaEsc(m.major) : '--')+'</td>' /* major wraps instead of being cut off */
-          +'<td style="padding:10px 12px;color:#6B7D6B;">'+(m.grad_year||'--')+'</td>'
+          +'<td style="padding:10px 12px;color:#6B7D6B;">'+ufaEsc(m.grad_year||'--')+'</td>'
           +ptsCell+selectCell+'</tr>';
       }
     }).join('')
@@ -13098,7 +13102,7 @@ async function loadAdminAttendance() {
     }
     var entries = [];
     sessions.forEach(function(s2){
-      entries.push({ k: 'sess:' + s2.code, cat: catOf(s2.event_type, s2.meeting_name), opt: { code_used: s2.code, meeting_name: s2.meeting_name || s2.code, meeting_date: s2.meeting_date || '', event_type: s2.event_type || 'Meeting', points: s2.points || 1 } });
+      entries.push({ k: 'sess:' + s2.code, cat: catOf(s2.event_type, s2.meeting_name), opt: { code_used: s2.code, meeting_name: s2.meeting_name || s2.code, meeting_date: s2.meeting_date || '', event_type: s2.event_type || 'Meeting', points: (s2.points==null?1:+s2.points) } });
     });
     var sessCodes = {}; sessions.forEach(function(s2){ sessCodes[s2.code] = true; });
     var groups = {}, order = [];
@@ -13116,7 +13120,7 @@ async function loadAdminAttendance() {
       var codes = {}; g.rows.forEach(function(r){ codes[r.code_used || ''] = true; });
       var codeList = Object.keys(codes);
       var sharedCode = (!g.collapse && codeList.length === 1 && codeList[0]) ? codeList[0] : null; // only reuse a code every row shares
-      entries.push({ k: 'evt:' + gk, cat: g.cat, opt: { code_used: sharedCode, meeting_name: f.meeting_name || 'Event', meeting_date: g.collapse ? '' : (f.meeting_date || ''), event_type: f.event_type || 'Meeting', points: f.points || 1, askDate: g.collapse } });
+      entries.push({ k: 'evt:' + gk, cat: g.cat, opt: { code_used: sharedCode, meeting_name: f.meeting_name || 'Event', meeting_date: g.collapse ? '' : (f.meeting_date || ''), event_type: f.event_type || 'Meeting', points: (f.points==null?1:+f.points), askDate: g.collapse } });
     });
     attendanceManualCats = {};
     GROUP_ORDER.forEach(function(gname){
@@ -13151,7 +13155,7 @@ async function loadAdminAttendance() {
     filterSelect.value = prevVal || '';
   }
 
-  renderAdminAttendanceTable(allAttendanceData);
+  if (typeof filterAdminAttendance === 'function') filterAdminAttendance(); else renderAdminAttendanceTable(allAttendanceData);
 }
 
 /** Step 1 of the manual check-in: choose an event type, which fills the event list for step 2. */
@@ -13177,7 +13181,7 @@ function onManualAttSessionChange() {
   var hasType = Array.prototype.some.call(typeSel.options, function(o){ return o.value === evType; });
   if (!hasType) { var opt = document.createElement('option'); opt.value = evType; opt.textContent = evType; typeSel.appendChild(opt); }
   typeSel.value = evType;
-  document.getElementById('manual-att-points').value = s.points || 1;
+  document.getElementById('manual-att-points').value = (s.points==null?1:+s.points);
 }
 
 function toggleManualAttendance() {
@@ -13209,7 +13213,7 @@ function filterManualAttMemberSearch() {
     return;
   }
   box.innerHTML = matches.map(function(m){
-    return '<div onclick="selectManualAttMember(\''+ufaEsc(m.email)+'\')" style="padding:9px 12px;font-size:13px;cursor:pointer;border-bottom:1px solid rgba(46,74,46,0.06);" onmouseover="this.style.background=\'#F7F4EE\'" onmouseout="this.style.background=\'\'">'
+    return '<div data-email="'+ufaEsc(m.email)+'" onclick="selectManualAttMember(this.dataset.email)" style="padding:9px 12px;font-size:13px;cursor:pointer;border-bottom:1px solid rgba(46,74,46,0.06);" onmouseover="this.style.background=\'#F7F4EE\'" onmouseout="this.style.background=\'\'">'
       + '<div style="color:#1C2B1C;font-weight:500;">' + ufaEsc(m.name) + '</div>'
       + '<div style="color:#6B7D6B;font-size:11px;">' + ufaEsc(m.email) + '</div>'
     + '</div>';
@@ -13324,7 +13328,7 @@ function renderAdminAttendanceTable(records) {
         +'<td style="padding:10px 12px;color:#1C2B1C;min-width:150px;">'+ufaEsc(ufaMeetingName(r.meeting_name, r.event_type))+'</td>'
         +'<td style="padding:10px 12px;color:#6B7D6B;white-space:nowrap;">'+ufaEsc(ufaPrettyDate(r.meeting_date))+'</td>'
         +'<td style="padding:10px 12px;color:#6B7D6B;white-space:nowrap;">'+ufaEsc(r.event_type||'Meeting')+'</td>'
-        +'<td style="padding:10px 12px;font-weight:600;color:#3D6B3D;">'+(r.points||1)+'</td>'
+        +'<td style="padding:10px 12px;font-weight:600;color:#3D6B3D;">'+((r.points==null?1:+r.points))+'</td>'
         +'<td style="padding:10px 12px;white-space:nowrap;">'
           +'<button onclick="editAttendanceRecord(\''+rid+'\')" style="background:#fff;border:1px solid rgba(46,74,46,0.2);color:#3A4A3A;font-family:\'DM Sans\',sans-serif;font-size:11px;padding:5px 10px;border-radius:4px;cursor:pointer;margin-right:6px;">Edit</button>'
           +'<button onclick="deleteAttendanceRecord(\''+rid+'\')" style="background:#fff;border:1px solid #f0b4b0;color:#8b2e2e;font-family:\'DM Sans\',sans-serif;font-size:11px;padding:5px 10px;border-radius:4px;cursor:pointer;">Delete</button>'
@@ -13344,7 +13348,7 @@ async function editAttendanceRecord(id) {
   if (newDate === null) return;
   var newType = await ufaPrompt('Event type (Analyst Meeting, Investment Meeting, Consulting Meeting, General Meeting, Social/Speaker/Workshop/Community Service):', r.event_type||'Meeting');
   if (newType === null) return;
-  var newPointsRaw = await ufaPrompt('Points:', r.points||1);
+  var newPointsRaw = await ufaPrompt('Points:', (r.points==null?1:+r.points));
   if (newPointsRaw === null) return;
   var newPoints = parseFloat(newPointsRaw);
   if (isNaN(newPoints) || newPoints < 0) { ufaNotice('Please enter a valid number of points.'); return; }
@@ -13377,7 +13381,7 @@ async function loadAnalytics() {
   var totalMembers  = members.length;
   var totalCheckins = allAtt.length;
   var pointsMap = {};
-  allAtt.forEach(function(r){ pointsMap[r.email]=(pointsMap[r.email]||0)+(r.points||1); });
+  allAtt.forEach(function(r){ pointsMap[r.email]=(pointsMap[r.email]||0)+((r.points==null?1:+r.points)); });
   var totalPts = Object.values(pointsMap).reduce(function(a,b){ return a+b; }, 0);
   var avgPoints = totalMembers ? (totalPts/totalMembers).toFixed(1) : 0;
 
@@ -13426,7 +13430,7 @@ async function loadAnalytics() {
     var role=e[0], pts=e[1], cnt=roleCount[role];
     return '<div style="padding:12px 16px;border-bottom:1px solid rgba(46,74,46,0.06);display:flex;justify-content:space-between;align-items:center;">'
       +'<div>'
-        +'<div style="font-size:13px;font-weight:500;color:#1C2B1C;">'+role+'</div>'
+        +'<div style="font-size:13px;font-weight:500;color:#1C2B1C;">'+ufaEsc(role)+'</div>'
         +'<div style="font-size:11px;color:#6B7D6B;">'+cnt+' member'+(cnt!==1?'s':'')+'</div>'
       +'</div>'
       +'<div style="text-align:right;">'
@@ -19173,6 +19177,12 @@ async function uploadResume(file) {
   try {
     // Clear anything already in this member's folder so a name change
     // (or an older filename convention) cannot leave two files behind.
+    if (bar) bar.style.width = '45%';
+
+    var up = await sb.storage.from('resumes')
+      .upload(path, file, { upsert: true, contentType: 'application/pdf' });
+    if (up.error) throw up.error;
+    if (bar) bar.style.width = '80%';
     var listed = await sb.storage.from('resumes').list(email);
     if (listed && listed.data && listed.data.length) {
       var stale = listed.data
@@ -19180,12 +19190,6 @@ async function uploadResume(file) {
         .filter(function (p) { return p !== path; });
       if (stale.length) await sb.storage.from('resumes').remove(stale);
     }
-    if (bar) bar.style.width = '45%';
-
-    var up = await sb.storage.from('resumes')
-      .upload(path, file, { upsert: true, contentType: 'application/pdf' });
-    if (up.error) throw up.error;
-    if (bar) bar.style.width = '80%';
 
     var rec = await sb.from('resume_submissions').upsert({
       email: email,
@@ -19451,7 +19455,7 @@ function renderResumeAdmin() {
         ? ufaEsc(r.sub.file_name) + '<br>' + ufaDate(r.sub.updated_at)
         : '&mdash;') + '</td>' +
       '<td style="text-align:right;">' + (r.sub
-        ? '<button class="ufa-btn-ghost ufa-btn-sm" onclick="openOneResume(\'' + ufaEsc(r.sub.file_path) + '\')">Open</button>'
+        ? '<button class="ufa-btn-ghost ufa-btn-sm" data-path="' + ufaEsc(r.sub.file_path) + '" onclick="openOneResume(this.dataset.path)">Open</button>'
         : '') + '</td>' +
     '</tr>';
   });
@@ -19500,7 +19504,7 @@ async function downloadResumeBook() {
       try {
         var dl = await sb.storage.from('resumes').download(subs[i].sub.file_path);
         if (dl.error || !dl.data) { failed.push(subs[i].name); continue; }
-        folder.file(subs[i].sub.file_name, dl.data);
+        var zn = subs[i].sub.file_name; if (folder.file(zn)) zn = zn.replace(/\.pdf$/i, '_' + String(subs[i].sub.file_path).split('@')[0] + '.pdf'); folder.file(zn, dl.data);
       } catch (e) { failed.push(subs[i].name); }
     }
 
@@ -21945,6 +21949,7 @@ function startMock() {
   } else {
     queue = shuffle(bank);
   }
+  if (!queue.length) { ufaNotice('No questions left for these filters. Turn off skip seen or widen your choices.'); return false; }
   MOCK.queue = queue.map(mockMaterialize);
   MOCK.idx = 0;
   MOCK.jumped = false;
@@ -22930,6 +22935,7 @@ a.tm-name:hover{color:var(--green-accent);text-decoration:underline;}
   }
 
   function teamCard(p, isDir, team) {
+    if (p.linkedin && !/^https?:\/\//i.test(p.linkedin)) p.linkedin = 'https://' + p.linkedin;
     var esc = function (x) { return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) { return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]; }); };
     var parts = String(p.name || '').replace(/\(.*?\)/g, '').trim().split(/\s+/);
     var initials = ((parts[0] || '').charAt(0) + (parts.length > 1 ? parts[parts.length - 1].charAt(0) : '')).toUpperCase();
@@ -23756,7 +23762,7 @@ document.addEventListener('DOMContentLoaded', initLogoAnimation);
   const validPages = ['home','about','teams','join','publications','why-ufa','contact','portal','privacy'];
   // Real path first (e.g. /about) — this is the primary, crawlable routing scheme.
   let current = window.location.pathname.replace(/^\/|\/$/g, '');
-  if (!current) current = 'home';
+  if (!current || current === 'index.html') current = 'home';
   // Back-compat: old shared links / bookmarks may still use #about etc.
   if (!validPages.includes(current)) {
     const hash = window.location.hash.replace('#', '');
@@ -25483,7 +25489,7 @@ async function famApprove(meetupId) {
     (ex.data || []).forEach(function (r) { have[String(r.email).toLowerCase()] = true; });
 
     // Family points each person already earned in this school year (August to July).
-    var prior = await sb.from('attendance').select('email, code_used, points').eq('event_type', 'Family').limit(5000);
+    var prior = await (sb.__rawFrom ? sb.__rawFrom('attendance') : sb.from('attendance')).select('email, code_used, points').eq('event_type', 'Family').limit(5000);
     if (prior.error) throw prior.error;
     var meetupById = {};
     d.meetups.forEach(function (x) { meetupById[String(x.id)] = x; });
@@ -25768,8 +25774,9 @@ async function loadMyFamily() {
         '<header class="fx-fam-head">' +
           '<div><div class="fx-fam-kicker">Your family</div>' +
             '<h3 class="fx-fam-name">' + ufaEsc(family.name) + '</h3>' +
-            '<div class="fx-fam-meta">' + people.length + ' members &middot; <b>+' + FAM_DEFAULT_POINTS + ' pts each</b> per approved meetup &middot; ' + (Math.round(usedPts * 100) / 100) + ' of ' + FAM_YEAR_CAP + ' pts earned this school year</div></div>' +
+            '<div class="fx-fam-meta">' + people.length + ' members &middot; <b>+' + FAM_DEFAULT_POINTS + ' pts each</b> per approved meetup &middot; ' + (Math.round(usedPts * 100) / 100) + ' of ' + FAM_YEAR_CAP + ' pts earned this school year' + (meetups.filter(function (m) { return m.status === 'pending'; }).length ? ' &middot; <b>' + meetups.filter(function (m) { return m.status === 'pending'; }).length + ' awaiting review</b>' : '') + '</div></div>' +
           fxAvatarStack(people.map(function (p) { return p.name; }), 6, 36, true) +
+          '<button type="button" class="fx-fam-toggle"></button>' +
         '</header>' +
         '<div class="fx-fam-body">' +
           '<div class="fx-fam-lead"><span style="margin-top:2px;">' + fxIcon('sparkle', 22) + '</span>' +
@@ -26119,7 +26126,7 @@ async function ufaSyncCredits() {
     var email = currentUser.email;
     var lower = String(email).toLowerCase();
     var today = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-    var ar = await sb.from('attendance').select('event_type, code_used').eq('email', email);
+    var ar = await (sb.__rawFrom ? sb.__rawFrom('attendance') : sb.from('attendance')).select('event_type, code_used').eq('email', email);
     if (ar.error) throw ar.error;
     var rows = ar.data || [];
 
@@ -27600,11 +27607,9 @@ function pitchPie(yes, no) {
 function pitchResults(id, showCounts) {
   var t = PITCH.tallies[id] || { yes: 0, no: 0 }, tot = t.yes + t.no;
   var py = tot ? Math.round(t.yes / tot * 100) : 0, pn = tot ? 100 - py : 0;
-  return '<div class="pv-res">' + pitchPie(t.yes, t.no) +
-    '<div class="pv-leg">' +
-    '<div class="pv-lrow"><span class="pv-pct" style="color:#3D6B3D">' + py + '%</span><span class="pv-lab">Yes' + (showCounts ? ' <small>(' + t.yes + ')</small>' : '') + '</span></div>' +
-    '<div class="pv-lrow"><span class="pv-pct" style="color:#A8453B">' + pn + '%</span><span class="pv-lab">No' + (showCounts ? ' <small>(' + t.no + ')</small>' : '') + '</span></div>' +
-    (showCounts ? '<div class="pv-tot">' + tot + ' vote' + (tot === 1 ? '' : 's') + ' total</div>' : '') + '</div></div>';
+  return '<div class="pv-res"><div class="pv-barrow"><span>Yes ' + py + '%' + (showCounts ? ' (' + t.yes + ')' : '') + '</span><span>No ' + pn + '%' + (showCounts ? ' (' + t.no + ')' : '') + '</span></div>' +
+    '<div class="pv-bar' + (tot ? ' has' : '') + '" role="img" aria-label="' + py + '% yes, ' + pn + '% no"><i style="width:' + py + '%"></i></div>' +
+    (showCounts ? '<div class="pv-tot">' + tot + ' vote' + (tot === 1 ? '' : 's') + ' total</div>' : '') + '</div>';
 }
 
 async function pitchFetchAll() {
@@ -27661,7 +27666,9 @@ function renderPitchTab() {
   }).join('');
 }
 
-function pitchChoose(id, v) { PITCH.choice[id] = v; var c = document.getElementById('pv-c-' + id); var keep = c ? c.value : ''; if (c) PITCH.keepComment = { id: id, v: keep }; renderPitchTab(); var c2 = document.getElementById('pv-c-' + id); if (c2 && PITCH.keepComment && PITCH.keepComment.id === id) c2.value = PITCH.keepComment.v; }
+document.addEventListener('click', function (e) { var h = e.target.closest && e.target.closest('#my-family-box .fx-fam-head'); if (h) document.getElementById('my-family-box').classList.toggle('open'); });
+
+function pitchChoose(id, v) { PITCH.choice[id] = v; var kept = {}; document.querySelectorAll('.pv-ta').forEach(function (t) { kept[t.id] = t.value; }); renderPitchTab(); Object.keys(kept).forEach(function (k) { var t = document.getElementById(k); if (t) t.value = kept[k]; }); }
 
 async function pitchSubmit(id) {
   var err = document.getElementById('pv-err-' + id), btn = document.getElementById('pv-go-' + id);
@@ -27682,7 +27689,7 @@ async function loadPitchAdmin() {
   box.innerHTML = ufaSkel();
   var r = await Promise.all([
     sb.from('pitches').select('*').order('created_at', { ascending: false }),
-    sb.from('pitch_votes').select('*').order('created_at', { ascending: true }),
+    (async function () { var all = [], from = 0, r; do { r = await sb.from('pitch_votes').select('*').order('created_at', { ascending: true }).range(from, from + 999); if (r.error) return r; all = all.concat(r.data || []); from += 1000; } while (r.data && r.data.length === 1000 && from < 50000); return { data: all, error: null }; })(),
     sb.from('members').select('email,name'),
     sb.rpc('pitch_tallies')
   ]);
@@ -27760,7 +27767,7 @@ async function loadLiveBanner() {
         '<div class="ov-live-name">' + ufaEsc(ufaMeetingName(s0.meeting_name, s0.event_type)) + '</div></div></div>';
       return;
     }
-    var s = open[0], pts = s.points || 1;
+    var s = open[0], pts = (s.points==null?1:+s.points);
     box.innerHTML = '<div class="ov-live"><div class="ov-live-info"><div class="ov-live-tag"><span class="ov-live-dot"></span>Live now</div>' +
       '<div class="ov-live-name">' + ufaEsc(ufaMeetingName(s.meeting_name, s.event_type)) + '</div>' +
       '<div class="ov-live-sub">+' + pts + ' point' + (pts === 1 ? '' : 's') + ' for checking in</div></div>' +
@@ -27788,7 +27795,10 @@ async function ovLiveCheckIn() {
 }
 setInterval(function () {
   var c = document.getElementById('ptab-content-overview');
-  if (c && c.style.display !== 'none' && document.visibilityState === 'visible') loadLiveBanner();
+  if (c && c.style.display !== 'none' && document.visibilityState === 'visible') {
+    var typed = document.getElementById('ov-live-code');
+    if (!(typed && (typed.value || document.activeElement === typed))) loadLiveBanner();
+  }
 }, 45000);
 
 /* ═══════════════ Announcements feed + unread badge ═══════════════ */
@@ -27854,6 +27864,7 @@ function profileFillExtras() {
   if (!currentMember) return;
   var set = function (id, v) { var el = document.getElementById(id); if (el) el.value = v == null ? '' : v; };
   set('profile-major', currentMember.major);
+  var gy0 = document.getElementById('profile-gradyear'); if (gy0 && currentMember.grad_year && !Array.prototype.some.call(gy0.options, function (o) { return o.value === String(currentMember.grad_year); })) gy0.add(new Option(currentMember.grad_year, currentMember.grad_year));
   set('profile-gradyear', currentMember.grad_year);
   set('profile-linkedin', currentMember.linkedin);
   set('profile-phone', currentMember.phone ? ufaFormatPhone(currentMember.phone) : '');
@@ -27875,7 +27886,7 @@ async function saveProfileExtras() {
   var gy = parseInt(document.getElementById('profile-gradyear').value, 10);
   var ph = (document.getElementById('profile-phone').value || '').trim();
   var phDigits = ph.replace(/\D/g, '');
-  if (ph && (phDigits.length < 10 || phDigits.length > 11)) { if (msg) { msg.style.display = 'block'; msg.style.color = '#8b2e2e'; msg.textContent = 'Please enter a valid 10-digit phone number.'; } return; }
+  if (ph && (phDigits.length < 10 || phDigits.length > 11)) { if (msg) { msg.style.display = 'block'; msg.style.color = '#8b2e2e'; msg.textContent = 'Please enter a valid 10-digit phone number.'; } return false; }
   var data = { major: (document.getElementById('profile-major').value || '').trim() || null, grad_year: isNaN(gy) ? null : gy, linkedin: li || null };
   var matchEmail = (currentMember && currentMember.email) ? currentMember.email : currentUser.email;
   ph = ph ? ufaFormatPhone(ph) : '';
@@ -27884,10 +27895,12 @@ async function saveProfileExtras() {
     // Phone column missing: still save everything else, and say what is needed.
     r = await sb.from('members').update(data).eq('email', matchEmail);
     if (!r.error && msg) { msg.style.display = 'block'; msg.style.color = '#8b2e2e'; msg.textContent = 'Saved, but the phone number could not be stored yet (members-phone.sql needs to be run in Supabase).'; }
+    var noPhone = !r.error;
   } else if (!r.error) { data.phone = ph || null; }
-  if (r.error) { if (msg) { msg.style.display = 'block'; msg.style.color = '#8b2e2e'; msg.textContent = 'Saved, but major, grad year and LinkedIn could not be stored yet (portal-upgrade.sql needs to be run).'; } return; }
+  if (r.error) { if (msg) { msg.style.display = 'block'; msg.style.color = '#8b2e2e'; msg.textContent = 'Saved, but major, grad year and LinkedIn could not be stored yet (portal-upgrade.sql needs to be run).'; } return false; }
   Object.assign(currentMember, data);
   document.getElementById('profile-linkedin').value = li;
+  if (noPhone) return false;
 }
 
 /* ═══════════════ Admin: Activity log ═══════════════ */
@@ -28997,7 +29010,7 @@ function ufaApplySiteConfig() {
     if (Array.isArray(c.board) && c.board.length) {
       var grid = document.querySelector('#page-about .board-grid');
       if (grid) grid.innerHTML = c.board.map(function (b) {
-        var li = /^https?:\/\//i.test(b.linkedin || '') ? b.linkedin : '';
+        var li = b.linkedin ? (/^https?:\/\//i.test(b.linkedin) ? b.linkedin : 'https://' + b.linkedin) : '';
         var ph = b.photo ? '<img loading="lazy" src="' + ufaEsc(b.photo) + '" alt="' + ufaEsc(b.name) + '" onerror="this.style.display=\'none\'">' : '';
         var photo = li ? '<a href="' + ufaEsc(li) + '" target="_blank" rel="noopener noreferrer" class="board-photo-link" tabindex="-1" aria-hidden="true">' + ph + '</a>' : ph;
         var icon = '';
@@ -29399,8 +29412,9 @@ function ufaTpDraw() {
 function ufaTpWire(card) {
   card.addEventListener('input', function (e) {
     var el = e.target, f = el.getAttribute && el.getAttribute('data-f');
-    if (el.id === 'tp-term') { UFA_TP.draft[UFA_TP.team].term = el.value; return; }
+    if (el.id === 'tp-term') { UFA_TP.dirty = true; UFA_TP.draft[UFA_TP.team].term = el.value; return; }
     if (!f) return;
+    UFA_TP.dirty = true;
     var row = el.closest('[data-g]'); if (!row) return;
     var p = UFA_TP.draft[UFA_TP.team][row.dataset.g][+row.dataset.i];
     if (f === 'past') p.on = !el.checked; else p[f] = el.value;
@@ -29425,6 +29439,7 @@ function ufaTpWire(card) {
     var tm = b.getAttribute('data-team'), add = b.getAttribute('data-add'), act = b.getAttribute('data-act');
     var d = UFA_TP.draft && UFA_TP.draft[UFA_TP.team];
     if (tm) { UFA_TP.team = tm; ufaTpDraw(); return; }
+    if (add || act || b.getAttribute('data-bulk-go')) UFA_TP.dirty = true;
     if (add) { d[add].push({ name: '', role: add === 'directors' ? 'Director' : '', linkedin: '', major: '', year: '', hometown: '', bio: '', next: '', photo: '', on: true }); ufaTpDraw(); var rows = document.querySelectorAll('#tp-rows [data-g="' + add + '"]'); var last = rows[rows.length - 1]; if (last) { last.open = true; last.scrollIntoView({ block: 'center' }); } return; }
     if (b.getAttribute('data-bulk')) { var bx = document.getElementById('tp-bulk'); bx.style.display = bx.style.display === 'none' ? 'block' : 'none'; return; }
     if (b.getAttribute('data-bulk-go')) {
@@ -29449,7 +29464,7 @@ async function ufaTpUpload(input) {
     var path = 'team/' + (ufaSlug(p.name) || 'person') + '-' + Date.now() + '.' + ext;
     var up = await sb.storage.from('site-photos').upload(path, f, { upsert: true, contentType: f.type });
     if (up.error) throw up.error;
-    p.photo = sb.storage.from('site-photos').getPublicUrl(path).data.publicUrl;
+    p.photo = sb.storage.from('site-photos').getPublicUrl(path).data.publicUrl; UFA_TP.dirty = true;
     var open = row.dataset.g + row.dataset.i; ufaTpDraw();
     var again = document.querySelector('#tp-rows [data-g="' + row.dataset.g + '"][data-i="' + row.dataset.i + '"]'); if (again) again.open = true;
     ufaAlert('set-alert-teams', 'ok', 'Photo uploaded. Press Save to publish.');
@@ -29457,7 +29472,7 @@ async function ufaTpUpload(input) {
 }
 var UFA_TP_TABS = [['board', 'Executive board'], ['consulting', 'Consulting Team'], ['investment', 'Investment Team']];
 function ufaTpCard() {
-  UFA_TP.draft = ufaTpSource();
+  if (!UFA_TP.dirty || !UFA_TP.draft) UFA_TP.draft = ufaTpSource();
   var card = document.createElement('div'); card.id = 'set-teams';
   card.innerHTML = ufaSetCard('People pages', 'Everyone shown on the public site, in one place: the Executive board, the Consulting Team and the Investment Team. Pick a tab, change names, titles, photos and bios, and press that tab\'s Save. Each year, tick Past member for people who left and add the new class.',
     '<div class="tp-tabs">' + UFA_TP_TABS.map(function (t) { return '<button type="button" class="ufa-btn set-ghost" data-team="' + t[0] + '">' + t[1] + '</button>'; }).join('') + '</div>' +
@@ -29489,7 +29504,7 @@ function ufaSaveTeams() {
   if (bad) { ufaAlert('set-alert-teams', 'err', 'Someone on the ' + bad + ' has no name. Fill it in or remove that row.'); return; }
   UFA_TP_TEAMS.forEach(function (t) { ufaTpSort(d[t[0]].people); });
   var pub = document.getElementById('tp-public').checked, out = ufaTpClone(d);
-  ufaSaveGeneric('set-alert-teams', function (c) { c.teams = out; c.teamPublic = pub; }, 'Saved. The team pages are updated.');
+  ufaSaveGeneric('set-alert-teams', function (c) { c.teams = out; c.teamPublic = pub; }, 'Saved. The team pages are updated.').then(function () { var a = document.getElementById('set-alert-teams'); if (a && /^Saved/.test(a.textContent)) UFA_TP.dirty = false; });
 }
 (function () {
   var oa = ufaApplySiteConfig;
@@ -29507,19 +29522,20 @@ function ufaSaveTeams() {
 var UFA_LG = { draft: null, groups: [['consulting', 'Consulting page: where our members land'], ['partners', 'Consulting page: our partners'], ['investment', 'Investment page: Recruit with Support logos'], ['whyHeader', 'Why UFA page: two header logos'], ['whyGrid', 'Why UFA page: placements grid']] };
 function ufaLgCard() {
   ufaCaptureLogoDefaults();
-  UFA_LG.draft = { consulting: ufaPlaceItems('consulting'), partners: ufaPlaceItems('partners'), investment: ufaPlaceItems('investment'), whyHeader: ufaPlaceItems('whyHeader'), whyGrid: ufaPlaceItems('whyGrid') };
+  if (!UFA_LG.dirty || !UFA_LG.draft) UFA_LG.draft = { consulting: ufaPlaceItems('consulting'), partners: ufaPlaceItems('partners'), investment: ufaPlaceItems('investment'), whyHeader: ufaPlaceItems('whyHeader'), whyGrid: ufaPlaceItems('whyGrid') };
   var card = document.createElement('div'); card.id = 'set-placements';
   card.innerHTML = ufaSetCard('Site logos', 'The firm logos on the Consulting, Investment and Why UFA pages. For each firm, type its name and press Upload logo to add its logo image (a PNG with a transparent background looks best). A firm with no logo shows as plain text. On the Consulting page, clear a list to hide that row; on the other pages an empty list keeps the original logos.',
     '<div id="lg-rows"></div>', 'set-alert-place', 'ufaSavePlacements()');
   card.addEventListener('input', function (e) {
     var el = e.target, f = el.getAttribute && el.getAttribute('data-f'), row = el.closest && el.closest('[data-lg]'); if (!f || !row) return;
-    var it = UFA_LG.draft[row.dataset.lg][+row.dataset.i]; it[f] = el.value;
+    var it = UFA_LG.draft[row.dataset.lg][+row.dataset.i]; it[f] = el.value; UFA_LG.dirty = true;
     if (f === 'logo' || f === 'name') { var im = row.querySelector('.tp-th'); if (im && im.tagName === 'IMG') { im.src = ufaLogoSrc(it); im.style.visibility = ''; } }
   });
   card.addEventListener('change', function (e) { if (e.target.getAttribute && e.target.getAttribute('data-upload')) ufaLgUpload(e.target); });
   card.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('button'); if (!b) return;
     var add = b.getAttribute('data-add'), act = b.getAttribute('data-act'), row = b.closest('[data-lg]');
+    if (add || act) UFA_LG.dirty = true;
     if (add) { UFA_LG.draft[add].push({ name: '', logo: '' }); ufaLgDraw(); var inputs = card.querySelectorAll('[data-lg="' + add + '"] [data-f=name]'); if (inputs.length) inputs[inputs.length - 1].focus(); return; }
     if (!act || !row) return;
     var list = UFA_LG.draft[row.dataset.lg], i = +row.dataset.i;
@@ -29554,14 +29570,14 @@ async function ufaLgUpload(input) {
     var path = 'logos/' + (ufaSlug(it.name) || 'logo') + '-' + Date.now() + '.' + ext;
     var up = await sb.storage.from('site-photos').upload(path, f, { upsert: true, contentType: f.type });
     if (up.error) throw up.error;
-    it.logo = sb.storage.from('site-photos').getPublicUrl(path).data.publicUrl;
+    it.logo = sb.storage.from('site-photos').getPublicUrl(path).data.publicUrl; UFA_LG.dirty = true;
     ufaLgDraw(); ufaAlert('set-alert-place', 'ok', 'Logo uploaded. Press Save to publish.');
   } catch (e) { ufaAlert('set-alert-place', 'err', 'Upload failed (' + (e.message || e) + '). Paste a logo link instead, or run the Site Settings SQL once to create the photo bucket.'); }
 }
 function ufaSavePlacements() {
   var clean = function (l) { return l.map(function (x) { return { name: (x.name || '').trim(), logo: (x.logo || '').trim() }; }).filter(function (x) { return x.name; }); };
   var out = { consulting: clean(UFA_LG.draft.consulting), partners: clean(UFA_LG.draft.partners), investment: clean(UFA_LG.draft.investment), whyHeader: clean(UFA_LG.draft.whyHeader), whyGrid: clean(UFA_LG.draft.whyGrid) };
-  ufaSaveGeneric('set-alert-place', function (c) { c.placements = out; }, 'Saved. The logos are updated.');
+  ufaSaveGeneric('set-alert-place', function (c) { c.placements = out; }, 'Saved. The logos are updated.').then(function () { var a = document.getElementById('set-alert-place'); if (a && /^Saved/.test(a.textContent)) UFA_LG.dirty = false; });
 }
 document.addEventListener('DOMContentLoaded', function () { ufaCaptureLogoDefaults(); ufaApplyPlacements(); ufaApplyTeams(); });
 
@@ -29599,7 +29615,7 @@ function ufaApplyExpand() {
 (function(){
   try{
     var TTL=300000,mode='act',last={},warmed=false;
-    var MAP={loadRoster:'roster',loadAdminAttendance:'attendance',loadAnalytics:'analytics',loadApprovals:'approvals',loadResumeAdmin:'resumes',loadBoardHoursAdmin:'boardhours',loadEngagement:'engagement',loadFamiliesAdmin:'families',loadPitchAdmin:'pitches',loadActivity:'activity'};
+    var MAP={loadRoster:'roster',loadAdminAttendance:'attendance',loadAnalytics:'analytics',loadApprovals:'approvals',loadResumeAdmin:'resumes',loadBoardHoursAdmin:'boardhours',loadEngagement:'engagement',loadFamiliesAdmin:'families',loadPitchAdmin:'pitches',loadActivity:'activity',loadAdminSessions:'sessions'};
     function host(n){return document.getElementById('atab-content-'+n);}
     function wrapOne(fn,tab){
       var orig=window[fn];
@@ -29693,7 +29709,7 @@ function ufaApplyExpand() {
       if(el.__cuW)return;el.__cuW=true;
       var busy=false,raf=0;
       var mo=new MutationObserver(function(){
-        if(busy)return;
+        if(busy){cancelAnimationFrame(raf);busy=false;}
         var t=(el.textContent||'').trim();
         if(!/^-?\d+(\.\d+)?$/.test(t))return;
         var target=parseFloat(t);if(!target)return;
@@ -29762,12 +29778,15 @@ function ufaApplyExpand() {
       var cells=document.querySelectorAll('#roster-table tbody td:first-child:not([data-av]), #resume-admin-table tbody td:first-child:not([data-av])');
       for(var i=0;i<cells.length;i++){
         var c=cells[i];c.setAttribute('data-av','1');
-        if(c.colSpan>1||c.children.length)continue;
-        var nm=(c.textContent||'').trim();if(nm.length<2||nm.length>60)continue;
+        if(c.colSpan>1||c.querySelector('.adm-nm'))continue;
+        var nm=Array.prototype.filter.call(c.childNodes,function(n){return n.nodeType===3;}).map(function(n){return n.textContent;}).join('').trim();if(!nm&&c.firstElementChild)nm=(c.firstElementChild.textContent||'').trim();if(nm.length<2||nm.length>60)continue;
         var parts=nm.split(/\s+/),ini=(parts[0][0]+(parts.length>1?parts[parts.length-1][0]:'')).toUpperCase();
         var h=0;for(var k=0;k<nm.length;k++)h=(h*31+nm.charCodeAt(k))>>>0;
         var p=PAL[h%PAL.length];
-        c.innerHTML='<div class="adm-nm"><span class="adm-av" style="background:'+p[0]+';color:'+p[1]+'">'+ini+'</span><span>'+nm.replace(/</g,'&lt;')+'</span></div>';
+        var w=document.createElement('div'),av=document.createElement('span'),tx=document.createElement('span');
+        w.className='adm-nm';av.className='adm-av';av.style.background=p[0];av.style.color=p[1];av.textContent=ini;
+        while(c.firstChild)tx.appendChild(c.firstChild);
+        w.appendChild(av);w.appendChild(tx);c.appendChild(w);
       }
     }
     function band(){
@@ -29893,6 +29912,7 @@ function ufaIdleTouch() {
   var os = window.startMock, oe = window.endMock;
   window.startMock = function () {
     var r = os.apply(this, arguments);
+    if (r === false) return r;
     UFA_IDLE.last = Date.now(); UFA_IDLE.lost = 0; UFA_IDLE.on = true;
     clearInterval(UFA_IDLE.timer);
     UFA_IDLE.timer = setInterval(function () {
@@ -30890,8 +30910,8 @@ html body:not(#u):not(#v) :is(.about-hero, .why-hero, .team-detail-hero, .join-h
 @media (orientation: landscape) and (max-height: 520px) { html body:not(#u):not(#v) :is(.about-hero, .why-hero, .team-detail-hero, .join-hero, .pub-hero, .contact-hero) { --uf-T: 140px; } }
 
 /* ar = photo height / width · top = top of heads · body = preferred line for the words · side = most width that may be cropped · y0 = preferred crop */
-html body:not(#u):not(#v) .pub-hero     { --uf-ar: .800; --uf-top: .12; --uf-body: .45; --uf-side: .30; --uf-y0: .06; --uf-url: url('https://cdn.texasufa.org/heroes/publications.jpg'); }
-html body:not(#u):not(#v) .contact-hero { --uf-ar: .667; --uf-top: .29; --uf-body: .64; --uf-side: .08; --uf-y0: .23; --uf-url: url('https://cdn.texasufa.org/heroes/contact.jpg'); }
+html body:not(#u):not(#v) .pub-hero     { --uf-ar: .800; --uf-top: .085; --uf-body: .40; --uf-side: .30; --uf-y0: .03; --uf-url: url('https://cdn.texasufa.org/heroes/publications.jpg'); }
+html body:not(#u):not(#v) .contact-hero { --uf-ar: .667; --uf-top: .26; --uf-body: .64; --uf-side: .08; --uf-y0: .23; --uf-url: url('https://cdn.texasufa.org/heroes/contact.jpg'); }
 html body:not(#u):not(#v) .join-hero    { --uf-ar: .750; --uf-top: .40; --uf-body: .62; --uf-side: .24; --uf-y0: .37; --uf-url: url('https://cdn.texasufa.org/heroes/join.jpg'); }
 html body:not(#u):not(#v) :is(.pub-hero, .contact-hero, .join-hero) {
   --uf-iw: max(100vw, min(calc(var(--H) / var(--uf-ar)), calc(100vw / (1 - var(--uf-side)))));
@@ -30912,12 +30932,11 @@ html body:not(#u):not(#v) :is(.pub-hero, .contact-hero, .join-hero) {
   background-position: 0 0, 50% var(--uf-y) !important;
 }
 
-/* Eyebrows stay readable over light stone and sky */
-html body:not(#u):not(#v) :is(.hero-eyebrow, .page-eyebrow) { text-shadow: 0 1px 2px rgba(0,0,0,.9), 0 0 8px rgba(0,0,0,.75), 0 0 22px rgba(0,0,0,.55) !important; }
+/* Home eyebrow only: a soft shade built into the photo gradient does the work, not a shadow around the letters */
+html body:not(#u):not(#v) .hero .hero-eyebrow { color: #fff !important; text-shadow: none !important; }
 @media (min-width: 1101px) {
-  html body:not(#u):not(#v) #page-home .hero .hero-overlay { background: radial-gradient(ellipse 58% 70% at 0% 100%, rgba(12,16,12,.75) 0%, rgba(12,16,12,.5) 50%, rgba(12,16,12,0) 100%), linear-gradient(to top, rgba(20,24,20,.92) 0%, rgba(20,24,20,.4) 28%, rgba(20,24,20,0) 58%) !important; }
+  html body:not(#u):not(#v) .hero .hero-overlay { background: radial-gradient(ellipse 66% 88% at 0% 100%, rgba(12,16,12,.84) 0%, rgba(12,16,12,.68) 52%, rgba(12,16,12,0) 100%), linear-gradient(to top, rgba(20,24,20,.92) 0%, rgba(20,24,20,.4) 28%, rgba(20,24,20,0) 58%) !important; }
 }
-
 /* Stats fade in slowly enough to be seen */
 html body:not(#u) .stats-bar .stat-cell.reveal { transition: opacity 1s ease, translate 1s cubic-bezier(.22,.61,.36,1), transform 1s cubic-bezier(.22,.61,.36,1) !important; }
 
@@ -30931,6 +30950,103 @@ html body:not(#u) .stats-bar .stat-cell.reveal { transition: opacity 1s ease, tr
   html body:not(#u):not(#v) :is(.about-hero, .why-hero, .team-detail-hero, .join-hero, .pub-hero, .contact-hero) { --H: max(var(--uf-base), calc(39.5vw + var(--uf-T) + 14px)); }
   html body:not(#u):not(#v) :is(.pub-hero, .contact-hero, .join-hero) { --uf-iw: 100vw; }
 }
+
+/* FAQ questions fade up one after another (a later colour rule had cancelled their entrance) */
+html body .faq-item.reveal { transition: opacity .6s ease, translate .6s cubic-bezier(.22,.61,.36,1), background-color .3s ease, box-shadow .35s ease; }
+html body .faq-col .faq-item:nth-child(2) { transition-delay: .07s; }
+html body .faq-col .faq-item:nth-child(3) { transition-delay: .14s; }
+html body .faq-col .faq-item:nth-child(4) { transition-delay: .21s; }
+html body .faq-col .faq-item:nth-child(n+5) { transition-delay: .28s; }
+
+/* Home photo strip, middle photo: a slightly wider frame that trims the table and cup at the bottom */
+html body .photo-strip-img:nth-child(2) { flex: 2.05 1 0; aspect-ratio: 2.05 / 1; }
+html body .photo-strip-img:nth-child(2) img { object-position: center 15% !important; }
+
+/* Analyst Program steps: three cards joined by one line */
+html body .analyst-steps-grid { position: relative; display: grid !important; grid-template-columns: repeat(3, 1fr) !important; gap: 20px; border: 0 !important; padding: 28px 0 36px; }
+html body .analyst-steps-grid::before { content: ''; position: absolute; top: 50px; left: 16%; right: 16%; height: 2px; background: var(--green-pale); }
+html body .analyst-steps-grid > div { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; background: var(--white); border: 1px solid var(--border) !important; border-radius: 10px; padding: 0 24px 24px !important; margin-top: 22px; }
+html body .analyst-steps-grid .as-num { width: 46px; height: 46px; margin: -23px 0 16px; border-radius: 50%; background: var(--green-dark); color: #fff; display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-size: 19px; box-shadow: 0 0 0 6px var(--cream); }
+html body .analyst-steps-grid h3 { font-family: var(--font-display); font-size: 21px; font-weight: 500; color: var(--text-dark); margin: 0 0 8px; }
+html body .analyst-steps-grid p { font-size: 15px; color: var(--text-muted); line-height: 1.65; margin: 0 0 18px; }
+html body .analyst-steps-grid ul { list-style: none; margin: auto 0 0; padding: 16px 0 0; width: 100%; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+html body .analyst-steps-grid li { font-size: 13px; font-weight: 500; color: var(--green-dark); background: rgba(46,74,46,.08); border-radius: 99px; padding: 5px 12px; white-space: nowrap; }
+@media (max-width: 900px) {
+  html body .analyst-steps-grid { grid-template-columns: 1fr !important; gap: 14px; }
+  html body .analyst-steps-grid::before { display: none; }
+}
+
+/* The write-in stays on the home headline only; every other heading simply fades in */
+html body:not(#u):not(#v) .reveal.page-hero-title, html body:not(#u):not(#v) .reveal.visible.page-hero-title { -webkit-mask-image: none !important; mask-image: none !important; animation: none !important; opacity: 0; transition: opacity .7s ease !important; }
+html body:not(#u):not(#v) .reveal.visible.page-hero-title { opacity: 1; }
+html body:not(#u):not(#v) .reveal.ufa-ml:is(h1, h2, h3, .section-title) { -webkit-mask-image: none !important; mask-image: none !important; opacity: 0; transition: opacity .7s ease !important; }
+html body:not(#u):not(#v) .reveal.ufa-ml.visible:is(h1, h2, h3, .section-title) { opacity: 1; }
+html body:not(#u):not(#v) #portal-welcome-name,
+html body:not(#u):not(#v) #portal-dashboard [id^="ptab-content-"] :is([role="heading"], .ufa-pane-title) { animation: ufaPtIn .45s cubic-bezier(.22,.61,.36,1) backwards !important; }
+@media (prefers-reduced-motion: reduce) {
+  html body:not(#u):not(#v) .reveal:is(.page-hero-title, .ufa-ml) { opacity: 1 !important; transition: none !important; }
+  html body:not(#u):not(#v) #portal-welcome-name, html body:not(#u):not(#v) #portal-dashboard [id^="ptab-content-"] :is([role="heading"], .ufa-pane-title) { animation: none !important; }
+}
+html body:not(#u):not(#v) #ptab-content-admin .admin-tab-nav > button.admin-tab { flex: 1 1 auto !important; text-align: center !important; }
+html body #leaderboard-all, html body #leaderboard-tier { height: 374px !important; }
+html body :is(#leaderboard-all, #leaderboard-tier) > .lb-scroll > div, html body #leaderboard-all > div:not(.lb-scroll) { box-sizing: border-box; height: 62px; min-height: 62px; }
+html body .ufa-side-collapsed .us-nav > .us-gh:first-child { display: none; }
+@media (min-width: 901px) { html body #ptab-content-profile > div:nth-child(2) > div:nth-child(2) > div:last-child { flex: 1 1 auto; } }
+@media (max-width: 860px) { html body #leaderboard-all, html body #leaderboard-tier { height: 312px !important; } }
+html body #ptab-content-overview div:has(> .ep-row) { background: #FBF7EC !important; border-color: #EADFC2 !important; }
+html body #ptab-content-profile div:has(> #badges-row) { background: #F0F6EF !important; border-color: #D5E5D3 !important; }
+html body #upcoming-events-list { background: #F3F8F2 !important; }
+html body #leaderboard-tier { background: #F4F7EF !important; }
+html body #mock-setup > .ufa-card:nth-child(3) { background: #FBF7EC !important; }
+/* Leaderboard filters: two segmented controls */
+html body #leaderboard-filters > div { display: grid !important; grid-template-columns: 96px 1fr; align-items: center; gap: 12px !important; }
+html body :is(#leaderboard-event-chips, #leaderboard-role-chips) { display: inline-flex !important; justify-self: start; max-width: 100%; flex-wrap: wrap; gap: 2px !important; padding: 4px; background: #E8EBE2; border-radius: 12px; }
+html body :is(#leaderboard-event-chips, #leaderboard-role-chips) > button { background: transparent !important; border: 0 !important; border-radius: 9px !important; color: #56665A !important; padding: 7px 13px !important; transition: background-color .2s ease, color .2s ease, box-shadow .2s ease; }
+html body :is(#leaderboard-event-chips, #leaderboard-role-chips) > button:hover { color: #1C2B1C !important; }
+html body :is(#leaderboard-event-chips, #leaderboard-role-chips) > button[aria-pressed="true"] { background: #fff !important; color: #1C2B1C !important; font-weight: 600 !important; box-shadow: 0 1px 4px rgba(28,43,28,.16); }
+@media (max-width: 640px) { html body #leaderboard-filters > div { grid-template-columns: 1fr; gap: 6px !important; } }
+
+/* Events: upcoming first, family log folded away, past events as tiles */
+html body #my-family-box .fx-fam-head { cursor: pointer; flex-wrap: wrap; }
+html body #my-family-box .fx-fam-toggle { font: 600 13px 'DM Sans', sans-serif; color: #1C2B1C; background: #fff; border: 0; border-radius: 8px; padding: 9px 14px; margin-left: 14px; cursor: pointer; }
+html body #my-family-box .fx-fam-toggle::before { content: "Log a meetup  +"; white-space: pre; }
+html body #my-family-box.open .fx-fam-toggle::before { content: "Close  \2212"; }
+html body #my-family-box:not(.open) .fx-fam-body { display: none !important; }
+html body #my-family-box .fx-fam-head > div { flex: 1 1 240px; }
+html body #past-events-list { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(min(360px, 100%), 1fr)); gap: 12px; background: transparent !important; border: 0 !important; border-radius: 0 !important; overflow: visible !important; box-shadow: none !important; }
+html body #past-events-list > .ufa-event-row { background: #fff !important; border: 1px solid rgba(46,74,46,.12) !important; border-radius: 12px; padding: 14px 16px !important; transition: translate .2s ease, box-shadow .2s ease, border-color .2s ease; }
+html body #past-events-list > .ufa-event-row.is-clickable:hover { translate: 0 -2px; border-color: rgba(46,74,46,.35) !important; box-shadow: 0 10px 22px -14px rgba(28,43,28,.45); }
+html body #past-events-list > :not(.ufa-event-row) { grid-column: 1 / -1; }
+html body #past-events-list > .ufa-event-row { flex-wrap: wrap; align-content: flex-start; row-gap: 10px !important; }
+html body #past-events-list > .ufa-event-row .ufa-ev-text { flex: 1 1 0 !important; }
+html body #past-events-list > .ufa-event-row .ufa-ev-right { flex: 1 1 100% !important; justify-content: flex-start; flex-wrap: wrap; }
+@media (min-width: 641px) { html body #past-events-list > .ufa-event-row .ufa-ev-right { padding-left: 55px; } }
+
+/* Fund and pitches: cards side by side with one result bar each */
+html body #pitch-body { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; align-items: stretch; max-width: none !important; }
+html body #pitch-body > .pv-card { margin: 0 !important; max-width: none !important; display: flex; flex-direction: column; padding: 20px 22px; }
+html body #pitch-body .pv-tick { font-size: 28px; }
+html body #pitch-body .pv-body { flex-direction: column; gap: 12px; margin-top: 14px; padding-top: 14px; flex: 1; }
+html body #pitch-body .pv-vote { flex: 0 0 auto; }
+html body .pv-res { display: block !important; width: 100%; box-sizing: border-box; background: transparent !important; padding: 0 !important; order: -1; }
+html body .pv-barrow { display: flex; justify-content: space-between; font: 600 14px 'DM Sans', sans-serif; margin-bottom: 8px; }
+html body .pv-barrow span:first-child { color: #3D6B3D; } html body .pv-barrow span:last-child { color: #A8453B; }
+html body .pv-bar { height: 10px; border-radius: 99px; background: #E4E2DC; overflow: hidden; }
+html body .pv-bar.has { background: #C4665B; }
+html body .pv-bar > i { display: block; height: 100%; background: #3D6B3D; border-right: 2px solid #fff; }
+html body #fund-body .ufa-card:not(:has(.fd-table)) { text-align: center; background: transparent !important; border: 1.5px dashed rgba(46,74,46,.25) !important; box-shadow: none !important; }
+@media (max-width: 420px) { html body #pitch-body, html body #past-events-list { grid-template-columns: 1fr; } }
+@media (max-width: 640px) {
+  html body:not(#u):not(#v) #past-events-list:not(#w) > div.ufa-event-row { display: grid !important; grid-template-columns: 44px 1px minmax(0, 1fr); column-gap: 14px !important; row-gap: 10px !important; align-items: start; }
+  html body:not(#u):not(#v) #past-events-list:not(#w) > div.ufa-event-row > :is(.ufa-ev-date, .ufa-ev-div) { grid-row: 1 / span 2 !important; }
+  html body:not(#u):not(#v) #past-events-list:not(#w) > div.ufa-event-row > .ufa-ev-date { grid-column: 1 !important; }
+  html body:not(#u):not(#v) #past-events-list:not(#w) > div.ufa-event-row > .ufa-ev-div { grid-column: 2 !important; }
+  html body:not(#u):not(#v) #past-events-list:not(#w) > div.ufa-event-row > .ufa-ev-text { grid-column: 3 !important; grid-row: 1 !important; }
+  html body:not(#u):not(#v) #past-events-list:not(#w) > div.ufa-event-row > .ufa-ev-right { grid-column: 3 !important; grid-row: 2 !important; display: flex !important; flex-direction: row !important; flex-wrap: wrap; justify-content: flex-start !important; padding-left: 0 !important; width: auto !important; gap: 10px !important; }
+  html body #my-family-box .fx-fam-toggle { margin-left: 0; }
+}
+
+html body #pitch-body > :only-child { grid-column: 1 / -1; }
 </style>
 </body>
 </html>
