@@ -8082,7 +8082,7 @@ html body #analytics-by-event, html body #analytics-by-role { max-height: 580px;
           <a href="https://www.instagram.com/texasufa/" target="_blank" rel="noopener noreferrer" class="btn-primary" data-app-card-btn="investment">Follow @texasufa for dates <span class="ufa-int-ar" aria-hidden="true">→</span></a>
         </div>
         <div class="membership-card">
-          <img class="join-photo" loading="lazy" src="https://cdn.texasufa.org/photos/join-consulting.jpg" width="1536" height="1024" alt="The Consulting Team on a lake barge">
+          <img class="join-photo" loading="lazy" src="https://cdn.texasufa.org/photos/join-consulting-2.jpg" width="1536" height="1024" alt="The Consulting Team on a lake barge">
           <div class="membership-badge closed" data-app-badge="consulting">Reopens <span data-reopen-term>spring 2027</span></div>
           <div class="membership-title">Consulting Team</div>
           <p class="membership-desc">A selective, application-based track with real client engagements, case-study training, and structured problem-solving.</p>
@@ -32212,6 +32212,24 @@ html body #page-pay .pay-card{scroll-margin-top:110px}
 #page-pay .pay-back-btn{border:0;background:none;padding:0;min-height:40px;cursor:pointer;font:600 14px var(--font-body);color:var(--green-accent)}
 #page-pay .pay-sum{margin:4px 0 0;font:500 20px/1.4 var(--font-display);color:var(--text-dark)}
 #page-pay .pay-two > :is(.pay-step,fieldset,.pay-first){display:none}
+</style>
+<style>
+/* Dec 25: everything slides in from the left, a touch slower */
+@media(prefers-reduced-motion:no-preference){
+html body:not(#u):not(#v) .reveal:not(.page-hero-title):not(.page-eyebrow){opacity:0;translate:-30px 0;scale:1;-webkit-mask-image:none!important;mask-image:none!important;transition:opacity .65s ease,translate .75s cubic-bezier(.22,.61,.36,1)!important;transition-delay:calc(var(--rd,0s) * .8)!important}
+html body:not(#u):not(#v) .reveal.visible:not(.page-hero-title):not(.page-eyebrow){opacity:1;translate:0 0}
+html body.ufa-entering:not(#u):not(#v) .reveal:not(.page-hero-title):not(.page-eyebrow):not(#u){transition-delay:.4s!important}
+}
+/* Join and Portal: no underline left behind after a click */
+html body:not(#u) nav .nav-links > li > a.nav-cta.active, html body:not(#u) nav a.nav-join-m.active{text-decoration:none!important;background-image:none}
+/* FAQ questions answer to the pointer */
+html body:not(#u) .faq-q:hover, html body:not(#u) .faq-q:hover *{color:var(--green-accent)!important}
+/* competitions: the text sets the height and the photo crops to it */
+@media(min-width:1101px){html body:not(#u) #tab-analysts .anx-cols{grid-template-columns:1fr 1fr 1.5fr;gap:28px}html body:not(#u) #tab-analysts .anx-cols>img{align-self:stretch;height:0!important;min-height:100%;width:100%;object-fit:cover;object-position:center 55%}}
+/* Learn slide picker: plain words with a green line under the chosen one */
+html body:not(#u) #learn-guide-tabs .fx-seg{padding:0;background:none;box-shadow:none;border:0;border-radius:0}
+html body:not(#u) #learn-guide-tabs .fx-seg::before{top:auto;bottom:0;left:0;width:50%;height:2px;border-radius:0;background:var(--green-accent);box-shadow:none}
+html body:not(#u) #learn-guide-tabs .fx-seg > button{border-radius:0;outline-offset:2px}
 </style>
 </body>
 </html>
