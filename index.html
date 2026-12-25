@@ -8378,10 +8378,17 @@ html body #analytics-by-event, html body #analytics-by-role { max-height: 580px;
       set.appendChild(plans); card.appendChild(set);
       card.appendChild(el('p', 'pay-next pay-first', 'Paying as ' + user.email));
       var go = el('button', 'btn-primary pay-go', 'Continue to payment'); go.type = 'button';
+      var two = el('div', 'pay-two-head');
+      var back = el('button', 'pay-back-btn', '\u2190 Change selection'); back.type = 'button';
+      var sum = el('p', 'pay-sum');
+      two.appendChild(back); two.appendChild(sum); card.insertBefore(two, card.firstChild);
+      back.onclick = function () { reset(); card.scrollIntoView({ block: 'start', behavior: 'smooth' }); };
       var note = el('p', 'pay-next pay-err'); note.setAttribute('role', 'alert'); note.hidden = true;
       var box = el('div', 'pay-embed');
       go.onclick = function () {
-        openCheckout(picked(), go, note, box);
+        var keys = picked();
+        sum.textContent = keys.map(function (k) { return STRIPE[k].name; }).join(' + ') + ' \u00b7 $' + keys.reduce(function (t, k) { return t + Number(STRIPE[k].price.slice(1)); }, 0);
+        openCheckout(keys, go, note, box);
       };
       var shown = 0, frame = 0;
       // The total counts to its new value instead of jumping.
@@ -8431,6 +8438,7 @@ html body #analytics-by-event, html body #analytics-by-role { max-height: 580px;
   function closeCheckout() {
     attempt++;
     if (checkout) { try { checkout.destroy(); } catch (e) {} checkout = null; }
+    var two = page.querySelector('.pay-card.pay-two'); if (two) two.classList.remove('pay-two');
   }
   function loadStripeJs() {
     if (window.Stripe) return Promise.resolve();
@@ -8457,7 +8465,9 @@ html body #analytics-by-event, html body #analytics-by-role { max-height: 580px;
       })
       .then(function (c) {
         if (mine !== attempt) { c.destroy(); return; }
-        checkout = c; go.hidden = true; c.mount(box);
+        checkout = c; go.hidden = true;
+        var holder = box.parentNode;   // second step: the form takes the choices' place
+        holder.classList.add('pay-two'); c.mount(box); holder.scrollIntoView({ block: 'start', behavior: 'smooth' });
       })
       .catch(function () { if (mine === attempt) fallback(go, note); });
   }
@@ -32181,6 +32191,27 @@ html body:not(#u):not(#v) #page-join :is(.join-tiers,.join-programs>.membership-
 /* pick your path: no hover lift */
 html body:not(#u):not(#v) #page-home .path-card:hover{transform:none!important;translate:none!important;box-shadow:none!important}
 html body:not(#u):not(#v) #page-home .path-card:hover img{transform:none!important;scale:none!important;filter:none}
+</style>
+<style>
+/* Dec 25: publications book larger, less space around it */
+@media(min-width:901px){
+html body:not(#u) #page-publications .pub-section{padding:32px 40px 24px!important}
+html body:not(#u) #page-publications #pub-flipbook-card{margin-top:16px!important;padding-top:0!important}
+html body:not(#u) #pub-flipbook-card .pub-card-info{padding-top:20px!important;padding-bottom:20px!important}
+html body:not(#u) #pub-flipbook-card>div:last-child{margin-top:0!important;padding-bottom:0!important}
+html body:not(#u) #pub-flipbook-wrap{max-width:min(1180px,calc(100% - 150px),calc((100vh / var(--z,1) - 190px) * 1.545))!important;margin-left:auto!important;margin-right:auto!important}
+html body:not(#u) #pub-flipbook-controls{margin-top:8px!important;padding-bottom:12px!important}
+}
+</style>
+<style>
+/* Dec 25: wider dues card, payment as a second step */
+html body #page-pay .pay-grid, html body #page-pay .pay-wrap{max-width:860px}
+html body #page-pay .pay-card{scroll-margin-top:110px}
+#page-pay .pay-two-head{display:none}
+#page-pay .pay-two .pay-two-head{display:block;margin-bottom:18px}
+#page-pay .pay-back-btn{border:0;background:none;padding:0;min-height:40px;cursor:pointer;font:600 14px var(--font-body);color:var(--green-accent)}
+#page-pay .pay-sum{margin:4px 0 0;font:500 20px/1.4 var(--font-display);color:var(--text-dark)}
+#page-pay .pay-two > :is(.pay-step,fieldset,.pay-first){display:none}
 </style>
 </body>
 </html>
