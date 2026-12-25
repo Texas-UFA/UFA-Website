@@ -8248,7 +8248,7 @@ html body #analytics-by-event, html body #analytics-by-role { max-height: 580px;
      Opened only from the Join page's "Pay dues" button (address /join#pay). Deliberately not in any menu
      or footer, and marked noindex. Prices come from the same dues values the Join page shows: DUES
      (Admin → Settings) for General Membership, and the Analyst card's price on the Join page.
-     Payment runs on the embedded Zeffy form (UFA Dues). Its prices are set in Zeffy, not here.
+     Payment runs on Stripe's embedded checkout. The create-checkout function sets what is charged.
 ══════════════════════════════════ -->
 <style>
 #page-pay .pay-head { background: linear-gradient(135deg, #1C2B1C, #2E4A2E); color: #fff; padding: 30px 72px 40px; }
@@ -8259,8 +8259,6 @@ html body #analytics-by-event, html body #analytics-by-role { max-height: 580px;
 #page-pay .pay-lead { font-size: 15px; line-height: 1.65; color: rgba(255,255,255,.86); margin: 0; max-width: 620px; }
 #page-pay .pay-head :focus-visible, #page-pay .pay-side :focus-visible { outline-color: #fff; }
 #page-pay .pay-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 24px; align-items: start; max-width: 1060px; margin: 0 auto; }
-#page-pay .pay-zeffy { min-width: 0; min-height: 450px; overflow: hidden; }
-#page-pay .pay-card.pay-zeffy { padding: 8px; }
 .offer-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; align-items: start; }
 .offer-col { min-width: 0; margin: 0; }
 .offer-col:nth-child(2) { margin-top: 48px; }
@@ -8276,6 +8274,13 @@ html body #analytics-by-event, html body #analytics-by-role { max-height: 580px;
   .offer-col { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
   .offer-text { margin-top: 0; }
 }
+#popup-stats { margin-top: 32px; }
+#popup-stats .da-head { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: #6B7D6B; margin-bottom: 10px; }
+#popup-stats .da-sub, #popup-stats .da-empty { font-size: 13px; color: #55655a; line-height: 1.6; margin: 0 0 12px; }
+#ps-list { max-height: 420px; overflow: auto; }
+#popup-stats .ps-row { background: #fff; border: 1px solid rgba(46,74,46,.12); border-radius: 8px; padding: 12px 16px; margin-bottom: 8px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; }
+#popup-stats .ps-who, #popup-stats .ps-did { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 1 200px; overflow-wrap: anywhere; font-size: 12px; color: #55655a; }
+#popup-stats .ps-who b { font-size: 14px; color: #1C2B1C; }
 #dues-access { margin-top: 32px; }
 #dues-access .da-head { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: #6B7D6B; margin-bottom: 10px; }
 #dues-access .da-sub, #dues-access .da-empty { font-size: 13px; color: #55655a; line-height: 1.6; margin: 0 0 12px; }
@@ -8289,6 +8294,9 @@ html body #analytics-by-event, html body #analytics-by-role { max-height: 580px;
 #dues-access .da-who em.bad { color: #8b2e2e; }
 #dues-access .da-act { display: flex; flex-wrap: wrap; gap: 8px; flex: 1 1 260px; justify-content: flex-end; }
 #dues-access .da-act input { flex: 1 1 140px; }
+#dues-access .da-act { display: grid; grid-template-columns: minmax(0, 1fr) auto; flex: 1 1 100%; }
+#dues-access .da-act input { width: 100%; }
+@media (min-width: 900px) { #dues-access .da-act { grid-template-columns: minmax(0, 2fr) auto minmax(0, 1fr) auto; } }
 #dues-access button { min-height: 44px; border: 1px solid #2E4A2E; border-radius: 6px; background: #fff; color: #1C2B1C; font: 500 13px var(--font-body); padding: 8px 14px; cursor: pointer; }
 #page-pay .pay-card { background: var(--white); border: 1px solid var(--border); border-radius: 14px; padding: 28px; }
 #page-pay .pay-step { font-family: var(--font-display); font-size: 20px; font-weight: 500; color: var(--text-dark); margin: 0 0 14px; padding: 0; }
@@ -8341,13 +8349,19 @@ html body #analytics-by-event, html body #analytics-by-role { max-height: 580px;
   #page-pay .pay-plan-sub { grid-column: 1; grid-row: 2; }
   #page-pay .pay-plan-price { grid-column: 2; grid-row: 1 / span 2; font-size: 26px; }
 }
+#page-pay .pay-card[hidden], #page-pay .pay-help[hidden] { display: none !important; }
+@media (max-width: 480px) {
+  /* Stripe's form needs about 300px, so on phones it runs to the edges of the card. */
+  #page-pay.pay-is-stripe section.section { padding-left: 8px !important; padding-right: 8px !important; }
+  #page-pay .pay-stripe .pay-embed { margin-left: -16px; margin-right: -16px; }
+}
 </style>
 <div id="page-pay" class="page" data-nosnippet="">
   <div class="pay-head">
     <div class="pay-wrap">
       <a class="pay-back" href="/join" onclick="showPage('join');return false;">← Back to Join</a>
       <h1 class="pay-title">Pay your dues</h1>
-      <p class="pay-lead">General Membership is open to every UT student, no application. Analyst dues are for accepted Analysts.</p>
+      <p class="pay-lead">General Membership is open to every UT student, no application. Analyst and team dues are for accepted members.</p>
     </div>
   </div>
 
@@ -8357,10 +8371,9 @@ html body #analytics-by-event, html body #analytics-by-role { max-height: 580px;
         <p class="pay-side-head">Before you pay</p>
         <p class="pay-note">Use the same email as your texasufa.org account.</p>
         <p class="pay-help">No account yet? <a href="/portal" onclick="showPage('portal');if(typeof currentUser!=='undefined'&amp;&amp;!currentUser&amp;&amp;typeof showSignup==='function')showSignup();return false;">Create one</a></p>
-        <p class="pay-help">Form not loading? <a href="https://www.zeffy.com/en-US/ticketing/ufa-dues" target="_blank" rel="noopener noreferrer">Open it on Zeffy</a></p>
         <p class="pay-help">Questions? <a href="mailto:contact@texasufa.org">contact@texasufa.org</a></p>
       </div>
-      <div class="pay-card pay-zeffy"><div id="pay-zeffy"></div></div>
+      <div class="pay-card pay-closed"><h2 class="pay-step">Online payment is not open yet</h2><p class="pay-next pay-first">Questions about dues? Email <a href="mailto:contact@texasufa.org">contact@texasufa.org</a>.</p><p class="pay-next">Board members: <a href="/portal" onclick="showPage('portal');return false;">sign in</a>, then return to this page.</p></div>
     </div>
   </section>
 </div><!-- /pay -->
@@ -8368,41 +8381,38 @@ html body #analytics-by-event, html body #analytics-by-role { max-height: 580px;
 (function () {
   var page = document.getElementById('page-pay');
   if (!page) return;
-  /* STRIPE: paste the two LIVE payment links here (they start with https://buy.stripe.com/ and do not
-     contain "test_"). While either one is empty, this page keeps showing the Zeffy form. */
+  /* STRIPE: Board and President only for now. Everyone else sees a short notice.
+     The create-checkout function enforces the same rule. */
+  // Full year: $85 from August 24 to September 16, then $95 through November 30 (Austin time).
+  var today = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Chicago' }));
+  var md = (today.getMonth() + 1) * 100 + today.getDate();
+  var yearPrice = md >= 824 && md <= 916 ? '$85' : md > 916 && md <= 1130 ? '$95' : '';
   var STRIPE = {
-    general: { link: 'https://buy.stripe.com/7sYeV6cYhfVjdCp83xdwc00', price: '$55', name: 'General Membership', sub: 'One semester, open to every UT student' },
-    analyst: { link: 'https://buy.stripe.com/9B69AM0bv6kJ0PDdnRdwc01', price: '$30', name: 'Analyst dues', sub: 'For accepted Analysts, on top of General' }
+    general: { price: '$55', name: 'General Membership', sub: 'One semester, open to every UT student' },
+    analyst: { price: '$30', name: 'Analyst dues', sub: 'For accepted Analysts, on top of General' },
+    investment: { price: '$60', name: 'Investment Team dues', sub: 'For Investment Team members, on top of General', role: 'Investment Associate' },
+    consulting: { price: '$30', name: 'Consulting Team dues', sub: 'For Consulting Team members, on top of General', role: 'Consulting Associate' }
   };
-  var live = !!(STRIPE.general.link && STRIPE.analyst.link);
-  var RETURN = 'ufa_pay_return';
+  if (yearPrice) {
+    STRIPE = Object.assign({ general: STRIPE.general, year: { price: yearPrice, name: 'Full year membership', sub: 'Fall and spring, through August 1' } }, STRIPE);
+  }
 
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; }
 
-  function goPortal(signup) {
-    try { localStorage.setItem(RETURN, String(Date.now())); } catch (e) {}
-    showPage('portal');
-    if (signup && typeof showSignup === 'function') showSignup();
-    else if (typeof showLogin === 'function') showLogin();
-  }
-
-  function draw(card, user) {
+  function draw(card, user, role) {
     card.textContent = '';
-    if (!user) {
-      card.appendChild(el('h2', 'pay-step', 'Sign in to pay'));
-      card.appendChild(el('p', 'pay-next pay-first', 'Your payment is matched to your texasufa.org account, so sign in first.'));
-      var inBtn = el('button', 'btn-primary pay-go', 'Sign in'); inBtn.type = 'button';
-      inBtn.onclick = function () { goPortal(false); };
-      var up = el('button', 'pay-alt', 'Create account'); up.type = 'button';
-      up.onclick = function () { goPortal(true); };
-      card.appendChild(inBtn); card.appendChild(up);
-    } else {
+    {
       card.appendChild(el('h2', 'pay-step', 'Choose your dues'));
+      card.appendChild(el('p', 'pay-next pay-first', 'Select every one you owe. You pay them together.'));
       var set = el('fieldset'); var plans = el('div', 'pay-plans');
-      ['general', 'analyst'].forEach(function (key, i) {
+      // Team dues show only to that portal role; Board and President see all of them.
+      Object.keys(STRIPE).filter(function (k) {
+        var need = STRIPE[k].role;
+        return !need || need === role || role === 'Board' || role === 'President';
+      }).forEach(function (key, i) {
         var p = STRIPE[key];
         var lab = el('label', 'pay-plan');
-        var r = el('input'); r.type = 'radio'; r.name = 'pay-plan'; r.value = key; r.checked = i === 0;
+        var r = el('input'); r.type = 'checkbox'; r.name = 'pay-plan'; r.value = key; r.checked = i === 0;
         var box = el('span', 'pay-plan-box');
         box.appendChild(el('span', 'pay-plan-name', p.name));
         box.appendChild(el('span', 'pay-plan-price', p.price));
@@ -8412,12 +8422,44 @@ html body #analytics-by-event, html body #analytics-by-role { max-height: 580px;
       set.appendChild(plans); card.appendChild(set);
       card.appendChild(el('p', 'pay-next pay-first', 'Paying as ' + user.email));
       var go = el('button', 'btn-primary pay-go', 'Continue to payment'); go.type = 'button';
+      var note = el('p', 'pay-next pay-err'); note.setAttribute('role', 'alert'); note.hidden = true;
+      var box = el('div', 'pay-embed');
       go.onclick = function () {
-        var key = card.querySelector('input[name="pay-plan"]:checked').value;
-        window.location.href = STRIPE[key].link + '?locked_prefilled_email=' + encodeURIComponent(user.email) +
-          '&client_reference_id=' + encodeURIComponent(user.id);
+        openCheckout(picked(), go, note, box);
       };
-      card.appendChild(go);
+      var shown = 0, frame = 0;
+      // The total counts to its new value instead of jumping.
+      function count(total) {
+        cancelAnimationFrame(frame);
+        var from = shown, start = 0; shown = total;
+        if (!total || !from || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        frame = requestAnimationFrame(function step(t) {
+          start = start || t;
+          var k = Math.min(1, (t - start) / 380);
+          go.textContent = 'Continue to payment · $' + Math.round(from + (total - from) * (1 - Math.pow(1 - k, 3)));
+          if (k < 1) frame = requestAnimationFrame(step);
+        });
+      }
+      function picked() {
+        return Array.prototype.map.call(set.querySelectorAll('input:checked'), function (i) { return i.value; });
+      }
+      function reset() {
+        closeCheckout(); note.hidden = true; go.hidden = false;
+        var keys = picked();
+        var total = keys.reduce(function (sum, k) { return sum + Number(STRIPE[k].price.slice(1)); }, 0);
+        go.disabled = !keys.length;
+        go.textContent = keys.length ? 'Continue to payment · $' + total : 'Select your dues';
+        count(total);
+      }
+      set.addEventListener('change', function (e) {
+        // A semester and a full year cover the same dues, so only one can be ticked.
+        var other = { general: 'year', year: 'general' }[e.target.value];
+        var box2 = other && set.querySelector('input[value="' + other + '"]');
+        if (box2 && e.target.checked) box2.checked = false;
+        reset();
+      });
+      reset();
+      card.appendChild(go); card.appendChild(note); card.appendChild(box);
       card.appendChild(el('p', 'pay-next', 'Secure checkout by Stripe. Bank payments take 4 to 5 business days to clear.'));
     }
     var help = el('p', 'pay-next', 'Questions? ');
@@ -8425,51 +8467,101 @@ html body #analytics-by-event, html body #analytics-by-role { max-height: 580px;
     help.appendChild(mail); card.appendChild(help);
   }
 
-  var card = page.querySelector('.pay-card');
-  function renderStripe() {
-    if (!page.offsetParent || typeof sb === 'undefined') return;
-    sb.auth.getSession().then(function (r) {
-      draw(card, r && r.data && r.data.session ? r.data.session.user : null);
-    }).catch(function () { draw(card, null); });
+  // Stripe's form, inside this page. The server creates each checkout for the signed-in member.
+  var checkout = null, attempt = 0, shown = null;
+  var TEST = /[?&]stripetest=1\b/.test(window.location.search);
+  var PAID = /[?&]paid=cs_/.test(window.location.search);
+
+  function closeCheckout() {
+    attempt++;
+    if (checkout) { try { checkout.destroy(); } catch (e) {} checkout = null; }
+  }
+  function loadStripeJs() {
+    if (window.Stripe) return Promise.resolve();
+    return new Promise(function (ok, no) {
+      var s = document.createElement('script');
+      s.src = 'https://js.stripe.com/endive/stripe.js';
+      s.onload = ok; s.onerror = function () { s.remove(); no(new Error('blocked')); };
+      document.head.appendChild(s);
+    });
+  }
+  function fallback(go, note) {
+    note.textContent = 'Checkout could not start.'; note.hidden = false;
+    go.disabled = false; go.textContent = 'Try again';
+  }
+  function openCheckout(keys, go, note, box) {
+    closeCheckout();
+    var mine = attempt;
+    note.hidden = true; go.disabled = true; go.textContent = 'Loading…';
+    Promise.all([sb.functions.invoke('create-checkout', { body: { plans: keys, test: TEST } }), loadStripeJs()])
+      .then(function (r) {
+        var d = r[0].data;
+        if (r[0].error || !d || !d.clientSecret) throw new Error('no session');
+        return window.Stripe(d.publishableKey).createEmbeddedCheckoutPage({ fetchClientSecret: function () { return Promise.resolve(d.clientSecret); } });
+      })
+      .then(function (c) {
+        if (mine !== attempt) { c.destroy(); return; }
+        checkout = c; go.hidden = true; c.mount(box);
+      })
+      .catch(function () { if (mine === attempt) fallback(go, note); });
   }
 
-  // After signing in from this page, bring the member straight back to it (within 30 minutes).
-  function watchReturn() {
-    if (typeof sb === 'undefined') return;
-    sb.auth.onAuthStateChange(function (ev, session) {
-      if (!session || (ev !== 'SIGNED_IN' && ev !== 'INITIAL_SESSION')) return;
-      var t = 0;
-      try { t = Number(localStorage.getItem(RETURN)) || 0; localStorage.removeItem(RETURN); } catch (e) {}
-      if (t && Date.now() - t < 1800000) setTimeout(function () { showPage('pay'); }, 600);
+  function thanks(card) {
+    card.textContent = '';
+    card.appendChild(el('h2', 'pay-step', 'Thank you'));
+    card.appendChild(el('p', 'pay-next pay-first', 'Card payments open your access within a few minutes. Bank payments open it once they clear, in 4 to 5 business days.'));
+    var b = el('button', 'btn-primary pay-go', 'Go to the member portal'); b.type = 'button';
+    b.onclick = function () { showPage('portal'); };
+    card.appendChild(b);
+  }
+
+  // The notice stays on screen unless the signed-in person is Board or President.
+  var closedCard = page.querySelector('.pay-card');
+  var card = el('div', 'pay-card pay-stripe'); card.hidden = true;
+  closedCard.parentNode.insertBefore(card, closedCard.nextSibling);
+
+  function mode(board) {
+    page.classList.toggle('pay-is-stripe', board);
+    card.hidden = !board; closedCard.hidden = board;
+    if (!board) { closeCheckout(); shown = null; card.textContent = ''; }
+  }
+  function boardRole(user) {
+    return sb.from('members').select('role,status').eq('user_id', user.id).limit(1).then(function (r) {
+      var m = r && r.data && r.data[0];
+      return m && (m.role === 'Board' || m.role === 'President') && m.status !== 'pending' ? m.role : '';
     });
   }
 
-  if (live) {
-    page.classList.add('pay-is-stripe');
-    card.className = 'pay-card pay-stripe';
-    if (window.MutationObserver) new MutationObserver(renderStripe).observe(page, { attributes: true, attributeFilter: ['class', 'style'] });
-    window.ufaPayRender = renderStripe;
-    window.addEventListener('load', function () { watchReturn(); renderStripe(); });
-    return;
+  var asked = 0;
+  function renderStripe() {
+    if (!page.offsetParent) return;
+    if (typeof sb === 'undefined') { mode(false); return; }
+    var mine = ++asked;
+    sb.auth.getSession().then(function (r) {
+      var user = r && r.data && r.data.session ? r.data.session.user : null;
+      if (!user) return { user: null, role: '' };
+      return boardRole(user).then(function (role) { return { user: user, role: role }; });
+    }).then(function (x) {
+      if (mine !== asked) return;
+      mode(!!x.role);
+      if (!x.role) return;
+      if (PAID) { if (shown !== 'paid') { shown = 'paid'; thanks(card); } return; }
+      show(x.user, x.role);
+    }).catch(function () { if (mine === asked) mode(false); });
   }
 
-  var loaded = false;
-  // Loaded only when the page is on screen, so Zeffy can measure its height.
-  window.ufaPayRender = function () {
-    if (loaded || !page.offsetParent) return;
-    loaded = true;
-    var src = 'https://www.zeffy.com/embed/ticketing/ufa-dues';
-    var box = document.getElementById('pay-zeffy');
-    box.innerHTML = '<div data-zeffy-embed data-form-url="/embed/ticketing/ufa-dues"></div>';
-    var js = document.createElement('script');
-    js.src = 'https://www.zeffy.com/embed/v2/zeffy-embed.js';
-    js.onerror = function () {
-      box.innerHTML = '<iframe title="UFA dues form, powered by Zeffy" src="' + src + '" allow="payment" style="display:block;width:100%;height:900px;border:0"></iframe>';
-    };
-    document.body.appendChild(js);
-  };
-  if (window.MutationObserver) new MutationObserver(window.ufaPayRender).observe(page, { attributes: true, attributeFilter: ['class', 'style'] });
-  window.ufaPayRender();
+  // Redraw only when the signed-in person changes, so an open payment form is never wiped.
+  function show(user, role) {
+    if (shown === user.id && card.firstChild) return;
+    shown = user.id; closeCheckout(); draw(card, user, role);
+  }
+
+  if (window.MutationObserver) new MutationObserver(renderStripe).observe(page, { attributes: true, attributeFilter: ['class', 'style'] });
+  window.ufaPayRender = renderStripe;
+  window.addEventListener('load', function () {
+    if (typeof sb !== 'undefined') sb.auth.onAuthStateChange(function () { setTimeout(renderStripe, 0); });
+    renderStripe();
+  });
 })();
 </script>
 
@@ -10322,7 +10414,7 @@ html body #portal-dashboard [id^="atab-content-"] { animation: ufaPtIn .4s cubic
           <!-- Pending Approvals -->
           <div id="atab-content-approvals" style="display:none;">
             <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:#6B7D6B;margin-bottom:10px;">Pending Member Approvals</div>
-            <div style="font-size:13px;color:#6B7D6B;margin-bottom:16px;line-height:1.6;">These members have signed up but are pending approval. Check the payment in Zeffy before approving. Approving gives access through the current term.</div>
+            <div style="font-size:13px;color:#6B7D6B;margin-bottom:16px;line-height:1.6;">These members have signed up but are pending approval. Check the payment in Stripe before approving. Approving gives access through the current term.</div>
             <div id="approvals-list" style="background:#fff;border:1px solid rgba(46,74,46,0.12);border-radius:8px;overflow:hidden;">
               <div class="ufa-skel-list" role="status" aria-label="Loading"><i></i><i></i><i></i></div>
             </div>
@@ -10331,6 +10423,11 @@ html body #portal-dashboard [id^="atab-content-"] { animation: ufaPtIn .4s cubic
               <p class="da-sub">Give free access, or change when someone's access ends. Current board never expires.</p>
               <input id="da-search" type="search" placeholder="Search by name or email" aria-label="Search members" oninput="daRender()">
               <div id="da-list"></div>
+            </div>
+            <div id="popup-stats">
+              <div class="da-head">Profile reminder</div>
+              <p class="da-sub" id="ps-sum">Who has seen the popup and what they did.</p>
+              <div id="ps-list"></div>
             </div>
           </div>
 
@@ -12954,11 +13051,33 @@ var DA_ROWS = [];
 async function loadDuesAccess() {
   var list = document.getElementById('da-list');
   if (!list) return;
+  loadPopupStats();
   if (!DA_ROWS.length) list.innerHTML = ufaSkel();
   var r = await sb.rpc('ufa_access_list');
   if (r.error || !r.data) { list.innerHTML = '<p class="da-empty">Could not load. Run "UFA access rules.sql" in Supabase first.</p>'; return; }
   DA_ROWS = r.data;
   daRender();
+  ufaStagger(list);
+}
+// Rows rise in once when loaded, not on every keystroke of the search.
+function ufaStagger(el) { el.classList.add('is-in'); setTimeout(function () { el.classList.remove('is-in'); }, 1200); }
+async function loadPopupStats() {
+  var box = document.getElementById('ps-list'), sum = document.getElementById('ps-sum');
+  if (!box) return;
+  var r = await sb.rpc('ufa_popup_stats', { p_popup: UFA_NUDGE_ID });
+  if (r.error || !r.data) { box.innerHTML = '<p class="da-empty">Could not load the reminder stats.</p>'; return; }
+  var rows = r.data;
+  var changed = rows.filter(function (m) { return m.changed; }).length;
+  sum.textContent = rows.length ? rows.length + ' saw it, ' + changed + ' changed something.' : 'No one has seen it yet.';
+  box.innerHTML = rows.map(function (m) {
+    var did = [['Edit profile', m.adds], ['Already up to date', m.current_ok], ['Dismiss', m.dismisses]]
+      .filter(function (x) { return x[1]; }).map(function (x) { return x[0] + ' ' + x[1] + '×'; }).join(', ');
+    return '<div class="ps-row"><div class="ps-who"><b>' + ufaEsc(m.name || m.email) + '</b><span>' + ufaEsc(m.email) + '</span></div>'
+      + '<div class="ps-did"><span>Seen ' + m.times_seen + '×' + (m.stopped ? ', no longer asked' : '') + '</span>'
+      + '<span>Clicked: ' + (did || 'not recorded') + '</span>'
+      + '<span>Changed: ' + ufaEsc(m.changed || 'nothing recorded') + '</span></div></div>';
+  }).join('');
+  ufaStagger(box);
 }
 function daDate(d) { return new Date(d + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }); }
 function daRender() {
@@ -28172,6 +28291,11 @@ async function saveProfileExtras() {
     var noPhone = !r.error;
   } else if (!r.error) { data.phone = ph || null; }
   if (r.error) { if (msg) { msg.style.display = 'block'; msg.style.color = '#8b2e2e'; msg.textContent = 'Saved, but major, grad year and LinkedIn could not be stored yet (portal-upgrade.sql needs to be run).'; } return false; }
+  // Field names only, for members the reminder has been shown to.
+  var changed = [['major', 'major'], ['grad_year', 'graduation year'], ['linkedin', 'LinkedIn'], ['phone', 'phone']].filter(function (f) {
+    return f[0] in data && String(data[f[0]] || '') !== String(currentMember[f[0]] || '');
+  }).map(function (f) { return f[1]; });
+  if (changed.length && ufaNudgeState(currentUser).n > 0) ufaNudgeLog('saved', changed.join(', '));
   Object.assign(currentMember, data);
   document.getElementById('profile-linkedin').value = li;
   if (noPhone) return false;
@@ -31384,18 +31508,63 @@ html body #page-pay .pay-side { order: 0; display: flex; flex-wrap: wrap; align-
 html body #page-pay .pay-side-head { display: none; }
 html body #page-pay .pay-note { flex: 1 0 100%; margin: 0 0 8px; }
 html body #page-pay .pay-help { margin: 0; }
-html body #page-pay .pay-card.pay-zeffy { padding: 0; }
 html body #page-pay .section { padding-top: 24px !important; }
 @media (max-width: 600px) { html body #page-pay .pay-head { padding-left: 24px; padding-right: 24px; } }
 
 /* ═════ Pay page: Stripe ═════ */
 html body #page-pay.pay-is-stripe .pay-side { display: none; }
 html body #page-pay .pay-card.pay-stripe { padding: 26px; min-height: 260px; }
+html body #page-pay .pay-embed:not(:empty) { margin-top: 18px; }
+html body #page-pay .pay-err a { text-decoration: underline; }
+html body #page-pay [hidden] { display: none !important; }
 html body #page-pay .pay-stripe .pay-plans { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 html body #page-pay .pay-stripe fieldset { margin-bottom: 16px; }
 html body #page-pay .pay-stripe .pay-first { margin: 0 0 12px; overflow-wrap: anywhere; }
 html body #page-pay .pay-alt { display: block; width: 100%; min-height: 46px; margin-top: 10px; border: 1px solid #2E4A2E; border-radius: 6px; background: transparent; color: #1C2B1C; font: 600 14px var(--font-body); cursor: pointer; }
 @media (max-width: 560px) { html body #page-pay .pay-stripe .pay-plans { grid-template-columns: minmax(0, 1fr); } html body #page-pay .pay-card.pay-stripe { padding: 20px 16px; } }
+
+/* ═════ Dues, access and reminder lists: soft motion ═════ */
+html body #page-pay .pay-stripe .pay-plan-box { transition: background .25s ease, border-color .25s ease, box-shadow .25s ease, transform .25s ease; }
+html body #page-pay .pay-stripe .pay-plan:hover .pay-plan-box { transform: translateY(-2px); }
+html body #page-pay .pay-stripe .pay-go { font-variant-numeric: tabular-nums; transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease, opacity .2s ease; }
+html body #page-pay .pay-stripe .pay-go:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 14px 26px -14px rgba(46,74,46,.7); }
+html body #page-pay .pay-stripe .pay-go:active:not(:disabled) { transform: translateY(0) scale(.99); }
+
+#dues-access .da-row, #popup-stats .ps-row { background: transparent; border: 0; border-bottom: 1px solid rgba(46,74,46,.12); border-radius: 0; padding: 18px 2px; margin: 0; transition: background-color .25s ease; }
+#dues-access .da-row:last-child, #popup-stats .ps-row:last-child { border-bottom: 0; }
+#dues-access .da-row:hover, #popup-stats .ps-row:hover { background: rgba(78,139,79,.06); }
+#dues-access input { border: 0; border-bottom: 1.5px solid rgba(46,74,46,.25); border-radius: 0; background: transparent; padding-left: 2px; padding-right: 2px; transition: border-color .25s ease; }
+#dues-access input:focus { border-bottom-color: #2E4A2E; }
+#dues-access input:focus-visible { outline: 2px solid #4E8B4F; outline-offset: 2px; }
+#dues-access button { border: 0; border-radius: 8px; background: rgba(46,74,46,.08); transition: background-color .2s ease, color .2s ease, transform .2s ease; }
+#dues-access button:hover { background: #2E4A2E; color: #fff; transform: translateY(-1px); }
+
+.nudge-go { transition: transform .2s ease, box-shadow .2s ease; }
+.nudge-go:hover { transform: translateY(-2px); box-shadow: 0 12px 22px -12px rgba(46,74,46,.8); }
+
+@media (prefers-reduced-motion: no-preference) {
+  html body #page-pay .pay-stripe :is(.pay-step, .pay-first, .pay-plan, .pay-go) { animation: ufaIn .5s cubic-bezier(.22,.61,.36,1) both; }
+  html body #page-pay .pay-stripe .pay-plan:nth-child(1) { animation-delay: .08s; }
+  html body #page-pay .pay-stripe .pay-plan:nth-child(2) { animation-delay: .15s; }
+  html body #page-pay .pay-stripe .pay-plan:nth-child(3) { animation-delay: .22s; }
+  html body #page-pay .pay-stripe .pay-plan:nth-child(4) { animation-delay: .29s; }
+  html body #page-pay .pay-stripe .pay-plan:nth-child(5) { animation-delay: .36s; }
+  html body #page-pay .pay-stripe fieldset ~ * { animation-delay: .4s; }
+  html body #page-pay .pay-embed > * { animation: ufaIn .5s cubic-bezier(.22,.61,.36,1) both; }
+  :is(#da-list, #ps-list).is-in > * { animation: ufaIn .45s cubic-bezier(.22,.61,.36,1) both; }
+  :is(#da-list, #ps-list).is-in > :nth-child(2) { animation-delay: .07s; }
+  :is(#da-list, #ps-list).is-in > :nth-child(3) { animation-delay: .14s; }
+  :is(#da-list, #ps-list).is-in > :nth-child(4) { animation-delay: .21s; }
+  :is(#da-list, #ps-list).is-in > :nth-child(n+5) { animation-delay: .28s; }
+  .nudge-list li, .nudge-go, .nudge-foot { animation: ufaIn .4s cubic-bezier(.22,.61,.36,1) both; }
+  .nudge-list li:nth-child(1) { animation-delay: .12s; }
+  .nudge-list li:nth-child(2) { animation-delay: .18s; }
+  .nudge-list li:nth-child(3) { animation-delay: .24s; }
+  .nudge-list li:nth-child(4) { animation-delay: .3s; }
+  .nudge-go, .nudge-foot { animation-delay: .36s; }
+}
+@media (prefers-reduced-motion: reduce) { html body #page-pay .pay-stripe :is(.pay-plan-box, .pay-go), .nudge-go { transition: none; } }
+@keyframes ufaIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 
 /* ═════ Home path: the 75% sits beside the fork, no pill ═════ */
 html body .path-fork { position: relative; }
@@ -31657,6 +31826,10 @@ function ufaNudgeSave(state) {
     else if (r && r.data && r.data.user && currentUser) currentUser.user_metadata = r.data.user.user_metadata;
   }).catch(function (e) { console.warn('profile reminder not saved', e); });
 }
+/* What people did with the reminder, for the board's list in Admin. Never blocks the page. */
+function ufaNudgeLog(action, detail) {
+  try { sb.from('ufa_popup_events').insert({ popup_id: UFA_NUDGE_ID, action: action, detail: detail || null }).then(function () {}, function () {}); } catch (e) {}
+}
 /* Once they have saved their profile (or said so), stop asking. */
 function ufaNudgeDone() {
   if (!currentUser) return;
@@ -31696,6 +31869,7 @@ async function ufaProfileNudge() {
     try { sessionStorage.setItem(tabKey, '1'); } catch (e) {}
     state.n += 1;
     ufaNudgeOpen(state);
+    ufaNudgeLog('seen');
     await ufaNudgeSave(state);
   } finally { ufaNudgeBusy = false; }
 }
@@ -31718,7 +31892,7 @@ function ufaNudgeOpen(state) {
       return '<li class="' + (missing.length ? 'miss' : 'ok') + '"><span>' + f[0] + '</span><b>' + (missing.length ? 'Missing' : ufaEsc(f[1])) + '</b></li>';
     }).join('') + '</ul>' +
     '<button type="button" class="nudge-go">' + (missing.length ? 'Add them now' : 'Edit my profile') + '</button>' +
-    '<div class="nudge-foot"><button type="button" class="nudge-never">Don’t show again</button><button type="button" class="nudge-x">Dismiss</button></div></div>';
+    '<div class="nudge-foot"><button type="button" class="nudge-never">Already up to date</button><button type="button" class="nudge-x">Dismiss</button></div></div>';
   var before = document.activeElement;
   function close() {
     back.remove();
@@ -31726,7 +31900,7 @@ function ufaNudgeOpen(state) {
     if (before && before.focus && before.isConnected) before.focus({ preventScroll: true });
   }
   function keys(e) {
-    if (e.key === 'Escape') { e.stopPropagation(); close(); return; }
+    if (e.key === 'Escape') { e.stopPropagation(); ufaNudgeLog('dismiss'); close(); return; }
     if (e.key !== 'Tab') return;
     var f = back.querySelectorAll('button'), first = f[0], last = f[f.length - 1];
     if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
@@ -31734,9 +31908,9 @@ function ufaNudgeOpen(state) {
     else if (!back.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
   }
   back.addEventListener('click', function (e) {
-    if (e.target === back || e.target.closest('.nudge-x')) close();
-    else if (e.target.closest('.nudge-never')) { close(); state.off = true; ufaNudgeSave(state); }
-    else if (e.target.closest('.nudge-go')) { close(); switchPortalTab('profile'); window.scrollTo(0, 0); }
+    if (e.target === back || e.target.closest('.nudge-x')) { if (e.isTrusted) ufaNudgeLog('dismiss'); close(); }
+    else if (e.target.closest('.nudge-never')) { ufaNudgeLog('up_to_date'); close(); state.off = true; ufaNudgeSave(state); }
+    else if (e.target.closest('.nudge-go')) { ufaNudgeLog('add'); close(); switchPortalTab('profile'); window.scrollTo(0, 0); }
   });
   document.addEventListener('keydown', keys, true);
   function hold(e) { if (back.scrollHeight <= back.clientHeight + 1) e.preventDefault(); }
