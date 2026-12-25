@@ -11096,7 +11096,7 @@ function itkDraw() {
     return ao - bo || a.n - b.n;
   });
   var sheetUrl = 'https://docs.google.com/spreadsheets/d/' + ITK_SHEET_ID + '/edit?usp=sharing#gid=' + ITK_GID;
-  var html = '<div class="itk-bar"><input class="itk-search" type="search" placeholder="Search company, role, or location" value="' + ufaEsc(itkState.q) + '" oninput="itkSet(\'q\', this.value)" aria-label="Search internships">' +
+  var html = '<div class="itk-bar"><input class="itk-search" type="search" placeholder="Search roles" value="' + ufaEsc(itkState.q) + '" oninput="itkSet(\'q\', this.value)" aria-label="Search internships">' +
     '<label class="itk-toggle"><input type="checkbox" ' + (itkState.openOnly ? 'checked' : '') + ' onchange="itkSet(\'openOnly\', this.checked)"> Open roles only</label></div>' +
     '<div class="itk-chips">' + types.map(function (t) {
       return '<button type="button" class="itk-chip' + (t === 'All' ? '' : ' ' + itkTypeCls(t)) + (t === itkState.type ? ' on' : '') + '" onclick="itkSet(\'type\', this.dataset.t)" data-t="' + ufaEsc(t) + '">' + ufaEsc(t) + '</button>';
@@ -13154,13 +13154,13 @@ function renderRosterTable(members) {
   var pendingCount = sorted.filter(function(m){ return m.role && m.role.indexOf('-Pending') !== -1; }).length;
 
   // On mobile: Name, Email, Role, Points, Change Role (hide EID + Semester)
-  var headers = isMobile ? ['Name','Email','Role','Pts',''] : ['Name','Email','Phone','EID','Role','Semester','Major','Class','Points',''];
+  var headers = isMobile ? ['Name','Email','Role','Pts',''] : ['Name','Phone · EID','Role','Semester','Major','Class','Points',''];
 
   el.innerHTML = '<table style="width:100%;border-collapse:collapse;font-size:13px;">'
     +'<thead><tr style="background:#f7f7f7;border-bottom:1px solid rgba(46,74,46,0.1);">'
     +headers.map(function(h){ return '<th style="padding:10px 12px;text-align:left;font-size:11px;font-weight:600;color:#6B7D6B;text-transform:uppercase;letter-spacing:0.06em;white-space:nowrap;">'+h+'</th>'; }).join('')
     +'</tr></thead><tbody>'
-    +(pendingCount ? '<tr><td colspan="'+(isMobile?5:10)+'" style="padding:8px 12px;background:#fffbe6;border-bottom:1px solid #f0d060;font-size:11px;font-weight:600;color:#856404;letter-spacing:0.06em;text-transform:uppercase;">'+ufaIcon('clock', 12)+' '+pendingCount+' pending approval</td></tr>' : '')
+    +(pendingCount ? '<tr><td colspan="'+(isMobile?5:8)+'" style="padding:8px 12px;background:#fffbe6;border-bottom:1px solid #f0d060;font-size:11px;font-weight:600;color:#856404;letter-spacing:0.06em;text-transform:uppercase;">'+ufaIcon('clock', 12)+' '+pendingCount+' pending approval</td></tr>' : '')
     +sorted.map(function(m){
       var isPending = m.role && m.role.indexOf('-Pending') !== -1;
       var isBoard   = m.role === 'Board' || m.role === 'President';
@@ -13181,9 +13181,8 @@ function renderRosterTable(members) {
           +nameCell+emailCell+roleCell+ptsCell+selectCell+'</tr>';
       } else {
         return '<tr style="border-bottom:1px solid rgba(46,74,46,0.06);'+rowBg+'">'
-          +nameCell+emailCell
-          +'<td style="padding:10px 12px;color:#6B7D6B;white-space:nowrap;">'+(m.phone ? ufaEsc(ufaFormatPhone(m.phone)) : '--')+'</td>'
-          +'<td style="padding:10px 8px;color:#6B7D6B;font-family:monospace;font-size:12px;width:1%;white-space:nowrap;">'+(ufaEsc(ufaCleanEid(m.eid))||'--')+'</td>'
+          +nameCell.replace(/<\/td>$/, '<div style="font-weight:400;font-size:12px;color:#6B7D6B;line-height:1.35;">'+ufaEsc(m.email||'--')+'</div></td>') /* email sits under the name so every column fits */
+          +'<td style="padding:10px 12px;color:#6B7D6B;white-space:nowrap;">'+(m.phone ? ufaEsc(ufaFormatPhone(m.phone)) : '--')+'<div style="font-family:monospace;font-size:12px;">'+(ufaEsc(ufaCleanEid(m.eid))||'--')+'</div></td>'
           +roleCell
           +'<td style="padding:10px 12px;color:#6B7D6B;">'+ufaEsc(m.semester||'--')+'</td>'
           +'<td style="padding:10px 12px;color:#6B7D6B;max-width:180px;min-width:140px;line-height:1.35;">'+(m.major ? ufaEsc(m.major) : '--')+'</td>' /* major wraps instead of being cut off */
@@ -24859,14 +24858,14 @@ setTimeout(() => {
     if (!feed || !BLOG_POSTS.length) return;
     const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const byline = p => String(p.author || '').split(',')[0];
-    const page = p => {
+    const page = (p, size) => {
       const [t, r, b, l] = p.trim || [0, 0, 0, 0];
-      return `<span class="blog-page" style="--pt:${t};--pl:${l};--cw:${1024 - l - r};--ch:${1449 - t - b}"><img loading="lazy" src="https://drive.google.com/thumbnail?id=${encodeURIComponent(p.id)}&amp;sz=w800" alt=""></span>`;
+      return `<span class="blog-page" style="--pt:${t};--pl:${l};--cw:${1024 - l - r};--ch:${1449 - t - b}"><img loading="lazy" src="https://drive.google.com/thumbnail?id=${encodeURIComponent(p.id)}&amp;sz=w${size || 800}" alt=""></span>`;
     };
     const [first, ...others] = BLOG_POSTS;
     feed.innerHTML =
       `<button type="button" class="blog-item blog-feature reveal" onclick="openBlogLightbox(0)">` +
-        `<span class="blog-feature-view">${page(first)}</span>` +
+        `<span class="blog-feature-view">${page(first, 1600)}</span>` +
         `<span class="blog-feature-kicker">Newest · ${esc(first.date)}</span>` +
         `<span class="blog-feature-title">${esc(first.title)}</span>` +
         `<span class="blog-feature-author">${esc(byline(first))}</span>` +
@@ -25286,13 +25285,19 @@ setTimeout(() => {
         if (!img) return '';
         const cap = shortCaption(post);   // used for the photo's alt text
         const date = postDate(post);
-        return '<a href="' + esc(post.permalink) + '" target="_blank" rel="noopener noreferrer" class="insta-card reveal visible">' +
+        return '<a href="' + esc(post.permalink) + '" target="_blank" rel="noopener noreferrer" class="insta-card reveal">' +
                  '<img loading="lazy" src="' + esc(img) + '" alt="' + esc(cap || 'UFA Instagram post') + '">' +
                  (cap || date ? '<div class="insta-meta">' + (cap ? '<span class="insta-cap">' + esc(cap) + '</span>' : '') + (date ? '<span class="insta-date">' + esc(date) + '</span>' : '') + '</div>' : '') +
                '</a>';
       }).filter(Boolean);
 
-      if (cards.length) grid.innerHTML = cards.join('');
+      if (cards.length) {
+        grid.innerHTML = cards.join('');
+        const show = new IntersectionObserver(function (seen) {
+          seen.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('visible'); show.unobserve(x.target); } });
+        }, { threshold: 0.1 });
+        grid.querySelectorAll('.insta-card').forEach(function (c) { show.observe(c); });
+      }
       fitCaptions();
     })
     .catch(function (err) {
@@ -25942,7 +25947,7 @@ async function famRevoke(meetupId) {
 .fx-fam-who-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px;}
 .fx-fam-who-head b{display:block;font:500 16px var(--font-body,sans-serif);color:var(--fx-ink);}
 .fx-fam-who-head span{display:block;font-size:13px;color:var(--fx-muted);margin-top:2px;}
-.fx-fam-submit{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:2px;}
+.fx-fam-submit{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px;}
 .fx-fam-submit small{color:var(--fx-muted);font-size:13px;line-height:1.5;flex:1 1 220px;}
 .fx-fam-head{padding:16px 24px;gap:14px;}
 .fx-fam-kicker{font-size:12px;margin-bottom:2px;}
@@ -29515,7 +29520,7 @@ if (document.readyState !== 'loading') { ufaApplySiteConfig(); ufaLoadSiteConfig
 
 /* ── Admin: Site Settings tab ── */
 function ufaSetField(id, label, value, extra) {
-  return '<label style="display:flex;flex-direction:column;gap:5px;min-width:0;flex:1 1 ' + ((extra && extra.w) || 160) + 'px;"><span class="ufa-label" style="margin:0;">' + label + '</span>' +
+  return '<label style="display:flex;flex-direction:column;justify-content:flex-end;gap:5px;min-width:0;flex:1 1 ' + ((extra && extra.w) || 160) + 'px;"><span class="ufa-label" data-ic-skip style="margin:0;">' + label + '</span>' +
     '<input id="' + id + '" class="ufa-input" type="' + ((extra && extra.type) || 'text') + '" value="' + ufaEsc(value == null ? '' : value) + '"' + ((extra && extra.ph) ? ' placeholder="' + ufaEsc(extra.ph) + '"' : '') + ' style="width:100%;"></label>';
 }
 function ufaSetCard(title, sub, body, alertId, saveFn, btn) {
@@ -32216,9 +32221,9 @@ html body #page-pay .pay-card{scroll-margin-top:110px}
 <style>
 /* Dec 25: everything slides in from the left, a touch slower */
 @media(prefers-reduced-motion:no-preference){
-html body:not(#u):not(#v) .reveal:not(.page-hero-title):not(.page-eyebrow){opacity:0;translate:-30px 0;scale:1;-webkit-mask-image:none!important;mask-image:none!important;transition:opacity .65s ease,translate .75s cubic-bezier(.22,.61,.36,1)!important;transition-delay:calc(var(--rd,0s) * .8)!important}
+html body:not(#u):not(#v) .reveal:not(.page-hero-title):not(.page-eyebrow){opacity:0;translate:-30px 0;scale:1;-webkit-mask-image:none!important;mask-image:none!important;transition:opacity .65s ease,translate .75s cubic-bezier(.22,.61,.36,1)!important;transition-delay:calc(var(--rd,0s) * 2.4)!important}
 html body:not(#u):not(#v) .reveal.visible:not(.page-hero-title):not(.page-eyebrow){opacity:1;translate:0 0}
-html body.ufa-entering:not(#u):not(#v) .reveal:not(.page-hero-title):not(.page-eyebrow):not(#u){transition-delay:.4s!important}
+html body.ufa-entering:not(#u):not(#v) .reveal:not(.page-hero-title):not(.page-eyebrow):not(#u){transition-delay:calc(.4s + var(--rd,0s) * 2.4)!important}
 }
 /* Join and Portal: no underline left behind after a click */
 html body:not(#u) nav .nav-links > li > a.nav-cta.active, html body:not(#u) nav a.nav-join-m.active{text-decoration:none!important;background-image:none}
@@ -32230,6 +32235,81 @@ html body:not(#u) .faq-q:hover, html body:not(#u) .faq-q:hover *{color:var(--gre
 html body:not(#u) #learn-guide-tabs .fx-seg{padding:0;background:none;box-shadow:none;border:0;border-radius:0}
 html body:not(#u) #learn-guide-tabs .fx-seg::before{top:auto;bottom:0;left:0;width:50%;height:2px;border-radius:0;background:var(--green-accent);box-shadow:none}
 html body:not(#u) #learn-guide-tabs .fx-seg > button{border-radius:0;outline-offset:2px}
+</style>
+<style>
+/* Dec 25: one set of motion rules for the whole site */
+@media(prefers-reduced-motion:no-preference){
+html body:not(#u):not(#v):not(#w) .reveal:not(.page-hero-title):not(.page-eyebrow){transition:opacity .65s ease,translate .75s cubic-bezier(.22,.61,.36,1),transform .25s ease,box-shadow .25s ease,border-color .2s ease,background-color .2s ease!important;transition-delay:var(--sd,0s),var(--sd,0s),0s,0s,0s,0s!important}
+html body.ufa-entering:not(#u):not(#v):not(#w) .reveal:not(.page-hero-title):not(.page-eyebrow){transition-delay:calc(.35s + var(--sd,0s)),calc(.35s + var(--sd,0s)),0s,0s,0s,0s!important}
+/* membership options fade in, left to right, without sliding */
+html body:not(#u):not(#v):not(#w) #page-join :is(.join-tiers,.join-programs>.membership-card){transition:opacity .4s ease!important;transition-delay:var(--sd,0s)!important}
+/* Home heading area comes in from the left like everything else */
+html body:not(#u) #page-home :is(.hero-eyebrow,.hero-sub,.hero-btns){animation-name:ufaBoardIn;animation-duration:.65s}
+/* portal views fade in when you switch */
+html body:not(#u) [id^="ptab-content-"]{animation:ufaFade .35s ease}
+/* FAQ opens at a readable pace */
+html body:not(#u) .faq-a{transition:grid-template-rows .32s cubic-bezier(.22,.61,.36,1),opacity .28s ease}
+}
+/* hover cues that were missing */
+html body:not(#u) :is(.nav-logo,.sponsor-logo-link){transition:opacity .2s ease}
+html body:not(#u) :is(.nav-logo,.sponsor-logo-link):hover{opacity:.82}
+html body:not(#u) .off3-col h3{transition:color .2s ease}
+html body:not(#u) .off3-col:hover h3{color:var(--green-accent)}
+html body:not(#u) .off3-go{transition:border-bottom-width .15s ease}
+html body:not(#u) .off3-col:hover .off3-go{border-bottom-width:2px}
+html body:not(#u) a.board-name:hover{text-decoration:underline;text-underline-offset:4px}
+</style>
+<script>
+/* Items that appear side by side arrive one after another, left to right. */
+(function () {
+  if (!window.MutationObserver) return;
+  var recent = [];   // shown in the last moment, so neighbours that arrive just after still wait their turn
+  new MutationObserver(function (list) {
+    var fresh = [];
+    list.forEach(function (m) {
+      var el = m.target;
+      if (!el.classList || !el.classList.contains('reveal')) return;
+      if (!el.classList.contains('visible')) { el.__on = false; return; }
+      if (!el.__on) { el.__on = true; fresh.push(el); }
+    });
+    if (!fresh.length) return;
+    var items = fresh.map(function (el) { var r = el.getBoundingClientRect(); return { el: el, l: r.left, r: r.right, t: r.top, b: r.bottom, h: r.height }; })
+      .filter(function (i) { return i.r > i.l; });
+    var now = Date.now();
+    recent = recent.filter(function (i) { return now - i.at < 180; });
+    var near = items.concat(recent);
+    items.forEach(function (i) {
+      i.at = now;
+      var lefts = [];   // columns of items beside this one and fully to its left
+      near.forEach(function (j) {
+        var overlap = Math.min(i.b, j.b) - Math.max(i.t, j.t);
+        if (j.r <= i.l + 12 && overlap > Math.min(i.h, j.h) * 0.4 && !lefts.some(function (x) { return Math.abs(x - j.l) < 60; })) lefts.push(j.l);
+      });
+      i.el.style.setProperty('--sd', (Math.min(lefts.length, 5) * 0.14).toFixed(2) + 's');
+    });
+    recent = near;
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'], subtree: true });
+})();
+/* Boxes that open and close glide instead of jumping. */
+(function () {
+  if (!Element.prototype.animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.addEventListener('click', function (e) {
+    var box = e.target.closest && e.target.closest('#learn-terms .fx-term, #learn-terms .fx-deeper, details');
+    if (!box) return;
+    var from = box.offsetHeight;
+    setTimeout(function () {
+      var to = box.offsetHeight;
+      if (!box.isConnected || !from || Math.abs(to - from) < 6) return;
+      box.animate([{ height: from + 'px', overflow: 'hidden' }, { height: to + 'px', overflow: 'hidden' }], { duration: 300, easing: 'cubic-bezier(.22,.61,.36,1)' });
+    }, 0);
+  }, true);
+})();
+</script>
+<style>/* Dec 25: member table has a gap between semester and major */
+html body #ptab-content-admin #roster-table tbody tr td:nth-child(5), html body #ptab-content-admin #roster-table thead th:nth-child(5) { padding-left: 16px !important; }
+/* 75% sits level with its sentence */
+html body:not(#u):not(#v) #page-why-ufa .why-stat-num { font-variant-numeric: lining-nums; }
+@media (min-width: 769px) { html body #ptab-content-admin #roster-table tbody tr td:first-child { white-space: normal !important; } }
 </style>
 </body>
 </html>
