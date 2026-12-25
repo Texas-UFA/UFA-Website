@@ -7515,19 +7515,28 @@ html body #analytics-by-event, html body #analytics-by-role { max-height: 580px;
     <div class="section-tag keep-tag">What we offer</div>
     <h2 class="section-title">More than a weekly meeting</h2>
     <p class="section-subtitle">We meet you where you are and help you get where you want to go.</p>
-    <div class="pillars reveal">
-      <div class="pillar-card">
-        <div class="pillar-title">A network that opens doors</div>
-        <p class="pillar-body">Connect with professionals across investment banking, private equity, consulting, and asset management through weekly meetings with speakers.</p>
-      </div>
-      <div class="pillar-card">
-        <div class="pillar-title">Skills you can't get in class</div>
-        <p class="pillar-body">Stock pitches, case competitions, financial modeling, mock interviews, and market watch discussions that go well beyond the classroom.</p>
-      </div>
-      <div class="pillar-card">
-        <div class="pillar-title">Lead from your first year</div>
-        <p class="pillar-body">Start leading early through our Freshman Liaison roles, then grow into executive board roles: run our programs, book speakers, and manage our brand.</p>
-      </div>
+    <div class="offer-grid reveal">
+      <article class="offer-col">
+        <img class="offer-photo" width="1600" height="1067" loading="lazy" alt="Members clapping from their seats in a McCombs classroom" src="https://cdn.texasufa.org/photos/offer-network.jpg">
+        <div class="offer-text">
+          <h3 class="pillar-title">A network that opens doors</h3>
+          <p class="pillar-body">Connect with professionals across investment banking, private equity, consulting, and asset management through weekly meetings with speakers.</p>
+        </div>
+      </article>
+      <article class="offer-col">
+        <img class="offer-photo" width="1600" height="1067" loading="lazy" alt="An analyst team presenting its Darling Ingredients stock pitch" src="https://cdn.texasufa.org/photos/offer-skills.jpg">
+        <div class="offer-text">
+          <h3 class="pillar-title">Skills you can't get in class</h3>
+          <p class="pillar-body">Stock pitches, case competitions, financial modeling, mock interviews, and market watch discussions that go well beyond the classroom.</p>
+        </div>
+      </article>
+      <article class="offer-col">
+        <img class="offer-photo" width="1600" height="1067" loading="lazy" alt="UFA members at the check-in table before a stock pitch" src="https://cdn.texasufa.org/photos/offer-leadership.jpg">
+        <div class="offer-text">
+          <h3 class="pillar-title">Lead from your first year</h3>
+          <p class="pillar-body">Start leading early through our Freshman Liaison roles, then grow into executive board roles: run our programs, book speakers, and manage our brand.</p>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -8065,19 +8074,19 @@ html body #analytics-by-event, html body #analytics-by-role { max-height: 580px;
         <p class="membership-desc">Attend weekly Wednesday speaker meetings (5–6 PM in McCombs; the room can change, so check <a href="https://www.instagram.com/texasufa/" target="_blank" rel="noopener noreferrer" style="color:var(--green-accent);font-weight:600;">@texasufa</a>), access networking events, and get access to the full UFA community. Open to all UT students at any time, no application required.</p>
         <div class="membership-priceline">
           <div class="membership-price" id="dues-price-year">$95 / year</div>
-          <div class="membership-price-note" id="dues-price-sem">or $55 per semester</div>
+          <div class="membership-price-note" id="dues-price-sem">or $55 per semester. Full year sold in August.</div>
         </div>
         </div>
         <div class="gm-how">
         <!-- In the order the board needs them: dues first, then the portal
-             account (the board matches the Venmo note to it), then HornsLink. -->
+             account (payment is matched by email), then HornsLink. -->
         <div class="gm-steps-head">How to join</div>
         <ol class="gm-steps">
           <li class="gm-step">
             <span class="gm-step-num">1</span>
             <div>
               <div class="gm-step-title">Pay dues</div>
-              <p class="gm-step-text">Include your full name and UT EID in the Venmo note.</p>
+              <p class="gm-step-text">Use the same email as your portal account.</p>
               <a href="/join#pay" onclick="showPage('pay');return false;" class="gm-step-link">Pay dues <span class="ufa-int-ar" aria-hidden="true">→</span></a>
             </div>
           </li>
@@ -8207,7 +8216,7 @@ html body #analytics-by-event, html body #analytics-by-role { max-height: 580px;
           </button>
           <div class="faq-a"><div class="faq-a-inner">
             <p>Yes, you must be a dues-paying General Member to attend weekly meetings and events. Membership is open year-round with no application required.</p>
-            <p style="margin-top:12px;">Dues are paid by Venmo to <a href="https://venmo.com/u/UT-UFA" target="_blank" rel="noopener noreferrer" style="color:var(--green-accent);font-weight:600;">@UT-UFA</a>. Please include your <strong>full name and UT EID</strong> in the payment note. That is how the board matches your payment to your member portal account.</p>
+            <p style="margin-top:12px;">Dues are paid on the <a href="/join#pay" onclick="showPage('pay');return false;" style="color:var(--green-accent);font-weight:600;">Pay dues page</a>. Use the <strong>same email as your member portal account</strong>, which is how your payment is matched to you.</p>
             <p style="margin-top:12px;" id="dues-faq-rates">Dues are <strong>$95 for the year or $55 for the semester</strong>. You can join at any point in the year.</p>
             <p style="margin-top:12px;">Dues assistance is available to any student for whom cost is a barrier: email <a href="mailto:contact@texasufa.org" style="color:var(--green-accent);font-weight:600;">contact@texasufa.org</a> and it will be handled privately by the treasurer.</p>
           </div></div>
@@ -8279,8 +8288,7 @@ html body #analytics-by-event, html body #analytics-by-role { max-height: 580px;
      Opened only from the Join page's "Pay dues" button (address /join#pay). Deliberately not in any menu
      or footer, and marked noindex. Prices come from the same dues values the Join page shows: DUES
      (Admin → Settings) for General Membership, and the Analyst card's price on the Join page.
-     The Venmo handle is read from the @UT-UFA link below, which Site Settings keeps up to date.
-     Nothing is saved or recorded here; it only opens Venmo.
+     Payment runs on the embedded Zeffy form (UFA Dues). Its prices are set in Zeffy, not here.
 ══════════════════════════════════ -->
 <style>
 #page-pay .pay-head { background: linear-gradient(135deg, #1C2B1C, #2E4A2E); color: #fff; padding: 30px 72px 40px; }
@@ -8291,6 +8299,37 @@ html body #analytics-by-event, html body #analytics-by-role { max-height: 580px;
 #page-pay .pay-lead { font-size: 15px; line-height: 1.65; color: rgba(255,255,255,.86); margin: 0; max-width: 620px; }
 #page-pay .pay-head :focus-visible, #page-pay .pay-side :focus-visible { outline-color: #fff; }
 #page-pay .pay-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 24px; align-items: start; max-width: 1060px; margin: 0 auto; }
+#page-pay .pay-zeffy { min-width: 0; min-height: 450px; overflow: hidden; }
+#page-pay .pay-card.pay-zeffy { padding: 8px; }
+.offer-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; align-items: start; }
+.offer-col { min-width: 0; margin: 0; }
+.offer-col:nth-child(2) { margin-top: 48px; }
+.offer-col:nth-child(3) { margin-top: 96px; }
+.offer-photo { display: block; width: 100%; height: auto; border-radius: 6px; }
+.offer-text { border-top: 1.5px solid #1C2B1C; margin-top: 18px; padding-top: 16px; }
+.offer-text .pillar-title { margin-top: 0; }
+@media (max-width: 900px) {
+  .offer-grid { grid-template-columns: 1fr; gap: 32px; }
+  .offer-col:nth-child(2), .offer-col:nth-child(3) { margin-top: 0; }
+}
+@media (min-width: 601px) and (max-width: 900px) {
+  .offer-col { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+  .offer-text { margin-top: 0; }
+}
+#dues-access { margin-top: 32px; }
+#dues-access .da-head { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: #6B7D6B; margin-bottom: 10px; }
+#dues-access .da-sub, #dues-access .da-empty { font-size: 13px; color: #55655a; line-height: 1.6; margin: 0 0 12px; }
+#dues-access input { font: 16px var(--font-body); border: 1px solid rgba(46,74,46,.25); border-radius: 6px; padding: 9px 12px; background: #fff; min-width: 0; min-height: 44px; box-sizing: border-box; }
+#da-search { width: 100%; margin-bottom: 12px; }
+#dues-access .da-row { background: #fff; border: 1px solid rgba(46,74,46,.12); border-radius: 8px; padding: 14px 16px; margin-bottom: 8px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; }
+#dues-access .da-who { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 1 200px; overflow-wrap: anywhere; }
+#dues-access .da-who b { font-size: 14px; color: #1C2B1C; }
+#dues-access .da-who span { font-size: 12px; color: #6B7D6B; }
+#dues-access .da-who em { font-style: normal; font-size: 12px; font-weight: 600; color: #2E4A2E; }
+#dues-access .da-who em.bad { color: #8b2e2e; }
+#dues-access .da-act { display: flex; flex-wrap: wrap; gap: 8px; flex: 1 1 260px; justify-content: flex-end; }
+#dues-access .da-act input { flex: 1 1 140px; }
+#dues-access button { min-height: 44px; border: 1px solid #2E4A2E; border-radius: 6px; background: #fff; color: #1C2B1C; font: 500 13px var(--font-body); padding: 8px 14px; cursor: pointer; }
 #page-pay .pay-card { background: var(--white); border: 1px solid var(--border); border-radius: 14px; padding: 28px; }
 #page-pay .pay-step { font-family: var(--font-display); font-size: 20px; font-weight: 500; color: var(--text-dark); margin: 0 0 14px; padding: 0; }
 #page-pay fieldset { border: 0; padding: 0; margin: 0 0 28px; min-width: 0; }
@@ -8328,7 +8367,7 @@ html body #analytics-by-event, html body #analytics-by-role { max-height: 580px;
 #page-pay .pay-qr p { margin: 0; font-size: 13.5px; line-height: 1.55; color: rgba(255,255,255,.84); }
 @media (max-width: 900px) {
   #page-pay .pay-grid { grid-template-columns: minmax(0, 1fr); }
-  #page-pay .pay-qr { display: none; }   /* a phone cannot scan its own screen */
+  #page-pay .pay-side { order: -1; }   /* email note shows above the tall form */
 }
 @media (max-width: 768px) {
   #page-pay .pay-head { padding: 18px 24px 28px; }
@@ -8354,43 +8393,13 @@ html body #analytics-by-event, html body #analytics-by-role { max-height: 580px;
 
   <section class="section bg-cream">
     <div class="pay-grid">
-      <div class="pay-card">
-        <fieldset>
-          <legend class="pay-step">1. Choose your plan</legend>
-          <div class="pay-plans">
-            <label class="pay-plan">
-              <input type="radio" name="pay-plan" value="sem" checked>
-              <span class="pay-plan-box"><span class="pay-plan-name">General Membership</span><span class="pay-plan-price" data-pay-price="sem">$55</span><span class="pay-plan-sub">One semester</span></span>
-            </label>
-            <label class="pay-plan">
-              <input type="radio" name="pay-plan" value="year">
-              <span class="pay-plan-box"><span class="pay-plan-name">General Membership</span><span class="pay-plan-price" data-pay-price="year">$95</span><span class="pay-plan-sub">Full year</span></span>
-            </label>
-            <label class="pay-plan">
-              <input type="radio" name="pay-plan" value="analyst">
-              <span class="pay-plan-box"><span class="pay-plan-name">Analyst dues</span><span class="pay-plan-price" data-pay-price="analyst">$30</span><span class="pay-plan-sub">One semester</span></span>
-            </label>
-          </div>
-        </fieldset>
-
-        <div class="pay-step" role="heading" aria-level="2">2. Tell us who you are</div>
-        <div class="pay-field"><label for="pay-name">Full name</label><input id="pay-name" type="text" autocomplete="name" placeholder="First and last name"></div>
-        <div class="pay-field"><label for="pay-eid">UT EID</label><input id="pay-eid" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Your UT EID"></div>
-        <button type="button" class="btn-primary pay-go" id="pay-go">Pay $55 with Venmo ↗</button>
-        <p class="pay-error" id="pay-error" role="alert" hidden></p>
-        <p class="pay-next">Next: <a href="/portal" onclick="showPage('portal');if(typeof currentUser!=='undefined'&amp;&amp;!currentUser&amp;&amp;typeof showSignup==='function')showSignup();return false;">create your portal account</a> (the board approves it), then <a href="https://utexas.campuslabs.com/engage/organization/texasufa" target="_blank" rel="noopener noreferrer">join us on HornsLink</a>.</p>
-      </div>
-
+      <div class="pay-card pay-zeffy"><div id="pay-zeffy"></div></div>
       <div class="pay-side">
-        <p class="pay-side-head">Your Venmo note</p>
-        <p class="pay-note is-empty" id="pay-note" aria-live="polite">Enter your name and UT EID to write your note.</p>
-        <button type="button" class="pay-copy" id="pay-copy" disabled>Copy note</button>
-        <p class="pay-help">If Venmo does not fill in the amount or note, pay <a id="pay-handle" href="https://venmo.com/u/UT-UFA" target="_blank" rel="noopener noreferrer">Venmo @UT-UFA</a> and paste this note.</p>
-        <div class="pay-qr" id="pay-qr" hidden>
-          <p class="pay-side-head">On a computer? Scan to pay</p>
-          <div class="pay-qr-code" id="pay-qr-code"></div>
-          <p>Opens Venmo on your phone.</p>
-        </div>
+        <p class="pay-side-head">Before you pay</p>
+        <p class="pay-note">Use the same email as your texasufa.org account.</p>
+        <p class="pay-help">No account yet? <a href="/portal" onclick="showPage('portal');if(typeof currentUser!=='undefined'&amp;&amp;!currentUser&amp;&amp;typeof showSignup==='function')showSignup();return false;">Create one</a></p>
+        <p class="pay-help">Form not loading? <a href="https://www.zeffy.com/en-US/ticketing/ufa-dues" target="_blank" rel="noopener noreferrer">Open it on Zeffy</a></p>
+        <p class="pay-help">Questions? <a href="mailto:contact@texasufa.org">contact@texasufa.org</a></p>
       </div>
     </div>
   </section>
@@ -8399,97 +8408,23 @@ html body #analytics-by-event, html body #analytics-by-role { max-height: 580px;
 (function () {
   var page = document.getElementById('page-pay');
   if (!page) return;
-  function $(id) { return document.getElementById(id); }
-  var PLANS = { sem: 'General Membership, one semester', year: 'General Membership, full year', analyst: 'Analyst dues, one semester' };
-  var amounts = { sem: 55, year: 95, analyst: 30 };
-
-  function plan() { var c = page.querySelector('input[name="pay-plan"]:checked'); return c ? c.value : 'sem'; }
-  function handle() { var m = /venmo\.com\/u\/([A-Za-z0-9_-]+)/.exec($('pay-handle').getAttribute('href') || ''); return m ? m[1] : 'UT-UFA'; }
-  function who() { return { name: $('pay-name').value.replace(/\s+/g, ' ').trim(), eid: $('pay-eid').value.trim() }; }
-  function note() { var w = who(); return w.name && w.eid ? w.name + ', ' + w.eid + ', ' + PLANS[plan()] : ''; }
-  function venmoUrl() {
-    return 'https://venmo.com/' + handle() + '?txn=pay&amount=' + amounts[plan()] + (note() ? '&note=' + encodeURIComponent(note()) : '');
-  }
-
-  var qrLoading = null;
-  function qrLib() {
-    if (window.qrcode) return Promise.resolve();
-    if (!qrLoading) qrLoading = new Promise(function (res, rej) {
-      var s = document.createElement('script');
-      s.src = 'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js';
-      s.onload = function () { window.qrcode ? res() : rej(); };
-      s.onerror = function () { qrLoading = null; rej(); };
-      document.head.appendChild(s);
-    });
-    return qrLoading;
-  }
-  function drawQr() {
-    if (!page.classList.contains('active') && page.style.display !== 'block') return;
-    if (!window.matchMedia('(min-width: 901px)').matches) return;
-    qrLib().then(function () {
-      var q = window.qrcode(0, 'M');
-      q.addData(unescape(encodeURIComponent(venmoUrl())));
-      q.make();
-      $('pay-qr-code').innerHTML = q.createImgTag(6, 0, 'QR code that opens this Venmo payment');
-      $('pay-qr').hidden = false;
-    }).catch(function () { $('pay-qr').hidden = true; });
-  }
-
-  function render() {
-    // Same dues values as the Join page (DUES, updated by Admin → Settings) and its Analyst card.
-    var rate = window.UFA_DUES_RATE;
-    if (rate) { amounts.sem = rate.semester; amounts.year = rate.year; }
-    var a = $('dues-analyst'), m = a && /\$\s*(\d+)/.exec(a.textContent);
-    if (m) amounts.analyst = +m[1];
-    Object.keys(amounts).forEach(function (k) {
-      var el = page.querySelector('[data-pay-price="' + k + '"]');
-      if (el) el.textContent = '$' + amounts[k];
-    });
-    $('pay-go').textContent = 'Pay $' + amounts[plan()] + ' with Venmo ↗';
-    var n = note();
-    $('pay-note').textContent = n || 'Enter your name and UT EID to write your note.';
-    $('pay-note').classList.toggle('is-empty', !n);
-    $('pay-copy').disabled = !n;
-    $('pay-copy').textContent = 'Copy note';
-    drawQr();
-  }
-  window.ufaPayRender = render;
-
-  page.addEventListener('change', function (e) { if (e.target.name === 'pay-plan') render(); });
-  ['pay-name', 'pay-eid'].forEach(function (id) {
-    $(id).addEventListener('input', function () { this.removeAttribute('aria-invalid'); $('pay-error').hidden = true; render(); });
-    $(id).addEventListener('keydown', function (e) { if (e.key === 'Enter') $('pay-go').click(); });
-  });
-  // A button (not a link), so the name and EID in the address are not picked up by click analytics.
-  $('pay-go').addEventListener('click', function () {
-    var w = who(), missing = !w.name ? 'pay-name' : (!w.eid ? 'pay-eid' : '');
-    if (missing) {
-      $(missing).setAttribute('aria-invalid', 'true');
-      $('pay-error').textContent = 'Add your full name and UT EID so the board can match your payment.';
-      $('pay-error').hidden = false;
-      $(missing).focus();
-      return;
-    }
-    window.open(venmoUrl(), '_blank', 'noopener');
-  });
-  $('pay-copy').addEventListener('click', function () {
-    var n = note(), btn = this;
-    if (!n) return;
-    function done() { btn.textContent = 'Copied'; }
-    function fallback() {
-      var t = document.createElement('textarea');
-      t.value = n; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
-      document.body.appendChild(t); t.select();
-      var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
-      t.remove();
-      if (ok) done(); else btn.textContent = 'Select the note above to copy it';
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(n).then(done, fallback);
-    else fallback();
-  });
-  new MutationObserver(render).observe($('pay-handle'), { attributes: true, attributeFilter: ['href'] });
-  window.addEventListener('resize', function () { if ($('pay-qr').hidden) drawQr(); });
-  render();
+  var loaded = false;
+  // Loaded only when the page is on screen, so Zeffy can measure its height.
+  window.ufaPayRender = function () {
+    if (loaded || !page.offsetParent) return;
+    loaded = true;
+    var src = 'https://www.zeffy.com/embed/ticketing/ufa-dues';
+    var box = document.getElementById('pay-zeffy');
+    box.innerHTML = '<div data-zeffy-embed data-form-url="/embed/ticketing/ufa-dues"></div>';
+    var js = document.createElement('script');
+    js.src = 'https://www.zeffy.com/embed/v2/zeffy-embed.js';
+    js.onerror = function () {
+      box.innerHTML = '<iframe title="UFA dues form, powered by Zeffy" src="' + src + '" allow="payment" style="display:block;width:100%;height:900px;border:0"></iframe>';
+    };
+    document.body.appendChild(js);
+  };
+  if (window.MutationObserver) new MutationObserver(window.ufaPayRender).observe(page, { attributes: true, attributeFilter: ['class', 'style'] });
+  window.ufaPayRender();
 })();
 </script>
 
@@ -8634,8 +8569,8 @@ html body #analytics-by-event, html body #analytics-by-role { max-height: 580px;
           <div class="contact-row reveal">
             <div>
               <div class="contact-row-label">Dues payments</div>
-              <div class="contact-row-val"><a href="https://venmo.com/u/UT-UFA" target="_blank" rel="noopener noreferrer">Venmo @UT-UFA</a></div>
-              <div style="font-size:13px;color:var(--text-muted);margin-top:6px;">Include your full name and UT EID in the note.</div>
+              <div class="contact-row-val"><a href="/join#pay" onclick="showPage('pay');return false;">Pay dues online</a></div>
+              <div style="font-size:13px;color:var(--text-muted);margin-top:6px;">Use the same email as your portal account.</div>
             </div>
           </div>
 
@@ -10342,9 +10277,15 @@ html body #portal-dashboard [id^="atab-content-"] { animation: ufaPtIn .4s cubic
           <!-- Pending Approvals -->
           <div id="atab-content-approvals" style="display:none;">
             <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:#6B7D6B;margin-bottom:10px;">Pending Member Approvals</div>
-            <div style="font-size:13px;color:#6B7D6B;margin-bottom:16px;line-height:1.6;">These members have signed up but are pending approval. Cross-reference with Venmo payments before approving. Approved members will be able to log in immediately.</div>
+            <div style="font-size:13px;color:#6B7D6B;margin-bottom:16px;line-height:1.6;">These members have signed up but are pending approval. Check the payment in Zeffy before approving. Approving gives access through the current term.</div>
             <div id="approvals-list" style="background:#fff;border:1px solid rgba(46,74,46,0.12);border-radius:8px;overflow:hidden;">
               <div class="ufa-skel-list" role="status" aria-label="Loading"><i></i><i></i><i></i></div>
+            </div>
+            <div id="dues-access">
+              <div class="da-head">Dues access</div>
+              <p class="da-sub">Give free access, or change when someone's access ends. Current board never expires.</p>
+              <input id="da-search" type="search" placeholder="Search by name or email" aria-label="Search members" oninput="daRender()">
+              <div id="da-list"></div>
             </div>
           </div>
 
@@ -11331,7 +11272,7 @@ function switchAdminTab(tab) {
   if (tab === 'attendance') loadAdminAttendance();
   if (tab === 'analytics') loadAnalytics();
   if (tab === 'announce') { loadCurrentAnnouncement(); loadEmailSettings(); }
-  if (tab === 'approvals') loadApprovals();
+  if (tab === 'approvals') { loadApprovals(); loadDuesAccess(); }
   if (tab === 'resumes') loadResumeAdmin();
   if (tab === 'boardhours') loadBoardHoursAdmin();
   if (tab === 'engagement') loadEngagement();
@@ -11348,7 +11289,11 @@ async function fetchMember(email) {
   // other members' EID or phone columns directly.
   try {
     const { data } = await sb.rpc('get_my_member');
-    if (data && data.length > 0) return data[0];
+    if (data && data.length > 0) {
+      // 'expired' = dues ran out. The portal treats it like pending, with its own message.
+      if (data[0].status === 'expired') { data[0].status = 'pending'; data[0].duesExpired = true; }
+      return data[0];
+    }
   } catch(e) {}
   return null;
 }
@@ -11461,6 +11406,9 @@ function showPendingBanner(show) {
     // first child — this keeps every existing child index inside
     // #ptab-content-overview untouched.
     overview.parentNode.insertBefore(el, overview);
+  }
+  if (currentMember && currentMember.duesExpired) {
+    el.innerHTML = ufaIcon('clock', 15) + ' <strong>Your dues have expired.</strong> <a href="/join#pay" onclick="showPage(\'pay\');return false;">Pay dues</a> to get your access back. Already paid? Email <a href="mailto:contact@texasufa.org">contact@texasufa.org</a>.';
   }
   el.style.display = 'block';
 }
@@ -12954,6 +12902,56 @@ async function denyMember(email) {
   // Full fix requires a Supabase Edge Function (using the service-role key,
   // never exposed client-side) to actually delete the auth user. Not done yet.
   loadApprovals();
+}
+
+// ── Admin: Dues access ──
+var DA_ROWS = [];
+async function loadDuesAccess() {
+  var list = document.getElementById('da-list');
+  if (!list) return;
+  if (!DA_ROWS.length) list.innerHTML = ufaSkel();
+  var r = await sb.rpc('ufa_access_list');
+  if (r.error || !r.data) { list.innerHTML = '<p class="da-empty">Could not load. Run "UFA access rules.sql" in Supabase first.</p>'; return; }
+  DA_ROWS = r.data;
+  daRender();
+}
+function daDate(d) { return new Date(d + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }); }
+function daRender() {
+  var list = document.getElementById('da-list');
+  if (!list) return;
+  var q = (document.getElementById('da-search').value || '').trim().toLowerCase();
+  var rows = DA_ROWS.filter(function (m) { return q ? ((m.name || '') + ' ' + m.email).toLowerCase().indexOf(q) !== -1 : (m.status === 'expired' || m.free_access); });
+  if (!rows.length) { list.innerHTML = '<p class="da-empty">' + (q ? 'No one matches.' : 'Search for a member. Expired and free-access members show here.') + '</p>'; return; }
+  list.innerHTML = rows.slice(0, 25).map(function (m) {
+    var board = m.role === 'Board' || m.role === 'President';
+    var state = board ? 'Board, never expires' : m.free_access ? 'Free access' : m.status === 'expired' ? 'Expired' : m.access_until ? 'Ends ' + daDate(m.access_until) : 'No end date';
+    return '<div class="da-row" data-email="' + ufaEsc(m.email) + '">'
+      + '<div class="da-who"><b>' + ufaEsc(m.name || m.email) + '</b><span>' + ufaEsc(m.email) + '</span><em class="' + (m.status === 'expired' ? 'bad' : '') + '">' + state + (m.note ? ' &middot; ' + ufaEsc(m.note) : '') + '</em></div>'
+      + (board ? '' : '<div class="da-act">'
+        + '<input type="text" class="da-note" placeholder="Note, e.g. 2025 board" aria-label="Note" value="' + ufaEsc(m.note || '') + '">'
+        + '<button type="button" onclick="daSave(this,\'free\')">' + (m.free_access ? 'Remove free access' : 'Give free access') + '</button>'
+        + '<input type="date" class="da-until" aria-label="Access ends" value="' + (m.access_until || '') + '">'
+        + '<button type="button" onclick="daSave(this,\'date\')">Save date</button></div>')
+      + '</div>';
+  }).join('') + (rows.length > 25 ? '<p class="da-empty">Showing 25 of ' + rows.length + '. Type more to narrow.</p>' : '');
+}
+async function daSave(btn, kind) {
+  var row = btn.closest('.da-row'), email = row.dataset.email;
+  var m = DA_ROWS.filter(function (x) { return x.email === email; })[0];
+  var free = m.free_access, until = m.access_until, note = row.querySelector('.da-note').value.trim() || null;
+  if (kind === 'free') {
+    free = !free;
+    if (!free && !await ufaConfirm('Remove free access for ' + (m.name || email) + '?', 'Remove')) return;
+  } else {
+    until = row.querySelector('.da-until').value || null;
+    if (!until) { ufaNotice('Pick a date first.'); return; }
+    if (until <= new Date().toLocaleDateString('en-CA', { timeZone: 'America/Chicago' }) && !await ufaConfirm('That date has passed, so access ends now. Continue?', 'End access')) return;
+  }
+  btn.disabled = true;
+  var r = await sb.rpc('ufa_set_access', { p_email: email, p_until: until, p_free: free, p_note: note });
+  if (r.error) { btn.disabled = false; ufaNotice('Could not save: ' + r.error.message); return; }
+  ufaNotice('Saved.', 'ok');
+  await loadDuesAccess();
 }
 
 // ── Admin: Roster ──
@@ -23434,7 +23432,7 @@ body.ufa-bios-on .board-card:hover .board-photo{transform:translateY(-4px);box-s
     window.UFA_DUES_RATE = rate;   // the Pay dues page uses the same figures
     if (window.ufaPayRender) window.ufaPayRender();
     set('dues-price-year', '$' + rate.year + ' / year');
-    set('dues-price-sem',  'or $' + rate.semester + ' per semester');
+    set('dues-price-sem',  'or $' + rate.semester + ' per semester. Full year sold in August.');
 
     if (isEarly) {
       set('dues-banner-label', 'Early rate');
@@ -23549,7 +23547,7 @@ body.ufa-bios-on .board-card:hover .board-photo{transform:translateY(-4px);box-s
     'publications': 'Read research, market analysis, and student publications from the University Finance Association at UT Austin.',
     'contact':      'Get in touch with the University Finance Association at UT Austin.',
     'portal':       'Member portal for the University Finance Association at UT Austin.',
-    'pay':          'Pay University Finance Association dues by Venmo.',
+    'pay':          'Pay University Finance Association dues online.',
     'privacy':      'How the University Finance Association collects, stores, and uses information on texasufa.org.'
   };
   const descTag = document.querySelector('meta[name="description"]');
