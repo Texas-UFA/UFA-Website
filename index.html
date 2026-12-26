@@ -7524,10 +7524,10 @@ html body #analytics-by-event, html body #analytics-by-role { max-height: 580px;
 
   <!-- Mission -->
   <div class="mission-band">
-    <div class="mission-band-img">
+    <div class="mission-band-img reveal">
       <img loading="lazy" src="https://cdn.texasufa.org/heroes/UFA.Spring.Board-Longhorns-web.jpg" alt="UFA members making the Longhorn hand sign on the Main Building steps">
     </div>
-    <div>
+    <div class="reveal">
       <div class="section-tag keep-tag" style="color:var(--green-pale)">Our mission</div>
 <p class="mission-quote">To develop the next generation of finance professionals at UT, fostering a welcoming community, and empowering students to excel through <bdi style="white-space:nowrap">hands-on</bdi> experience, technical education, and meaningful industry relationships.</p>
 <p class="mission-attr">University Finance Association, Est. 1951</p>
@@ -7541,54 +7541,23 @@ html body #analytics-by-event, html body #analytics-by-role { max-height: 580px;
   <section class="section bg-cream">
     <div class="section-tag keep-tag">Our programs</div>
     <h2 class="section-title">Pick your path</h2>
-    <p class="section-subtitle">Join as a member, train as an Analyst, then specialize in investing or consulting.</p>
-    <div class="path">
-      <div class="path-root reveal">
-        <span class="path-tag">Start here</span>
-        <h3 class="path-root-title">General Membership</h3>
-        <p>Open to every UT student, no application needed. <a href="/join" onclick="showPage('join');return false;">Join <span class="iv-link-arrow">&rarr;</span></a></p>
+    <p class="section-subtitle">Apply to any of our three programs.</p>
+    <div class="prog reveal">
+      <div class="prog-list">
+        <a href="/teams" onclick="goToTeam('analysts');return false;" class="prog-item on">
+          <img loading="lazy" src="https://cdn.texasufa.org/photos/teams-card-analyst.jpg" width="1200" height="800" alt="UFA Analyst Program members">
+          <h3>Analyst Program <span class="iv-link-arrow" aria-hidden="true">→</span></h3>
+        </a>
+        <a href="/teams" onclick="goToTeam('investment');return false;" class="prog-item">
+          <img loading="lazy" src="https://cdn.texasufa.org/photos/teams-card-investment.jpg" width="1200" height="800" alt="UFA Investment Team members">
+          <h3>Investment Team <span class="iv-link-arrow" aria-hidden="true">→</span></h3>
+        </a>
+        <a href="/teams" onclick="goToTeam('consulting');return false;" class="prog-item">
+          <img loading="lazy" src="https://cdn.texasufa.org/photos/teams-card-consulting.jpg" width="1200" height="800" alt="UFA Consulting Team members">
+          <h3>Consulting Team <span class="iv-link-arrow" aria-hidden="true">→</span></h3>
+        </a>
       </div>
-      <div class="path-stem" aria-hidden="true"></div>
-      <a href="/teams" onclick="goToTeam('analysts');return false;" class="path-card path-card--analyst reveal">
-        <span class="path-photo"><img loading="lazy" src="https://cdn.texasufa.org/photos/teams-card-analyst.jpg" width="1086" height="724" alt="UFA Analyst Program members in a lecture session"></span>
-        <span class="path-head">
-          <span class="path-tag">Apply</span>
-          <span class="path-title">Analyst Program</span>
-        </span>
-        <span class="path-more">
-          <span class="path-desc">Our core training program: an investment banking and consulting curriculum, stock pitches, case competitions, and the path into our two teams.</span>
-          <span class="path-link">Explore the program <span class="iv-link-arrow">→</span></span>
-        </span>
-      </a>
-      <div class="path-fork"><p class="path-proof path-proof--or"><strong>Or</strong> apply directly to either team</p><p class="path-proof"><strong>75%</strong> of team members began as Analysts</p></div>
-      <div class="path-teams">
-        <div class="path-branch">
-          <a href="/teams" onclick="goToTeam('investment');return false;" class="path-card reveal">
-            <span class="path-photo"><img loading="lazy" src="https://cdn.texasufa.org/photos/teams-card-investment.jpg" width="1086" height="724" alt="UFA Investment Team members"></span>
-            <span class="path-head">
-              <span class="path-tag">Selective</span>
-              <span class="path-title">Investment Team</span>
-            </span>
-            <span class="path-more">
-              <span class="path-desc">Portfolio management, equity research, stock pitches, market watches, and financial modeling, with mentorship from alumni who've landed at top firms.</span>
-              <span class="path-link">Explore the team <span class="iv-link-arrow">→</span></span>
-            </span>
-          </a>
-        </div>
-        <div class="path-branch">
-          <a href="/teams" onclick="goToTeam('consulting');return false;" class="path-card reveal">
-            <span class="path-photo"><img loading="lazy" src="https://cdn.texasufa.org/photos/teams-card-consulting.jpg" width="1200" height="800" alt="UFA Consulting Team members"></span>
-            <span class="path-head">
-              <span class="path-tag">Selective</span>
-              <span class="path-title">Consulting Team</span>
-            </span>
-            <span class="path-more">
-              <span class="path-desc">Pro bono consulting for real local businesses. Apply strategic frameworks, build client-ready deliverables, and sharpen your problem-solving.</span>
-              <span class="path-link">Explore the team <span class="iv-link-arrow">→</span></span>
-            </span>
-          </a>
-        </div>
-      </div>
+      <p class="prog-note">General Membership is open to every UT student. <a href="/join" onclick="showPage('join');return false;">Join <span class="iv-link-arrow">→</span></a></p>
     </div>
   </section>
 
@@ -32257,9 +32226,16 @@ html body:not(#u) [id^="ptab-content-"]{animation:ufaFade .35s ease}
 /* FAQ opens at a readable pace */
 html body:not(#u) .faq-a{transition:grid-template-rows .32s cubic-bezier(.22,.61,.36,1),opacity .28s ease}
 }
+/* Analyst photos a little shorter, so there is less to scroll */
+@media(min-width:901px){html body:not(#u):not(#v) #tab-analysts .anx-r img{aspect-ratio:16/9;height:auto!important;object-fit:cover;object-position:center 42%}}
 /* hover cues that were missing */
 html body:not(#u) :is(.nav-logo,.sponsor-logo-link){transition:opacity .2s ease}
 html body:not(#u) :is(.nav-logo,.sponsor-logo-link):hover{opacity:.82}
+@media(prefers-reduced-motion:no-preference) and (min-width:901px){
+html body .rtl .rtl-step{opacity:0}
+html body .rtl.visible .rtl-step{animation:ufaFade .5s ease both}
+html body .rtl.visible .rtl-s2{animation-delay:.14s}html body .rtl.visible .rtl-s3{animation-delay:.28s}html body .rtl.visible .rtl-s4{animation-delay:.42s}html body .rtl.visible .rtl-s5{animation-delay:.56s}html body .rtl.visible .rtl-s6{animation-delay:.7s}html body .rtl.visible .rtl-s7{animation-delay:.84s}html body .rtl.visible .rtl-s8{animation-delay:.98s}
+}
 html body:not(#u) .off3-col h3{transition:color .2s ease}
 html body:not(#u) .off3-col:hover h3{color:var(--green-accent)}
 html body:not(#u) .off3-go{transition:border-bottom-width .15s ease}
@@ -32280,6 +32256,15 @@ html body:not(#u) a.board-name:hover{text-decoration:underline;text-underline-of
       if (!el.__on) { el.__on = true; fresh.push(el); }
     });
     if (!fresh.length) return;
+    // Never let the right side arrive before the left: bring in anything still hidden to its left.
+    fresh.slice().forEach(function (el) {
+      var r = el.getBoundingClientRect(), up = el.parentElement && el.parentElement.parentElement;
+      if (!up) return;
+      up.querySelectorAll(':scope > .reveal:not(.visible), :scope > * > .reveal:not(.visible)').forEach(function (o) {
+        var q = o.getBoundingClientRect();
+        if (q.width && q.right <= r.left + 12 && q.top < window.innerHeight && q.bottom > r.top && !o.__on) { o.__on = true; o.classList.add('visible'); fresh.push(o); }
+      });
+    });
     var items = fresh.map(function (el) { var r = el.getBoundingClientRect(); return { el: el, l: r.left, r: r.right, t: r.top, b: r.bottom, h: r.height }; })
       .filter(function (i) { return i.r > i.l; });
     var now = Date.now();
@@ -32292,7 +32277,14 @@ html body:not(#u) a.board-name:hover{text-decoration:underline;text-underline-of
         var overlap = Math.min(i.b, j.b) - Math.max(i.t, j.t);
         if (j.r <= i.l + 12 && overlap > Math.min(i.h, j.h) * 0.4 && !lefts.some(function (x) { return Math.abs(x - j.l) < 60; })) lefts.push(j.l);
       });
-      i.el.style.setProperty('--sd', (Math.min(lefts.length, 5) * 0.14).toFixed(2) + 's');
+      var wait = Math.min(lefts.length, 5) * 180;
+      if (!wait || !i.el.animate) return;
+      // Measuring above has already started the CSS fade with no delay, so the wait has to be its own animation.
+      var cs = getComputedStyle(i.el);
+      if (parseFloat(cs.opacity) > 0.9) return;
+      var base = (parseFloat(cs.transitionDelay) || 0) * 1000;
+      i.el.animate([{ opacity: cs.opacity, translate: cs.translate }, { opacity: 1, translate: '0px 0px' }],
+        { duration: 650, delay: base + wait, easing: 'cubic-bezier(.22,.61,.36,1)', fill: 'backwards' });
     });
     recent = near;
   }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'], subtree: true });
@@ -32320,6 +32312,39 @@ html body:not(#u) #pf-sub { padding-left: 3px; }
 html body:not(#u):not(#v) #page-why-ufa .why-stat-num { font-variant-numeric: lining-nums; }
 @media (min-width: 769px) { html body #ptab-content-admin #roster-table tbody tr td:first-child { white-space: normal !important; } }
 </style>
+<style>/* Dec 25: home programs, three names and one large photo */
+html body .prog-item{display:block;text-decoration:none;color:#1C2B1C;margin-bottom:22px}
+html body .prog-item img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:14px}
+html body .prog-item h3{margin:0;padding-top:12px;font:500 24px var(--font-display);color:inherit;display:flex;justify-content:space-between;align-items:center;gap:12px}
+html body .prog-item .iv-link-arrow{color:#3d6b3d;transition:translate .2s ease}
+html body .prog-item:hover .iv-link-arrow{translate:4px 0}
+html body .prog-note{margin:0;font-size:15px;color:var(--text-mid)}
+html body .prog-note a{white-space:nowrap;color:#3d6b3d;font-weight:600;text-decoration:none}
+html body .prog-note a:hover{text-decoration:underline;text-underline-offset:4px}
+html body .prog{margin-top:28px}
+@media(min-width:901px){
+html body .prog{display:flex;flex-direction:column;justify-content:center;position:relative;aspect-ratio:2.459/1}
+html body .prog-list,html body .prog-note{width:35%}
+html body .prog-item{margin:0;border-bottom:1px solid rgba(28,43,28,.16)}
+html body:not(#u):not(#v) .prog-item h3{margin:0!important;padding:26px 0!important;font-size:clamp(22px,2.3vw,30px)!important;transition:color .2s ease}
+html body:not(#u):not(#v):not(#w) .prog-item img{position:absolute;top:0;right:0;width:61%;height:100%!important;opacity:0!important;pointer-events:none;transition:opacity .35s ease!important}
+html body .prog-item.on{color:#3d6b3d}
+html body:not(#u):not(#v):not(#w) .prog-item.on img{opacity:1!important;pointer-events:auto}
+html body .prog-note{padding-top:22px}
+}
+</style>
+<script>
+/* Hovering or tabbing to a program name shows its photo. */
+(function () {
+  function show(e) {
+    var item = e.target.closest && e.target.closest('.prog-item');
+    if (!item || item.classList.contains('on')) return;
+    item.parentElement.querySelectorAll('.prog-item').forEach(function (o) { o.classList.toggle('on', o === item); });
+  }
+  document.addEventListener('mouseover', show);
+  document.addEventListener('focusin', show);
+})();
+</script>
 </body>
 </html>
 <!-- PORTAL_SCRIPT_MARKER -->
