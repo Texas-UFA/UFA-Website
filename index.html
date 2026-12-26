@@ -7517,7 +7517,7 @@ html body #analytics-by-event, html body #analytics-by-role { max-height: 580px;
     <p class="section-subtitle">We meet you where you are and help you get where you want to go.</p>
     <div class="off3">
       <a class="off3-col reveal" href="/why-ufa" onclick="showPage('why-ufa');return false;"><img width="1600" height="1067" loading="lazy" alt="Members clapping from their seats in a McCombs classroom" src="https://cdn.texasufa.org/photos/offer-network.jpg"><h3>A network that opens doors</h3><p>Connect with professionals across investment banking, private equity, consulting, and asset management through weekly meetings with speakers.</p><span class="off3-go">Why UFA →</span></a>
-      <a class="off3-col reveal" href="/teams" onclick="showPage('teams');switchTab('investment');setTimeout(function(){document.querySelector('#page-teams .sk').scrollIntoView({block:'center'})},150);return false;"><img width="1600" height="1067" loading="lazy" alt="An analyst team presenting its Darling Ingredients stock pitch" src="https://cdn.texasufa.org/photos/offer-skills.jpg"><h3>Skills you can't get in class</h3><p>Stock pitches, case competitions, financial modeling, mock interviews, and market watch discussions that go well beyond the classroom.</p><span class="off3-go">See the skills →</span></a>
+      <a class="off3-col reveal" href="/teams" onclick="showPage('teams');switchTab('investment');setTimeout(function(){document.querySelector('#page-teams .sk').scrollIntoView({block:'center'})},150);return false;"><img width="1600" height="1000" loading="lazy" alt="An analyst team presenting its Talen Energy stock pitch" src="https://cdn.texasufa.org/photos/offer-skills.jpg?v=2"><h3>Skills you can't get in class</h3><p>Stock pitches, case competitions, financial modeling, mock interviews, and market watch discussions that go well beyond the classroom.</p><span class="off3-go">See the skills →</span></a>
       <a class="off3-col reveal" href="/about" onclick="showPage('about');return false;"><img width="1600" height="1067" loading="lazy" alt="UFA members at the check-in table before a stock pitch" src="https://cdn.texasufa.org/photos/offer-leadership.jpg"><h3>Lead from your first year</h3><p>Start leading early through our Freshman Liaison roles, then grow into executive board roles: run our programs, book speakers, and manage our brand.</p><span class="off3-go">Meet the board →</span></a>
     </div>
   </section>
@@ -7545,11 +7545,11 @@ html body #analytics-by-event, html body #analytics-by-role { max-height: 580px;
     <div class="prog reveal">
       <div class="prog-list">
         <a href="/teams" onclick="goToTeam('analysts');return false;" class="prog-item on">
-          <img loading="lazy" src="https://cdn.texasufa.org/photos/teams-card-analyst.jpg" width="1200" height="800" alt="UFA Analyst Program members">
+          <img loading="lazy" src="https://cdn.texasufa.org/photos/teams-card-analyst.jpg?v=2" width="1600" height="900" alt="UFA Analyst Program members">
           <h3>Analyst Program <span class="iv-link-arrow" aria-hidden="true">→</span></h3>
         </a>
         <a href="/teams" onclick="goToTeam('investment');return false;" class="prog-item">
-          <img loading="lazy" src="https://cdn.texasufa.org/photos/teams-card-investment.jpg" width="1200" height="800" alt="UFA Investment Team members">
+          <img loading="lazy" src="https://cdn.texasufa.org/photos/teams-card-investment.jpg?v=2" width="1600" height="900" alt="UFA Investment Team members">
           <h3>Investment Team <span class="iv-link-arrow" aria-hidden="true">→</span></h3>
         </a>
         <a href="/teams" onclick="goToTeam('consulting');return false;" class="prog-item">
@@ -32345,6 +32345,23 @@ html body .prog-note{padding-top:22px}
   document.addEventListener('focusin', show);
 })();
 </script>
+<style>/* Dec 25: pick your path - shorter photo panel, name spacing meets it */
+@media (min-width: 901px) {
+  html body .prog { aspect-ratio: 2.9 / 1; }
+  html body:not(#u):not(#v):not(#w) .prog-item h3 { padding: clamp(18px, 2.6vw, 44px) 0 !important; }
+  html body .prog-note { padding-top: clamp(16px, 1.8vw, 28px); }
+}
+/* consulting: bias the crop down, off the archway and onto the people */
+html body .prog-item:nth-child(3) img { object-position: center 75%; }
+</style>
+<style>/* Dec 25: hover no longer turns text green */
+html body:not(#u) .faq-q:hover, html body:not(#u) .faq-q:hover * { color: var(--text-dark) !important; }
+html body .social-link:hover { color: var(--text-mid); }
+html body a.tm-name:hover { color: inherit; }
+html body:not(#u):not(#v) .off3-col:hover h3 { color: var(--text-dark); }
+html body .insta-card:hover .insta-date { color: var(--text-muted); }
+html body:not(#u):not(#v) .join-programs a[data-app-card-btn]:not(.is-open):hover { color: var(--text-dark); }
+</style>
 </body>
 </html>
 <!-- PORTAL_SCRIPT_MARKER -->
