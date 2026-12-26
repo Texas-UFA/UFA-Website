@@ -6303,7 +6303,7 @@ body.ufa-in-dash, #ufa-portal-wrap { background-color: #F4F2EB; }
     max-height: min(820px, calc(52vw + 56px)) !important;
   }
   html body .hero .hero-img {
-    background: url('https://cdn.texasufa.org/heroes/UFA.Spring.Board-4-smile.jpg') 50% calc(52px - 14vw) / cover no-repeat !important;
+    background: url('https://cdn.texasufa.org/heroes/UFA.Spring.Board-4-smile.jpg') 50% calc(52px - 12.8vw) / cover no-repeat !important;
   }
   html body .hero .hero-content { padding-bottom: 40px !important; }
   html body .hero .hero-eyebrow { font-size: 14px !important; margin-bottom: 10px !important; }
@@ -8748,7 +8748,7 @@ html body #analytics-by-event, html body #analytics-by-role { max-height: 580px;
   <div class="why-hero">
     <div class="why-hero-overlay"></div>
     <div class="why-hero-content">
-      <div class="page-eyebrow">Wednesdays in McCombs</div>
+      <div class="page-eyebrow">Why UFA</div>
       <h1 class="page-hero-title">The case for UFA.</h1>
     </div>
   </div>
@@ -8786,8 +8786,8 @@ html body #analytics-by-event, html body #analytics-by-role { max-height: 580px;
       </div>
 
       <div class="why-col reveal">
-        <h3>A community every week</h3>
-        <p>Every Wednesday we share a catered meal after the meeting. Showing up is easy, and it's part of what makes UFA feel like a community rather than just another club.</p>
+        <h3>Wednesdays in McCombs</h3>
+        <p>Every week we share a catered meal after the meeting. Showing up is easy, and it's part of what makes UFA feel like a community rather than just another club.</p>
       </div>
 
     </div>
@@ -30923,7 +30923,7 @@ document.addEventListener('click', function (e) {
         hero.style.setProperty('max-height', 'none', 'important');
       }
       img.style.setProperty('background-size', (imgH / AR) + 'px ' + imgH + 'px', 'important');
-      img.style.setProperty('background-position', '50% ' + off + 'px', 'important');
+      img.style.setProperty('background-position', '50% ' + Math.min(0, off + .026 * imgH) + 'px', 'important');   // photo sits a touch lower; hero height is unchanged
     }
     var hfT;
     function hfSoon() { clearTimeout(hfT); hfT = setTimeout(heroFit, 60); }
@@ -31758,10 +31758,17 @@ html body #ptab-content-profile button.seal:not(.ufa-pw-eye) { background: none 
 html body #ptab-content-profile button.seal:not(.ufa-pw-eye):hover { transform: none !important; box-shadow: none !important; }
 html body .seal { display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 0; padding: 0; border: 0; background: none; cursor: pointer; font-family: 'DM Sans', sans-serif; text-align: center; box-shadow: none !important; transform: none !important; filter: none !important; }
 html body .seal svg { width: 100%; max-width: 84px; height: auto; aspect-ratio: 1; transition: rotate .3s cubic-bezier(.22,.61,.36,1), scale .3s cubic-bezier(.22,.61,.36,1); }
-html body .seal.on svg { rotate: -8deg; filter: drop-shadow(0 4px 6px rgba(28,43,28,.22)); }
-html body .seal.on:nth-child(3n+2) svg { rotate: 6deg; }
-html body .seal.on:nth-child(3n) svg { rotate: -3deg; }
-html body .seal:hover svg, html body .seal.picked svg { rotate: 0deg; scale: 1.08; }
+/* seals twist into place and always come to rest straight */
+html body .seal.on svg { filter: drop-shadow(0 4px 6px rgba(28,43,28,.22)); }
+html body .seal:hover svg, html body .seal.picked svg { scale: 1.08; }
+@media (prefers-reduced-motion: no-preference) {
+  html body .seal.on svg { animation: ufaSealSet .6s cubic-bezier(.22,.61,.36,1) backwards; }
+  html body .seal.on:nth-child(3n+2) svg { --tilt: 6deg; }
+  html body .seal.on:nth-child(3n) svg { --tilt: -3deg; }
+  html body .seal.on:hover svg { animation: ufaSealTurn .45s cubic-bezier(.22,.61,.36,1); }
+}
+@keyframes ufaSealSet { from { rotate: var(--tilt, -8deg); } to { rotate: 0deg; } }
+@keyframes ufaSealTurn { from { rotate: var(--tilt, -8deg); } to { rotate: 0deg; } }
 /* wider columns when the card has room, so names like "First Check-In" stay whole */
 html body div:has(> #badges-row) { container-type: inline-size; min-width: 0; }
 @container (min-width: 300px) { html body #badges-row { grid-template-columns: repeat(auto-fill, minmax(86px, 1fr)); } }
@@ -32307,6 +32314,8 @@ html body:not(#u) a.board-name:hover{text-decoration:underline;text-underline-of
 </script>
 <style>/* Dec 25: member table has a gap between semester and major */
 html body #ptab-content-admin #roster-table tbody tr td:nth-child(5), html body #ptab-content-admin #roster-table thead th:nth-child(5) { padding-left: 16px !important; }
+/* role sits a touch in from the name */
+html body:not(#u) #pf-sub { padding-left: 3px; }
 /* 75% sits level with its sentence */
 html body:not(#u):not(#v) #page-why-ufa .why-stat-num { font-variant-numeric: lining-nums; }
 @media (min-width: 769px) { html body #ptab-content-admin #roster-table tbody tr td:first-child { white-space: normal !important; } }
