@@ -7516,7 +7516,7 @@ html body #analytics-by-event, html body #analytics-by-role { max-height: 580px;
     <h2 class="section-title">More than a weekly meeting</h2>
     <p class="section-subtitle">We meet you where you are and help you get where you want to go.</p>
     <div class="off3">
-      <a class="off3-col reveal" href="/why-ufa" onclick="showPage('why-ufa');return false;"><img width="1600" height="1067" loading="lazy" alt="UFA members at a board dinner" src="https://cdn.texasufa.org/photos/home-board-dinner.jpg"><h3>A network that opens doors</h3><p>Connect with professionals across investment banking, private equity, consulting, and asset management through weekly meetings with speakers.</p><span class="off3-go">Why UFA →</span></a>
+      <a class="off3-col reveal" href="/why-ufa" onclick="showPage('why-ufa');return false;"><img width="1600" height="1067" loading="lazy" alt="UFA members gathered before a competition" src="https://cdn.texasufa.org/photos/analyst-case-competition.jpg"><h3>A network that opens doors</h3><p>Connect with professionals across investment banking, private equity, consulting, and asset management through weekly meetings with speakers.</p><span class="off3-go">Why UFA →</span></a>
       <a class="off3-col reveal" href="/teams" onclick="showPage('teams');switchTab('investment');setTimeout(function(){document.querySelector('#page-teams .sk').scrollIntoView({block:'center'})},150);return false;"><img width="1600" height="1000" loading="lazy" alt="An analyst team presenting its Talen Energy stock pitch" src="https://cdn.texasufa.org/photos/offer-skills.jpg?v=2"><h3>Skills you can't get in class</h3><p>Stock pitches, case competitions, financial modeling, mock interviews, and market watch discussions that go well beyond the classroom.</p><span class="off3-go">See the skills →</span></a>
       <a class="off3-col reveal" href="/about" onclick="showPage('about');return false;"><img width="1600" height="1067" loading="lazy" alt="UFA members at the check-in table before a stock pitch" src="https://cdn.texasufa.org/photos/offer-leadership.jpg"><h3>Lead from your first year</h3><p>Start leading early through our Freshman Liaison roles, then grow into executive board roles: run our programs, book speakers, and manage our brand.</p><span class="off3-go">Meet the board →</span></a>
     </div>
@@ -7894,7 +7894,7 @@ html body #analytics-by-event, html body #analytics-by-role { max-height: 580px;
         <!-- The frame clips the photo's zoom transform — without it the scaled
              image spills past its rounded corners. -->
         <div class="iv-social-photo-frame">
-          <img loading="lazy" class="iv-social-friendship-photo" src="https://cdn.texasufa.org/photos/investment-social.jpg" alt="UFA Investment Team members at a social event" style="object-position:center 25%;">
+          <img loading="lazy" class="iv-social-friendship-photo" src="https://cdn.texasufa.org/photos/investment-social.jpg" alt="UFA Investment Team members at a social event" style="object-position:28% 25%;">
         </div>
       </div>
 
@@ -7921,8 +7921,8 @@ html body #analytics-by-event, html body #analytics-by-role { max-height: 580px;
         <a href="/join" onclick="showPage('join');return false;" class="iv-link" data-app-btn="consulting">How to apply <span class="iv-link-arrow">&rarr;</span></a>
       </div>
     </div>
-    <img loading="lazy" src="https://cdn.texasufa.org/photos/consulting-header.jpg" class="consult-header-photo"
-         alt="UFA Consulting Team" 
+    <img loading="lazy" src="https://cdn.texasufa.org/photos/consulting-split.jpg?v=2" class="consult-header-photo"
+         alt="UFA Consulting Team members together" 
          style="width:100%; max-height:400px; object-fit:cover; object-position:center 12%; border-radius:12px;">
   </div>
 
@@ -7958,7 +7958,7 @@ html body #analytics-by-event, html body #analytics-by-role { max-height: 580px;
       <p>Team dinners, game nights, and socials mean the people you practice cases with become the people you lean on. Late nights on a deliverable turn into friendships that last well past graduation.</p>
     </div>
     <div class="iv-social-photo-frame">
-      <img loading="lazy" class="cs-social-photo" src="https://cdn.texasufa.org/photos/consulting-split.jpg?v=2" alt="UFA Consulting Team members at a social event">
+      <img loading="lazy" class="cs-social-photo" src="https://cdn.texasufa.org/photos/consulting-poolhall.jpg" alt="UFA Consulting Team members around the pool table">
     </div>
   </div>
 
@@ -32414,6 +32414,66 @@ html body .sk-photo img { display: block; width: 100%; height: auto; aspect-rati
       Congratulations screens and all three prize checks are inside the frame. */
 html body .why-hero         { --ar: .5445; }
 html body .team-detail-hero { --ar: .5445; --y0: 0; --bw: 1; }
+</style>
+<style>/* Dec 25 (later): audit fixes.
+   A. THE REAL WHY-UFA BUG. .about-hero and .why-hero carry TWO background layers,
+      the dark gradient and the photo. The Dec 25 block set ONE background-position,
+      which CSS applies to BOTH layers, so the gradient was dragged up with the photo
+      (97px at a 1190px window) and ran out partway down, leaving a hard horizontal
+      seam. Pin the gradient at 0 0 and position only the photo. */
+html body:not(#u):not(#v) :is(.about-hero, .why-hero) {
+  background-position: 0 0, 50% clamp(calc(var(--H) - var(--ar) * var(--iw)), var(--top), 0px) !important;
+}
+/* B. Teams hero: y0 0 showed bare ceiling. Drop a little without losing the screens. */
+html body .team-detail-hero { --y0: .09; }
+/* E. .5445 left only 0.2px of cover on phones, which is too thin to trust on a real
+      device. .5425 widens it to 1-3px: still invisible, no longer marginal. */
+html body .why-hero         { --ar: .5425; }
+html body .team-detail-hero { --ar: .5425; }
+/* C. Skills photo was dominating the row on both desktop and phone. */
+html body .sk-photo img { aspect-ratio: 16 / 10 !important; }
+@media (min-width: 901px) {
+  html body .sk-photo { max-width: 460px; justify-self: end; }
+}
+/* D. The consulting top slot holds a casual photo now, so drop the crop that was
+      tuned for the old posed one. */
+html body #page-teams #tab-consulting .consult-header-photo { object-position: 50% 45% !important; }
+</style>
+<script>/* Dec 25 (later): skTab was referenced by all five Investment skill tabs but was
+   never defined anywhere in the page, so every click threw a ReferenceError and only
+   the browser's focus/hover styling made it look like the tab had changed. */
+window.skTab = function (btn) {
+  try {
+    var wrap = btn.closest('.sk'); if (!wrap) return;
+    var tabs = wrap.querySelectorAll('.sk-tabs [role="tab"]');
+    var panes = wrap.querySelectorAll('.sk-panes [role="tabpanel"]');
+    for (var i = 0; i < tabs.length; i++) {
+      tabs[i].setAttribute('aria-selected', tabs[i] === btn ? 'true' : 'false');
+    }
+    var want = btn.getAttribute('aria-controls');
+    for (var j = 0; j < panes.length; j++) {
+      panes[j].classList.toggle('off', panes[j].id !== want);
+    }
+  } catch (e) {}
+};
+</script>
+<style>/* Dec 25 (later): the Leadership board "glare" while scrolling on a phone.
+   Board cards carry four hover effects: the photo drops its grayscale(15%)/contrast(105%)
+   base filter, scales to 1.08, a dark gradient fades in over it, and the card lifts with
+   a green ring. Touch browsers apply :hover to whatever the finger passes and leave it
+   stuck, so scrolling the grid flickered every card through all four. Desktop hover is
+   untouched; on touch pointers the hover state is simply a no-op. */
+@media (hover: none), (pointer: coarse) {
+  html body .board-card:hover .board-photo img {
+    filter: grayscale(15%) contrast(105%) !important;
+    transform: none !important;
+  }
+  html body .board-card:hover .board-photo-link::after { opacity: 0 !important; }
+  html body.ufa-bios-on .board-card:hover .board-photo {
+    transform: none !important;
+    box-shadow: none !important;
+  }
+}
 </style>
 </body>
 </html>
