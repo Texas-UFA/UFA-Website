@@ -7516,7 +7516,7 @@ html body #analytics-by-event, html body #analytics-by-role { max-height: 580px;
     <h2 class="section-title">More than a weekly meeting</h2>
     <p class="section-subtitle">We meet you where you are and help you get where you want to go.</p>
     <div class="off3">
-      <a class="off3-col reveal" href="/why-ufa" onclick="showPage('why-ufa');return false;"><img width="1600" height="1067" loading="lazy" alt="Members clapping from their seats in a McCombs classroom" src="https://cdn.texasufa.org/photos/offer-network.jpg"><h3>A network that opens doors</h3><p>Connect with professionals across investment banking, private equity, consulting, and asset management through weekly meetings with speakers.</p><span class="off3-go">Why UFA →</span></a>
+      <a class="off3-col reveal" href="/why-ufa" onclick="showPage('why-ufa');return false;"><img width="1600" height="1067" loading="lazy" alt="UFA members at a board dinner" src="https://cdn.texasufa.org/photos/home-board-dinner.jpg"><h3>A network that opens doors</h3><p>Connect with professionals across investment banking, private equity, consulting, and asset management through weekly meetings with speakers.</p><span class="off3-go">Why UFA →</span></a>
       <a class="off3-col reveal" href="/teams" onclick="showPage('teams');switchTab('investment');setTimeout(function(){document.querySelector('#page-teams .sk').scrollIntoView({block:'center'})},150);return false;"><img width="1600" height="1000" loading="lazy" alt="An analyst team presenting its Talen Energy stock pitch" src="https://cdn.texasufa.org/photos/offer-skills.jpg?v=2"><h3>Skills you can't get in class</h3><p>Stock pitches, case competitions, financial modeling, mock interviews, and market watch discussions that go well beyond the classroom.</p><span class="off3-go">See the skills →</span></a>
       <a class="off3-col reveal" href="/about" onclick="showPage('about');return false;"><img width="1600" height="1067" loading="lazy" alt="UFA members at the check-in table before a stock pitch" src="https://cdn.texasufa.org/photos/offer-leadership.jpg"><h3>Lead from your first year</h3><p>Start leading early through our Freshman Liaison roles, then grow into executive board roles: run our programs, book speakers, and manage our brand.</p><span class="off3-go">Meet the board →</span></a>
     </div>
@@ -7545,7 +7545,7 @@ html body #analytics-by-event, html body #analytics-by-role { max-height: 580px;
     <div class="prog reveal">
       <div class="prog-list">
         <a href="/teams" onclick="goToTeam('analysts');return false;" class="prog-item on">
-          <img loading="lazy" src="https://cdn.texasufa.org/photos/teams-card-analyst.jpg?v=2" width="1600" height="900" alt="UFA Analyst Program members">
+          <img loading="lazy" src="https://cdn.texasufa.org/photos/offer-network.jpg" width="1600" height="1067" alt="UFA members laughing during a McCombs classroom session">
           <h3>Analyst Program <span class="iv-link-arrow" aria-hidden="true">→</span></h3>
         </a>
         <a href="/teams" onclick="goToTeam('investment');return false;" class="prog-item">
@@ -7743,7 +7743,7 @@ html body #analytics-by-event, html body #analytics-by-role { max-height: 580px;
           <div class="anx-steps"><div class="anx-step on"><h3>Explore both paths</h3><p>Build finance and consulting knowledge from the ground up. Lectures, Assignments.</p></div><div class="anx-step"><h3>Engage and apply</h3><p>Turn technical concepts into practical experience. Stock pitches, Case exercises, Projects.</p></div><div class="anx-step"><h3>Grow your network</h3><p>Connect with like-minded peers and get recruiting guidance. Recruiting, Resume formatting, Networking.</p></div></div>
           <div class="anx-apply"><a href="/join" onclick="showPage('join');return false;" class="iv-link" data-app-btn="analyst">How to apply <span class="iv-link-arrow">&rarr;</span></a></div>
         </div></div>
-        <div class="anx-r"><img loading="lazy" src="https://cdn.texasufa.org/photos/analyst-atrium.jpg?v=2" width="1600" height="900" alt="Three UFA analysts in the McCombs atrium after the Stock Pitch Competition"><img loading="lazy" src="https://cdn.texasufa.org/photos/analyst-classroom.jpg" width="1600" height="1067" alt="Four UFA analysts in a McCombs classroom"><img loading="lazy" src="https://cdn.texasufa.org/photos/analyst-pitch.jpg" width="1600" height="1067" alt="Analyst team presenting a stock pitch"><img loading="lazy" src="https://cdn.texasufa.org/photos/analyst-team.jpg" width="1600" height="1067" alt="Analyst team by the McCombs stock ticker"></div>
+        <div class="anx-r"><img loading="lazy" src="https://cdn.texasufa.org/photos/analyst-duolingo-pitch.jpg?v=2" width="1600" height="1067" alt="An analyst team pitching Duolingo at the Stock Pitch Competition"><img loading="lazy" src="https://cdn.texasufa.org/photos/analyst-atrium.jpg?v=2" width="1600" height="900" alt="Three UFA analysts in the McCombs atrium after the Stock Pitch Competition"><img loading="lazy" src="https://cdn.texasufa.org/photos/analyst-pitch.jpg" width="1600" height="1067" alt="Analyst team presenting a stock pitch"><img loading="lazy" src="https://cdn.texasufa.org/photos/analyst-team.jpg" width="1600" height="1067" alt="Analyst team by the McCombs stock ticker"></div>
       </div>
 
 <!-- Competitions + judges -->
@@ -7783,7 +7783,7 @@ html body #analytics-by-event, html body #analytics-by-role { max-height: 580px;
             </div>
           </div>
         </div>
-        <img loading="lazy" src="https://cdn.texasufa.org/photos/analyst-duolingo-pitch.jpg?v=2" width="1600" height="1067" alt="An analyst team pitching Duolingo at the Stock Pitch Competition">
+        <img loading="lazy" src="https://cdn.texasufa.org/photos/teams-card-analyst.jpg?v=2" width="1600" height="900" alt="An analyst team at the McCombs ticker wall on competition day">
       </div>
     </div>
 
@@ -32404,6 +32404,16 @@ html body .sk-photo img { display: block; width: 100%; height: auto; aspect-rati
 @media (max-width: 900px) {
   html body .sk-photo { margin-top: 22px; }
 }
+</style>
+<style>/* Dec 25 (late): two hero fixes.
+   1. --ar was .545 but the files are 2560x1395, i.e. .54492. Rounding UP made the
+      computed image height a fraction taller than the real one, so the crop pinned to
+      the bottom left a sub-pixel gap and the dark gradient showed as a hairline.
+      Rounding DOWN overscans by ~0.4px instead, which kills the line.
+   2. Teams hero: anchor to the top of the photo and stop the extra zoom, so the
+      Congratulations screens and all three prize checks are inside the frame. */
+html body .why-hero         { --ar: .5445; }
+html body .team-detail-hero { --ar: .5445; --y0: 0; --bw: 1; }
 </style>
 </body>
 </html>
