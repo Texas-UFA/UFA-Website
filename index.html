@@ -24400,30 +24400,7 @@ function reObserveReveals(page) {
 function applyMobileHeroFixes() {
   const isMobile = window.innerWidth <= 768;
 
-  // Teams hero (inline style on element — must use JS)
-  const teamHero = document.querySelector('.team-detail-hero');
-  if (teamHero) {
-    // Was 'center 90%' on mobile vs 'center 20%' on desktop — a jump from
-    // near-top to near-bottom of the photo that made the mobile crop look
-    // wrong. Same top-anchored framing at both sizes now.
-    teamHero.style.backgroundPosition = 'center 20%';
-  }
-
-  // Home hero — handled by CSS media query
-
-  // Join hero — apply whenever visible
-  const joinHero = document.querySelector('.join-hero');
-  if (joinHero) {
-    // Kept in step with the CSS (which wins anyway with !important):
-    // phones/tablets are framed by the "ALL HEROES THE SAME SHAPE" block; desktops crop to keep the group in frame.
-    if (isMobile) {
-      joinHero.style.backgroundPosition = 'center center';
-      joinHero.style.backgroundSize = 'cover';
-    } else {
-      joinHero.style.backgroundPosition = 'center 70%';
-      joinHero.style.backgroundSize = 'cover';
-    }
-  }
+  // Top photos are framed by the ufa-dec26-p10-heroes script
 }
 
 applyMobileHeroFixes();
@@ -31209,7 +31186,7 @@ document.addEventListener('click', function (e) {
       // The re-cropped upload (wider than 2:1) already ends above her, so it uses the second set of numbers.
       // (more skyline above the heads on the original keeps the zoom low enough that nobody at the sides is cut)
       ['img[src*="investment-social"]',              [0.08, 0.31, 0.92, 0.66], 0.20, 1.8, 0.72, [[0.08, 0.43, 0.92, 0.96], 0.12]],
-      ['.join-hero',                                 [0.11, 0.41, 0.86, 0.80], 0.12, 1.6]
+      null
     ];
     var nat = {};
     function natural(u, cb) {
@@ -31285,7 +31262,7 @@ document.addEventListener('click', function (e) {
     var ro = window.ResizeObserver ? new ResizeObserver(function (es) { es.forEach(function (e) { if (e.target._ufaP) one(e.target, e.target._ufaP); }); }) : null;
     mo = new MutationObserver(function (ms) { ms.forEach(function (m) { var t = m.target; if (t._ufaP) one(t, t._ufaP); }); });
     function all() {
-      PHOTOS.forEach(function (p) {
+      PHOTOS.filter(Boolean).forEach(function (p) {
         document.querySelectorAll(p[0]).forEach(function (el) {
           if (!el._ufaP) {
             el._ufaP = p;
@@ -32782,6 +32759,39 @@ html body #nav-menu.nav-links.open { max-height: calc(100vh - 80px) !important; 
 html body #nav-menu.nav-links.open > * { flex-shrink: 0; }
 </style>
 <style id="ufa-dec26-p9">html body:not(#u):not(#v):not(#w) #tab-analysts .anx .anx-r{display:flex!important;flex-direction:column!important;gap:4px!important}html body:not(#u):not(#v):not(#w) #tab-analysts .anx .anx-r img{width:100%!important;height:auto!important;min-height:0!important;aspect-ratio:auto!important;object-fit:cover!important;opacity:1!important;translate:none!important;scale:1!important;transform:none!important;-webkit-mask-image:none!important;mask-image:none!important;transition:none!important}@media (min-width:900px){html body:not(#u):not(#v):not(#w) #tab-analysts .anx{grid-template-columns:minmax(0,5fr) minmax(0,7fr)!important;height:clamp(830px,calc(100vh - 90px),930px)!important}html body:not(#u):not(#v):not(#w) #tab-analysts .anx .anx-l{display:flex!important;flex-direction:column!important;min-height:0}html body:not(#u):not(#v):not(#w) #tab-analysts .anx .anx-in{flex:1 1 auto!important;display:flex!important;flex-direction:column!important}html body:not(#u):not(#v):not(#w) #tab-analysts .anx .anx-steps{flex:1 1 auto!important;display:flex!important;flex-direction:column!important}html body:not(#u):not(#v):not(#w) #tab-analysts .anx .anx-step{flex:1 1 auto!important;display:flex!important;flex-direction:column!important;justify-content:center!important}html body:not(#u):not(#v):not(#w) #tab-analysts .anx .anx-r{height:100%!important;min-height:0}html body:not(#u):not(#v):not(#w) #tab-analysts .anx .anx-r img{flex:1 1 0!important;height:0!important}html body:not(#u):not(#v):not(#w) #tab-analysts .anx .anx-r img:nth-child(1){object-position:50% 68%!important}html body:not(#u):not(#v):not(#w) #tab-analysts .anx .anx-r img:nth-child(2){object-position:50% 45%!important}html body:not(#u):not(#v):not(#w) #tab-analysts .anx .anx-r img:nth-child(3){object-position:50% 68%!important}}@media (min-width:1200px){html body:not(#u):not(#v):not(#w) #tab-analysts .anx{grid-template-columns:minmax(0,1fr) minmax(0,min(50%,640px))!important}}</style>
+<style id="ufa-dec26-p10">
+/* Phones: one button in the bar. Portal when signed in, Join when not (the menu still holds both) */
+@media (max-width:640px){html body.ufa-signed-in:not(#u) nav a.nav-join-m[href="/join"]{display:none}html body.ufa-signed-in:not(#u):not(#v) nav a.nav-join-m.nav-in{background:#4F8A4F!important;margin:0 16px 0 auto}}
+/* Larger tap area for the menu icon, same look */
+html body .hamburger{position:relative}html body .hamburger::after{content:"";position:absolute;inset:-12px -8px}
+</style>
+<style id="ufa-dec26-p10-h">
+/* All top photos except Home share one height on any given screen */
+html body:not(#u):not(#v):not(#w):not(#x) :is(.about-hero,.why-hero,.team-detail-hero,.join-hero,.pub-hero,.contact-hero){--uh:min(max(62vw,232px),360px);height:var(--uh)!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;background-color:#142414!important}
+@media (min-width:600px){html body:not(#u):not(#v):not(#w):not(#x) :is(.about-hero,.why-hero,.team-detail-hero,.join-hero,.pub-hero,.contact-hero){--uh:min(max(54vw,340px),calc(100vh - 80px))}}
+@media (min-width:900px){html body:not(#u):not(#v):not(#w):not(#x) :is(.about-hero,.why-hero,.team-detail-hero,.join-hero,.pub-hero,.contact-hero){--uh:min(max(36vw,520px),calc(100vh - 80px))}}
+@media (orientation:landscape) and (max-height:520px){html body:not(#u):not(#v):not(#w):not(#x) :is(.about-hero,.why-hero,.team-detail-hero,.join-hero,.pub-hero,.contact-hero){--uh:calc(100vh - 64px)}}
+</style>
+<script id="ufa-dec26-p10-heroes">
+(function(){
+/* file, height/width, left and right edge of the faces, top of heads, bottom of the lowest face (all fractions of the photo), natural width */
+var P={'about-hero':['home-wide-3.jpg',.6668,.20,.81,.075,.39,2560],'why-hero':['why-ufa.jpg?v=3',.5449,.07,.95,.14,.39,2560],'team-detail-hero':['teams.jpg?v=3',.5449,.02,.93,.33,.52,2560],'join-hero':['join.jpg',.75,.15,.83,.41,.52,2000],'pub-hero':['publications.jpg',.80,.21,.80,.09,.40,2560],'contact-hero':['contact-2.jpg',.6668,.11,.94,.30,.63,2560]},G='20,36,20';
+function frame(el,c){var W=el.clientWidth,H=el.clientHeight;if(!W||!H)return;
+  /* every photo computes the same face line from the screen size alone, so faces never jump between pages */
+  var m=Math.max(20,H*.075),T=W<360?112:(W<900||H<=380)?96:170,base=Math.min(H*.34,(H-T+m)/2);
+  function width(p){var iw=Math.min(W/Math.min(1,p[3]-p[2]+.04),2*(base-m)/((p[5]-p[4])*p[1]));return Math.min(Math.max(iw,W),Math.max(W,p[6]*1.2));}
+  var line=base;for(var k in P){var q=P[k];line=Math.max(line,m+(q[5]-q[4])/2*q[1]*width(q));}
+  var iw=width(c),ih=iw*c[1],x=Math.min(0,Math.max(W-iw,W/2-(c[2]+c[3])/2*iw)),y=Math.min(H*.09,line-(c[4]+c[5])/2*ih),end=y+ih,la=[],sz=[],po=[];
+  if(y>1){la.push('linear-gradient(to bottom,rgb('+G+') '+Math.round(y)+'px,rgba('+G+',0) '+Math.round(y+22)+'px)');sz.push('100% 100%');po.push('0 0');}
+  if(end<H-1){la.push('linear-gradient(to bottom,rgba('+G+',0) '+Math.round(end-48)+'px,rgb('+G+') '+Math.round(end-1)+'px)');sz.push('100% 100%');po.push('0 0');}
+  la.push('url("https://cdn.texasufa.org/heroes/'+c[0]+'")');sz.push(iw.toFixed(1)+'px auto');po.push(x.toFixed(1)+'px '+y.toFixed(1)+'px');
+  el.style.setProperty('background-image',la.join(','),'important');el.style.setProperty('background-size',sz.join(','),'important');el.style.setProperty('background-position',po.join(','),'important');el.style.setProperty('background-repeat','no-repeat','important');
+  el.dataset.face=Math.round(y+(c[4]+c[5])/2*ih);el.dataset.head=Math.round(y+c[4]*ih);}
+function all(){for(var k in P){var el=document.querySelector('.'+k);if(el)frame(el,P[k]);}}
+function go(){window.__frameAll=all;all();if(window.ResizeObserver){var ro=new ResizeObserver(all);for(var k in P){var el=document.querySelector('.'+k);if(el)ro.observe(el);}}window.addEventListener('resize',function(){requestAnimationFrame(all);});window.addEventListener('load',all);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+})();
+</script>
 </body>
 </html>
 <!-- PORTAL_SCRIPT_MARKER -->
