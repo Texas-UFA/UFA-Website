@@ -31178,10 +31178,10 @@ document.addEventListener('click', function (e) {
   try {
     var PHOTOS = [
       // [ selector, [x0, headTop, x1, mustShowTo], room above heads, max zoom, (optional) nothing below this line shows ]
-      ['img[src*="home-strip-board-dinner-right"]',  [0.17, 0.36, 0.89, 0.80], 0.10, 1.5],
+      null,
       ['img[src*="analyst-case-competition"]',       [0.03, 0.48, 0.97, 0.84], 0.13, 1.7],
-      ['img[src*="consulting-split"]',               [0.06, 0.33, 0.96, 0.64], 0.13, 1.6],
-      ['img[src*="home-board-dinner-2"]',            [0.00, 0.32, 1.00, 0.86], 0.10, 1.5],
+      null,
+      null,
       // Original skating photo: the frame always ends above the person seated at the front (her hair starts at 73%).
       // The re-cropped upload (wider than 2:1) already ends above her, so it uses the second set of numbers.
       // (more skyline above the heads on the original keeps the zoom low enough that nobody at the sides is cut)
@@ -32767,28 +32767,78 @@ html body .hamburger{position:relative}html body .hamburger::after{content:"";po
 </style>
 <style id="ufa-dec26-p10-h">
 /* All top photos except Home share one height on any given screen */
-html body:not(#u):not(#v):not(#w):not(#x) :is(.about-hero,.why-hero,.team-detail-hero,.join-hero,.pub-hero,.contact-hero){--uh:min(max(62vw,232px),360px);height:var(--uh)!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;background-color:#142414!important}
+html body:not(#u):not(#v):not(#w):not(#x) :is(.about-hero,.why-hero,.team-detail-hero,.join-hero,.pub-hero,.contact-hero){--uh:min(max(56vw,192px),330px);height:var(--uh)!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;background-color:#142414!important}
 @media (min-width:600px){html body:not(#u):not(#v):not(#w):not(#x) :is(.about-hero,.why-hero,.team-detail-hero,.join-hero,.pub-hero,.contact-hero){--uh:min(max(54vw,340px),calc(100vh - 80px))}}
 @media (min-width:900px){html body:not(#u):not(#v):not(#w):not(#x) :is(.about-hero,.why-hero,.team-detail-hero,.join-hero,.pub-hero,.contact-hero){--uh:min(max(36vw,520px),calc(100vh - 80px))}}
 @media (orientation:landscape) and (max-height:520px){html body:not(#u):not(#v):not(#w):not(#x) :is(.about-hero,.why-hero,.team-detail-hero,.join-hero,.pub-hero,.contact-hero){--uh:calc(100vh - 64px)}}
 </style>
 <script id="ufa-dec26-p10-heroes">
 (function(){
-/* file, height/width, left and right edge of the faces, top of heads, bottom of the lowest face (all fractions of the photo), natural width */
-var P={'about-hero':['home-wide-3.jpg',.6668,.20,.81,.075,.39,2560],'why-hero':['why-ufa.jpg?v=3',.5449,.07,.95,.14,.39,2560],'team-detail-hero':['teams.jpg?v=3',.5449,.02,.93,.33,.52,2560],'join-hero':['join.jpg',.75,.15,.83,.41,.52,2000],'pub-hero':['publications.jpg',.80,.21,.80,.09,.40,2560],'contact-hero':['contact-2.jpg',.6668,.11,.94,.30,.63,2560]},G='20,36,20';
-function frame(el,c){var W=el.clientWidth,H=el.clientHeight;if(!W||!H)return;
-  /* every photo computes the same face line from the screen size alone, so faces never jump between pages */
-  var m=Math.max(20,H*.075),T=W<360?112:(W<900||H<=380)?96:170,base=Math.min(H*.34,(H-T+m)/2);
-  function width(p){var iw=Math.min(W/Math.min(1,p[3]-p[2]+.04),2*(base-m)/((p[5]-p[4])*p[1]));return Math.min(Math.max(iw,W),Math.max(W,p[6]*1.2));}
-  var line=base;for(var k in P){var q=P[k];line=Math.max(line,m+(q[5]-q[4])/2*q[1]*width(q));}
-  var iw=width(c),ih=iw*c[1],x=Math.min(0,Math.max(W-iw,W/2-(c[2]+c[3])/2*iw)),y=Math.min(H*.09,line-(c[4]+c[5])/2*ih),end=y+ih,la=[],sz=[],po=[];
-  if(y>1){la.push('linear-gradient(to bottom,rgb('+G+') '+Math.round(y)+'px,rgba('+G+',0) '+Math.round(y+22)+'px)');sz.push('100% 100%');po.push('0 0');}
-  if(end<H-1){la.push('linear-gradient(to bottom,rgba('+G+',0) '+Math.round(end-48)+'px,rgb('+G+') '+Math.round(end-1)+'px)');sz.push('100% 100%');po.push('0 0');}
-  la.push('url("https://cdn.texasufa.org/heroes/'+c[0]+'")');sz.push(iw.toFixed(1)+'px auto');po.push(x.toFixed(1)+'px '+y.toFixed(1)+'px');
-  el.style.setProperty('background-image',la.join(','),'important');el.style.setProperty('background-size',sz.join(','),'important');el.style.setProperty('background-position',po.join(','),'important');el.style.setProperty('background-repeat','no-repeat','important');
-  el.dataset.face=Math.round(y+(c[4]+c[5])/2*ih);el.dataset.head=Math.round(y+c[4]*ih);}
+/* file, height/width, left edge and right edge of the group, top of heads, bottom of the lowest face (fractions of the photo), natural width */
+var P={'about-hero':['home-wide-3.jpg',.6668,.19,.81,.085,.39,2560],'why-hero':['why-ufa.jpg?v=3',.5449,.02,.98,.147,.39,2560],'team-detail-hero':['teams.jpg?v=3',.5449,.02,.93,.325,.52,2560],'join-hero':['join.jpg',.75,.135,.845,.405,.505,2000],'pub-hero':['publications.jpg',.80,.195,.825,.095,.39,2560],'contact-hero':['contact-2.jpg',.6668,.052,.962,.34,.66,2560]};
+function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
+/* each photo is framed on its own: heads close to the top, whole group across, no shading or gaps */
+function frame(el,c){var W=el.clientWidth,H=el.clientHeight;if(!W||!H)return;var a=c[1],g=clamp(H*.09,14,64),ht=c[4],ch=c[5];
+  var cover=Math.max(W,H/a),fitX=W/(c[3]-c[2]+.02),fitY=(H*.66-g)/((ch-ht)*a),reach=(H-g)/((1-ht)*a);
+  var iw=Math.max(cover,reach<=fitX?reach:fitX,Math.min(fitX,fitY));
+  iw=Math.max(cover,Math.min(iw,c[6]*1.3));var ih=iw*a,x=clamp(W/2-(c[2]+c[3])/2*iw,W-iw,0),y=clamp(g-ht*ih,H-ih,0);
+  var s=el.style;s.setProperty('background-image','url("https://cdn.texasufa.org/heroes/'+c[0]+'")','important');s.setProperty('background-size',iw.toFixed(1)+'px auto','important');s.setProperty('background-position',x.toFixed(1)+'px '+y.toFixed(1)+'px','important');s.setProperty('background-repeat','no-repeat','important');
+  el.dataset.head=Math.round(y+ht*ih);el.dataset.chin=Math.round(y+ch*ih);}
 function all(){for(var k in P){var el=document.querySelector('.'+k);if(el)frame(el,P[k]);}}
-function go(){window.__frameAll=all;all();if(window.ResizeObserver){var ro=new ResizeObserver(all);for(var k in P){var el=document.querySelector('.'+k);if(el)ro.observe(el);}}window.addEventListener('resize',function(){requestAnimationFrame(all);});window.addEventListener('load',all);}
+function go(){all();if(window.ResizeObserver){var ro=new ResizeObserver(all);for(var k in P){var el=document.querySelector('.'+k);if(el)ro.observe(el);}}window.addEventListener('resize',function(){requestAnimationFrame(all);});window.addEventListener('load',all);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+})();
+</script>
+<style id="ufa-dec27-p11">
+/* Phones and tablets: the skills list is evenly spaced, with full-width tap rows */
+@media (max-width:900px){
+html body:not(#u):not(#v) .sk{margin:20px 0 28px}
+html body:not(#u):not(#v) .sk-tabs{gap:0;border-top:1px solid rgba(28,43,28,.16)}
+html body:not(#u):not(#v) .sk-tabs button{width:100%;min-height:58px;margin:0;padding:14px 0!important;font-size:19px;line-height:1.3;text-align:left;color:var(--text-dark)!important;border:0;border-bottom:1px solid rgba(28,43,28,.16)!important}
+html body:not(#u):not(#v) .sk-tabs button::after{font-size:24px;width:24px;flex:0 0 24px;text-align:center;opacity:.65}
+html body:not(#u):not(#v) .sk-tabs button[aria-expanded="true"]{border-bottom-color:transparent!important;padding-bottom:6px!important}
+html body:not(#u):not(#v) .sk-slot{margin:0}
+html body:not(#u):not(#v) .sk-slot>p{margin:0;padding:0 36px 18px 0!important;font-size:16px;line-height:1.6;border-bottom:1px solid rgba(28,43,28,.16)!important}
+}
+</style>
+<script id="ufa-dec27-p11-photos">
+(function(){
+/* Every group photo: [left, top (just above the heads), right, lowest part worth showing], as fractions of the photo.
+   OWN = the photo box takes the shape of that rectangle, so nothing extra (floor, ceiling, table) is shown. */
+var L=[
+ ['why-ufa-volleyball',[.22,.33,.77,.82],1],
+ ['home-board-dinner-2',[.065,.34,.95,.88],1],
+ ['consulting-split',[.07,.07,.855,.82],1],
+ ['consulting-poolhall',[.10,.01,.98,.69],1],
+ ['invest-skills',[.035,.10,.895,.76],1],
+ ['investment-fun',[.012,.10,.99,.80],1],
+ ['offer-network',[.0,.30,.95,.95]],['offer-skills',[.03,.04,.97,.96]],['offer-leadership',[.07,.06,.945,.92]],
+ ['Board-Longhorns',[.17,.21,.86,.84]],
+ ['analyst-team',[.065,.19,.94,.84]],['investment-header',[.0,.11,1,.86]],['teams-card-consulting',[.012,.20,.975,.86]],
+ ['home-strip-board-dinner-left',[.0,.26,.97,1]],['home-strip-social-middle',[.02,.06,.99,.90]],['home-strip-board-dinner-right',[.19,.33,.85,1]],
+ ['analyst-hallway',[.035,.23,.945,.90],1.6],['join-investment-freshmen',[.13,0,.875,.71],1.6],['join-consulting-2',[.07,0,.945,.81],1.6],
+ ['analyst-duolingo-pitch',[.18,.30,.83,.98]],['analyst-atrium',[.13,.20,.915,.96]],['analyst-pitch',[.08,.24,.82,1]],['teams-card-analyst',[.075,.07,.955,.88]]
+];
+function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
+function put(el,m){for(var k in m){if(el.style.getPropertyValue(k)!==m[k]||el.style.getPropertyPriority(k)!=='important')el.style.setProperty(k,m[k],'important');}}
+function frame(img){var c=img._u11,r=c[1],nw=img.naturalWidth,nh=img.naturalHeight;if(!nw||!nh)return;var a=nh/nw;
+  if(c[2]&&(c[2]===1||img.closest('#page-join'))){var ratio=c[2]===1?((r[2]-r[0])/((r[3]-r[1])*a)).toFixed(3):String(c[2]);var m=getComputedStyle(img),bleed=-(Math.min(0,parseFloat(m.marginLeft)||0)+Math.min(0,parseFloat(m.marginRight)||0));put(img,{'width':bleed?'calc(100% + '+bleed+'px)':'100%','max-width':'none','height':'auto','min-height':'0px','max-height':'none','aspect-ratio':ratio});}
+  var W=img.clientWidth,H=img.clientHeight;if(!W||!H)return;
+  var iw0=Math.max(W,H/a),fit=Math.min(W/(r[2]-r[0]),H/((r[3]-r[1])*a));
+  var iw=Math.max(iw0,Math.min(fit,nw*1.3)),ih=iw*a,x=clamp(W/2-(r[0]+r[2])/2*iw,W-iw,0),y=clamp(-r[1]*ih,H-ih,0);
+  var k=iw/iw0,ih0=iw0*a,cx=clamp(-x/k+W/(2*k)-W/2,0,iw0-W),cy=clamp(-y/k+H/(2*k)-H/2,0,ih0-H),tx=x+cx*k,ty=y+cy*k;
+  var cs=getComputedStyle(img);if(img._rad===undefined)img._rad=parseFloat(cs.borderTopLeftRadius)||0;
+  var l=Math.max(0,-tx/k),t=Math.max(0,-ty/k),rt=Math.max(0,W-(W-tx)/k),b=Math.max(0,H-(H-ty)/k);
+  put(img,{'object-fit':'cover','object-position':(-cx).toFixed(1)+'px '+(-cy).toFixed(1)+'px','transform-origin':'0px 0px','translate':'none','scale':'none',
+   'transform':'translate('+tx.toFixed(1)+'px,'+ty.toFixed(1)+'px) scale('+k.toFixed(4)+')',
+   'clip-path':'inset('+t.toFixed(1)+'px '+rt.toFixed(1)+'px '+b.toFixed(1)+'px '+l.toFixed(1)+'px round '+(img._rad/k).toFixed(1)+'px)'});
+  if(img._mo)img._mo.takeRecords();}
+var ro=window.ResizeObserver?new ResizeObserver(function(es){es.forEach(function(e){if(e.target._u11)frame(e.target);});}):null;
+function scan(){L.forEach(function(c){document.querySelectorAll('img[src*="'+c[0]+'"]').forEach(function(img){
+  if(!img._u11){img._u11=c;img.setAttribute('data-u11','');img.addEventListener('load',function(){frame(img);});if(ro)ro.observe(img);
+    img._mo=new MutationObserver(function(){frame(img);});img._mo.observe(img,{attributes:true,attributeFilter:['style']});}
+  frame(img);});});}
+function go(){scan();window.addEventListener('load',scan);window.addEventListener('resize',function(){requestAnimationFrame(scan);});setInterval(function(){document.querySelectorAll('img:not([data-u11])').length&&scan();},1500);}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
 })();
 </script>
