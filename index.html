@@ -7546,15 +7546,15 @@ html body #analytics-by-event, html body #analytics-by-role { max-height: 580px;
       <div class="prog-list">
         <a href="/teams" onclick="goToTeam('analysts');return false;" class="prog-item on">
           <img loading="lazy" src="https://cdn.texasufa.org/photos/analyst-team.jpg" width="1600" height="1067" alt="Four UFA analysts beside the McCombs stock ticker">
-          <h3>Analyst Program <span class="iv-link-arrow" aria-hidden="true">→</span></h3>
+          <h3><span class="prog-name">Analyst Program</span> <span class="iv-link-arrow" aria-hidden="true">→</span></h3><p class="prog-desc">Core training in banking and consulting</p>
         </a>
         <a href="/teams" onclick="goToTeam('investment');return false;" class="prog-item">
           <img loading="lazy" src="https://cdn.texasufa.org/photos/investment-header.jpg" width="1086" height="724" alt="UFA Investment Team members">
-          <h3>Investment Team <span class="iv-link-arrow" aria-hidden="true">→</span></h3>
+          <h3><span class="prog-name">Investment Team</span> <span class="iv-link-arrow" aria-hidden="true">→</span></h3><p class="prog-desc">Pitch stocks to our student-run fund</p>
         </a>
         <a href="/teams" onclick="goToTeam('consulting');return false;" class="prog-item">
           <img loading="lazy" src="https://cdn.texasufa.org/photos/teams-card-consulting.jpg" width="1200" height="800" alt="UFA Consulting Team members">
-          <h3>Consulting Team <span class="iv-link-arrow" aria-hidden="true">→</span></h3>
+          <h3><span class="prog-name">Consulting Team</span> <span class="iv-link-arrow" aria-hidden="true">→</span></h3><p class="prog-desc">Solve real business problems</p>
         </a>
       </div>
       <p class="prog-note">General Membership is open to every UT student. <a href="/join" onclick="showPage('join');return false;">Join <span class="iv-link-arrow">→</span></a></p>
@@ -7741,6 +7741,7 @@ html body #analytics-by-event, html body #analytics-by-role { max-height: 580px;
           <h2 class="section-title">Analyst Program</h2>
           <p class="anx-intro">UFA's core training program in investment banking and consulting, with weekly sessions led by our Directors on top of the General Member meeting. Apply directly to either team, or work your way up from here.</p>
           <div class="anx-steps"><div class="anx-step on"><h3>Explore both paths</h3><p>Build finance and consulting knowledge from the ground up. Lectures, Assignments.</p></div><div class="anx-step on"><h3>Engage and apply</h3><p>Turn technical concepts into practical experience. Stock pitches, Case exercises, Projects.</p></div><div class="anx-step on"><h3>Grow your network</h3><p>Connect with like-minded peers and get recruiting guidance. Recruiting, Resume formatting, Networking.</p></div></div>
+          <div class="anx-facts"><div><b>75%</b><span>of Investment and Consulting Team members started here</span></div></div>
           <div class="anx-apply"><a href="/join" onclick="showPage('join');return false;" class="iv-link" data-app-btn="analyst">How to apply <span class="iv-link-arrow">&rarr;</span></a></div>
         </div></div>
         <div class="anx-r"><img src="https://cdn.texasufa.org/photos/analyst-duolingo-pitch.jpg?v=2" width="1600" height="1067" alt="An analyst team pitching Duolingo at the Stock Pitch Competition"><img src="https://cdn.texasufa.org/photos/analyst-atrium.jpg?v=2" width="1600" height="900" alt="Three UFA analysts in the McCombs atrium after the Stock Pitch Competition"><img src="https://cdn.texasufa.org/photos/analyst-pitch.jpg" width="1600" height="1067" alt="Three analysts presenting an investment thesis at the Stock Pitch Competition"></div>
@@ -8369,7 +8370,7 @@ html body #analytics-by-event, html body #analytics-by-role { max-height: 580px;
         if (!total || !from || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         frame = requestAnimationFrame(function step(t) {
           start = start || t;
-          var k = Math.min(1, (t - start) / 1300);
+          var k = Math.min(1, (t - start) / 2400);
           go.textContent = 'Continue to payment · $' + Math.round(from + (total - from) * (1 - Math.pow(1 - k, 3)));
           if (k < 1) frame = requestAnimationFrame(step);
         });
@@ -11548,7 +11549,7 @@ async function ovRank() {
       .sort(function (a, b) { return b.points - a.points; });
     var at = ranked.findIndex(function (m) { return m.email === currentUser.email; });
     if (at < 0) return hide();
-    document.getElementById('ovs-place').innerHTML = ovOrdinal(at + 1) + ' <small>of ' + ranked.length + '</small>';
+    document.getElementById('ovs-place').innerHTML = ovOrdinal(at + 1).replace(/(st|nd|rd|th)$/, '<span class="ovs-suf">$1</span>') + ' <small>of ' + ranked.length + '</small>';
     box.hidden = false;
     btn.hidden = at === 0; // nobody is ahead of first place
   } catch (e) { console.warn('rank', e); hide(); }
@@ -30162,7 +30163,7 @@ function ufaApplyExpand() {
         put((0).toFixed(dec));
         function step(ts){
           if(t0===null)t0=ts;
-          var p=Math.min(1,(ts-t0)/600),e=1-Math.pow(1-p,3);
+          var p=Math.min(1,(ts-t0)/2200),e=1-Math.pow(1-p,3);
           if(p<1){put((target*e).toFixed(dec));raf=requestAnimationFrame(step);}
           else{put(t);busy=false;}
         }
@@ -30801,7 +30802,7 @@ document.addEventListener('click', function (e) {
         var el = row.lastElementChild; if (!el || el.dataset.cu) return;
         var m = /^(-?\d+(?:\.\d+)?) pts?$/.exec(el.textContent.trim()); if (!m) return;
         el.dataset.cu = '1';
-        var end = parseFloat(m[1]), dec = (m[1].split('.')[1] || '').length, t0 = performance.now(), dur = 700;
+        var end = parseFloat(m[1]), dec = (m[1].split('.')[1] || '').length, t0 = performance.now(), dur = 2200;
         (function step(now) {
           var k = Math.min(1, (now - t0) / dur), v = end * (1 - Math.pow(1 - k, 3));
           el.textContent = v.toFixed(dec) + ' pt' + (end !== 1 ? 's' : '');
@@ -32643,7 +32644,7 @@ html body .fx-fam-submit { margin: 24px 0 32px; }
   html body #page-home .insta-grid > .insta-card { max-width: 420px !important; margin: 0 auto !important; }
 }
 /* Why UFA: all three columns start their text on the same line, even when one heading is short. */
-@media (min-width: 901px) { html body:not(#u) #page-why-ufa .why-col h3 { min-height: 2.5em; } }
+@media (min-width: 901px) { html body:not(#u) #page-why-ufa .why-col h3 { min-height: 0; } }
 /* Teams tabs: the new tab shows quickly instead of fading in over most of a second. */
 html body:not(#u):not(#v):not(#w):not(#x) #page-teams .tab-pane .reveal { transition-duration: .2s !important; transition-delay: 0s !important; }
 </style>
@@ -32806,9 +32807,9 @@ html body:not(#u):not(#v) .sk-slot>p{margin:0;padding:0 36px 18px 0!important;fo
 /* Every group photo: [left, top (just above the heads), right, lowest part worth showing], as fractions of the photo.
    OWN = the photo box takes the shape of that rectangle, so nothing extra (floor, ceiling, table) is shown. */
 var L=[
- ['why-ufa-volleyball',[.265,.343,.735,.745],1],
+ ['why-ufa-volleyball',[.265,.365,.735,.715],1],
  ['home-board-dinner-2',[0,.25,1,.965],1],
- ['consulting-split',[.04,.05,.875,.90],1],
+ ['consulting-split',[.04,0,.875,.85],1],
  ['consulting-poolhall',[.085,0,.975,.74],1],
  ['invest-skills',[.02,.08,.93,.88],1],
  ['investment-fun',[0,.06,1,.90],1]
@@ -32872,7 +32873,7 @@ var R=[
  ['#tab-investment .iv-row:has(img[src*="research-report-cover"])','img[src*="research-report-cover"]',null],
  ['#tab-consulting .two-col','img.consult-header-photo',[.045,.065,.86,.76],2.4],
  ['#tab-consulting .iv-social','img',[.085,0,.975,.66],2.9,2.8],
- ['#page-why-ufa .why-intro','.why-photo img',[.27,.35,.73,.78]],
+ ['#page-why-ufa .why-intro','.why-photo img',[.27,.37,.73,.715],2.9],
  ['#page-about .story-grid','img.about-dinner-photo',[0,.25,1,.965],1.85,1.6]
 ];
 var G=56,MIN=1000;
@@ -33575,6 +33576,164 @@ function loadPhotos(mine){
 function go(){if(typeof sb==='undefined')return;
   sb.auth.onAuthStateChange(function(ev){if(ev==='SIGNED_OUT'){asked++;clear();}else setTimeout(load,0);});load();}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+})();
+</script>
+<style id="ufa-dec28">
+/* Portal */
+html body:not(#u) #page-portal .ovs-place .ovs-suf{font-size:.5em;margin-left:1px}
+html body:not(#u):not(#v):not(#w) #page-portal .res-cred{padding:0!important;min-width:210px}
+html body:not(#u):not(#v):not(#w) #page-portal .res-cred>div:first-child{flex:1 1 auto;text-align:center;padding:10px 12px}
+/* Recruiting resources: guided start */
+#res-guide{margin:0 0 18px}
+#res-guide h3{margin:0 0 4px;font:500 22px var(--font-display);color:#1C2B1C}
+#res-guide p{margin:0 0 14px;font-size:14px;color:#6B7D6B}
+#res-guide .rg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+html body:not(#u) #res-guide button.rg-opt{display:block;text-align:left;background:#FCFCFC;border:1px solid rgba(46,74,46,.16);border-radius:12px;padding:16px 18px;cursor:pointer;font-family:var(--font-body);color:#1C2B1C;box-shadow:none}
+html body:not(#u) #res-guide button.rg-opt:hover{border-color:#3D6B3D;background:#F3F8F3}
+#res-guide .rg-opt b{display:block;font-size:15px;font-weight:600;margin-bottom:3px}
+#res-guide .rg-opt span{font-size:13px;color:#6B7D6B;line-height:1.45}
+html body:not(#u) #res-guide button.rg-back{background:none;border:0;padding:0;margin:0 0 10px;min-height:32px;cursor:pointer;font:600 14px var(--font-body);color:#3D6B3D;box-shadow:none;transform:none}
+html body:not(#u) #resources-filter,html body:not(#u) #ib-submenu{display:none!important}
+html body:not(#u) .rg-wait #resources-grid,html body:not(#u) .rg-wait #res-count,html body:not(#u) .rg-wait #resources-loading{display:none!important}
+/* Attendance: pick by event */
+#att-events{margin:0 0 14px}
+#att-events .ae-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+#att-events .ae-list{max-height:132px;overflow-y:auto}
+html body:not(#u) #att-events button{font:500 13px var(--font-body);padding:8px 14px;border-radius:99px;border:1px solid rgba(46,74,46,.22);background:#FCFCFC;color:#1C2B1C;cursor:pointer;box-shadow:none;transform:none}
+html body:not(#u) #att-events button.on{background:#2E4A2E;border-color:#2E4A2E;color:#fff}
+#att-events button small{margin-left:6px;opacity:.65;font-size:12px}
+/* Learn: level step numbers, even lines */
+html body:not(#u):not(#v) #learn-body .lw .lw-steps .fx-tile{align-items:baseline!important}
+html body:not(#u):not(#v) #learn-body .lw .lw-steps .fx-tile i,html body:not(#u):not(#v) #learn-body .lw .lw-steps .fx-tile span{line-height:22px!important}
+html body:not(#u):not(#v) #learn-body #learn-terms dl.lw-terms{grid-template-columns:repeat(2,minmax(0,1fr))!important;column-gap:36px;align-items:stretch!important;gap:0 36px}
+html body:not(#u):not(#v) #learn-body #learn-terms dl.lw-terms>.fx-term{padding:16px 0!important;border:0!important;border-top:1px solid var(--border)!important}
+html body:not(#u):not(#v) #learn-body #learn-terms dl.lw-terms>.fx-term:nth-child(-n+2){border-top:0!important}
+html body:not(#u):not(#v) #learn-body #learn-terms dl.lw-terms .fx-term dt{font-size:14.5px;line-height:1.4;margin:0 0 6px}
+html body:not(#u):not(#v) #learn-body #learn-terms dl.lw-terms .fx-term dd{font-size:13.5px;line-height:1.6}
+@media(max-width:700px){html body:not(#u):not(#v) #learn-body #learn-terms dl.lw-terms{grid-template-columns:minmax(0,1fr)!important}html body:not(#u):not(#v) #learn-body #learn-terms dl.lw-terms>.fx-term:nth-child(2){border-top:1px solid var(--border)!important}}
+/* Pay: plain back link, no card outline */
+html body:not(#u):not(#v) #page-pay .pay-back-btn,html body:not(#u):not(#v) #page-pay .pay-back-btn:is(:hover,:active,:focus){background:none!important;box-shadow:none!important;border:0!important;transform:none!important;translate:none!important;scale:none!important;filter:none!important;animation:none!important;-webkit-tap-highlight-color:transparent}
+html body:not(#u) #page-pay .pay-back-btn:hover{text-decoration:underline;text-underline-offset:4px}
+html body:not(#u):not(#v) #page-pay .pay-card.pay-stripe{border:0!important;box-shadow:none!important}
+/* Publications: smaller book; arrows never replay their entrance after a click */
+html body:not(#u) #pub-flipbook-wrap{max-width:720px!important}
+html body:not(#u):not(#v):not(#w) #page-publications #pub-flipbook-wrap>button{animation:none!important;opacity:1!important}
+
+html body .prog-desc{margin:0;font-size:14.5px;line-height:1.55;color:var(--text-mid);padding-bottom:18px}
+html body:not(#u):not(#v):not(#w) .prog-item h3{padding:20px 0 6px!important}
+html body:not(#u):not(#v):not(#w) .prog-item:hover h3{text-decoration:none!important}
+html body:not(#u):not(#v):not(#w) .prog-item:hover .prog-name{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+html body:not(#u):not(#v):not(#w) #page-join #faq-grid :is(.faq-list,.faq-col,.faq-item,.faq-item.open,.faq-q){border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;outline-offset:2px}
+html body:not(#u):not(#v):not(#w) #page-join #faq-grid :is(.faq-q,.faq-a-inner){padding-left:4px!important}
+html body #tab-analysts .anx .anx-facts{display:block;margin:0 0 22px;flex:none}
+html body #tab-analysts .anx .anx-facts>div{display:flex;align-items:center;gap:18px}
+html body:not(#u) #tab-analysts .anx .anx-facts b{font-size:44px;line-height:1}
+html body:not(#u) #tab-analysts .anx .anx-facts span{font-size:14px;max-width:260px}
+@media (min-width:900px){html body:not(#u):not(#v):not(#w) #tab-analysts .anx .anx-facts{padding:18px 0 4px}}
+</style>
+<script id="ufa-dec28-js">
+(function(){
+  /* Learn: fewer, evener terms */
+  var KEEP={fed:['The Fed and the FOMC|Rate hike, cut, hold|Target range|Hawkish and dovish|Higher for longer|Tightening and easing|Data dependent|FOMC statement and press conference','Dual mandate|Dot plot|Odds of a hike, and "priced in"|Dissent'],
+    econ:['Jobs report (nonfarm payrolls)|Unemployment rate|Consensus and surprises|Wage growth|Weekly jobless claims|Consumer confidence|Retail sales|YoY, MoM, QoQ','GDP and "annualized rate"|PMI / ISM index (the 50 line)|Real and nominal'],
+    rates:['Inflation|CPI|Core CPI|10-year Treasury yield|Yield curve|Mortgage rates|bps|Disinflation and deflation','PCE and core PCE|Sticky inflation|PPI (producer prices)|Real yield'],
+    world:['Brent and WTI|Strait of Hormuz|OPEC+|Strategic reserves|G7|Tariff and trade agreement|Sanctions|Exchange rate','Supply shock|Sovereign debt|Geopolitical risk'],
+    ahead:['Earnings report|Earnings season|EPS, beat and miss|Earnings call|Pre-market and after the close|FOMC decision|Fed minutes|Q1–Q4','Guidance|Magnificent 7|Fed blackout period|Government funding deadline'],
+    market:['S&P 500|Index|YTD|Dow Jones (DJIA)|Nasdaq|Russell 2000|Market cap|VIX','Correction and bear market|Price-weighted and cap-weighted|Breadth|Price-to-earnings ratio'],
+    sectors:['Sector|Defensive and cyclical|Rotation|Dividend|M&A|IPO|Share buyback|Layoffs and restructuring','Rate-sensitive sectors|CapEx and free cash flow (FCF)|Analyst upgrade and downgrade|Short interest'],
+    comm:['Crude oil|Natural gas|Gold|DXY (dollar index)|Bitcoin','Opportunity cost|Effects of a stronger dollar|Contango and backwardation']};
+  try{
+    var all={};
+    GUIDE.forEach(function(s){s.boxes.forEach(function(b){b.terms.forEach(function(t){all[t[0]]=t;});});});
+    GUIDE.forEach(function(s){
+      s.boxes=s.boxes.filter(function(b){return b.key!=='news';});
+      s.boxes.forEach(function(b,i){
+        var k=KEEP[b.key]; if(!k) return;
+        var pick=function(str,deep){return str.split('|').map(function(n){var t=all[n];return t?(deep?[t[0],t[1],true]:[t[0],t[1]]):null;}).filter(Boolean);};
+        b.terms=pick(k[0],false).concat(pick(k[1],true));
+        if(b.key==='sectors'){b.title='Sectors and Company News';b.blurb='Which groups moved, and the deals and headlines behind them';}
+        if(b.n) b.n=i+1;
+      });
+    });
+    if(typeof FX_TAKE==='object') delete FX_TAKE.sectors;
+  }catch(e){console.warn(e);}
+
+  /* Leaderboard: shrink the two lists so the page does not scroll */
+  function fitBoard(){
+    var tab=document.getElementById('ptab-content-leaderboard');
+    var lists=['leaderboard-all','leaderboard-tier'].map(function(i){return document.getElementById(i);});
+    if(!tab||!tab.offsetParent||innerWidth<=860||!lists[0]||!lists[1]) return;
+    var cur=lists[0].getBoundingClientRect().height, box=lists[0].getBoundingClientRect();
+    var grid=document.getElementById('leaderboard-grid').getBoundingClientRect();
+    var h=Math.round(Math.max(248,Math.min(374,innerHeight-(box.top+scrollY)-24)));
+    if(Math.abs(h-cur)>1) lists.forEach(function(l){l.style.setProperty('height',h+'px','important');});
+    var d=document.getElementById('portal-dashboard'); if(d) d.style.paddingBottom='16px';
+  }
+  function unfit(){var d=document.getElementById('portal-dashboard'),t=document.getElementById('ptab-content-leaderboard'); if(d&&t&&t.style.display==='none') d.style.paddingBottom='60px';}
+  var lbT; function later(){clearTimeout(lbT);lbT=setTimeout(function(){unfit();fitBoard();},200);}
+  addEventListener('resize',later); document.addEventListener('click',later);
+  var tab=document.getElementById('ptab-content-leaderboard');
+  if(tab) new MutationObserver(later).observe(tab,{childList:true,subtree:true,attributes:true,attributeFilter:['style']});
+
+  /* Recruiting resources: ask what they need first */
+  var bar=document.getElementById('resources-filter'), grid=document.getElementById('resources-grid'), search=document.getElementById('res-search');
+  if(bar&&grid){
+    var host=grid.parentNode, g=document.createElement('div'); g.id='res-guide';
+    var tool=host.querySelector('.res-toolbar'); host.insertBefore(g,tool||bar); host.classList.add('rg-wait');
+    var TOP=[['Fix my resume','Templates and checklists','resume'],['Prep for interviews','Question banks and fit prep','recruiting'],['Learn investment banking','Accounting, valuation, DCF, LBO','>ib'],['Practice consulting cases','Casebooks and frameworks','consulting'],['Explore PE or hedge funds','Interview questions and guides','>buy']];
+    var SUB={'>ib':['How deep do you want to go?',[['Full walkthroughs','Topic by topic, from the basics','ib-long'],['Quick review','Short cheat sheets before an interview','ib-short'],['Outside guides','Free material from other sites','ib-other']]],'>buy':['Which one?',[['Private equity','Guides and interview questions','pe'],['Hedge funds','Interview questions with answers','hf']]]};
+    var opts=function(a){return '<div class="rg-grid">'+a.map(function(o){return '<button type="button" class="rg-opt" data-go="'+o[2]+'"><b>'+o[0]+'</b><span>'+o[1]+'</span></button>';}).join('')+'</div>';};
+    var home=function(){g.innerHTML='<h3>What are you looking for?</h3><p>Pick one to see only what you need, or search below</p>'+opts(TOP);host.classList.add('rg-wait');};
+    g.addEventListener('click',function(e){
+      var b=e.target.closest('button'); if(!b) return; e.stopPropagation();
+      var go=b.getAttribute('data-go');
+      if(!go){ if(search) search.value=''; home(); return; }
+      if(SUB[go]){ g.innerHTML='<button type="button" class="rg-back">← Start over</button><h3>'+SUB[go][0]+'</h3>'+opts(SUB[go][1]); return; }
+      var name=b.querySelector('b').textContent;
+      filterResources(go); host.classList.remove('rg-wait');
+      g.innerHTML='<button type="button" class="rg-back">← Start over</button><h3>'+name+'</h3>';
+    });
+    if(search) search.addEventListener('input',function(){ if(search.value.trim()){host.classList.remove('rg-wait');} else if(g.querySelector('.rg-grid')){host.classList.add('rg-wait');} });
+    home();
+  }
+
+  /* Attendance: choose General Meetings or Analyst Sessions, then an event */
+  var group='', picked='';
+  function groupOf(r){var t=String(r.event_type||'Meeting').toLowerCase(),n=String(r.meeting_name||'').toLowerCase();
+    if(/analyst/.test(t)||/analyst/.test(n)) return 'an';
+    if(t==='general meeting'||(t==='meeting'&&!/investment|consulting|social|family|board|mock/.test(n))) return 'gm';
+    return '';}
+  function keyOf(r){return (r.code_used||r.meeting_name||'')+'|'+(r.meeting_date||'');}
+  function draw(){
+    var table=document.getElementById('attendance-table'); if(!table) return;
+    var el=document.getElementById('att-events');
+    if(!el){el=document.createElement('div');el.id='att-events';table.parentNode.insertBefore(el,table);
+      el.addEventListener('click',function(e){var b=e.target.closest('button'); if(!b) return;
+        if(b.hasAttribute('data-g')){group=b.getAttribute('data-g');picked='';} else {var k=b.getAttribute('data-k'); picked=picked===k?'':k;}
+        ATT_VIEW.sig=null; filterAdminAttendance();
+        if(picked){ATT_VIEW.limit=100000; filterAdminAttendance();}
+      });}
+    var html='<div class="ae-row">'+[['','All events'],['gm','General Meetings'],['an','Analyst Sessions']].map(function(x){return '<button type="button" data-g="'+x[0]+'" class="'+(group===x[0]?'on':'')+'">'+x[1]+'</button>';}).join('')+'</div>';
+    if(group){
+      var ev={},order=[];
+      allAttendanceData.forEach(function(r){if(groupOf(r)!==group) return;var k=keyOf(r);if(!ev[k]){ev[k]={r:r,n:0};order.push(k);}ev[k].n++;});
+      order.sort(function(a,b){return ufaNewestFirst(ev[a].r,ev[b].r);});
+      html+='<div class="ae-row ae-list">'+(order.length?order.map(function(k){var r=ev[k].r;return '<button type="button" data-k="'+ufaEsc(k)+'" class="'+(picked===k?'on':'')+'">'+ufaEsc(ufaMeetingName(r.meeting_name,r.event_type))+' · '+ufaEsc(ufaPrettyDate(r.meeting_date))+'<small>'+ev[k].n+'</small></button>';}).join(''):'<span style="font-size:13px;color:#6B7D6B">No events yet</span>')+'</div>';
+    }
+    el.innerHTML=html;
+  }
+  if(typeof filterAdminAttendance==='function'){
+    var f0=filterAdminAttendance, c0=clearAttendanceFilters;
+    window.filterAdminAttendance=function(){
+      var full=allAttendanceData;
+      if(group) allAttendanceData=full.filter(function(r){return groupOf(r)===group&&(!picked||keyOf(r)===picked);});
+      try{f0();}finally{allAttendanceData=full;}
+      draw();
+    };
+    window.clearAttendanceFilters=function(){group='';picked='';c0();};
+    var t=document.getElementById('attendance-table');
+    if(t) new MutationObserver(function(){ if(!document.getElementById('att-events')&&allAttendanceData.length) draw(); }).observe(t,{childList:true});
+  }
 })();
 </script>
 </body>
