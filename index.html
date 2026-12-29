@@ -23487,7 +23487,7 @@ body.ufa-bios-on .board-card:hover .board-photo{transform:translateY(-4px);box-s
     if (!on) return;
     ufaBioInjectCss();
     var idx = ufaBioIndex();
-    document.querySelectorAll('.board-grid .board-card').forEach(function (card) {
+    document.querySelectorAll('.board-grid .board-card:not(.ty-seat)').forEach(function (card) {
       if (card.dataset.bioWired) return;
       var nameEl = card.querySelector('.board-name');
       var nameSpan = nameEl && nameEl.querySelector('span');
@@ -29561,7 +29561,7 @@ async function ufaRenderSettings() {
   ufaRenderArchive();
 }
 function ufaBoardFromPage() {
-  return Array.prototype.map.call(document.querySelectorAll('#page-about .board-grid .board-card'), function (el) {
+  return Array.prototype.map.call(document.querySelectorAll('#page-about .board-grid .board-card:not(.ty-seat)'), function (el) {
     var im = el.querySelector('img'), a = el.querySelector('a.board-name'), n = el.querySelector('.board-name span'), r = el.querySelector('.board-role');
     return { name: n ? n.textContent.trim() : '', title: r ? r.textContent.trim() : '', linkedin: a ? a.getAttribute('href') : '', photo: im ? im.getAttribute('src') : '', major: '', year: '', hometown: '', bio: '' };
   });
@@ -32920,6 +32920,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <style id="ufa-ty-css">
 /* Private thank you page. No names or message here: they load from the database for one account only. */
 .ufa-ty-li a{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+@media (min-width:901px){html body #page-about .board-grid.ty-five .board-card:first-child{grid-column:1 / span 2}}
 .ufa-ty-li .h{display:inline-block;color:#FF8FA3;font-size:18px;line-height:1;animation:tyBeat 1.6s ease-in-out infinite}
 @media (min-width:1080px){.ufa-ty-li .t{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.ufa-ty-li a{min-width:24px;justify-content:center}}
 @keyframes tyBeat{0%,60%,100%{transform:scale(1)}15%,45%{transform:scale(1.3)}30%{transform:scale(1.05)}}
@@ -33538,7 +33539,17 @@ function reveal(root){var all=root.querySelectorAll('.ty-rise');
 function open(ev){ev.preventDefault();if(!data)return;build();showPage('thank-you',false);if(typeof closeMenu==='function')closeMenu();document.title='Thank You | Texas UFA';}
 
 /* ---------- only the owner of the note ever gets it ---------- */
-function nav(show){var li=document.querySelector('.ufa-ty-li');
+/* extra Leadership card, built only from the private note */
+function seat(show){var g=document.querySelector('#page-about .board-grid');if(!g)return;
+  var old=g.querySelector('.ty-seat');if(old)old.remove();g.classList.remove('ty-five');
+  var A=show&&data&&data.board,first=g.querySelector('.board-card');if(!A||!first)return;
+  var card=el('div','board-card reveal visible ty-seat'),pic=el('div','board-photo'),face=data.headshot||data.photo;
+  if(face){var im=el('img');im.src=face;im.alt=A.name;pic.appendChild(im);}
+  var name=el('div','board-name');name.appendChild(el('span',null,A.name));
+  card.appendChild(pic);card.appendChild(name);card.appendChild(el('div','board-role',A.role));
+  g.insertBefore(card,first.nextSibling);g.classList.add('ty-five');
+}
+function nav(show){seat(show);var li=document.querySelector('.ufa-ty-li');
   if(!show){if(li)li.remove();var p=document.getElementById('page-thank-you');
     if(p){var on=p.classList.contains('active');p.textContent='';if(on)showPage('home');}return;}
   if(li)return;var ul=document.getElementById('nav-menu');if(!ul)return;
