@@ -7083,7 +7083,7 @@ html body #analytics-by-event, html body #analytics-by-role { max-height: 580px;
 
   <!-- Placement logo carousel (board only for now) -->
   <section class="section logo-run" id="logo-run" hidden>
-    <h2 class="section-title">Where our members have gone</h2>
+    <div class="section-tag keep-tag">Placements</div>
     <div class="lr-mask"><div class="lr-track" id="lr-track"></div></div>
   </section>
 
@@ -32941,8 +32941,8 @@ html body:not(#u):not(#v) #rq .rq-link{background:none;border:0;padding:4px 0;mi
 #rq .rq-pick small{display:block;font-size:13px;color:#6B7D6B;line-height:1.45}
 html body:not(#u):not(#v) #rq .rq-get{flex:none;padding:9px 16px;min-height:38px;border-radius:99px;border:0;background:#2E4A2E;color:#fff;font-size:13px;font-weight:600}
 /* Home: placement logo carousel */
-#page-home .logo-run{padding-top:44px!important;padding-bottom:44px!important;background:#F5F4EF}
-html body:not(#u) #page-home .logo-run .section-title{margin-bottom:26px}
+#page-home .logo-run{padding-top:40px!important;padding-bottom:0!important;background:#F5F4EF}
+html body:not(#u) #page-home .logo-run .section-tag{margin-bottom:22px}
 .logo-run .lr-mask{overflow:hidden;background:#F5F4EF;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .logo-run .lr-track{display:flex;width:max-content;background:#F5F4EF;animation:lrRun 70s linear infinite}
 .logo-run .lr-track:hover{animation-play-state:paused}
@@ -32981,6 +32981,17 @@ html body:not(#u):not(#v):not(#w) .prog-item:hover h3{text-decoration:none!impor
 html body:not(#u):not(#v):not(#w) .prog-item:hover .prog-name{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 html body:not(#u):not(#v):not(#w) #page-join #faq-grid :is(.faq-list,.faq-col,.faq-item,.faq-item.open,.faq-q){border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;outline-offset:2px}
 html body:not(#u):not(#v):not(#w) #page-join #faq-grid :is(.faq-q,.faq-a-inner){padding-left:4px!important}
+/* Home programs: list runs the full height of the photo */
+@media(min-width:901px){
+html body:not(#u) #page-home .prog{justify-content:flex-start}
+html body:not(#u) #page-home .prog-list{flex:1;display:flex;flex-direction:column}
+html body:not(#u) #page-home .prog-list .prog-item{flex:2 1 auto;display:flex;flex-direction:column;justify-content:center}
+html body:not(#u) #page-home .prog-list .prog-item:first-child{flex-grow:1;justify-content:flex-start}
+html body:not(#u):not(#v):not(#w) #page-home .prog-list .prog-item h3{padding:0 0 6px!important}
+html body:not(#u):not(#v):not(#w) #page-home .prog-list .prog-item:first-child h3{margin-top:-6px!important}
+html body:not(#u) #page-home .prog-list .prog-desc{padding-bottom:0}
+html body:not(#u) #page-home .prog-note{margin-top:20px}
+}
 </style>
 <script id="ufa-dec28-js">
 (function(){
