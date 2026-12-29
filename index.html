@@ -68,7 +68,7 @@
   COMMON EDITS
     Page wording ................ the page's section under PAGES
     Dues wording ................ [JS-04], search renderDuesPricing
-    Dues amounts, home numbers,
+    Dues amounts,
       board page, term, logos ... no code: Member Portal > Admin > Settings
     Page titles for Google ...... [JS-04] pageTitles AND worker.js in the repo
     Blog posts / research PDF ... [JS-06] BLOG_POSTS / PUB_PDF_URL
@@ -406,16 +406,7 @@
     cursor: pointer;
   }
   .btn-outline:hover { border-color: rgba(255,255,255,0.8); background: rgba(255,255,255,0.08); transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,0.15); }
-  .hero-badge {
-    position: absolute; top: 40px; right: 60px; z-index: 2;
-    background: rgba(255,255,255,0.08);
-    border: 1px solid rgba(255,255,255,0.2);
-    backdrop-filter: blur(4px);
-    border-radius: 6px;
-    padding: 16px 22px;
-    text-align: center;
-    color: var(--white);
-  }
+  
 
   
     /* ── NAV ──
@@ -563,7 +554,7 @@
      Provides consistent horizontal and vertical spacing.
      Pair with .bg-cream or .bg-white for background color. */
   .section { padding: 60px 72px; }
-  .section-sm { padding: 56px 72px; }
+  
   /* .section-tag
      Small green uppercase label that appears above section headings.
      Example: "WHERE OUR MEMBERS GO" above "Our Recent Placements" */
@@ -597,8 +588,8 @@
   .divider { border: none; border-top: 1px solid var(--border); margin: 0; }
   .bg-cream { background: var(--cream); }
   .bg-white { background: var(--white); }
-  .bg-green-dark { background: var(--green-dark); }
-  .bg-green-wash { background: var(--green-wash); }
+  
+  
 
   /* ============================================================
      LOGO COLLAGE (WHY UFA — PLACEMENTS SECTION)
@@ -659,7 +650,7 @@
   /* ── PILLARS ──
      Feature cards used on various pages to highlight key points.
      Now replaced on Why UFA by the editorial two-column layout. */
-  .pillars { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+  
   .pillar-card {
     background: var(--cream-dark);
     border: 1px solid rgba(46,74,46,0.08);
@@ -667,9 +658,9 @@
     transition: box-shadow 0.2s, transform 0.2s;
   }
   /* pillar cards are informational (not links) — no hover lift */
-  .pillar-icon { display: none; }
-  .pillar-title { font-family: var(--font-display); font-size: 24px; font-weight: 500; margin-bottom: 12px; color: var(--text-dark); }
-  .pillar-body { font-size: 16px; color: var(--text-muted); line-height: 1.7; }
+  
+  
+  
 
   /* ── MISSION BAND ──
      Full-width dark green band used for mission statements
@@ -708,68 +699,64 @@
   transition: box-shadow .2s ease, transform .2s ease, border-color .2s ease;
 }
 .path-card:hover { box-shadow: 0 10px 28px rgba(28,43,28,.10); transform: translateY(-3px); border-color: rgba(61,107,61,.45); }
-.path-card--analyst { max-width: 780px; margin: 0 auto; background: linear-gradient(145deg, #1C2B1C, #2E4A2E); border-color: #1C2B1C; }
-.path-photo { grid-area: photo; align-self: center; display: block; border-radius: 8px; overflow: hidden; }
-.path-photo img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; }
-.path-head { grid-area: head; display: block; min-width: 0; align-self: end; }
-.path-more { grid-area: more; display: block; min-width: 0; }
-.path-tag { display: block; font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--green-accent); margin-bottom: 4px; }
-.path-title { display: block; font-family: var(--font-display); font-size: 21px; font-weight: 500; line-height: 1.25; color: var(--text-dark); }
-.path-desc { display: block; margin-top: 8px; font-size: 14.5px; line-height: 1.6; color: var(--text-muted); }
-.path-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; font-size: 15px; font-weight: 600; color: var(--green-accent); }
-.path-card:hover .path-link .iv-link-arrow { transform: translateX(4px); }
-.path-card--analyst .path-tag { color: var(--green-pale); }
-.path-card--analyst .path-title { color: #fff; }
-.path-card--analyst .path-desc { color: rgba(255,255,255,.84); }
-.path-card--analyst .path-link { color: #fff; }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 .path-card:focus-visible { outline: 3px solid var(--green-accent); outline-offset: 3px; }
 
 /* The fork: a stem, the 75% label, a stem, then a bar that drops onto the centre of each team card */
-.path-fork { display: flex; flex-direction: column; align-items: center; }
-.path-fork::before, .path-fork::after { content: ''; width: 2px; height: 18px; background: var(--path-line); }
-.path .path-share { display: flex; align-items: center; gap: 10px; margin: 0; padding: 8px 20px; border: 1.5px solid var(--path-line); border-radius: 999px; background: var(--white); font-size: 13.5px; line-height: 1.35; color: var(--text-mid); }
-.path-share strong { font-family: var(--font-display); font-size: 28px; font-weight: 600; line-height: 1.1; color: var(--text-dark); }
-.path-teams { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--path-gap); padding-top: 26px; }
-.path-teams::before { content: ''; position: absolute; top: 0; height: 26px; left: calc(25% - var(--path-gap) / 4 - 1px); right: calc(25% - var(--path-gap) / 4 - 1px); border: 2px solid var(--path-line); border-bottom: 0; border-radius: 14px 14px 0 0; }
-.path-branch { display: flex; min-width: 0; }
-.path .path-direct { margin: 16px 0 0; text-align: center; font-size: 14px; color: var(--text-muted); }
 
-@media (min-width: 641px) and (max-width: 1099.98px) {
-  .path-teams .path-card { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto 1fr; grid-template-areas: "photo" "head" "more"; }
-  .path-teams .path-head { margin-top: 14px; padding: 0 4px; }
-  .path-teams .path-more { padding: 0 4px; }
-}
+
+
+
+
+
+
+
+
+
 @media (max-width: 640px) {
   .path-card { grid-template-columns: 104px minmax(0, 1fr); grid-template-rows: auto auto; grid-template-areas: "photo head" "more more"; column-gap: 12px; padding: 12px; }
-  .path-head { align-self: center; }
-  .path-title { font-size: 18px; }
-  .path-tag { font-size: 11px; letter-spacing: .14em; }
-  .path-desc { margin-top: 10px; font-size: 14px; line-height: 1.55; }
-  .path-fork { align-items: flex-start; padding-left: 13px; }
-  .path-fork::before { height: 14px; }
-  .path-fork::after { height: 0; }
-  .path .path-share { border-radius: 12px; padding: 8px 14px; margin-left: -13px; }
-  .path-teams { grid-template-columns: minmax(0, 1fr); row-gap: 12px; padding: 12px 0 0 30px; }
-  .path-teams::before { display: none; }
-  .path-branch { position: relative; }
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
   /* trunk down the left, one elbow into each team */
-  .path-branch::before { content: ''; position: absolute; left: -17px; top: -12px; bottom: 0; width: 2px; background: var(--path-line); }
-  .path-branch::after { content: ''; position: absolute; left: -17px; top: 46px; width: 17px; height: 2px; background: var(--path-line); }
-  .path-branch:last-child::before { bottom: auto; height: 60px; }
-  .path .path-direct { margin-top: 14px; padding-left: 30px; text-align: left; }
+  
+  
+  
+  
 }
 @media (max-width: 359px) {
   .path-card { grid-template-columns: 88px minmax(0, 1fr); column-gap: 10px; }
-  .path-title { font-size: 17px; }
+  
 }
   /* ── HOW TO JOIN ──
      Step-by-step cards on the Join page explaining the application process. */
-  .steps-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 0; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+  
   .step-card { padding: 32px 28px; border-right: 1px solid var(--border); background: var(--white); }
   .step-card:last-child { border-right: none; }
-  .step-num { font-family: var(--font-display); font-size: 40px; font-weight: 500; color: var(--green-pale); display: block; margin-bottom: 16px; }
-  .step-title { font-family: var(--font-display); font-size: 17px; font-weight: 500; margin-bottom: 10px; color: var(--text-dark); }
-  .step-body { font-size: 13px; color: var(--text-muted); line-height: 1.7; }
+  
+  
+  
 
 
   /* ============================================================
@@ -780,21 +767,15 @@
      (search "SPONSORS"). Logo files often carry empty padding, so a
      small script at the bottom of the page trims it automatically.
      ============================================================ */
-  .sponsor-band {
-    background: var(--cream);
-    border-top: 1px solid var(--border);
-    padding: 36px 72px 40px;
-    display: flex; flex-direction: column; align-items: center; gap: 6px;
-    text-align: center;
-  }
-  .sponsor-band-label { font-size: 13px; line-height: 1.2; color: var(--text-muted); letter-spacing: 0.02em; margin: 0 0 8px; }
+  
+  
   .sponsor-logos { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px 56px; }
   .sponsor-logo-link { display: inline-flex; flex: 0 0 auto; border-radius: 6px; }
   .sponsor-logo-link img { height: 84px; width: auto; max-width: none; display: block; }
   .sponsor-logo-link img.is-trimmed { height: 72px; }
   .sponsor-logo-link:focus-visible { outline: 2px solid var(--green-accent); outline-offset: 6px; }
   @media (max-width: 768px) {
-    .sponsor-band { padding: 28px 24px 32px; }
+    
     .sponsor-logo-link img { height: 72px; }
     .sponsor-logo-link img.is-trimmed { height: 54px; }
   }
@@ -811,36 +792,12 @@
      Dark green call-to-action strip used at the bottom of pages.
      Contains .cta-band-title, .cta-band-sub, and .cta-actions.
      Example: "Ready to join?" with Join and Contact buttons. */
-  .cta-band {
-    background: var(--green-mid);
-    padding: 72px 72px;
-    display: flex; align-items: center; justify-content: space-between; gap: 32px;
-    /* The button group below sets flex-shrink:0, so without wrapping it
-       overflowed the viewport between 769px and ~900px — just above the
-       768px breakpoint where the stacked mobile layout kicks in. */
-    flex-wrap: wrap;
-  }
+  
  
   /* This targets the container you just added around the buttons */
-.cta-band >div:last-child {
-  display: flex;
-  align-items: center; /* This ensures the two buttons stay level with each other */
-  gap: 16px;
-  flex-shrink: 0; /* Prevents buttons from squishing */
-}
+
 /* Standardize the CTA band buttons only */
-.cta-band .btn-white, .cta-band .btn-outline {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  height: 48px;
-  padding: 0px 28px;
-  border-radius: 4px;
-  font-size: 14px;
-  font-weight: 500;
-  text-decoration: none;
-  box-sizing: border-box;
-}
+
 /* Hero buttons match each other */
 .hero-btns .btn-primary,
 .hero-btns .btn-outline {
@@ -853,23 +810,14 @@
   box-sizing: border-box;
 }
 
-  .cta-band-sub {
-  font-size: 16px; /* Slightly larger for readability */
-  color: rgba(255,255,255,0.7);
-  max-width: 540px; /* Prevents the text from spanning the whole screen */
-  line-height: 1.6;
-}
-.cta-actions {
-  display: flex;
-  align-items: center; /* Vertical center */
-  gap: 16px;           /* The space between the buttons */
-}
-  .cta-band-title { font-family: var(--font-display); font-size: 30px; font-weight: 500; color: var(--white); margin-bottom: 8px; }
+  
+
+  
   /* .btn-white
      White filled button. Used on dark green backgrounds
      where .btn-primary would not have enough contrast. */
-  .btn-white { background: var(--white); color: var(--green-dark); font-family: var(--font-body); font-size: 14px; font-weight: 500; padding: 13px 28px; border-radius: 4px; text-decoration: none; display: inline-block; transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1); border: none; cursor: pointer; }
-  .btn-white:hover { background: var(--green-pale); transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,0.18); }
+  
+  
 
   /* ── INSTAGRAM ──
      Photo grid used to display Instagram-style image strips. */
@@ -1038,8 +986,8 @@ background-position: center 95%;
   .board-name:hover { color: var(--green-dark); }
   .board-name:hover svg { color: var(--green-dark); }
   .board-role { font-size: 12px; color: var(--text-muted); line-height: 1.45; }
-  .board-name--static { cursor: default; }
-  .board-name--static:hover { color: var(--text-dark); }
+  
+  
   /* Executive board: 14 cards as 4 / 5 / 5 on a 10-column grid (each card spans 2),
      so the opening row of 4 sits centered. 3 across on tablets, 2 on phones (last card centered). */
   .board-grid { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 44px 28px; max-width: 1200px; margin: 0 auto; }
@@ -1091,8 +1039,8 @@ background-position: center 95%;
     background: var(--white); border: 1px solid var(--border); border-radius: 8px; padding: 28px 24px;
     display: flex; flex-direction: column;
   }
-  .feature-title { font-family: var(--font-display); font-size: 19px; font-weight: 600; margin-bottom: 12px; color: var(--text-dark); }
-  .feature-body { font-size: 14px; color: var(--text-muted); line-height: 1.7; }
+  
+  
 
 /* feature cards are informational (not links) — no hover lift */
 
@@ -1125,14 +1073,11 @@ background-position: center 95%;
   box-shadow: 0 8px 24px rgba(28,43,28,0.08);
 }
 
-  .offering-list { display: grid; grid-template-columns: repeat(2,1fr); gap: 16px; }
-  .offering-item {
-    background: var(--green-wash); border-radius: 6px; padding: 18px 20px;
-    display: flex; align-items: flex-start; gap: 12px;
-  }
-  .offering-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green-accent); flex-shrink: 0; margin-top: 8px; }
-  .offering-title { font-size: 14px; font-weight: 550; color: var(--text-dark); margin-bottom: 3px; }
-  .offering-body { font-size: 13px; color: var(--text-muted); }
+  
+  
+  
+  
+  
 
   .tabs { display: flex; gap: 0; border-bottom: 1px solid var(--border); margin-bottom: 40px; }
   .tab-btn { font-family: var(--font-body); font-size: 16px; font-weight: 500; color: var(--text-muted); background: none; border: none; cursor: pointer; padding: 12px 24px; border-bottom: 2px solid transparent; margin-bottom: -1px; transition: all 0.15s; }
@@ -1178,7 +1123,7 @@ align-items: flex-end;
   .join-hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(20,36,20,0.78) 0%, rgba(20,36,20,0.45) 35%, rgba(20,36,20,0.2) 65%); }
   .join-hero-content { position: relative; z-index: 2; padding: 0 72px 56px; }
 
-  .membership-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 24px; align-items: stretch; }
+  
   .membership-card {
     background: var(--white); border: 1px solid var(--border); border-radius: 8px; padding: 36px 32px;
     display: flex; flex-direction: column;
@@ -1192,11 +1137,8 @@ align-items: flex-end;
   }
   /* When a card has two actions, the ROW owns the auto margin instead of
      the button, or the two buttons bottom-align independently and split. */
-  .membership-actions {
-    margin-top: auto;
-    display: flex; flex-wrap: wrap; align-items: stretch; gap: 10px;
-  }
-  .membership-actions .btn-primary { margin-top: 0; }
+  
+  
   /* ── JOIN PAGE TIERS ──
      Row 1: one wide General Membership card. Left half = what it is + price,
             right half = the 3 "How to join" steps.
@@ -1225,7 +1167,7 @@ align-items: flex-end;
     font-size: 15px !important; font-weight: 600; color: var(--text-dark); white-space: nowrap;
     line-height: 1.25;
   }
-  .join-programs .price-plus { display: block; font-size: 12px; font-weight: 400; color: var(--text-light, #7a7a7a); text-align: right; }
+  
   .join-programs .membership-title { grid-row: 2; grid-column: 1 / -1; font-size: 22px !important; margin-bottom: 6px !important; }
   .join-programs .membership-desc { grid-row: 3; grid-column: 1 / -1; font-size: 14px; line-height: 1.55 !important; margin-bottom: 14px !important; }
   .join-programs .btn-primary {
@@ -1267,23 +1209,8 @@ align-items: flex-end;
     /* Programs stack one per row. */
     .join-programs { grid-template-columns: 1fr; gap: 16px; }
   }
-  .btn-venmo {
-    display: inline-flex; align-items: center; gap: 8px;
-    background: transparent;
-    color: var(--green-accent);
-    border: 1px solid var(--green-accent);
-    font-family: var(--font-body);
-    font-size: 15px; font-weight: 500;
-    padding: 14px 22px;
-    border-radius: 4px;
-    text-decoration: none;
-    transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-  }
-  .btn-venmo:hover {
-    background: var(--green-wash);
-    transform: translateY(-2px);
-    box-shadow: 0 6px 18px rgba(46,74,46,0.14);
-  }
+  
+  
   /* The card isn't a link, so the BUTTON is what animates — reinforces the
      one clear action per card. */
   .membership-card .btn-primary:hover {
@@ -1301,24 +1228,17 @@ align-items: flex-end;
 
   /* ── BLOG ──
      Card styles for research publications and blog posts. */
-  .blog-hero {
-    background: var(--green-dark); padding: 72px 72px 56px;
-  }
-  .blog-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 28px; }
-  .blog-grid-3col { grid-template-columns: repeat(3,1fr); }
-  .blog-card {
-    background: var(--white); border: 1px solid var(--border); border-radius: 8px; overflow: hidden;
-    text-decoration: none; color: inherit; display: block;
-    transition: box-shadow 0.2s, transform 0.2s;
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02), 0 10px 15px -3px rgba(46, 74, 46, 0.04);
-  }
-  .blog-card:hover { box-shadow: 0 8px 32px rgba(28,43,28,0.08); transform: translateY(-3px); }
-  .blog-card-img { aspect-ratio: 16/9; overflow: hidden; background: var(--green-wash); }
-  .blog-card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
-  .blog-card:hover .blog-card-img img { transform: scale(1.04); }
-  .blog-card-meta { font-size: 11px; color: var(--text-muted); margin-bottom: 10px; letter-spacing: 0.04em; }
-  .blog-card-desc { font-size: 13px; color: var(--text-muted); line-height: 1.65; }
-  .blog-card-read { display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; font-size: 13px; font-weight: 500; color: var(--green-accent); }
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
 
   /* ── PUBLICATIONS ──
      Full publications page layout including filters and cards. */
@@ -1337,87 +1257,17 @@ align-items: flex-end;
   transform: translateY(-4px);
   box-shadow: 0 12px 24px rgba(28,43,28,0.1);
 }
-.blog-card-new > a.blog-card-thumb {
-  display: block;
-  width: 100%;
-  height: 200px;
-  overflow: hidden;
-  flex-shrink: 0;
-  background: var(--green-wash);
-}
-.blog-card-new > a.blog-card-thumb img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top;
-  display: block;
-}
-.blog-card-new > .blog-card-body {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  padding: 20px 24px;
-}
-.blog-card-new .blog-card-date {
-  font-size: 11px;
-  color: var(--text-muted);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  margin-bottom: 8px;
-}
-.blog-card-new .blog-card-title {
-  font-size: 16px;
-  font-weight: 500;
-  color: var(--text-dark);
-  line-height: 1.4;
-  overflow: hidden;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  margin-bottom: 6px;
-  min-height: 44.8px; /* reserves space for 2 lines (16px * 1.4 * 2) so 1-line
-                          and 2-line titles keep the author/actions row aligned
-                          across cards in the same grid row */
-}
-.blog-card-new .blog-card-author {
-  font-size: 13px;
-  color: var(--text-muted);
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  margin-bottom: 6px;
-}
-.blog-card-new .blog-card-actions {
-  display: flex;
-  gap: 10px;
-  flex-wrap: nowrap;
-  margin-top: 16px;
-}
-.blog-card-new .blog-card-actions .btn-primary,
-.blog-card-new .blog-card-actions .btn-outline {
-  flex: 1 !important;
-  width: auto !important;
-}
-.blog-grid-3col .btn-primary,
-.blog-grid-3col .btn-outline {
-  font-size: 14px !important;
-  padding: 11px 24px !important;
-  height: 42px !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  box-sizing: border-box !important;
-}
-.blog-grid-3col .btn-outline {
-  color: var(--green-dark) !important;
-  border-color: var(--green-accent) !important;
-}
-.blog-grid-3col > div > div:first-child iframe {
-  width: 140% !important;
-  margin-left: -20% !important;
-  border: none !important;
-  display: block !important;
-}
+
+
+
+
+
+
+
+
+
+
+
 
   /* ── BLOG LIST & LIGHTBOX ──
      The newest post is featured in a dark green card; the others are rows with a small
@@ -1491,12 +1341,7 @@ align-items: flex-end;
      light overlay, which made white text hard to read in places. */
   text-shadow: 0 2px 12px rgba(0,0,0,0.45), 0 1px 3px rgba(0,0,0,0.35);
 }
-.pub-hero-subtitle {
-  font-size: 16px;
-  color: rgba(255,255,255,0.82);
-  margin-top: 14px;
-  line-height: 1.65;
-}
+
 .pub-section {
   padding: 72px 72px 80px;
 }
@@ -1536,17 +1381,10 @@ align-items: flex-end;
 
 /* ── FAQS ──
    Accordion-style FAQ component. Click a question to expand the answer. */
-.faq-hero {
-    height: 44vh;
-    min-height: 280px;
-    position: relative;
-    overflow: hidden;
-    display: flex;
-    align-items: flex-end;
-}
-  .faq-hero::after { content: ''; position: absolute; inset: 0; background: rgba(20,36,20,0.65); }
-  .faq-hero-content { position: relative; z-index: 2; padding: 0 72px 56px; }
-  .faq-list { display: flex; flex-direction: column; gap: 0; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+
+  
+  
+  
   .faq-item { border-bottom: 1px solid var(--border); background: var(--white); }
   .faq-item:last-child { border-bottom: none; }
   /* Two-column FAQ: a vertical divider between the columns, with equal breathing room either side. */
@@ -1584,23 +1422,23 @@ align-items: flex-end;
     background: linear-gradient(to top, rgba(15,28,15,0.55) 0%, rgba(20,36,20,0.10) 45%, rgba(20,36,20,0.10) 100%);
   }
   .contact-hero-content { position: relative; z-index: 2; padding: 0 72px 56px; }
-  .contact-list { display: flex; flex-direction: column; gap: 0; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
-  .contact-item { border-bottom: 1px solid var(--border); background: var(--white); }
-  .contact-item:last-child { border-bottom: none; }
-  .contact-q { width: 100%; background: none; border: none; cursor: pointer; text-align: left; padding: 24px 28px; display: flex; justify-content: space-between; align-items: center; gap: 16px; font-family: var(--font-body); font-size: 15px; font-weight: 500; color: var(--text-dark); }
-  .contact-q:hover { background: var(--green-wash); }
-  .contact-q svg { flex-shrink: 0; transition: transform 0.25s; stroke: var(--green-accent); }
-  .contact-item.open .faq-q svg { transform: rotate(45deg); }
-  .contact-a { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; }
-  .contact-item.open .faq-a { max-height: 400px; }
-  .contact-a-inner { padding: 0 28px 24px; font-size: 14px; color: var(--text-muted); line-height: 1.75; }
-  .contact-a-inner strong { color: var(--text-dark); font-weight: 500; }
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
   .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
   .contact-info p { font-size: 15px; color: var(--text-mid); line-height: 1.8; margin-bottom: 28px; }
   .contact-detail { display: flex; flex-direction: column; gap: 16px; }
   .contact-row { display: flex; align-items: flex-start; gap: 14px; }
-  .contact-row-icon { width: 36px; height: 36px; background: var(--green-wash); border-radius: 6px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-  .contact-row-icon svg { width: 16px; height: 16px; stroke: var(--green-accent); fill: none; stroke-width: 1.5; }
+  
+  
   .contact-row-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); margin-bottom: 4px; }
   .contact-row-val { font-size: 16px; color: var(--text-dark); }
   .contact-row-val a { color: var(--green-accent); text-decoration: none; transition: color 0.2s ease; }
@@ -1653,30 +1491,30 @@ align-items: flex-end;
   /* ── MISC ──
      Miscellaneous utility styles and overrides used across the site. */
   .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
-  .text-center { text-align: center; }
-  .mx-auto { margin-left: auto; margin-right: auto; }
-  .max-640 { max-width: 640px; }
-  .mt-8 { margin-top: 8px; }
-  .mt-16 { margin-top: 16px; }
-  .mt-24 { margin-top: 24px; }
-  .mt-40 { margin-top: 40px; }
-  .mb-8 { margin-bottom: 8px; }
-  .mb-40 { margin-bottom: 40px; }
+  
+  
+  
+  
+  
+  
+  
+  
+  
 
   /* ── CONSULTING SPECIFICS ── */
-  .service-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+  
   .service-card { background: var(--white); border: 1px solid var(--border); border-radius: 8px; padding: 28px; }
-  .service-title { font-family: var(--font-display); font-size: 16px; font-weight: 500; margin-bottom: 12px; color: var(--text-dark); }
-  .service-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
-  .service-list li { font-size: 13px; color: var(--text-muted); display: flex; align-items: flex-start; gap: 8px; }
-  .service-list li::before { content: '›'; color: var(--green-accent); font-weight: 500; flex-shrink: 0; }
+  
+  
+  
+  
 
-  .member-grid { display: grid; grid-template-columns: repeat(5,1fr); gap: 16px; }
+  
   .member-card { text-align: center; }
-  .member-photo { width: 100%; aspect-ratio: 1; border-radius: 6px; overflow: hidden; margin-bottom: 10px; background: var(--green-wash); }
-  .member-photo img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
-  .member-name { font-size: 13px; font-weight: 500; color: var(--text-dark); }
-  .member-role { font-size: 11px; color: var(--text-muted); letter-spacing: 0.06em; text-transform: uppercase; }
+  
+  
+  
+  
 
   /* scroll reveal — controlled by JS via .visible class */
   
@@ -1794,9 +1632,7 @@ align-items: flex-end;
   .section {
     padding: 32px 24px;
   }
-  .section-sm {
-    padding: 28px 24px;
-  }
+  
   .pub-section {
     padding: 32px 24px !important;
   }
@@ -1805,9 +1641,7 @@ align-items: flex-end;
   }
 
   /* Pillar cards */
-  .pillars {
-    grid-template-columns: 1fr;
-  }
+  
 
   /* Mission band */
   .mission-band {
@@ -1840,23 +1674,17 @@ align-items: flex-end;
   }
 
   /* Competencies grid */
-  .comp-grid {
-    grid-template-columns: 1fr;
-  }
+  
 
   .board-photo {
     aspect-ratio: 1 !important;
   }
 
   /* Member grid */
-  .member-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
+  
 
   /* Service grid */
-  .service-grid {
-    grid-template-columns: 1fr;
-  }
+  
 
   /* Tab buttons - wrap horizontally, don't stack */
   .tabs {
@@ -1889,7 +1717,6 @@ align-items: flex-end;
   .contact-hero-content,
   .pub-hero-content,
   .join-hero-content,
-  .faq-hero-content,
   .teams-hero-content {
     padding: 0 24px 24px !important;
   }
@@ -1903,10 +1730,10 @@ align-items: flex-end;
   }
 
   /* Blog grid mobile */
-  .blog-grid-2col { grid-template-columns: 1fr !important; }
-  .blog-grid-3col { grid-template-columns: 1fr !important; }
-  .blog-grid-3col iframe { height: 420px !important; }
-  .blog-grid-3col > div > div:first-child { height: 420px !important; }
+  
+  
+  
+  
 
   /* About hero */
   .about-hero {
@@ -1933,10 +1760,7 @@ align-items: flex-end;
     height: 30vh !important;
     min-height: 180px !important;
   }
-  .faq-hero {
-    height: 25vh !important;
-    min-height: 150px !important;
-  }
+  
   .contact-hero {
     height: 30vh !important;
     min-height: 180px !important;
@@ -1982,9 +1806,7 @@ align-items: flex-end;
   }
 
 /* Portal */
-  .portal-grid {
-    grid-template-columns: 1fr;
-  }
+  
   /* Publications */
   .pub-section {
     padding: 32px 24px !important;
@@ -1993,21 +1815,13 @@ align-items: flex-end;
     padding: 20px 24px;
   }
   /* FAQ section */
-  .faq-section {
-    padding: 32px 24px !important;
-  }
+  
   /* Join page sections */
-  .join-section {
-    padding: 32px 24px !important;
-  }
+  
   /* Contact page */
-  .contact-section {
-    padding: 32px 24px !important;
-  }
+  
   /* About page */
-  .about-section {
-    padding: 32px 24px !important;
-  }
+  
   /* Any section with inline padding */
   [style*="padding: 72px"],
   [style*="padding:72px"] {
@@ -2033,14 +1847,10 @@ align-items: flex-end;
   }
 
   /* Offering list (2-col -> 1-col) */
-  .offering-list {
-    grid-template-columns: 1fr !important;
-  }
+  
 
   /* Steps grid (4-col -> 1-col) */
-  .steps-grid {
-    grid-template-columns: 1fr !important;
-  }
+  
 
   /* Membership grid (2-col -> 1-col) */
   #faq-grid {
@@ -2058,9 +1868,7 @@ align-items: flex-end;
   #faq-grid .faq-col:first-child .faq-item:last-child {
     border-bottom: 1px solid var(--border);
   }
-  .membership-grid {
-    grid-template-columns: 1fr !important;
-  }
+  
   .membership-card {
     padding: 20px 20px !important;
   }
@@ -2071,11 +1879,8 @@ align-items: flex-end;
      how long each button's label happened to be — some nearly full width
      by coincidence, others visibly smaller. Forcing one shared size makes
      every card's action read as the same weight. */
-  .membership-actions {
-    flex-direction: column !important;
-  }
-  .membership-card .btn-primary,
-  .membership-actions .btn-venmo {
+  
+  .membership-card .btn-primary{
     width: 100% !important;
     box-sizing: border-box !important;
     justify-content: center !important;
@@ -2091,9 +1896,7 @@ align-items: flex-end;
   }
 
   /* Comp grid inline style override */
-  #comp-grid-main {
-    grid-template-columns: 1fr !important;
-  }
+  
   .hamburger {
     display: flex !important;
     flex-direction: column;
@@ -2164,12 +1967,8 @@ nav .nav-links.open {
   }
 
   /* Upcoming meetings: 1-col on mobile */
-  #upcoming-meetings {
-    grid-template-columns: 1fr !important;
-  }
-.consulting-cards {
-  grid-template-columns: 1fr !important;
-}
+  
+
 .membership-card {
   width: 100%;
   min-width: 0;
@@ -2304,78 +2103,26 @@ footer { padding-bottom: 32px; }
   }
 
   /* Membership grid — 1-col on mobile */
-  .membership-grid {
-    grid-template-columns: 1fr !important;
-  }
+  
 
 }  /* ← this closes the 768px block */
 
 @media (max-width: 768px) {
-  #comp-grid-main {
-    grid-template-columns: 1fr !important;
-    gap: 8px !important;
-    margin-bottom: 24px !important;
-  }
-  #comp-grid-main .comp-card {
-    padding: 20px !important;
-  }
-  #comp-grid-main .comp-card > div:first-child {
-    font-size: 18px !important;
-    margin-bottom: 8px !important;
-  }
-  #comp-grid-main .comp-card h4 {
-    font-size: 16px !important;
-    margin-bottom: 8px !important;
-  }
-  #comp-grid-main .comp-card p {
-    font-size: 14px !important;
-    line-height: 1.6 !important;
-  }
-  .invest-comp {
-    margin-top: 0 !important;
-    margin-bottom: 16px !important;
-  }
-  .invest-comp h3 {
-    font-size: 24px !important;
-    margin-bottom: 8px !important;
-  }
-  .invest-photo img {
-    height: 260px !important;
-  }
-  .invest-photo {
-    margin-top: 16px !important;
-    padding: 0 !important;
-  }
-  .cta-band {
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 28px 24px;
-    gap: 20px;
-  }
-  .cta-band-title {
-    font-size: 22px;
-  }
-  .cta-band > div:last-child {
-    flex-direction: column;
-    width: 100%;
-  }
-  .btn-white {
-    width: 100%;
-    text-align: center;
-    box-sizing: border-box;
-    display: block;
-  }
-  .cta-band .btn-outline {
-    width: 100%;
-    text-align: center;
-    box-sizing: border-box;
-    display: block;
-    height: auto;
-    padding: 13px 28px;
-  }
-  .join-hero-img {
-  background-position: 20% 55%;
-}
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
 
   /* Fix desktop-zoomed heroes on mobile. cover always fills both
      dimensions (no tan side gaps regardless of the hero's shape); the
@@ -2406,10 +2153,10 @@ footer { padding-bottom: 32px; }
     display: flex;
     flex-direction: column;
   }
-  #tab-investment .invest-bullets { order: 1; }
-  #tab-investment .invest-comp    { order: 2; }
-  #tab-investment #comp-grid-main { order: 3; }
-  #tab-investment .invest-photo   { order: 4; }
+  
+  
+  
+  
   #tab-investment .team-photo-tall {
     height: auto !important;
     padding: 0 !important;
@@ -2472,18 +2219,11 @@ footer { padding-bottom: 32px; }
     padding: 24px 20px !important;
   }
   /* Remove fixed heights on blog card elements on mobile so no extra gap */
-  .blog-card-new .blog-card-title {
-    height: auto !important;
-    min-height: 0 !important;
-    -webkit-line-clamp: unset !important;
-  }
-  .blog-card-new .blog-card-author {
-    height: auto !important;
-    white-space: normal !important;
-  }
+  
+  
   /* Why UFA logo grid → 2 cols on mobile */
-  #page-why-ufa .logo-cell:nth-child(4n) { border-right: 1px solid var(--border) !important; }
-  #page-why-ufa .logo-cell:nth-child(2n) { border-right: none !important; }
+  
+  
   #page-why-ufa div[style*="grid-template-columns:repeat(4,1fr)"] {
     grid-template-columns: repeat(2,1fr) !important;
   }
@@ -2526,9 +2266,7 @@ footer { padding-bottom: 32px; }
 }
 
 @media (max-width: 480px) {
-  .member-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
+  
   .hero h1 {
     font-size: 30px;
   }
@@ -2543,15 +2281,10 @@ footer { padding-bottom: 32px; }
   .blog-card-new .btn-outline {
     width: auto !important;
   }
-  .blog-card-new .blog-card-actions {
-    flex-direction: row !important;
-  }
+  
 
   /* Work with us — restore inline-block on desktop */
-  .work-with-us-btn {
-    display: inline-block !important;
-    width: auto !important;
-  }
+  
   .team-btn-group {
     flex-direction: row !important;
     display: flex !important;
@@ -2675,7 +2408,7 @@ footer { padding-bottom: 32px; }
 @media (max-width: 768px) {
 
   /* Hide the dark hero bar — nav already exists */
-  #portal-hero-bar { display: none !important; }
+  
 
   /* Header area */
   #portal-dashboard > div:nth-child(2) {
@@ -2785,7 +2518,7 @@ footer { padding-bottom: 32px; }
   .signup-grid { grid-template-columns: 1fr !important; }
   #portal-signup { border-radius: 0 !important; box-shadow: none !important; }
 }
-@media (max-width: 480px) { .signup-grad-wrap { max-width: 100% !important; } }
+
 @media (max-width: 480px) {
   .footer-col-title { font-size: 13px !important; }
   .footer-links a { font-size: 15px !important; }
@@ -2793,133 +2526,21 @@ footer { padding-bottom: 32px; }
 }
 
 /* ── Recruitment Timeline ── */
-.recruit-timeline {
-  position: relative;
-  width: 100%;
-  overflow-x: auto;
-  padding-bottom: 8px;
-  padding-top: 16px;
-}
-.recruit-line {
-  display: none;
-}
-.recruit-steps {
-  display: flex;
-  flex-direction: row;
-  align-items: flex-start;
-  gap: 0;
-  position: relative;
-}
-.recruit-steps::before {
-  content: '';
-  position: absolute;
-  top: 18px;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: rgba(255,255,255,0.2);
-  z-index: 0;
-}
-.recruit-step {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  flex: 1;
-  min-width: 100px;
-  padding: 0 8px;
-  position: relative;
-  z-index: 1;
-}
-.recruit-dot {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: rgba(255,255,255,0.12);
-  border: 1px solid rgba(255,255,255,0.25);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  margin-bottom: 14px;
-}
-.recruit-dot--highlight {
-  background: rgba(255,255,255,0.2);
-  border-color: rgba(255,255,255,0.4);
-}
-.recruit-dot span {
-  font-family: var(--font-display);
-  font-size: 15px;
-  font-weight: 500;
-  color: var(--white);
-}
-.recruit-label {
-  font-family: var(--font-display);
-  font-size: 17px;
-  font-weight: 500;
-  color: var(--white);
-  margin-bottom: 8px;
-  line-height: 1.3;
-}
-.recruit-desc {
-  font-size: 15px;
-  color: rgba(255,255,255,0.55);
-  line-height: 1.55;
-}
+
+
+
+
+
+
+
+
+
+
 /* Eligibility rule for step 07. Styled as a badge because it changes who the
    step applies to — small italics read as decoration and got skipped. */
-.recruit-badge {
-  display: inline-block; margin-top: 10px;
-  font-size: 10px; font-weight: 600;
-  letter-spacing: 0.1em; text-transform: uppercase;
-  color: var(--green-pale); line-height: 1;
-  background: rgba(214,232,214,0.14);
-  border: 1px solid rgba(214,232,214,0.32);
-  border-radius: 100px; padding: 5px 11px;
-  white-space: nowrap;
-}
 
-@media (max-width: 900px) {
-  .recruit-steps {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0;
-  }
-  .recruit-steps::before {
-    top: 0;
-    bottom: 0;
-    left: 18px;
-    right: auto;
-    width: 1px;
-    height: 100%;
-  }
-  .recruit-step {
-    flex-direction: row;
-    align-items: flex-start;
-    text-align: left;
-    padding: 0 0 32px 0;
-    min-width: unset;
-    width: 100%;
-    gap: 16px;
-  }
-  .recruit-dot {
-    margin-bottom: 0;
-    flex-shrink: 0;
-    margin-top: 2px;
-  }
-  .recruit-label {
-    font-size: 16px;
-    margin-bottom: 4px;
-  }
-  .recruit-desc {
-    font-size: 14px;
-  }
-  .recruit-text {
-    display: flex;
-    flex-direction: column;
-    padding-top: 0;
-  }
-}
+
+
 
 /* Shared media height keeps the journal, recruiting, and social
    sections visually equal. */
@@ -2933,7 +2554,7 @@ footer { padding-bottom: 32px; }
 .iv-fund::after { content:""; position:absolute; right:-80px; top:-80px; width:320px; height:320px; border-radius:50%; background: radial-gradient(circle, rgba(79,138,79,.35), transparent 70%); }
 .iv-fund .iv-eyebrow { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--green-pale); opacity: .8; margin-bottom: 14px; }
 .iv-fund h3 { font-family: var(--font-display); font-size: 38px; font-weight: 500; line-height: 1.2; max-width: 680px; margin-bottom: 40px; color: #fff; }
-.iv-fund .iv-lede { font-size: 16px; color: rgba(255,255,255,.72); max-width: 560px; margin-bottom: 40px; }
+
 .iv-flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 34px; position: relative; z-index: 1; }
 .iv-step { position: relative; }
 /* Each step number sits in a badge, and the badges are joined by a rail that
@@ -2977,9 +2598,9 @@ footer { padding-bottom: 32px; }
 
 /* Skill chips. The block owns its own bottom padding so the description never
    crowds the divider of the row that follows it. */
-.iv-chips-block { padding-bottom: 20px; }
+
 .iv-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 36px; padding-top: 30px; border-top: 1px solid var(--border); }
-.iv-chip-label { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--green-accent); font-weight: 500; margin-right: 4px; }
+
 .iv-chip {
   font-family: var(--font-body); font-size: 14.5px; font-weight: 500;
   color: var(--green-mid); background: var(--white);
@@ -2996,20 +2617,11 @@ footer { padding-bottom: 32px; }
 }
 .iv-chips .iv-chip.is-active:hover { background: var(--green-dark); border-color: var(--green-dark); color: #fff; }
 /* one line: descriptions are kept short enough not to wrap on desktop */
-.iv-chip-desc {
-  font-size: 16px; color: var(--text-muted); line-height: 1.7;
-  margin: 24px 0 0; padding-left: 16px;
-  border-left: 2px solid rgba(61,107,61,0.35);
-  max-width: 780px; min-height: 54px;
-}
+
 
 .iv-row { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; padding: 44px 0; border-top: 1px solid var(--border); }
 .iv-row.iv-flip .iv-media { order: -1; }
-.iv-idx {
-  font-family: var(--font-body); font-size: 12px; font-weight: 500;
-  letter-spacing: .18em; text-transform: uppercase;
-  color: var(--green-logo); margin-bottom: 14px;
-}
+
 .iv-row h4 { font-family: var(--font-display); font-size: 31px; font-weight: 500; margin-bottom: 16px; line-height: 1.2; color: var(--text-dark); }
 .iv-row p { font-size: 15px; color: var(--text-muted); line-height: 1.75; margin-bottom: 20px; }
 .iv-media > img { width: 100%; height: var(--iv-media-h); object-fit: cover; border-radius: 12px; }
@@ -3090,13 +2702,10 @@ footer { padding-bottom: 32px; }
 .iv-social p { font-size: 15px; color: var(--text-muted); line-height: 1.75; }
 
 /* ── CONSULTING: practices (left) + team photo (right) ── */
-.consult-split {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 56px;
-  align-items: stretch; margin-top: 56px; margin-bottom: 48px;
-}
+
 /* align-self:center vertically centres the list against the photo column,
    which is stretched to full row height. */
-.consult-split-list { border-top: 1px solid var(--border); align-self: center; }
+
 .consult-split-photo {
   border-radius: 12px; overflow: hidden;
   order: -1; position: relative;
@@ -3123,27 +2732,9 @@ footer { padding-bottom: 32px; }
    pinned with a hand-tuned margin-top that drifted from the title's optical
    centre. Instead the dot's box is exactly as tall as the title's line box
    and centres the dot inside it — it tracks the title automatically. */
-.consult-bullet-dot {
-  flex-shrink: 0;
-  font-size: 17px;      /* resolves the em below against the title's size */
-  height: 1.3em;        /* == .consult-bullet-title line-height */
-  display: flex;
-  align-items: center;
-}
-.consult-bullet-dot::before {
-  content: '';
-  width: 8px; height: 8px;
-  border-radius: 50%;
-  background: var(--green-light);
-}
-.consult-bullet-title {
-  font-family: var(--font-display);
-  font-size: 17px;
-  font-weight: 500;
-  line-height: 1.3;
-  color: var(--text-dark);
-  margin-bottom: 6px;
-}
+
+
+
 
 @media (max-width: 820px) {
   .iv-fund { padding: 36px 26px; }
@@ -3182,7 +2773,7 @@ footer { padding-bottom: 32px; }
     transform-origin: center 60%;
     object-position: center 18% !important;
   }
-  .consult-split { grid-template-columns: 1fr; gap: 32px; }
+  
   .consult-split-photo { min-height: 0; height: 280px; order: 0; }
   /* The phone frame is much squarer than the desktop one, so cover keeps more
      of the photo's height — i.e. more pool table. Push in a little harder. */
@@ -3389,12 +2980,7 @@ footer { padding-bottom: 32px; }
      One small phone-layout rule. -->
 <style>
 @media (max-width: 768px) {
-  .work-with-us-btn {
-    display: block !important;
-    width: 100% !important;
-    text-align: center !important;
-    box-sizing: border-box !important;
-  }
+  
   .team-btn-group {
     display: flex !important;
     flex-direction: column !important;
@@ -3918,11 +3504,11 @@ button[onclick="pubFlipbookNext()"]:hover {
 /* ── Fund tab ── */
 .fd-link { color: #2E6B2E; font-weight: 500; font-size: 12.5px; text-decoration: none; }
 .fd-link:hover { text-decoration: underline; }
-.fd-scroll { overflow-x: auto; }
-.fd-table { width: 100%; border-collapse: collapse; font-size: 14px; color: #1C2B1C; }
-.fd-table th { text-align: left; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #6B7D6B; padding: 8px 12px; border-bottom: 1px solid #E3E8E0; white-space: nowrap; }
-.fd-table td { padding: 14px 12px; border-bottom: 1px solid #EEF1EC; vertical-align: top; }
-.fd-table tbody tr:last-child td { border-bottom: none; }
+
+
+
+
+
 
 /* Board Hours: contact actions on each card */
 .ufa-board-avail { font-size: 12.5px; color: #3D6B3D; font-weight: 500; margin-top: 10px; }
@@ -4205,8 +3791,7 @@ button[onclick="pubFlipbookNext()"]:hover {
   /* Form grids collapse to one column well before phone width — two
      columns of inputs get unusably narrow on a small laptop or a split
      window long before the 768px breakpoint. */
-  #bp-grid, #bp-grid2, #drive-grid,
-  #tl-grid, #ts-grid, #al-grid, #pi-grid, #email-grid {
+  #bp-grid, #bp-grid2, #drive-grid, #email-grid {
     grid-template-columns: 1fr !important;
   }
 }
@@ -5188,8 +4773,8 @@ button[onclick="pubFlipbookNext()"]:hover {
 .um-item svg { color: #3D6B3D; flex: none; }
 .um-item.is-active { background: #EEF5EE; font-weight: 600; }
 .um-sep { height: 1px; background: rgba(46,74,46,0.10); margin: 8px 6px; }
-.um-me > span { display: flex; flex-direction: column; line-height: 1.25; }
-.um-me small { font-size: 12px; font-weight: 400; color: #6B7D6B; margin-top: 2px; }
+
+
 #ufa-side .us-head .us-me { cursor: pointer; border-radius: 12px; }
 #ufa-side .us-head .us-me:hover .us-name { text-decoration: underline; text-underline-offset: 3px; }
 #ufa-side .us-head .us-me:focus-visible { outline: 2px solid #3D6B3D; outline-offset: 2px; }
@@ -5435,9 +5020,7 @@ input[type="date"].fx-input::-webkit-date-and-time-value { text-align: left; }
   .ufa-day-col > div:not(.ufa-day-head) { text-align: left !important; }
 }
 
-@media (max-width: 640px) {
-  /* Events: points / attended / files drop under the title instead of squeezing it into two lines */
-}
+
 
 /* ── Round 3 ── */
 /* Link-style and chip buttons never lift, glow or keep a focus box after a tap */
@@ -5512,8 +5095,7 @@ input[type="date"].fx-input::-webkit-date-and-time-value { text-align: left; }
 #rfilt-resume:focus-visible, #rfilt-recruiting:focus-visible, #rfilt-consulting:focus-visible, #rfilt-pe:focus-visible, #rfilt-hf:focus-visible { outline-color: var(--c); }
 
 /* Events rows on phones: date block runs the full height on the left, text and points stack on the right */
-@media (max-width: 640px) {
-}
+
 /* Board Hours cards on phones: round avatar (the old flex-basis stretched it into an oval), roomier spacing */
 @media (max-width: 768px) {
   .ufa-board-grid .ufa-board-card { padding: 16px 14px 16px !important; }
@@ -5552,37 +5134,37 @@ input[type="date"].fx-input::-webkit-date-and-time-value { text-align: left; }
 #pitch-admin-body{max-width:860px;}
 .pv-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;}
 .pv-tick{font-family:'Playfair Display',Georgia,serif;font-size:34px;font-weight:500;color:#1C2B1C;line-height:1.05;letter-spacing:.01em;}
-.pv-co{font-size:14px;color:#3A4A3A;margin-top:2px;}
+
 .pv-meta{font-size:14px;color:#6B7D6B;margin-top:6px;}
 .pv-pill{font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;white-space:nowrap;}
 .pv-pill.open{background:#E3F0E3;color:#2E5A2E;} .pv-pill.closed{background:#EEEDEA;color:#6B7D6B;}
-.pv-sum{font-size:14px;color:#2A3A2A;line-height:1.55;margin:12px 0 0;white-space:pre-wrap;}
+
 .pv-body{display:flex;gap:20px;align-items:stretch;flex-wrap:wrap;margin-top:22px;padding-top:22px;border-top:1px solid rgba(46,74,46,0.1);}
 .pv-vote{flex:1 1 280px;min-width:0;display:flex;flex-direction:column;justify-content:center;}
 .pv-res{display:flex;align-items:center;gap:22px;flex:0 1 auto;background:#F7F4EE;border-radius:12px;padding:18px 24px;}
 .pv-pie{width:112px;height:112px;flex:none;}
-.pv-leg{font-size:14px;color:#1C2B1C;display:flex;flex-direction:column;gap:8px;}
-.pv-lrow{display:flex;align-items:center;gap:8px;}
-.pv-pct{font-family:'Playfair Display',Georgia,serif;font-variant-numeric:lining-nums;font-size:28px;line-height:1;min-width:84px;}
+
+
+
 .pv-who{flex:1 1 100%;justify-content:flex-start;}
-.pv-lab small{color:#6B7D6B;font-size:13px;}
+
 .pv-tot{font-size:13px;color:#6B7D6B;margin-top:2px;}
 .pv-voted{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600;padding:8px 14px;border-radius:999px;}
 .pv-voted.yes{background:#E3F0E3;color:#2E5A2E;} .pv-voted.no{background:#F6E4E1;color:#8E3A31;}
 .pv-voted svg{width:16px;height:16px;}
-.pv-quote{margin-top:14px;padding-left:14px;border-left:3px solid rgba(46,74,46,0.2);font-size:14px;color:#3A4A3A;line-height:1.55;white-space:pre-wrap;}
+
 .pv-btns{display:flex;gap:10px;}
 .pv-btn{flex:1;padding:12px 0;border:1.5px solid rgba(46,74,46,0.25);border-radius:8px;background:#FCFCFC;font:600 15px 'DM Sans',sans-serif;color:#1C2B1C;cursor:pointer;}
 .pv-btn.yes.on{background:#3D6B3D;border-color:#3D6B3D;color:#fff;} .pv-btn.no.on{background:#A8453B;border-color:#A8453B;color:#fff;}
 .pv-ta{width:100%;box-sizing:border-box;margin-top:10px;padding:10px 12px;border:1px solid rgba(46,74,46,0.2);border-radius:8px;font:14px 'DM Sans',sans-serif;background:#F7F4EE;resize:vertical;min-height:70px;}
 .pv-go{margin-top:10px;padding:10px 18px;border:none;border-radius:8px;background:#1C2B1C;color:#fff;font:500 14px 'DM Sans',sans-serif;cursor:pointer;}
 .pv-go:disabled{opacity:.5;cursor:default;}
-.pv-link{background:none;border:none;color:#3D6B3D;font:500 13px 'DM Sans',sans-serif;cursor:pointer;padding:0;text-decoration:underline;}
-.pv-mine{font-size:14px;color:#1C2B1C;margin-bottom:6px;}
+
+
 .pv-note{font-size:13px;color:#6B7D6B;}
 .pv-err{font-size:13px;color:#8b2e2e;margin-top:8px;}
 .pv-in{width:100%;box-sizing:border-box;padding:9px 12px;border:1px solid rgba(46,74,46,0.2);border-radius:6px;font:14px 'DM Sans',sans-serif;background:#F7F4EE;}
-.pv-form{display:grid;grid-template-columns:1fr 1fr;gap:12px;} .pv-form label{font-size:12px;font-weight:600;color:#3A4A3A;display:block;margin-bottom:4px;}
+ 
 .pv-new{padding:26px 28px 28px;border-radius:14px;box-shadow:0 1px 2px rgba(28,43,28,.04),0 8px 24px -16px rgba(28,43,28,.25);}
 .pv-new-head{margin-bottom:20px;}
 .pv-new-title{font-family:'Playfair Display',Georgia,serif;font-size:24px;font-weight:500;color:#1C2B1C;line-height:1.2;}
@@ -5608,11 +5190,11 @@ input[type="date"].fx-input::-webkit-date-and-time-value { text-align: left; }
 .pv-body{margin-top:12px;padding-top:12px;gap:14px;}
 .pv-res{gap:14px;padding:10px 16px;}
 .pv-pie{width:92px;height:92px;}
-.pv-leg{font-size:13px;gap:4px;}
-.pv-pct{font-size:24px;min-width:64px;}
+
+
 .pv-voted{font-size:13px;padding:6px 12px;}
 .pv-btn{padding:9px 0;font-size:14px;}
-@media (max-width:700px){ .pv-form{grid-template-columns:1fr;} .pv-card{padding:16px;} .pv-new{padding:20px 18px 22px;} .pv-new-row{flex-direction:column;align-items:stretch;gap:14px;} .pv-new-go{width:100%;} .pv-body{gap:18px;} }
+@media (max-width:700px){  .pv-card{padding:16px;} .pv-new{padding:20px 18px 22px;} .pv-new-row{flex-direction:column;align-items:stretch;gap:14px;} .pv-new-go{width:100%;} .pv-body{gap:18px;} }
 </style>
 <!-- ═══════════ [CSS-11] LIVE CHECK-IN BANNER ═══════════
      The "check in now" banner during meetings (works with JS-14). -->
@@ -5639,15 +5221,15 @@ input[type="date"].fx-input::-webkit-date-and-time-value { text-align: left; }
 .ann-card{background:#FCFCFC;border:1px solid rgba(46,74,46,0.12);border-radius:14px;padding:20px 24px;margin-bottom:24px;}
 .ann-head{display:flex;align-items:center;gap:10px;margin-bottom:6px;flex-wrap:wrap;}
 .ann-title{font-family:'Playfair Display',Georgia,serif;font-size:20px;color:#1C2B1C;}
-.ann-pill{font-size:12px;font-weight:600;background:#B5543A;color:#fff;border-radius:999px;padding:3px 10px;}
+
 .ann-link{margin-left:auto;background:none;border:none;color:#3D6B3D;font:500 13px 'DM Sans',sans-serif;cursor:pointer;text-decoration:underline;padding:0;}
 .ann-item{padding:14px 0;border-top:1px solid rgba(46,74,46,0.08);display:flex;gap:14px;}
 .ann-item:first-of-type{border-top:none;}
-.ann-dot{flex:none;width:9px;height:9px;border-radius:50%;background:#B5543A;margin-top:7px;visibility:hidden;}
-.ann-item.is-new .ann-dot{visibility:visible;}
+
+
 .ann-msg{font-size:14px;color:#1C2B1C;line-height:1.6;white-space:pre-wrap;}
 .ann-when{font-size:12px;color:#6B7D6B;margin-top:4px;}
-.ann-more{margin-top:6px;}
+
 .us-badge,.ut-item .us-badge{font-style:normal;font-size:11px;font-weight:700;line-height:1;background:#B5543A;color:#fff;border-radius:999px;padding:3px 7px;}
 .us-item .us-badge{margin-left:auto;}
 .ut-ic{position:relative;} .ut-item .us-badge{position:absolute;top:-5px;right:-11px;}
@@ -5774,10 +5356,10 @@ input[type="date"].fx-input::-webkit-date-and-time-value { text-align: left; }
 #ptab-content-overview > #ov-announcements { order: 5; }
 
 .ovx-card { background: #FCFCFC; border: 1px solid rgba(46,74,46,0.09); border-radius: 14px; padding: 22px 24px; box-shadow: 0 1px 2px rgba(28,43,28,0.04), 0 10px 30px -18px rgba(28,43,28,0.25); min-width: 0; }
-.ovx-eyebrow { font: 600 11px 'DM Sans', sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #6B7D6B; margin-bottom: 12px; }
-.ovx-link, .ovx-link:hover, .onb-x, .onb-x:hover, .onb-row, .onb-row:hover { transform: none !important; filter: none !important; box-shadow: none !important; }
-.ovx-bar { height: 7px; border-radius: 4px; background: #EEF5EE; overflow: hidden; margin-top: 7px; }
-.ovx-bar i { display: block; height: 100%; border-radius: 4px; background: #3D6B3D; }
+
+ .onb-x, .onb-x:hover, .onb-row, .onb-row:hover { transform: none !important; filter: none !important; box-shadow: none !important; }
+
+
 
 /* Badges */
 
@@ -5839,13 +5421,13 @@ input[type="date"].fx-input::-webkit-date-and-time-value { text-align: left; }
 /* ── Screenshot fixes (keep last so they win) ── */
 /* Join page: smaller membership cards on desktop */
 @media (min-width: 769px) {
-  .membership-grid { gap: 18px; }
+  
   .membership-card { padding: 24px 26px; }
   .membership-title { font-size: 20px; margin-bottom: 8px; }
   .membership-desc { font-size: 13.5px; line-height: 1.6; margin-bottom: 14px; }
   .membership-price { font-size: 19px; }
   .membership-card .btn-primary { padding: 11px 22px !important; font-size: 14px; }
-  .membership-card .btn-venmo { padding: 11px 18px; font-size: 14px; }
+  
 }
 /* About page dinner photo: no zoom, framed so heads sit in the upper third */
 @media (min-width: 769px) {
@@ -5900,21 +5482,21 @@ a[data-app-card-btn]:not(.is-open):hover { background: #CDCBC3 !important; }
   #page-teams .iv-row { padding-top: 24px !important; }
   #page-teams .iv-row > div:first-child { padding-top: 0 !important; margin-top: 0 !important; }
   #page-join section p[style*="margin-bottom:56px"] { margin-bottom: 20px !important; }
-  #page-join .recruit-timeline { padding-top: 0 !important; }
+  
 }
 
 /* ── Round 5 ── */
 .set-ghost { background: #FCFCFC !important; color: #1C2B1C !important; border: 1px solid rgba(46,74,46,0.3) !important; }
 .set-ghost:hover { background: #F1F4EF !important; }
 #atab-content-roster > .ufa-card:first-child { display: none; }
-.pillar-title { line-height: 1.25; }
-.app-closed-btn { background: #D9D7D0 !important; color: #6A6A62 !important; opacity: 1 !important; border-color: #D9D7D0 !important; }
+
+
 /* Learn: just the title and the two slide tabs */
 #ptab-content-learn .ufa-pane-sub, #learn-body .fx-learn-hint { display: none !important; }
 #ptab-content-learn .ufa-pane-head { border-bottom: 0 !important; padding-bottom: 0 !important; margin-bottom: 14px !important; }
 @media (max-width: 768px) {
   .pillar-card { padding: 24px 22px !important; }
-  .pillar-title { font-size: 22px; margin-bottom: 8px; }
+  
   /* Home hero: pull the headline and buttons up, faces stay in view */
   .hero-img { height: 84vw !important; }
   .hero-overlay { height: 84vw !important; }
@@ -5961,10 +5543,10 @@ a[data-app-card-btn]:not(.is-open):hover { background: #CDCBC3 !important; }
 
   /* Investment team: less space under the timeline block */
   .invest-lower .iv-fund { margin-top: 24px; margin-bottom: 20px; }
-  .invest-lower .iv-chips-block { padding-bottom: 8px; }
+  
 
   /* Consulting team: less space under the pool-table photo */
-  .consult-split { margin-top: 36px; margin-bottom: 16px; }
+  
 
   /* Learn tab: no extra space under the last card */
   #ufa-portal-wrap.ufa-shell-on #portal-dashboard { padding-bottom: 28px !important; }
@@ -6000,13 +5582,13 @@ a[data-app-card-btn]:not(.is-open):hover { background: #CDCBC3 !important; }
 
 /* ── Consulting page lower half: reuses the Investment .iv-row layout ── */
 #consult-lower { padding-bottom: 20px; }
-#consult-lower .cs-list { display: block; }
-.cs-item { display: flex; align-items: flex-start; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--border); }
-.cs-item:first-child { padding-top: 0; }
-.cs-item:last-child { border-bottom: 0; padding-bottom: 0; }
-.cs-item .consult-bullet-dot { flex: none; margin-top: 8px; }
-.cs-item .consult-bullet-title { margin-bottom: 4px; }
-.cs-item p { font-size: 15px; color: var(--text-muted); line-height: 1.7; margin: 0; }
+
+
+
+
+
+
+
 .cp-logos { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 56px 14px !important; padding: 24px 18px !important; }
 .cp-logos img { max-width: 100%; max-height: 50px; }
 .cp-logos .cp-name { font-family: var(--font-display); font-size: 17px; font-weight: 500; color: var(--green-dark); text-align: center; line-height: 1.2; }
@@ -6042,7 +5624,7 @@ a[data-app-card-btn]:not(.is-open):hover { background: #CDCBC3 !important; }
    Change a number here and every page follows. */
 :root { --sp-section: 45px; --sp-row: 33px; --sp-head: 36px; --sp-card: 30px; }
 @media (max-width: 768px) { :root { --sp-section: 30px; --sp-row: 27px; --sp-head: 30px; --sp-card: 24px; } }
-.page:not(#page-portal):not(#page-teams) .section, .page .pub-section, .page .mission-band, .page .cta-band, #placements-section { padding-top: var(--sp-section) !important; padding-bottom: var(--sp-section) !important; }
+.page:not(#page-portal):not(#page-teams) .section, .page .pub-section, .page .mission-band, #placements-section { padding-top: var(--sp-section) !important; padding-bottom: var(--sp-section) !important; }
 #page-teams .section { padding-top: var(--sp-section) !important; padding-bottom: 0 !important; }
 .pillar-card, .pub-card-info { padding-top: var(--sp-card) !important; padding-bottom: var(--sp-card) !important; }
 .section-subtitle, .why-intro, .tabs { margin-bottom: var(--sp-head) !important; }
@@ -6069,7 +5651,7 @@ a[data-app-card-btn]:not(.is-open):hover { background: #CDCBC3 !important; }
 .legal-h { margin-top: 30px !important; }
 .legal-updated { margin-bottom: 24px !important; }
 .pub-card-embed-container { margin-top: 30px !important; }
-.recruit-step { padding-bottom: 24px !important; }
+
 .contact-form-area { padding-top: 27px !important; padding-bottom: 27px !important; }
 .contact-detail, .about-join-cta { margin-top: 24px !important; }
 .tab-two-col, #tab-investment > .two-col, #tab-consulting > .two-col, #tab-analysts > .two-col { margin-bottom: 21px !important; }
@@ -6084,9 +5666,9 @@ a[data-app-card-btn]:not(.is-open):hover { background: #CDCBC3 !important; }
 .membership-priceline .membership-price { margin: 0 !important; }
 .membership-priceline .membership-price-note { margin: 0 !important; font-size: 13px; }
 .membership-card.featured .membership-desc { margin-bottom: 14px; }
-.membership-venmo-note { font-size: 12px; color: var(--text-muted); line-height: 1.45; margin: 0; flex: 1 1 190px; text-align: right; }
+
 .membership-priceline .membership-price, .membership-priceline .membership-price-note { flex: none; }
-@media (max-width: 768px) { .membership-venmo-note { flex-basis: 100%; text-align: left; margin-top: 6px; } }
+
 /* Join page: smaller membership boxes (less padding and tighter gaps). */
 @media (min-width: 769px) {
   .membership-card { padding: 16px 22px !important; }
@@ -6094,9 +5676,9 @@ a[data-app-card-btn]:not(.is-open):hover { background: #CDCBC3 !important; }
   .membership-card .membership-title { margin-bottom: 6px !important; }
   .membership-card .membership-desc, .membership-card.featured .membership-desc { margin-bottom: 10px !important; line-height: 1.5 !important; }
   .membership-priceline { margin-bottom: 10px !important; }
-  .membership-grid { gap: 14px !important; }
+  
 }
-.membership-card.featured .membership-actions { margin-top: 0; }
+
 
 
 /* ── Round 10 ── */
@@ -6161,8 +5743,7 @@ footer { padding-top: 36px !important; padding-bottom: 22px !important; }
 
 /* ── Round 17 ── */
 /* Team grids, desktop: an incomplete last row is staggered half a cell so it sits centered under the row above. */
-@media (min-width: 901px) {
-}
+
 /* Consulting header photo: show more of the lower part so the group sits higher in the frame. */
 #tab-consulting .consult-header-photo { object-position: center 100% !important; }
 /* Consulting "Where it leads": logo panel sized to its content instead of a tall fixed box. */
@@ -6175,7 +5756,7 @@ footer { padding-top: 36px !important; padding-bottom: 22px !important; }
   .membership-card .membership-title { margin-bottom: 8px !important; }
   .membership-card .membership-desc, .membership-card.featured .membership-desc { margin-bottom: 14px !important; line-height: 1.6 !important; }
   .membership-priceline { margin-bottom: 14px !important; }
-  .membership-grid { gap: 18px !important; }
+  
 }
 /* Instagram: centered square card on phones. */
 @media (max-width: 768px) {
@@ -6204,7 +5785,7 @@ footer { padding-top: 36px !important; padding-bottom: 22px !important; }
   /* Home hero: tighter space between the intro line and the stats bar. */
   html body .hero .hero-content { padding-bottom: 16px !important; }
   /* "Applications closed" boxes stay on one line. */
-  .app-closed-btn { white-space: nowrap; padding-left: 12px !important; padding-right: 12px !important; font-size: clamp(12.5px, 3.9vw, 16px) !important; }
+  
   /* Focus pills: one swipeable line. */
   .iv-chips { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; margin-left: -24px; margin-right: -24px; padding-left: 24px; padding-right: 24px; padding-bottom: 6px; border-top: 0 !important; background: linear-gradient(var(--border), var(--border)) 24px 0 / calc(100% - 48px) 1px no-repeat; }
   .iv-chips .iv-chip { flex: none; }
@@ -6315,23 +5896,17 @@ body.ufa-in-dash, #ufa-portal-wrap { background-color: #F4F2EB; }
 }
 
 /* ── NEXT MEETING STRIP (under the home hero) ── */
-.next-meeting { background: var(--cream); border-bottom: 1px solid var(--border); }
-.next-meeting[hidden] { display: none !important; }
-.nm-inner {
-  max-width: 1240px; margin: 0 auto; padding: 14px 32px;
-  display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px 22px;
-  font-family: var(--font-body); font-size: 15px; line-height: 1.4; color: var(--text-dark);
-}
-.nm-label { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: var(--green-accent); }
-.nm-label::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--green-light); }
-.nm-when { font-weight: 600; }
-.nm-meta { color: var(--text-mid); }
-.nm-free { background: var(--green-wash); color: var(--green-mid); font-weight: 600; font-size: 13px; padding: 5px 12px; border-radius: 999px; }
-.nm-link { color: var(--green-accent); font-weight: 600; text-decoration: none; border-bottom: 1px solid currentColor; }
-.nm-link:hover { color: var(--green-dark); }
-@media (max-width: 768px) {
-  .nm-inner { padding: 12px 20px; gap: 6px 14px; font-size: 14px; justify-content: flex-start; }
-}
+
+
+
+
+
+
+
+
+
+
+
 @media (max-width: 1100px) {
   html body .hero { height: auto !important; min-height: 0 !important; max-height: none !important; background: #161f18 !important; }
   html body .hero .hero-img {
@@ -6390,7 +5965,7 @@ html body .mission-band-img img {
 html body:not(.ufa-signed-in) nav .nav-in { display: none !important; }
 html body.ufa-signed-in nav .nav-out { display: none !important; }
 /* Join card: keep the Venmo note on its own line under the price. */
-html body .membership-priceline .membership-venmo-note { flex-basis: 100% !important; text-align: left !important; }
+
 
 /* Investment page: recent pitches line */
 .iv-fund-holdings { position: relative; z-index: 1; margin: 28px 0 0; font-size: 15px; letter-spacing: .04em; color: var(--green-pale); }
@@ -6411,7 +5986,7 @@ html body nav .nav-links > li > a.nav-cta.active { font-weight: 700 !important; 
 html body nav .nav-links > li > a.nav-cta.outline.active { border-color: rgba(255,255,255,0.9) !important; }
 html body nav .nav-links > li > a.nav-cta:not(.outline).active { filter: brightness(0.9); }
 /* Gray "Apply now" button: wider so it does not look like a stub */
-@media (min-width: 769px) { html body .app-closed-btn { display: inline-block; min-width: 200px; padding: 14px 32px !important; box-sizing: border-box; } }
+
 /* Portal: on every tab but Overview, put the role next to the name and line the header up with the content column */
 html body #ufa-portal-wrap.ufa-shell-on #portal-dashboard[data-ptab]:not([data-ptab="overview"]) > div:nth-child(2) > div:first-child > div:first-child { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 14px; }
 html body #ufa-portal-wrap.ufa-shell-on #portal-dashboard[data-ptab]:not([data-ptab="overview"]) > div:nth-child(2) > div:first-child > div:first-child > #portal-welcome-team { display: block !important; margin: 0 !important; font-size: 14px; }
@@ -6587,10 +6162,10 @@ html body .iv-row.visible .iv-logos > :not(img) { opacity: 1; translate: 0 0; tr
 
 /* ── Left-to-right reveals ── */
 /* Teams Analyst steps 01 to 03 */
-html body .analyst-steps-grid > div { opacity: 0; translate: -16px 0; transition: opacity .5s ease, translate .55s cubic-bezier(.22,.61,.36,1); }
-html body .reveal.visible > .analyst-steps-grid > div { opacity: 1; translate: 0 0; }
-html body .reveal.visible > .analyst-steps-grid > div:nth-child(2) { transition-delay: .1s; }
-html body .reveal.visible > .analyst-steps-grid > div:nth-child(3) { transition-delay: .2s; }
+
+
+
+
 /* Investment fund timeline 01 to 05 */
 html body .iv-flow > .iv-step { opacity: 0; translate: -16px 0; transition: opacity .5s ease, translate .55s cubic-bezier(.22,.61,.36,1); }
 html body .iv-fund.visible .iv-flow > .iv-step { opacity: 1; translate: 0 0; }
@@ -6603,8 +6178,6 @@ html body .iv-fund.visible .iv-flow > .iv-step:nth-child(n+5) { transition-delay
 /* ── Leaderboard: rows slide in left to right, medals pop, gold shimmers, your row flashes, points count up (script) ── */
 @keyframes ufaLbRow { from { opacity: 0; translate: -18px 0; } to { opacity: 1; translate: 0 0; } }
 @keyframes ufaMedal { 0% { scale: .8; opacity: 0; } 100% { scale: 1; opacity: 1; } }
-@keyframes ufaShine { 0%, 55% { background-position: 160% 0; } 100% { background-position: -60% 0; } }
-@keyframes ufaLbMe { 0%, 35% { box-shadow: inset 0 0 0 2px #3D6B3D, 0 0 0 0 rgba(61,107,61,.35); } 100% { box-shadow: inset 0 0 0 0 transparent, 0 0 0 14px rgba(61,107,61,0); } }
 html body :is(#leaderboard-all, #leaderboard-tier) .lb-scroll > div { animation: ufaLbRow .4s cubic-bezier(.22,.61,.36,1) backwards; transition: background-color .2s ease, box-shadow .2s ease, translate .2s ease; }
 html body :is(#leaderboard-all, #leaderboard-tier) .lb-scroll > div:nth-child(1) { animation-delay: .03s; }
 html body :is(#leaderboard-all, #leaderboard-tier) .lb-scroll > div:nth-child(2) { animation-delay: .07s; }
@@ -6655,7 +6228,7 @@ html body #rtab-resume { --rt-ic: url("data:image/svg+xml,%3Csvg xmlns='http://w
 @media (max-width: 420px) { html body #recruit-tab-nav .admin-tab { padding: 12px 6px !important; font-size: 13px !important; } html body #recruit-tab-nav .admin-tab::before { display: none; } }
 
 @media (prefers-reduced-motion: reduce) {
-  html body .analyst-steps-grid > div, html body .iv-flow > .iv-step { opacity: 1; translate: none; transition: none; }
+   html body .iv-flow > .iv-step { opacity: 1; translate: none; transition: none; }
   html body :is(#leaderboard-all, #leaderboard-tier) .lb-scroll > div, html body .ufa-medal, html body .faq-item.open .faq-a-inner, html body .ufa-pr, html body .ufa-rel { animation: none !important; }
   html body .ufa-medal-1 { background-image: none; }
 }
@@ -7094,15 +6667,15 @@ html body:not(#u) #page-why-ufa .why-col h3 { margin: 0 0 12px; font-family: var
 html body:not(#u) #page-why-ufa .why-col p { margin: 0; font-size: 15px; line-height: 1.7; color: #3A4A3A; }
 /* Why UFA: involvement path on dark green, ending in the 75% figure */
 html body:not(#u) #page-why-ufa .why-path { margin-top: 44px; background: #1C2B1C; border-radius: 8px; padding: 36px 44px 34px; color: #fff; }
-html body:not(#u) #page-why-ufa .why-path-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px 24px; margin-bottom: 28px; }
-html body:not(#u) #page-why-ufa .why-path-head h3 { margin: 0; font-family: var(--font-display); font-size: 28px; font-weight: 500; line-height: 1.2; color: #fff; }
-html body:not(#u) #page-why-ufa .why-path-head p { margin: 0; font-size: 14px; line-height: 1.5; color: rgba(255,255,255,.72); }
-html body:not(#u) #page-why-ufa .why-steps { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; list-style: none; margin: 0; padding: 0; }
-html body:not(#u) #page-why-ufa .why-steps::before { content: ''; position: absolute; left: 8px; right: calc((100% - 72px) / 4 - 8px); top: 7px; height: 2px; background: rgba(214,232,214,.35); }
-html body:not(#u) #page-why-ufa .why-step { position: relative; min-width: 0; margin: 0; padding: 0; }
-html body:not(#u) #page-why-ufa .why-step-dot { display: block; position: relative; width: 16px; height: 16px; border-radius: 50%; background: #D6E8D6; margin-bottom: 16px; }
-html body:not(#u) #page-why-ufa .why-step-name { font-family: var(--font-display); font-size: 20px; line-height: 1.25; color: #fff; margin-bottom: 6px; }
-html body:not(#u) #page-why-ufa .why-step-text { margin: 0; font-size: 14px; line-height: 1.6; color: rgba(255,255,255,.75); }
+
+
+
+
+
+
+
+
+
 html body:not(#u) #page-why-ufa .why-stat { margin-top: 30px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.12); display: flex; align-items: center; gap: 22px; }
 html body:not(#u) #page-why-ufa .why-stat-num { flex: none; font-family: var(--font-display); font-size: 44px; font-weight: 500; line-height: 1; color: #E3D3A6; }
 html body:not(#u) #page-why-ufa .why-stat-text { margin: 0; font-size: 15px; line-height: 1.6; color: rgba(255,255,255,.82); }
@@ -7110,21 +6683,21 @@ html body:not(#u) #page-why-ufa .why-stat-text { margin: 0; font-size: 15px; lin
   html body:not(#u) #page-why-ufa .why-cols { gap: 28px; }
   html body:not(#u) #page-why-ufa .why-col h3 { font-size: 22px; }
   html body:not(#u) #page-why-ufa .why-path { padding: 32px 32px 30px; }
-  html body:not(#u) #page-why-ufa .why-step-name { font-size: 18px; }
+  
 }
 /* Tablets and phones: reasons stack, and the path runs down the left with the line joining the dots */
 @media (max-width: 900px) {
   html body:not(#u) #page-why-ufa .why-cols { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   html body:not(#u) #page-why-ufa .why-col { padding-top: 18px; }
   html body:not(#u) #page-why-ufa .why-path { margin-top: 32px; padding: 28px 24px 26px; }
-  html body:not(#u) #page-why-ufa .why-path-head { flex-direction: column; align-items: flex-start; margin-bottom: 24px; }
-  html body:not(#u) #page-why-ufa .why-path-head h3 { font-size: 24px; }
-  html body:not(#u) #page-why-ufa .why-steps { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-  html body:not(#u) #page-why-ufa .why-steps::before { content: none; }
-  html body:not(#u) #page-why-ufa .why-step { padding-left: 32px; }
-  html body:not(#u) #page-why-ufa .why-step-dot { position: absolute; left: 0; top: 3px; margin: 0; }
-  html body:not(#u) #page-why-ufa .why-step:not(:last-child)::before { content: ''; position: absolute; left: 7px; top: 19px; bottom: -23px; width: 2px; background: rgba(214,232,214,.35); }
-  html body:not(#u) #page-why-ufa .why-step-name { font-size: 18px; margin-bottom: 4px; }
+  
+  
+  
+  
+  
+  
+  
+  
   html body:not(#u) #page-why-ufa .why-stat { margin-top: 26px; gap: 18px; }
   html body:not(#u) #page-why-ufa .why-stat-num { font-size: 40px; }
 }
@@ -7136,10 +6709,10 @@ html body:not(#u) #page-why-ufa .why-stat-text { margin: 0; font-size: 15px; lin
 }
 
 /* Teams: while applications are closed, an outlined link to Instagram for dates */
-html body:not(#u) .app-follow-btn { background: transparent !important; color: #2E4A2E !important; border: 2px solid #3D6B3D !important; box-shadow: none !important; text-align: center; white-space: nowrap; cursor: pointer; padding: 14px 30px; }
-html body:not(#u) .app-follow-btn:hover { background: #E3EFE3 !important; color: #1C2B1C !important; }
-@media (min-width: 769px) { html body:not(#u) .app-follow-btn { display: inline-block; min-width: 200px; box-sizing: border-box; padding: 14px 30px !important; } }
-@media (max-width: 768px) { html body:not(#u) .app-follow-btn { padding: 12px 12px !important; font-size: clamp(14px, 4.1vw, 16px) !important; } }
+
+
+
+
 
 /* Join cards: bigger status pills, price line on every program card, quiet follow link while closed */
 html body:not(#u) .membership-badge { font-size: 12px; font-weight: 600; letter-spacing: .06em; padding: 5px 11px; }
@@ -7343,8 +6916,7 @@ html body .page.active { animation-duration: .8s; }
 html body .admin-tab-nav, html body #resources-filter { overscroll-behavior-x: contain; }
 
 /* 10. (admin tab dividers removed) */
-@media (min-width: 0px) {
-}
+
 
 /* 11. Touch targets at least 44px tall on phones and tablets */
 @media (pointer: coarse), (max-width: 900px) {
@@ -7509,12 +7081,16 @@ html body #analytics-by-event, html body #analytics-by-role { max-height: 580px;
     </div>
   </section>
 
+  <!-- Placement logo carousel (board only for now) -->
+  <section class="section logo-run" id="logo-run" hidden>
+    <h2 class="section-title">Where our members have gone</h2>
+    <div class="lr-mask"><div class="lr-track" id="lr-track"></div></div>
+  </section>
 
   <!-- Why Join -->
   <section class="section bg-cream">
     <div class="section-tag keep-tag">What we offer</div>
-    <h2 class="section-title">More than a weekly meeting</h2>
-    <p class="section-subtitle">We meet you where you are and help you get where you want to go.</p>
+    <h2 class="section-title" style="margin-bottom:32px">What you get by showing up</h2>
     <div class="off3">
       <div class="off3-col reveal"><img width="1600" height="1067" loading="lazy" alt="UFA members applauding at a weekly speaker meeting" src="https://cdn.texasufa.org/photos/offer-network.jpg"><h3>A network that opens doors</h3><p>Connect with professionals across investment banking, private equity, consulting, and asset management through weekly meetings with speakers.</p></div>
       <div class="off3-col reveal"><img width="1600" height="1000" loading="lazy" alt="An analyst team presenting its Talen Energy stock pitch" src="https://cdn.texasufa.org/photos/offer-skills.jpg?v=2"><h3>Skills you can't get in class</h3><p>Stock pitches, case competitions, financial modeling, mock interviews, and market watch discussions that go well beyond the classroom.</p></div>
@@ -7539,9 +7115,8 @@ html body #analytics-by-event, html body #analytics-by-role { max-height: 580px;
 
   <!-- Teams preview -->
   <section class="section bg-cream">
-    <div class="section-tag keep-tag">Our programs</div>
-    <h2 class="section-title">Pick your path</h2>
-    <p class="section-subtitle">Apply to any of our three programs.</p>
+    <div class="section-tag keep-tag">Get involved</div>
+    <h2 class="section-title" style="margin-bottom:32px">Pick your path</h2>
     <div class="prog reveal">
       <div class="prog-list">
         <a href="/teams" onclick="goToTeam('analysts');return false;" class="prog-item on">
@@ -7741,7 +7316,6 @@ html body #analytics-by-event, html body #analytics-by-role { max-height: 580px;
           <h2 class="section-title">Analyst Program</h2>
           <p class="anx-intro">UFA's core training program in investment banking and consulting, with weekly sessions led by our Directors on top of the General Member meeting. Apply directly to either team, or work your way up from here.</p>
           <div class="anx-steps"><div class="anx-step on"><h3>Explore both paths</h3><p>Build finance and consulting knowledge from the ground up. Lectures, Assignments.</p></div><div class="anx-step on"><h3>Engage and apply</h3><p>Turn technical concepts into practical experience. Stock pitches, Case exercises, Projects.</p></div><div class="anx-step on"><h3>Grow your network</h3><p>Connect with like-minded peers and get recruiting guidance. Recruiting, Resume formatting, Networking.</p></div></div>
-          <div class="anx-facts"><div><b>75%</b><span>of Investment and Consulting Team members started here</span></div></div>
           <div class="anx-apply"><a href="/join" onclick="showPage('join');return false;" class="iv-link" data-app-btn="analyst">How to apply <span class="iv-link-arrow">&rarr;</span></a></div>
         </div></div>
         <div class="anx-r"><img src="https://cdn.texasufa.org/photos/analyst-duolingo-pitch.jpg?v=2" width="1600" height="1067" alt="An analyst team pitching Duolingo at the Stock Pitch Competition"><img src="https://cdn.texasufa.org/photos/analyst-atrium.jpg?v=2" width="1600" height="900" alt="Three UFA analysts in the McCombs atrium after the Stock Pitch Competition"><img src="https://cdn.texasufa.org/photos/analyst-pitch.jpg" width="1600" height="1067" alt="Three analysts presenting an investment thesis at the Stock Pitch Competition"></div>
@@ -8187,21 +7761,15 @@ html body #analytics-by-event, html body #analytics-by-role { max-height: 580px;
 #page-pay .pay-lead { font-size: 15px; line-height: 1.65; color: rgba(255,255,255,.86); margin: 0; max-width: 620px; }
 #page-pay .pay-head :focus-visible, #page-pay .pay-side :focus-visible { outline-color: #fff; }
 #page-pay .pay-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 24px; align-items: start; max-width: 1060px; margin: 0 auto; }
-.offer-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; align-items: start; }
-.offer-col { min-width: 0; margin: 0; }
-.offer-col:nth-child(2) { margin-top: 48px; }
-.offer-col:nth-child(3) { margin-top: 96px; }
-.offer-photo { display: block; width: 100%; height: auto; border-radius: 6px; }
-.offer-text { border-top: 1.5px solid #1C2B1C; margin-top: 18px; padding-top: 16px; }
-.offer-text .pillar-title { margin-top: 0; }
-@media (max-width: 900px) {
-  .offer-grid { grid-template-columns: 1fr; gap: 32px; }
-  .offer-col:nth-child(2), .offer-col:nth-child(3) { margin-top: 0; }
-}
-@media (min-width: 601px) and (max-width: 900px) {
-  .offer-col { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
-  .offer-text { margin-top: 0; }
-}
+
+
+
+
+
+
+
+
+
 #popup-stats { margin-top: 32px; }
 #popup-stats .da-head { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: #6B7D6B; margin-bottom: 10px; }
 #popup-stats .da-sub, #popup-stats .da-empty { font-size: 13px; color: #55655a; line-height: 1.6; margin: 0 0 12px; }
@@ -8240,27 +7808,27 @@ html body #analytics-by-event, html body #analytics-by-role { max-height: 580px;
 #page-pay .pay-plan input:checked + .pay-plan-box { background: linear-gradient(145deg, #1C2B1C, #2E4A2E); border-color: #1C2B1C; box-shadow: 0 8px 20px -10px rgba(28,43,28,.6); }
 #page-pay .pay-plan input:checked + .pay-plan-box > * { color: #fff; }
 #page-pay .pay-plan input:focus-visible + .pay-plan-box { outline: 3px solid var(--green-accent); outline-offset: 2px; }
-#page-pay .pay-field { display: block; margin-bottom: 14px; }
-#page-pay .pay-field label { display: block; font-size: 13px; font-weight: 600; color: var(--text-dark); margin-bottom: 6px; }
-#page-pay .pay-field input { width: 100%; box-sizing: border-box; min-height: 46px; padding: 11px 14px; border: 1px solid rgba(46,74,46,.28); border-radius: 8px; font-family: var(--font-body); font-size: 16px; color: var(--text-dark); background: var(--white); }
-#page-pay .pay-field input[aria-invalid="true"] { border-color: #8B2E2E; }
+
+
+
+
 #page-pay .pay-go { width: 100%; box-sizing: border-box; min-height: 50px; margin-top: 4px; text-align: center; cursor: pointer; font-size: 15px; }
-#page-pay .pay-error { margin: 10px 0 0; font-size: 14px; color: #8B2E2E; }
+
 #page-pay .pay-next { margin: 14px 0 0; font-size: 13.5px; line-height: 1.65; color: var(--text-muted); }
 #page-pay .pay-next a { color: var(--green-accent); font-weight: 600; }
 #page-pay .pay-side { background: linear-gradient(160deg, #1C2B1C, #2E4A2E); color: #fff; border-radius: 14px; padding: 26px; }
 #page-pay .pay-side-head { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--green-pale); margin: 0 0 10px; }
 #page-pay .pay-note { margin: 0; padding: 14px; border-radius: 8px; background: rgba(255,255,255,.1); font-size: 15px; line-height: 1.55; color: #fff; overflow-wrap: anywhere; }
 #page-pay .pay-note.is-empty { color: rgba(255,255,255,.72); }
-#page-pay .pay-copy { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; margin-top: 12px; padding: 0 20px; border: 1px solid rgba(255,255,255,.55); border-radius: 6px; background: transparent; color: #fff; font-family: var(--font-body); font-size: 14px; font-weight: 600; cursor: pointer; }
-#page-pay .pay-copy:hover:not(:disabled) { background: rgba(255,255,255,.14); }
-#page-pay .pay-copy:disabled { opacity: .5; cursor: default; }
+
+
+
 #page-pay .pay-help { margin: 14px 0 0; font-size: 13.5px; line-height: 1.65; color: rgba(255,255,255,.84); }
 #page-pay .pay-help a { color: #fff; font-weight: 600; display: inline-block; padding: 10px 0; margin: -10px 0; }
-#page-pay .pay-qr { margin-top: 22px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.18); text-align: center; }
-#page-pay .pay-qr-code { width: 176px; margin: 0 auto 10px; padding: 10px; background: #FCFCFC; border-radius: 10px; }
-#page-pay .pay-qr-code img { display: block; width: 100%; height: auto; image-rendering: pixelated; }
-#page-pay .pay-qr p { margin: 0; font-size: 13.5px; line-height: 1.55; color: rgba(255,255,255,.84); }
+
+
+
+
 @media (max-width: 900px) {
   #page-pay .pay-grid { grid-template-columns: minmax(0, 1fr); }
   #page-pay .pay-side { order: -1; }   /* email note shows above the tall form */
@@ -10794,7 +10362,7 @@ html body #portal-dashboard [id^="atab-content-"] { animation: ufaPtIn .4s cubic
                        createSession(), editPoints(), deleteSession(),
                        toggleSession()
      Profile            renderProfile(), saveProfile(), changePassword(),
-                       requestRoleChange(), changeMemberRole()
+                       changeMemberRole()
      Announcements       loadAnnouncement(), loadCurrentAnnouncement(),
                        postAnnouncement(), clearAnnouncement()
      Admin / roster       switchAdminTab(), loadApprovals(), approveMember(),
@@ -12553,26 +12121,6 @@ function renderProfile() {
   if (typeof profileFillExtras === 'function') profileFillExtras();
 }
 
-async function requestRoleChange() {
-  var select  = document.getElementById('profile-role-request');
-  var newRole = select ? select.value : '';
-  var msg     = document.getElementById('role-request-msg');
-  if (!newRole) { msg.style.display='block'; msg.style.color='#8b2e2e'; msg.textContent='Please select a role.'; return; }
-
-  var res = await sb.from('members').update({ role: newRole }).eq('email', currentUser.email);
-  if (res.error) { msg.style.display='block'; msg.style.color='#8b2e2e'; msg.textContent='Error submitting request.'; return; }
-
-  currentMember.role = newRole;
-  document.getElementById('profile-role').value = newRole;
-  document.getElementById('portal-welcome-team').textContent = newRole + ' - ' + (currentCycle || 'this semester');
-  
-
-  // Replace section with pending message
-  document.getElementById('role-request-section').innerHTML =
-    '<div style="font-size:13px;color:#856404;font-weight:500;">' + ufaIcon('clock', 14) + ' Role change pending board approval</div>'
-    +'<div style="font-size:11px;color:#6B7D6B;margin-top:4px;">A board member will review your request shortly.</div>';
-}
-
 async function saveProfile() {
   var name  = document.getElementById('profile-name').value.trim();
   var eid   = document.getElementById('profile-eid').value.trim();
@@ -13755,26 +13303,6 @@ async function loadAnalytics() {
   } catch(e) {}
 })();
 
-
-  /* ---------------------------------------------------------------
-     Investment tab: clickable skill chips.
-     Clicking a chip swaps the description text below the chip row.
-     Only one chip is active at a time, and the panel has a reserved
-     min-height in CSS so switching chips never shifts the layout.
-     --------------------------------------------------------------- */
-  (function () {
-    var chipRow = document.getElementById('iv-chips');
-    var descEl  = document.getElementById('iv-chip-desc');
-    if (!chipRow || !descEl) return;
-    var chips = chipRow.querySelectorAll('.iv-chip');
-    chips.forEach(function (chip) {
-      chip.addEventListener('click', function () {
-        chips.forEach(function (c) { c.classList.remove('is-active'); });
-        chip.classList.add('is-active');
-        descEl.textContent = chip.dataset.desc;
-      });
-    });
-  })();
 
 </script>
 <!-- ══════════════════════════════════════════════════════════════
@@ -22775,171 +22303,6 @@ document.addEventListener('keydown', function (e) {
 });
 
 
-/* ══════════════════════════════════════════════════════════════════════
-   PORTAL v2 — PART C
-   Alumni Directory
-
-   One pane that members read, with the board's add and edit controls
-   appearing inline for board accounts. That beats a separate admin
-   screen — you manage the thing while looking at it, and there is one
-   layout to keep consistent instead of two.
-
-   Alumni ships hidden. The board fills it in, then flips a
-   visibility switch. That switch is enforced by RLS in the database, not
-   just here, so an unpublished directory is genuinely unreadable rather
-   than merely unlinked.
-   ══════════════════════════════════════════════════════════════════════ */
-
-
-
-/* ══════════════════════════════════════════════════════════════════
-   2. ALUMNI DIRECTORY
-   ══════════════════════════════════════════════════════════════════ */
-
-var alumniRows = [];
-
-async function loadAlumni() {
-  var box = document.getElementById('alumni-list');
-  if (box) box.innerHTML = ufaSkel();
-  var r = await sb.from('alumni').select('*').order('firm', { ascending: true });
-  alumniRows = r.data || [];
-
-  var admin = document.getElementById('alumni-admin');
-  if (admin) admin.style.display = ufaIsBoard() ? '' : 'none';
-  if (ufaIsBoard()) await renderVisibilityToggle('alumni', 'visibility_alumni');
-  renderAlumni();
-}
-
-function renderAlumni() {
-  var box = document.getElementById('alumni-list');
-  if (!box) return;
-  var q = ((document.getElementById('al-search') || {}).value || '').trim().toLowerCase();
-  var ind = (document.getElementById('al-industry') || {}).value || '';
-  var chatOnly = (document.getElementById('al-chat-only') || {}).checked;
-
-  var rows = alumniRows.filter(function (a) {
-    if (ind && a.industry !== ind) return false;
-    if (chatOnly && !a.open_to_chat) return false;
-    if (!q) return true;
-    return [a.name, a.firm, a.role, a.city, a.industry, a.grad_year]
-      .join(' ').toLowerCase().indexOf(q) !== -1;
-  });
-
-  var count = document.getElementById('alumni-count');
-  if (count) count.textContent = rows.length + ' of ' + alumniRows.length + ' alumni';
-
-  if (!rows.length) {
-    box.innerHTML = '<div class="ufa-empty">' +
-      (alumniRows.length ? 'Nobody matches that search.' :
-        'The directory is empty.' + (ufaIsBoard() ? ' Add someone below.' : '')) + '</div>';
-    return;
-  }
-
-  box.innerHTML = '<div class="ufa-board-grid">' + rows.map(function (a) {
-    var initials = String(a.name || '?').trim().split(/\s+/)
-      .map(function (w) { return w[0]; }).slice(0, 2).join('').toUpperCase();
-    return '<div class="ufa-board-card">' +
-      '<div style="display:flex;gap:12px;align-items:flex-start;">' +
-        '<div class="ufa-board-avatar" style="margin-bottom:0;width:44px;height:44px;flex:0 0 44px;font-size:16px;">' +
-          ufaEsc(initials) + '</div>' +
-        '<div style="flex:1;min-width:0;">' +
-          '<div class="ufa-board-name" style="font-size:15px;">' + ufaEsc(a.name) + '</div>' +
-          '<div style="font-size:12px;color:#6B7D6B;margin-top:2px;">' +
-            ufaEsc([a.grad_year ? 'Class of ' + a.grad_year : '', a.ufa_role].filter(Boolean).join(' · ')) + '</div>' +
-        '</div>' +
-      '</div>' +
-      '<div style="margin-top:14px;">' +
-        '<div style="font-size:14px;font-weight:600;color:#1C2B1C;">' + ufaEsc(a.firm || '—') + '</div>' +
-        '<div style="font-size:13px;color:#3A4A3A;margin-top:2px;">' + ufaEsc(a.role || '') + '</div>' +
-        '<div style="font-size:12px;color:#6B7D6B;margin-top:4px;">' +
-          ufaEsc([a.industry, a.city].filter(Boolean).join(' · ')) + '</div>' +
-      '</div>' +
-      (a.open_to_chat
-        ? '<div style="margin-top:12px;"><span class="ufa-pill ufa-pill-green">Open to coffee chats</span></div>'
-        : '<div style="margin-top:12px;"><span class="ufa-pill ufa-pill-grey">Not taking chats</span></div>') +
-      (a.notes && ufaIsBoard()
-        ? '<div style="font-size:12px;color:#8A6216;background:#FBF0DC;border-radius:5px;padding:8px 10px;margin-top:10px;line-height:1.5;">' +
-          'Board note: ' + ufaEsc(a.notes) + '</div>' : '') +
-      '<div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;">' +
-        (a.email ? '<a class="ufa-btn-ghost ufa-btn-sm" style="text-decoration:none;" href="mailto:' + ufaEsc(a.email) + '">Email</a>' : '') +
-        (a.linkedin ? '<a class="ufa-btn-ghost ufa-btn-sm" style="text-decoration:none;" target="_blank" rel="noopener" href="' + ufaEsc(a.linkedin) + '">LinkedIn</a>' : '') +
-        (ufaIsBoard() ? '<button class="ufa-btn-ghost ufa-btn-sm ufa-btn-danger" onclick="deleteAlumni(\'' + a.id + '\')">Remove</button>' : '') +
-      '</div>' +
-    '</div>';
-  }).join('') + '</div>';
-}
-
-async function addAlumni() {
-  var name = (document.getElementById('al-name').value || '').trim();
-  if (!name) { ufaAlert('alumni-alert', 'err', 'A name is required.'); return; }
-  var row = {
-    name: name,
-    grad_year: (document.getElementById('al-grad').value || '').trim() || null,
-    firm: (document.getElementById('al-firm').value || '').trim() || null,
-    role: (document.getElementById('al-role').value || '').trim() || null,
-    industry: document.getElementById('al-ind-new').value || null,
-    city: (document.getElementById('al-city').value || '').trim() || null,
-    email: (document.getElementById('al-email').value || '').trim().toLowerCase() || null,
-    linkedin: (document.getElementById('al-linkedin').value || '').trim() || null,
-    ufa_role: (document.getElementById('al-ufarole').value || '').trim() || null,
-    notes: (document.getElementById('al-notes').value || '').trim() || null,
-    open_to_chat: document.getElementById('al-open').checked
-  };
-  var res = await sb.from('alumni').insert(row);
-  if (res.error) { ufaAlert('alumni-alert', 'err', 'Could not add: ' + res.error.message); return; }
-  ['al-name', 'al-grad', 'al-firm', 'al-role', 'al-city', 'al-email', 'al-linkedin', 'al-ufarole', 'al-notes']
-    .forEach(function (id) { var el = document.getElementById(id); if (el) el.value = ''; });
-  await loadAlumni();
-  ufaAlert('alumni-alert', 'ok', 'Added ' + name + '.');
-}
-
-async function deleteAlumni(id) {
-  if (!await ufaConfirm('Remove this alum from the directory?')) return;
-  await sb.from('alumni').delete().eq('id', id);
-  await loadAlumni();
-}
-
-/** Bulk import from a pasted CSV — faster than typing eighty alumni. */
-function handleAlumniCsv(files) {
-  if (!files || !files.length) return;
-  var reader = new FileReader();
-  reader.onload = async function () {
-    var rows = ufaParseCsv(String(reader.result));
-    if (rows.length < 2) { ufaAlert('alumni-alert', 'err', 'That file has no data rows.'); return; }
-    var h = rows[0];
-    var col = function (needles) { return ufaFindCol(h, needles); };
-    var iName = col(['name']), iFirm = col(['firm', 'company', 'employer']),
-        iRole = col(['role', 'title', 'position']), iGrad = col(['grad', 'class', 'year']),
-        iEmail = col(['email']), iLink = col(['linkedin', 'link']),
-        iCity = col(['city', 'location']), iInd = col(['industry', 'sector']);
-    if (iName === -1) { ufaAlert('alumni-alert', 'err', 'No name column found in that file.'); return; }
-
-    var payload = rows.slice(1).map(function (r) {
-      return {
-        name: String(r[iName] || '').trim(),
-        firm: iFirm > -1 ? String(r[iFirm] || '').trim() || null : null,
-        role: iRole > -1 ? String(r[iRole] || '').trim() || null : null,
-        grad_year: iGrad > -1 ? String(r[iGrad] || '').trim() || null : null,
-        email: iEmail > -1 ? String(r[iEmail] || '').trim().toLowerCase() || null : null,
-        linkedin: iLink > -1 ? String(r[iLink] || '').trim() || null : null,
-        city: iCity > -1 ? String(r[iCity] || '').trim() || null : null,
-        industry: iInd > -1 ? String(r[iInd] || '').trim() || null : null,
-        open_to_chat: true
-      };
-    }).filter(function (a) { return a.name; });
-
-    if (!payload.length) { ufaAlert('alumni-alert', 'err', 'No usable rows.'); return; }
-    if (!await ufaConfirm('Import ' + payload.length + ' alumni?')) return;
-
-    var res = await sb.from('alumni').insert(payload);
-    if (res.error) { ufaAlert('alumni-alert', 'err', 'Import failed: ' + res.error.message); return; }
-    await loadAlumni();
-    ufaAlert('alumni-alert', 'ok', 'Imported ' + payload.length + ' alumni.');
-  };
-  reader.readAsText(files[0]);
-}
-
-
 /* ══════════════════════════════════════════════════════════════════
    SHARED: publish / unpublish a feature to members
    ══════════════════════════════════════════════════════════════════ */
@@ -29252,7 +28615,7 @@ async function fdRemove(id) {
 })();
 </script>
 <!-- ═══════════ [JS-19] DEC 3 FIXES + ADMIN SETTINGS ═══════════
-     Later fixes, plus Admin → Settings (home page numbers, dues, term, applications, board page, people pages, logos). -->
+     Later fixes, plus Admin → Settings (dues, term, applications, board page, people pages, logos). -->
 <script id="ufa-fixes-dec3-js">
 /* Round 19: visible scroll track under the swipeable pills */
 (function () {
@@ -29359,7 +28722,6 @@ function ufaMockContinue(id) {
      terms       closed terms, newest last
      apps        per team: open flag, application link, reopening term
      dues        amounts, early deadline, Venmo handle
-     stats       the three home page numbers
      board       the public Executive Board cards
    Missing values fall back to what is written in the page, so the site
    keeps working if this row is empty or cannot be read.
@@ -31511,7 +30873,7 @@ html body #page-pay [hidden] { display: none !important; }
 html body #page-pay .pay-stripe .pay-plans { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 html body #page-pay .pay-stripe fieldset { margin-bottom: 16px; }
 html body #page-pay .pay-stripe .pay-first { margin: 0 0 12px; overflow-wrap: anywhere; }
-html body #page-pay .pay-alt { display: block; width: 100%; min-height: 46px; margin-top: 10px; border: 1px solid #2E4A2E; border-radius: 6px; background: transparent; color: #1C2B1C; font: 600 14px var(--font-body); cursor: pointer; }
+
 @media (max-width: 560px) { html body #page-pay .pay-stripe .pay-plans { grid-template-columns: minmax(0, 1fr); } html body #page-pay .pay-card.pay-stripe { padding: 20px 16px; } }
 
 /* ═════ Dues, access and reminder lists: soft motion ═════ */
@@ -31558,15 +30920,12 @@ html body #page-pay .pay-stripe .pay-go:active:not(:disabled) { transform: trans
 @keyframes ufaIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 
 /* ═════ Home path: the 75% sits beside the fork, no pill ═════ */
-html body .path-fork { position: relative; }
-html body .path-fork::before { height: 56px; }
-html body .path-fork::after { display: none; }
-html body .path-fork .path-proof { position: absolute; left: calc(50% + 16px); top: 12px; margin: 0; display: flex; align-items: baseline; gap: 8px; white-space: nowrap; font-size: 14px; color: #4A5A4A; }
-.path-proof strong { font: 600 28px/1 var(--font-display); color: #2E5A2E; }
-@media (max-width: 640px) {
-  html body .path-fork::before { position: absolute; left: 13px; top: 0; bottom: 0; height: auto; }
-  html body .path-fork .path-proof { position: static; flex-wrap: wrap; white-space: normal; line-height: 1.35; padding: 12px 0 2px 30px; }
-}
+
+
+
+
+
+
 
 /* ═════ Blog viewer: the whole page fits the screen; click it to read larger ═════ */
 @media (max-width: 340px) { html body .blog-lightbox-overlay .bl-bar a { padding: 0 6px; font-size: 12px; } }
@@ -31594,10 +30953,7 @@ html body.ufa-signed-in nav .nav-links > li > a.nav-cta, html body.ufa-signed-in
 html body.ufa-signed-in nav .nav-links > li > a.nav-cta.active { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 8px; }
 
 /* ═════ Home: photos arrive one after another, from the left ═════ */
-@media (prefers-reduced-motion: no-preference) {
-  html body .offer-col.reveal { translate: -36px 0; transition: opacity .6s ease, translate .7s cubic-bezier(.22,.61,.36,1); }
-  html body .offer-col.reveal.visible { translate: 0 0; transition-delay: calc(var(--rd, 0s) * 2.2); }
-}
+
 
 /* ═════ Home mission: a shorter band for the shorter statement ═════ */
 @media (min-width: 769px) {
@@ -31607,30 +30963,21 @@ html body.ufa-signed-in nav .nav-links > li > a.nav-cta.active { text-decoration
 }
 
 /* ═════ Home path: General Membership, then the fork ═════ */
-.path-root { text-align: center; padding: 0 12px 14px; }
-.path-root-title { margin: 0 0 6px; font: 500 28px/1.2 var(--font-display); color: var(--text-dark); }
-.path-root p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--text-muted); }
-.path-root a { margin-left: 6px; font-weight: 600; color: var(--green-accent); white-space: nowrap; }
-.path-stem { width: 2px; height: 22px; margin: 0 auto; background: var(--path-line); }
-@media (max-width: 640px) {
-  .path-root { text-align: left; padding: 0 0 12px; }
-  .path-root-title { font-size: 22px; }
-  .path-stem { margin: 0 0 0 13px; height: 16px; }
-}
-@media (min-width: 641px) {
-  html body .path-teams .path-card { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto 1fr; grid-template-areas: "photo" "head" "more"; }
-  html body .path-teams .path-head { margin-top: 16px; padding: 0 6px; }
-  html body .path-teams .path-more { padding: 0 6px 6px; }
-  html body .path-teams .path-title { font-size: 24px; }
-}
+
+
+
+
+
+
+
 
 /* ═════ Teams: the five skills, all in view ═════ */
-.iv-skills { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 28px 24px; margin: 40px 0 36px; }
-.iv-skills > div { border-top: 2px solid var(--green-accent); padding-top: 14px; }
-.iv-skills dt { font: 600 15.5px/1.35 var(--font-body); color: var(--text-dark); }
-.iv-skills dd { margin: 6px 0 0; font-size: 14px; line-height: 1.55; color: var(--text-muted); }
-@media (max-width: 900px) { .iv-skills { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 520px) { .iv-skills { grid-template-columns: minmax(0, 1fr); gap: 18px; } }
+
+
+
+
+
+
 
 /* ═════ Instagram captions ═════ */
 html body .insta-meta { flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 6px; }
@@ -31679,35 +31026,35 @@ html body .p1 .lbp3-name { font-size: 14px; }
 @media (max-width: 860px) { html body #leaderboard-all, html body #leaderboard-tier { height: 372px !important; } }
 
 /* ═════ Analyst Program: a rising line ═════ */
-html body .analyst-steps-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border: 0; padding: 26px 0 34px; }
-html body .analyst-steps-grid > div { position: relative; display: flex; flex-direction: column; padding-right: 36px; }
-html body .analyst-steps-grid > div.s1 { padding-top: 172px; }
-html body .analyst-steps-grid > div.s2 { padding-top: 128px; }
-html body .analyst-steps-grid > div.s3 { padding-top: 84px; padding-right: 0; }
-.rl-seg { position: absolute; top: 0; left: 0; width: 100%; height: 200px; overflow: visible; pointer-events: none; }
-.rl-line { fill: none; stroke: #3D6B3D; stroke-width: 2.5; vector-effect: non-scaling-stroke; stroke-linecap: round; }
-.rl-area { stroke: none; }
-.rl-dot { position: absolute; left: -7px; width: 14px; height: 14px; box-sizing: border-box; border-radius: 50%; background: #FCFCFC; border: 3px solid #1C2B1C; }
-.s1 .rl-dot { top: 143px; } .s2 .rl-dot { top: 99px; } .s3 .rl-dot { top: 55px; }
+
+
+
+
+
+
+
+
+
+  
 .s3::after { content: ""; position: absolute; top: 13px; right: -3px; width: 9px; height: 9px; border: solid #3D6B3D; border-width: 2.5px 2.5px 0 0; transform: rotate(40deg); }
-html body .analyst-steps-grid .as-num { font: italic 500 17px var(--font-display); color: var(--green-accent); margin-bottom: 4px; }
-html body .analyst-steps-grid h3 { font: 500 23px var(--font-display); color: var(--text-dark); margin: 0 0 8px; }
-html body .analyst-steps-grid p { font-size: 15px; line-height: 1.65; color: var(--text-muted); margin: 0 0 16px; min-height: 3.3em; }
-html body .analyst-steps-grid ul { list-style: none; margin: 0; padding: 0; }
-html body .analyst-steps-grid li { font-size: 14px; font-weight: 500; color: var(--text-dark); padding: 9px 0; border-top: 1px solid var(--border); }
+
+
+
+
+
 /* Stacked: the line runs down the left side */
 @media (max-width: 900px) {
-  html body .analyst-steps-grid { grid-template-columns: minmax(0, 1fr); padding: 26px 0 28px; }
-  html body .analyst-steps-grid > div.rl-step { padding: 0 0 30px 32px; }
-  html body .analyst-steps-grid > div.rl-step::before { content: ""; position: absolute; left: 6px; top: 8px; bottom: -8px; width: 2px; background: #3D6B3D; }
-  html body .analyst-steps-grid > div.s3 { padding-bottom: 0; }
-  html body .analyst-steps-grid > div.s3::before { bottom: 0; background: linear-gradient(#3D6B3D 60%, rgba(61,107,61,0)); }
-  .rl-seg, .s3::after { display: none; }
-  .rl-step .rl-dot, .s1 .rl-dot, .s2 .rl-dot, .s3 .rl-dot { top: 5px; left: 0; z-index: 1; }
-  html body .analyst-steps-grid p { min-height: 0; }
+  
+  
+  
+  
+  
+   .s3::after { display: none; }
+  
+  
 }
 
-html body .analyst-steps-grid .as-num, html body .lbp3-step, html body .step-v, html body .seal-count { font-variant-numeric: lining-nums; }
+ html body .lbp3-step, html body .step-v, html body .seal-count { font-variant-numeric: lining-nums; }
 
 /* ═════ Events ═════ */
 
@@ -31801,18 +31148,12 @@ html body .nudge-foot button:hover { color: #1C2B1C; text-decoration: underline;
 /* ═════ Dec 25: home photo, path diagram, blog and contact motion ═════ */
 html body #page-home .hero .hero-img { filter: brightness(.86) contrast(1.12) saturate(1.12); }
 html body #page-home .section-subtitle:has(+ .path) { margin-bottom: 14px !important; }
-html body #page-home .path-root { box-sizing: border-box; max-width: 780px; margin: 0 auto; padding: 16px 24px; background: #FCFCFC; border: 1px solid var(--border); border-radius: 12px; text-align: center; }
-@media (min-width: 641px) {
-  html body #page-home .path-teams .path-card { padding: 0; overflow: hidden; }
-  html body #page-home .path-teams .path-photo { border-radius: 0; }
-  html body #page-home .path-teams .path-photo img { display: block; width: 100%; }
-  html body #page-home .path-teams .path-head { margin-top: 18px; padding: 0 22px; }
-  html body #page-home .path-teams .path-more { padding: 0 22px 20px; }
-}
-@media (max-width: 640px) { html body #page-home .path-root { text-align: left; padding: 14px 16px; } }
+
+
+
 @media (min-width: 1280px) {
   html body #page-home .path { margin-top: -104px; }
-  html body #page-home .path-root { max-width: 480px; padding: 14px 20px; }
+  
 }
 /* Signed in, Join stays green; Portal stays plain */
 html body.ufa-signed-in:not(#u) nav .nav-links > li > a.nav-cta[href="/join"], html body.ufa-signed-in:not(#u) nav a.nav-join-m[href="/join"] { background: var(--green-light) !important; color: #fff !important; }
@@ -31825,33 +31166,25 @@ html body .blog-feed .blog-row.reveal:nth-child(even) { transition-delay: .09s, 
 html body:not(#u):not(#v) #page-contact .contact-form-area.reveal { transition-delay: .6s !important; }
 
 /* ═════ Dec 25 round 2: direct apply, scrolling offer, skill tabs, join, portal ═════ */
-html body .path-fork .path-proof--or { left: auto; right: calc(50% + 16px); }
-@media (max-width: 640px) { html body .path-fork .path-proof--or { padding-bottom: 0; } html body .path-fork .path-proof--or + .path-proof { padding-top: 4px; } }
 
-.ofs-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: 1fr auto auto auto 1fr; column-gap: 56px; max-width: 1180px; margin: 0 auto; }
-.ofs-item { grid-column: 1; grid-row: calc(var(--i) + 2); display: block; position: relative; width: 100%; text-align: left; background: none; border: 0; border-top: 1px solid var(--border); padding: 22px 0 22px 22px; cursor: pointer; font-family: var(--font-body); color: #66736A; }
-.ofs-item:nth-of-type(3) { border-bottom: 1px solid var(--border); }
-.ofs-item.on { color: var(--text-dark); }
-.ofs-item.on::before { content: ''; position: absolute; left: 0; top: 22px; bottom: 22px; width: 3px; background: var(--text-dark); }
-.ofs-t { display: block; font: 500 25px/1.25 var(--font-display); }
-.ofs-b { display: none; margin-top: 8px; font-size: 15.5px; line-height: 1.65; color: var(--text-mid); }
-.ofs-item.on .ofs-b { display: block; }
-.ofs-img { grid-column: 2; grid-row: 1 / -1; align-self: center; display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 14px; opacity: 0; transition: opacity .35s ease; }
-.ofs-img.on { opacity: 1; }
-html body .ofs.pinned { height: 170vh; }
-.ofs.pinned .ofs-pin { position: sticky; top: var(--ofs-top, 64px); height: calc(100vh - var(--ofs-top, 64px)); display: flex; align-items: center; }
-.ofs.pinned .ofs-grid { width: 100%; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); max-width: min(1500px, calc((100vh - 64px) * 1.25 + 440px)); }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 /* sticky needs no clipping or transform above it */
 html body:not(#u) #page-home:has(.ofs.pinned), html body:not(#u) #page-home section:has(> .ofs.pinned) { overflow: visible !important; transform: none !important; }
-@media (max-width: 800px) {
-  .ofs-grid { display: flex; flex-direction: column; }
-  .ofs-img { order: -1; }
-  .ofs-img:not(.on) { display: none; }
-  .ofs-item { padding: 14px 0 14px 16px; }
-  .ofs-item.on::before { top: 14px; bottom: 14px; }
-  .ofs-t { font-size: 20px; }
-  .ofs-img { margin-bottom: 16px; }
-}
+
 
 .sk { margin: 40px 0 36px; }
 .sk-tabs { display: flex; flex-wrap: wrap; gap: 12px 30px; }
@@ -31874,17 +31207,12 @@ html body:not(#u) #page-portal #checkin-history-grid { gap: 0 !important; backgr
 html body:not(#u) #page-portal #checkin-history-grid > div { background: none !important; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; }
 html body:not(#u) #page-portal #checkin-history-grid > div + div { border-left: 1px solid var(--border) !important; }
 @media (max-width: 800px) { html body:not(#u) #page-portal #checkin-history-grid > div + div { border-left: 0 !important; border-top: 1px solid var(--border) !important; } }
-.ofs-img:not(.on) { visibility: hidden; }
+
 html body:not(#u) #page-join .join-programs > .membership-card > :not(.join-photo) { align-self: flex-start !important; }
 /* Path: no white outline; team text sits open on the page */
-html body:not(#u) #page-home .path-root { border: 0 !important; background: #FCFCFC !important; box-shadow: 0 10px 30px -14px rgba(28,43,28,.22); }
-html body:not(#u) #page-home .path-teams .path-card { border: 0 !important; box-shadow: none !important; }
-@media (min-width: 641px) {
-  html body:not(#u) #page-home .path-teams .path-card { background: none !important; overflow: visible !important; }
-  html body:not(#u) #page-home .path-teams .path-photo { border-radius: 12px !important; overflow: hidden; }
-  html body:not(#u) #page-home .path-teams .path-head { padding: 0 !important; }
-  html body:not(#u) #page-home .path-teams .path-more { padding: 0 0 12px !important; }
-}
+
+
+
 </style>
 <script id="ufa-nudge-js">
 /* ── "Is your profile up to date?" ──
@@ -32068,9 +31396,9 @@ function ufaNudgeOpen(state) {
 #tab-analysts .anx.pin .anx-step:not(.on) h3{color:rgba(255,255,255,.5)!important}
 #tab-analysts .anx.pin .anx-step:not(.on) p{display:none}
 #tab-analysts .anx-apply{margin-bottom:18px}#tab-analysts .anx-apply a{color:#fff!important}
-#tab-analysts .anx-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;border-top:1px solid rgba(255,255,255,.18);padding-top:16px}
-#tab-analysts .anx-facts b{display:block;font:500 28px var(--font-display)}
-#tab-analysts .anx-facts span{font-size:12.5px;line-height:1.5;display:block;color:rgba(255,255,255,.72)}
+
+
+
 #tab-analysts .anx-r{display:flex;flex-direction:column;gap:4px;justify-content:center}
 #tab-analysts .anx-r img{display:block;width:100%;height:auto}
 #tab-analysts .anx-comp{margin-bottom:36px}
@@ -32125,7 +31453,7 @@ html body #learn-guide-tabs .fx-seg button[aria-selected="true"]{color:var(--tex
 #tab-analysts .anx-in{padding:18px 30px}#tab-analysts .anx h2.section-title{font-size:32px!important;margin:6px 0 6px!important}
 #tab-analysts .anx-intro{font-size:14px;line-height:1.55}#tab-analysts .anx-steps{margin:10px 0}#tab-analysts .anx-step{padding:8px 0}
 #tab-analysts .anx-step h3{font-size:19px}#tab-analysts .anx-step p{font-size:13.5px}#tab-analysts .anx-apply{margin-bottom:8px}
-#tab-analysts .anx-facts{padding-top:10px}#tab-analysts .anx-facts b{font-size:22px}
+
 }
 </style>
 <style>
@@ -32145,8 +31473,7 @@ html body:not(#u) #faq-grid,html body:not(#u) #faq-grid .faq-col{border-top:0!im
 html body:not(#u) #faq-grid .faq-item,html body:not(#u) #faq-grid .faq-item.open{background:none!important;box-shadow:none!important}
 html body:not(#u) #faq-grid .faq-q,html body:not(#u) #faq-grid .faq-a-inner{padding-left:4px!important}
 html body:not(#u) #faq-grid .faq-item.reveal{transition-duration:.3s!important;transition-delay:0s!important}
-html body:not(#u) .sk-tabs button,html body:not(#u) .sk-tabs button:hover,html body:not(#u) .sk-tabs button:focus,html body:not(#u) .sk-tabs button:active,
-html body:not(#u) .ofs-item,html body:not(#u) .ofs-item:hover{background:none!important;box-shadow:none!important;transform:none!important;translate:none!important;filter:none!important;text-shadow:none!important}
+html body:not(#u) .sk-tabs button,html body:not(#u) .sk-tabs button:hover,html body:not(#u) .sk-tabs button:focus,html body:not(#u) .sk-tabs button:active{background:none!important;box-shadow:none!important;transform:none!important;translate:none!important;filter:none!important;text-shadow:none!important}
 html body:not(#u) .sk-tabs button:hover{color:var(--text-dark)!important}
 /* quicker entrances */
 html body:not(#u):not(#v) .reveal:not(h1,h2,h3,.section-title,.hero-title,.insta-card){transition-duration:.3s!important}
@@ -32162,7 +31489,7 @@ html body:not(#u) #page-home .hero .hero-btns{animation-delay:.45s;animation-dur
 /* Dec 25 round 6 */
 .off3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px;margin-top:8px}
 .off3-col{display:flex;flex-direction:column;color:inherit;text-decoration:none}
-.off3-go{margin-top:14px;align-self:flex-start;font:500 14px var(--font-body);color:var(--green-accent);border-bottom:1px solid currentColor}
+
 .off3 img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:center 40%;border-radius:14px}
 .off3 h3{font:500 23px/1.3 var(--font-display);color:var(--text-dark);margin:18px 0 8px}
 .off3 p{font-size:15px;line-height:1.7;color:var(--text-mid);margin:0}
@@ -32242,8 +31569,8 @@ html body .rtl.visible .rtl-s2{animation-delay:.14s}html body .rtl.visible .rtl-
 }
 html body:not(#u) .off3-col h3{transition:color .2s ease}
 html body:not(#u) .off3-col:hover h3{color:var(--green-accent)}
-html body:not(#u) .off3-go{transition:border-bottom-width .15s ease}
-html body:not(#u) .off3-col:hover .off3-go{border-bottom-width:2px}
+
+
 html body:not(#u) a.board-name:hover{text-decoration:underline;text-underline-offset:4px}
 </style>
 <script>
@@ -32486,12 +31813,8 @@ html body .photo-strip { gap: 0 !important; border-radius: 8px; overflow: hidden
 html body .photo-strip-img { border-radius: 0 !important; }
 /* 3. "A network that opens doors": zoom in so the faces sit higher and larger.
       The span is a clipping box, because scaling a bare img spills past its corners. */
-html body .off3-shot { display: block; width: 100%; aspect-ratio: 16 / 10; border-radius: 14px; overflow: hidden; }
-html body .off3-shot img {
-  aspect-ratio: auto !important; width: 100%; height: 100%; object-fit: cover;
-  object-position: center 42%; border-radius: 0 !important;
-  transform: scale(1.28); transform-origin: center 38%;
-}
+
+
 /* 4. Why UFA hero was cropping the tops of heads on wide screens. */
 html body .why-hero { --y0: .05; }
 /* 5. Teams hero: far enough up to show all three cheques, not so far that
@@ -32619,8 +31942,8 @@ html body .prog-note {
 html body .prog-note a { font-weight: 600; text-decoration: none; }
 html body .prog-note a:hover { text-decoration: underline; text-underline-offset: 3px; }
 /* Socials now sit under the sponsor, so give them room in that column. */
-html body footer .footer-socials-row { margin: 4px 0 22px; }
-html body footer .footer-socials-row .social-links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 0 !important; }
+
+
 </style>
 <style id="ufa-dec26-p6">/* Dec 26 (pass 6) */
 /* Admin, Dues and Venmo: on iPad the date box ignored its width and ran under Venmo. */
@@ -32708,7 +32031,7 @@ html body:not(#u) #fam-admin-body .fam-fold.open .fam-body{display:block}
 /* Sign-in links answer the pointer too */
 @media(hover:hover){html body:not(#u) #page-portal a[href="#"][onclick^="show"]:hover{color:#1C2B1C!important;text-decoration-thickness:2px!important}}
 /* Milestones: seals never tilt or wiggle */
-html body:not(#u) .seal svg,html body:not(#u) .seal:hover svg,html body:not(#u) .seal.on svg,html body:not(#u) .seal.on:hover svg{animation:none!important;rotate:none!important}
+html body:not(#u) .seal.on:not(:hover) svg{animation:none!important}
 </style>
 <script id="ufa-dec26-p7-js">
 document.addEventListener('click',function(e){
@@ -32807,7 +32130,7 @@ html body:not(#u):not(#v) .sk-slot>p{margin:0;padding:0 36px 18px 0!important;fo
 /* Every group photo: [left, top (just above the heads), right, lowest part worth showing], as fractions of the photo.
    OWN = the photo box takes the shape of that rectangle, so nothing extra (floor, ceiling, table) is shown. */
 var L=[
- ['why-ufa-volleyball',[.265,.365,.735,.715],1],
+ ['why-ufa-volleyball',[.265,.335,.735,.69],1],
  ['home-board-dinner-2',[0,.25,1,.965],1],
  ['consulting-split',[.04,0,.875,.85],1],
  ['consulting-poolhall',[.085,0,.975,.74],1],
@@ -32873,7 +32196,7 @@ var R=[
  ['#tab-investment .iv-row:has(img[src*="research-report-cover"])','img[src*="research-report-cover"]',null],
  ['#tab-consulting .two-col','img.consult-header-photo',[.045,.065,.86,.76],2.4],
  ['#tab-consulting .iv-social','img',[.085,0,.975,.66],2.9,2.8],
- ['#page-why-ufa .why-intro','.why-photo img',[.27,.37,.73,.715],2.9],
+ ['#page-why-ufa .why-intro','.why-photo img',[.27,.34,.73,.69],2.9],
  ['#page-about .story-grid','img.about-dinner-photo',[0,.25,1,.965],1.85,1.6]
 ];
 var G=56,MIN=1000;
@@ -33590,22 +32913,44 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 </script>
 <style id="ufa-dec28">
+/* Pay: card matches the white payment form */
+html body:not(#u):not(#v) #page-pay .pay-card.pay-stripe,html body:not(#u):not(#v) #page-pay .pay-stripe .pay-embed{background:#FFFFFF!important}
+/* FAQ: small lift so it reads as clickable */
+html body #page-join #faq-grid .faq-q{cursor:pointer;transition:translate .2s ease,color .2s ease}
+@media(hover:hover){html body:not(#u):not(#v):not(#w) #page-join #faq-grid .faq-item .faq-q:hover{translate:0 -3px}
+html body:not(#u):not(#v):not(#w) #page-join #faq-grid .faq-item .faq-q:hover,html body:not(#u):not(#v):not(#w) #page-join #faq-grid .faq-item .faq-q:hover *{color:var(--green-accent)!important}}
+
 /* Portal */
 html body:not(#u) #page-portal .ovs-place .ovs-suf{font-size:.5em;margin-left:1px}
 html body:not(#u):not(#v):not(#w) #page-portal .res-cred{padding:0!important;min-width:210px}
 html body:not(#u):not(#v):not(#w) #page-portal .res-cred>div:first-child{flex:1 1 auto;text-align:center;padding:10px 12px}
-/* Recruiting resources: guided start */
-#res-guide{margin:0 0 18px}
-#res-guide h3{margin:0 0 4px;font:500 22px var(--font-display);color:#1C2B1C}
-#res-guide p{margin:0 0 14px;font-size:14px;color:#6B7D6B}
-#res-guide .rg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
-html body:not(#u) #res-guide button.rg-opt{display:block;text-align:left;background:#FCFCFC;border:1px solid rgba(46,74,46,.16);border-radius:12px;padding:16px 18px;cursor:pointer;font-family:var(--font-body);color:#1C2B1C;box-shadow:none}
-html body:not(#u) #res-guide button.rg-opt:hover{border-color:#3D6B3D;background:#F3F8F3}
-#res-guide .rg-opt b{display:block;font-size:15px;font-weight:600;margin-bottom:3px}
-#res-guide .rg-opt span{font-size:13px;color:#6B7D6B;line-height:1.45}
-html body:not(#u) #res-guide button.rg-back{background:none;border:0;padding:0;margin:0 0 10px;min-height:32px;cursor:pointer;font:600 14px var(--font-body);color:#3D6B3D;box-shadow:none;transform:none}
-html body:not(#u) #resources-filter,html body:not(#u) #ib-submenu{display:none!important}
-html body:not(#u) .rg-wait #resources-grid,html body:not(#u) .rg-wait #res-count,html body:not(#u) .rg-wait #resources-loading{display:none!important}
+/* Recruiting resources: quiz popup */
+html body:not(#u):not(#v) .rq-start{display:inline-flex;align-items:center;gap:6px;margin:0 0 14px;padding:11px 18px;min-height:42px;border-radius:99px;border:0;background:#2E4A2E;color:#fff;font:600 14px var(--font-body);cursor:pointer;box-shadow:none}
+html body:not(#u):not(#v) .rq-start:hover{background:#3D6B3D}
+#rq{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(20,30,20,.55)}
+#rq[hidden]{display:none}
+#rq .rq-box{width:min(520px,100%);max-height:calc(100dvh - 32px);overflow-y:auto;background:#FCFCFC;border-radius:16px;padding:22px;box-shadow:0 24px 60px -20px rgba(10,20,10,.5);font-family:var(--font-body);color:#1C2B1C}
+#rq .rq-head{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:12.5px;color:#6B7D6B}
+#rq h3{margin:10px 0 16px;font:500 22px var(--font-display);line-height:1.3}
+html body:not(#u):not(#v) #rq button{box-shadow:none;transform:none;cursor:pointer;font-family:var(--font-body)}
+html body:not(#u):not(#v) #rq .rq-opt{display:block;width:100%;text-align:left;margin:0 0 9px;padding:13px 16px;border-radius:12px;border:1px solid rgba(46,74,46,.2);background:#FCFCFC;color:#1C2B1C;font-size:15px;font-weight:500}
+html body:not(#u):not(#v) #rq .rq-opt:hover{border-color:#3D6B3D;background:#F3F8F3}
+html body:not(#u):not(#v) #rq .rq-link{background:none;border:0;padding:4px 0;min-height:32px;color:#3D6B3D;font-size:14px;font-weight:600}
+#rq .rq-pick{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid rgba(46,74,46,.14)}
+#rq .rq-pick b{display:block;font-size:15px;font-weight:600}
+#rq .rq-pick small{display:block;font-size:13px;color:#6B7D6B;line-height:1.45}
+html body:not(#u):not(#v) #rq .rq-get{flex:none;padding:9px 16px;min-height:38px;border-radius:99px;border:0;background:#2E4A2E;color:#fff;font-size:13px;font-weight:600}
+/* Home: placement logo carousel */
+#page-home .logo-run{padding-top:44px!important;padding-bottom:44px!important;background:#F5F4EF}
+html body:not(#u) #page-home .logo-run .section-title{margin-bottom:26px}
+.logo-run .lr-mask{overflow:hidden;background:#F5F4EF;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.logo-run .lr-track{display:flex;width:max-content;background:#F5F4EF;animation:lrRun 70s linear infinite}
+.logo-run .lr-track:hover{animation-play-state:paused}
+.logo-run img{width:150px;height:46px;object-fit:contain;margin-right:64px;filter:grayscale(1);opacity:.72;mix-blend-mode:multiply;transition:filter .25s,opacity .25s}
+.logo-run img:hover{filter:none;opacity:1}
+@keyframes lrRun{to{transform:translateX(-50%)}}
+@media(max-width:700px){.logo-run img{width:104px;height:32px;margin-right:38px}.logo-run .lr-track{animation-duration:55s}}
+@media(prefers-reduced-motion:reduce){.logo-run .lr-track{animation:none;flex-wrap:wrap;width:auto;justify-content:center;row-gap:18px}.logo-run img[aria-hidden]{display:none}}
 /* Attendance: pick by event */
 #att-events{margin:0 0 14px}
 #att-events .ae-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
@@ -33636,11 +32981,6 @@ html body:not(#u):not(#v):not(#w) .prog-item:hover h3{text-decoration:none!impor
 html body:not(#u):not(#v):not(#w) .prog-item:hover .prog-name{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 html body:not(#u):not(#v):not(#w) #page-join #faq-grid :is(.faq-list,.faq-col,.faq-item,.faq-item.open,.faq-q){border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;outline-offset:2px}
 html body:not(#u):not(#v):not(#w) #page-join #faq-grid :is(.faq-q,.faq-a-inner){padding-left:4px!important}
-html body #tab-analysts .anx .anx-facts{display:block;margin:0 0 22px;flex:none}
-html body #tab-analysts .anx .anx-facts>div{display:flex;align-items:center;gap:18px}
-html body:not(#u) #tab-analysts .anx .anx-facts b{font-size:44px;line-height:1}
-html body:not(#u) #tab-analysts .anx .anx-facts span{font-size:14px;max-width:260px}
-@media (min-width:900px){html body:not(#u):not(#v):not(#w) #tab-analysts .anx .anx-facts{padding:18px 0 4px}}
 </style>
 <script id="ufa-dec28-js">
 (function(){
@@ -33686,27 +33026,84 @@ html body:not(#u) #tab-analysts .anx .anx-facts span{font-size:14px;max-width:26
   var tab=document.getElementById('ptab-content-leaderboard');
   if(tab) new MutationObserver(later).observe(tab,{childList:true,subtree:true,attributes:true,attributeFilter:['style']});
 
-  /* Recruiting resources: ask what they need first */
-  var bar=document.getElementById('resources-filter'), grid=document.getElementById('resources-grid'), search=document.getElementById('res-search');
-  if(bar&&grid){
-    var host=grid.parentNode, g=document.createElement('div'); g.id='res-guide';
-    var tool=host.querySelector('.res-toolbar'); host.insertBefore(g,tool||bar); host.classList.add('rg-wait');
-    var TOP=[['Fix my resume','Templates and checklists','resume'],['Prep for interviews','Question banks and fit prep','recruiting'],['Learn investment banking','Accounting, valuation, DCF, LBO','>ib'],['Practice consulting cases','Casebooks and frameworks','consulting'],['Explore PE or hedge funds','Interview questions and guides','>buy']];
-    var SUB={'>ib':['How deep do you want to go?',[['Full walkthroughs','Topic by topic, from the basics','ib-long'],['Quick review','Short cheat sheets before an interview','ib-short'],['Outside guides','Free material from other sites','ib-other']]],'>buy':['Which one?',[['Private equity','Guides and interview questions','pe'],['Hedge funds','Interview questions with answers','hf']]]};
-    var opts=function(a){return '<div class="rg-grid">'+a.map(function(o){return '<button type="button" class="rg-opt" data-go="'+o[2]+'"><b>'+o[0]+'</b><span>'+o[1]+'</span></button>';}).join('')+'</div>';};
-    var home=function(){g.innerHTML='<h3>What are you looking for?</h3><p>Pick one to see only what you need, or search below</p>'+opts(TOP);host.classList.add('rg-wait');};
-    g.addEventListener('click',function(e){
-      var b=e.target.closest('button'); if(!b) return; e.stopPropagation();
-      var go=b.getAttribute('data-go');
-      if(!go){ if(search) search.value=''; home(); return; }
-      if(SUB[go]){ g.innerHTML='<button type="button" class="rg-back">← Start over</button><h3>'+SUB[go][0]+'</h3>'+opts(SUB[go][1]); return; }
-      var name=b.querySelector('b').textContent;
-      filterResources(go); host.classList.remove('rg-wait');
-      g.innerHTML='<button type="button" class="rg-back">← Start over</button><h3>'+name+'</h3>';
+  /* Home: logo carousel, built from the Why UFA placement wall so the two always match */
+  (function(){
+    var sec=document.getElementById('logo-run'), track=document.getElementById('lr-track'), last='';
+    var src=document.getElementById('page-why-ufa');
+    if(!sec||!track||!src) return;
+    /* Board and President only for now. To publish for everyone, use: sec.hidden=!track.children.length */
+    function gate(){var off=!(track.children.length&&typeof ufaIsBoard==='function'&&ufaIsBoard()); if(sec.hidden!==off) sec.hidden=off;}
+    setInterval(gate,800);
+    function build(){
+      var seen={}, list=[];
+      [].forEach.call(src.querySelectorAll('img.placement-logo-img'),function(i){var u=i.getAttribute('src'); if(u&&!seen[u]){seen[u]=1;list.push([u,i.alt]);}});
+      var sig=list.map(function(x){return x[0];}).join();
+      if(sig===last) return; last=sig;
+      var run=function(copy){return list.map(function(x){return '<img src="'+ufaEsc(x[0])+'" alt="'+(copy?'':ufaEsc(x[1].split(' placement')[0]))+'"'+(copy?' aria-hidden="true"':'')+'>';}).join('');};
+      track.innerHTML=run(false)+run(true); gate();
+    }
+    new MutationObserver(build).observe(src,{childList:true,subtree:true,attributes:true,attributeFilter:['src']});
+    build();
+  })();
+
+  /* Recruiting resources: "Don't know where to start?" quiz */
+  (function(){
+    var bar=document.getElementById('resources-filter');
+    if(!bar) return;
+    var host=bar.parentNode, tool=host.querySelector('.res-toolbar');
+    var start=document.createElement('button'); start.type='button'; start.className='rq-start'; start.textContent='Don’t know where to start?';
+    host.insertBefore(start,tool||bar);
+    var Q=[['What year are you?',[['Freshman','fr'],['Sophomore','so'],['Junior','jr'],['Senior','sr']]],
+      ['Where are you in recruiting?',[['Just exploring','explore'],['Applying this semester','apply'],['Interviewing soon','interview']]],
+      ['What are you aiming for?',[['Investment banking','ib'],['Consulting','con'],['Private equity','pe'],['Hedge fund','hf'],['Not sure yet','open']]],
+      ['How in depth do you want to go?',[['Quick overview','quick'],['Solid prep','solid'],['Deep technical','deep']]],
+      ['How much time do you have?',[['A few days','days'],['A few weeks','weeks'],['A semester','term']]]];
+    var PLAN={ib:{quick:['Short Accounting','Short Valuation','Short DCF'],solid:['Core Concepts','Accounting','Valuation & DCF'],deep:['Valuation & DCF','LBO Models','M&A & Merger Models']},
+      con:{quick:['IGotAnOffer Cases','HBS Consulting Guide'],solid:['HBS Consulting Guide','Darden Casebook 2024-25','IGotAnOffer Cases'],deep:['Darden Casebook 2024-25','NYU Stern Casebook 2024','Wharton Casebook 2010']},
+      pe:{quick:['WSP PE Interview Guide','WSO PE Q&A'],solid:['M&I PE Guide','WSO PE Q&A','WSP PE Interview Guide'],deep:['LBO Models','M&I PE Guide','WSO PE Q&A']},
+      hf:{quick:['WSO HF Q&A','Short Valuation','Short DCF'],solid:['WSO HF Q&A','Valuation & DCF','EV & Multiples'],deep:['WSO HF Q&A','Advanced Valuation','Advanced Accounting']},
+      open:{quick:['Core Concepts','HBS Consulting Guide','Banking at Michigan'],solid:['Core Concepts','Banking at Michigan','HBS Consulting Guide'],deep:['Core Concepts','Valuation & DCF','Darden Casebook 2024-25']}};
+    function picks(a){
+      var year=a[0], stage=a[1], aim=a[2], depth=a[3], time=a[4];
+      if(time==='days'&&depth==='deep') depth='solid';
+      var names=[], add=function(n){if(names.indexOf(n)<0&&names.length<5) names.push(n);};
+      if(stage!=='interview') add(aim==='ib'&&(year==='jr'||year==='sr')?'WSO IB Resume Template':'McCombs Resume');
+      PLAN[aim][depth].forEach(add);
+      if(stage==='interview'){ if(aim==='ib') add('BIWS 400 Questions'); add('BIWS Fit Guide'); }
+      else if(time==='term'&&aim==='ib') add(depth==='deep'?'Bank-Specific Questions':'BIWS 400 Questions');
+      else if(year==='fr'&&aim==='ib') add('Banking at Michigan');
+      return names.map(function(n){return RESOURCES.filter(function(r){return r.name===n;})[0];}).filter(Boolean);
+    }
+    var box=document.createElement('div'); box.id='rq'; box.hidden=true;
+    box.innerHTML='<div class="rq-box" role="dialog" aria-modal="true" aria-label="Find where to start"></div>';
+    document.body.appendChild(box);
+    var card=box.firstChild, ans=[], was='';
+    function draw(){
+      var n=ans.length, head=function(t){return '<div class="rq-head"><span>'+t+'</span><button type="button" class="rq-link" data-x="close">Close</button></div>';};
+      if(n<Q.length){
+        card.innerHTML=head('Question '+(n+1)+' of '+Q.length)+'<h3>'+Q[n][0]+'</h3>'+Q[n][1].map(function(o){return '<button type="button" class="rq-opt" data-v="'+o[1]+'">'+o[0]+'</button>';}).join('')+(n?'<button type="button" class="rq-link" data-x="back">← Back</button>':'');
+      } else {
+        card.innerHTML=head('Your results')+'<h3>Start here, in this order</h3>'+picks(ans).map(function(r){
+          return '<div class="rq-pick"><div><b>'+ufaEsc(r.name)+'</b><small>'+ufaEsc(r.desc)+'</small></div><button type="button" class="rq-get" data-i="'+RESOURCES.indexOf(r)+'">'+(r.type==='link'||r.type==='pdf-link'?'Open':'Download')+'</button></div>';
+        }).join('')+'<button type="button" class="rq-link" data-x="again">Start over</button>';
+      }
+      var f=card.querySelector('.rq-opt,.rq-get'); if(f) f.focus({preventScroll:true});
+    }
+    function close(){box.hidden=true;document.body.style.overflow=was;start.focus({preventScroll:true});}
+    start.addEventListener('click',function(){ans=[];was=document.body.style.overflow;document.body.style.overflow='hidden';box.hidden=false;draw();});
+    box.addEventListener('click',function(e){
+      e.stopPropagation();
+      if(e.target===box) return close();
+      var b=e.target.closest('button'); if(!b) return;
+      var x=b.getAttribute('data-x');
+      if(x==='close') return close();
+      if(x==='back'){ans.pop();return draw();}
+      if(x==='again'){ans=[];return draw();}
+      if(b.hasAttribute('data-i')) return resOpen(+b.getAttribute('data-i'));
+      ans.push(b.getAttribute('data-v')); draw();
     });
-    if(search) search.addEventListener('input',function(){ if(search.value.trim()){host.classList.remove('rg-wait');} else if(g.querySelector('.rg-grid')){host.classList.add('rg-wait');} });
-    home();
-  }
+    addEventListener('keydown',function(e){if(e.key==='Escape'&&!box.hidden) close();});
+  })();
 
   /* Attendance: choose General Meetings or Analyst Sessions, then an event */
   var group='', picked='';
