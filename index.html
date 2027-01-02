@@ -8398,7 +8398,7 @@ html body #analytics-by-event, html body #analytics-by-role { max-height: 580px;
   <div class="section" style="max-width:820px;margin:0 auto;">
     <div class="section-tag keep-tag">Legal</div>
     <h1 class="legal-title">Privacy Policy</h1>
-    <p class="legal-updated">Last updated: November 2026</p>
+    <p class="legal-updated">Last updated: January 2027</p>
 
     <p class="legal-p">The University Finance Association ("UFA," "we," "us") is a student organization at
     The University of Texas at Austin. This policy explains what we collect through texasufa.org, why,
@@ -8410,7 +8410,7 @@ html body #analytics-by-event, html body #analytics-by-role { max-height: 580px;
     <p class="legal-p">We use Google Analytics, which collects standard usage data such as pages viewed,
     approximate location derived from your IP address, referring site, and device and browser type. We use
     this only to understand which pages people find useful. We do not try to identify individual visitors
-    from it.</p>
+    from it. We also keep our own record of which pages and tabs are opened and which buttons and links are clicked, tied to a random ID saved in your browser.</p>
 
     <h3 class="legal-h3">If you use the contact form</h3>
     <p class="legal-p">We collect the name, email address, and message you submit. Messages are delivered to
@@ -8428,6 +8428,7 @@ html body #analytics-by-event, html body #analytics-by-role { max-height: 580px;
       members on the portal leaderboard.</li>
       <li>Board Hours meetings you request, schedule, or cancel with board members.</li>
       <li>Your mock interview progress and history.</li>
+      <li>Your activity on the site while signed in, including the pages and tabs you open, the buttons and links you click, the resources you open, and your answers to practice questions. It is linked to your account, and the UFA executive board uses it to improve the portal. This log does not record what you type into forms.</li>
     </ul>
 
     <h3 class="legal-h3">If you upload a resume to the Resume Book</h3>
@@ -9572,6 +9573,7 @@ html body #page-portal .pvr-form { grid-column: 1 / -1; max-width: 460px; width:
               <button onclick="switchAdminTab('boardhours')" class="admin-tab" id="atab-boardhours">Board Hours<span id="bh-badge" class="adm-badge" style="display:none;"></span></button>
               <button onclick="switchAdminTab('engagement')" class="admin-tab" id="atab-engagement">Engagement</button>
               <button onclick="switchAdminTab('activity')" class="admin-tab" id="atab-activity">Activity</button>
+              <button onclick="switchAdminTab('usage')" class="admin-tab" id="atab-usage">Usage</button>
             </div>
             <div class="adm-col" role="group" aria-label="Site"><div class="adm-col-h">Site</div>
               <button onclick="switchAdminTab('analytics')" class="admin-tab" id="atab-analytics">Analytics</button>
@@ -10004,6 +10006,7 @@ html body #portal-dashboard [id^="atab-content-"] { animation: ufaPtIn .4s cubic
           <div id="atab-content-settings" style="display:none;"><div id="settings-body"></div></div>
           <div id="atab-content-pitches" style="display:none;"><div id="pitch-admin-body"></div></div>
           <div id="atab-content-activity" style="display:none;"><div id="activity-body"></div></div>
+          <div id="atab-content-usage" style="display:none;"><div id="usage-body"></div></div>
 
           <!-- ── ADMIN: ENGAGEMENT ── filled in by loadEngagement() -->
           <div id="atab-content-engagement" style="display:none;"></div>
@@ -10792,7 +10795,7 @@ function renderResources(cat) {
       '<div class="res-body">' +
         '<div class="res-title">' + ufaEsc(r.name) + '</div>' +
         '<div class="res-desc">' + ufaEsc(r.desc) + '</div>' +
-        '<div class="res-foot"><span class="res-tag" style="background:' + color + '1A;color:' + color + ';">' + ufaEsc(RES_BADGE[r.category] || r.category) + '</span><span class="res-act">' + action + '</span></div>' +
+        '<div class="res-foot"><span class="res-tag" style="background:' + color + '1A;color:' + color + ';">' + ufaEsc(RES_BADGE[r.category] || r.category) + '</span>' + (isLink ? '' : '<button type="button" class="res-view" onclick="event.stopPropagation();resView(' + idx + ')" onkeydown="event.stopPropagation()">View</button>') + '<span class="res-act">' + action + '</span></div>' +
       '</div></div>';
   }).join('');
 }
@@ -10900,7 +10903,7 @@ async function downloadResource(filename, type) {
 }
 
 function switchAdminTab(tab) {
-  ['sessions','roster','attendance','analytics','announce','approvals','resumes','boardhours','engagement','families','settings','pitches','activity'].forEach(t => {
+  ['sessions','roster','attendance','analytics','announce','approvals','resumes','boardhours','engagement','families','settings','pitches','activity','usage'].forEach(t => {
     const btn = document.getElementById('atab-' + t);
     const content = document.getElementById('atab-content-' + t);
     if (btn) btn.classList.toggle('active', t === tab);
@@ -10917,6 +10920,7 @@ function switchAdminTab(tab) {
   if (tab === 'families') loadFamiliesAdmin();
   if (tab === 'pitches') loadPitchAdmin();
   if (tab === 'activity') loadActivity();
+  if (tab === 'usage') loadUsage();
 }
 
 // ── Member fetch helper (handles case mismatch) ──
@@ -22687,12 +22691,19 @@ a.tm-name:hover{color:var(--green-accent);text-decoration:underline;}
      for anyone else add them to UFA_EXTRA_BIOS below.
      ════════════════════════════════════════════════════════════════ */
   const UFA_EXTRA_BIOS = {
-    // 'grace miller': { bio: '...', hometown: '...', major: '...', year: '2028' },
-    'grace miller': { major: 'Economics' },
-    'varsha ravi': { major: 'BHP, Finance' },
+    'caden warner': { major: "BHP, Finance", year: '2028', hometown: "Plano, TX", bio: "As President, Caden runs Board and General Meetings, sets the year’s goals with the Vice President, and works with McCombs staff. Caden is a junior from Plano studying Business Honors and Finance, with a minor in Wealth Management. Next summer, he will return to Allworth Financial in its Dallas office. A fun fact about Caden is that he loves poker, fitness, board games, card games, and sports, especially Texas football." },
+    'alika frankovska': { major: "Finance, Economics", year: '2028', hometown: "Kyiv, Ukraine", bio: "As Vice President, Alika keeps the board on track through action items and attendance, and is a second point of contact with McCombs. Alika is a junior from Kyiv studying Finance and Economics as a member of Liberal Arts Honors. Next summer, she will be an Investment Banking Summer Analyst at Capital One in New York City. A fun fact about Alika is that she has a twin sister." },
+    'nathan li': { major: "BHP, Finance", year: '2028', hometown: "Cedar Park, TX", bio: "As a Director of Investment, Nathan leads the Investment Team, co-leads Analyst sessions, and runs the Stock Pitch Competition and research journal. Nathan is a junior from Cedar Park studying Business Honors and Finance, with a minor in History. Next summer, he will be a Private Equity Summer Analyst at Orion Group in New York City. A fun fact about Nathan is that he likes to run, loves pickleball, and thinks ketchup is insanely overrated." },
+    'emily liu': { major: "BHP, Finance, Plan II", year: '2029', hometown: "St. Louis, MO", bio: "As a Director of Investment, Emily leads the Investment Team, co-leads Analyst sessions, and runs the Stock Pitch Competition and research journal. Emily is a sophomore from St. Louis studying Business Honors, Finance, and Plan II Honors. Last summer, she studied abroad in Barcelona and interned in venture capital. A fun fact about Emily is that she enjoys practicing kung fu and journalism." },
+    'sam jung': { major: "Finance", year: '2029', hometown: "Flower Mound, TX", bio: "As a Director of Consulting, Sam leads the Consulting Team and its client work, co-leads Analyst sessions, and runs the Case Competition. Sam is a sophomore from Flower Mound studying Finance, with a minor in Philosophy. Next summer, he will be a Finance Intern at Lockheed Martin. A fun fact about Sam is that he was born in Canada and grew up in Washington State and California." },
+    'nikhil parida': { major: "BHP, Finance, Math", year: '2028', hometown: "Austin, TX", bio: "As a Director of Corporate Relations, Nikhil books General Meeting speakers and builds UFA’s relationships with firms and sponsors. Nikhil is a junior from Austin studying Business Honors, Finance, and Math, with certificates in Computer Science and Statistical Modeling. Next summer, he will be a Fixed Income Research Analyst at Morgan Stanley. A fun fact about Nikhil is that he is currently learning to play piano." },
+    'emma nowotny': { major: "Finance", year: '2029', hometown: "Houston, TX", bio: "As Director of Marketing, Emma runs UFA’s social media, newsletter, and recruitment promotion. Emma is a sophomore from Houston studying Finance, with minors in Wealth Management and Rhetoric and Writing. A fun fact about Emma is that she has lived in four different countries." },
+    'varsha ravi': { major: "BHP, Finance", year: '2029', hometown: "Highland Park, TX", bio: "As Director of External Affairs, Varsha plans socials, service events, the board retreat, and General Meeting logistics. Varsha is a sophomore from Highland Park studying Business Honors and Finance, with minors in Entrepreneurship and Statistics and Data Science. A marathon runner, she is working on FemRun, an app for women who run distance. A fun fact about Varsha is that she has played piano for 14 years and enjoys line dancing and UNO." },
+    'william wied': { major: "Business", year: '2030', hometown: "Austin, TX", bio: "As a Freshman Liaison, William sets up and welcomes members at General Meetings, helps with competitions, and gives freshmen a voice on the board. William is a freshman from Austin studying Business. Outside of class, he enjoys playing volleyball. He is interested in pursuing wealth management, and potentially real estate or government. A fun fact about William is that he is an Eagle Scout." },
+    'cainan dimson': { boardMajor: 'Government (Pre-Law)', year: '2030', hometown: "Forney, TX", bio: "As a Freshman Liaison, Cainan sets up and welcomes members at General Meetings, helps with competitions, and gives freshmen a voice on the board. Cainan is a freshman from Forney studying Government on the pre-law track, with plans to add a Finance major and Spanish minor. As an Investment Team associate, he focuses on equity research and is interested in investment banking and financial law. A fun fact about Cainan is that he likes kite surfing." },
+    'grace miller': { major: 'Economics', year: '2029', hometown: 'Dubai, U.A.E.', bio: "As a Director of Corporate Relations, Grace books General Meeting speakers and builds UFA’s relationships with firms and sponsors. Grace is a sophomore from Dubai, U.A.E., majoring in Economics and minoring in Finance. This upcoming summer, she hopes to pursue an internship in real estate. Outside of class, she loves traveling, pickleball, and films. A fun fact about Grace is that she can speak three languages." },
     'layne nguyen': { major: 'Finance' },
-    'aryan jhaveri': { major: 'Finance' },
-    'william wied': { major: 'Undeclared' },
+    'aryan jhaveri': { major: 'Finance, Accounting', year: '2029', bio: "As Treasurer, Aryan manages UFA’s budget, dues, reimbursements, and General Meeting food. Aryan is a sophomore studying Finance and Accounting. Next summer, he will be a Delivering Deal Value Intern at PwC. A fun fact about Aryan is that he was born in Chicago." },
   };
   const UFA_PEOPLE = {};
   function ufaNormName(n) { return String(n || '').toLowerCase().replace(/\(.*?\)/g, ' ').replace(/[^a-z\s]/g, '').replace(/\s+/g, ' ').trim(); }
@@ -22737,6 +22748,7 @@ a.tm-name:hover{color:var(--green-accent);text-decoration:underline;}
   function ufaBioFor(p) {
     var extra = UFA_EXTRA_BIOS[ufaNormName(p.name)] || {};
     var base = Object.assign({}, ufaBioIndex()[ufaNormName(p.name)] || {}, p, extra);
+    if (base.kind === 'board' && base.boardMajor) base.major = base.boardMajor;
     if (base.bio) return { bio: base.bio, major: base.major || '', year: base.year || '', sample: false, p: base };
     var f = ufaFakeBio(base);
     f.p = base;
@@ -26831,6 +26843,13 @@ var FX_QUIZ = {
   news: ['In an M&A deal, one company…', ['Buys or merges with another', 'Sells shares to the public for the first time', 'Raises its dividend'], 0, 'M&A stands for mergers and acquisitions.'],
   comm: ['When Treasuries pay 5%, holding gold, which pays nothing, has a higher…', ['Credit rating', 'Dividend yield', 'Opportunity cost'], 2, 'Opportunity cost is the return you give up by holding something else.']
 };
+var FX_MORE = {"fed": [["The Fed cuts its target range. The most likely aim is to…", ["Support growth", "Cool an overheating economy", "Raise borrowing costs"], 0, "Cheaper borrowing supports spending and hiring."], ["The Fed’s two main goals are stable prices and…", ["A strong dollar", "Maximum employment", "Higher stock prices"], 1, "Together these are called the dual mandate."]], "econ": [["Which report measures the change in what consumers pay for a basket of goods?", ["GDP", "Nonfarm payrolls", "CPI"], 2, "The Consumer Price Index tracks consumer inflation."], ["Core inflation leaves out…", ["Food and energy", "Housing and rent", "Cars and clothing"], 0, "Food and energy swing sharply, so removing them shows the trend."]], "rates": [["When market interest rates rise, the price of an existing fixed-rate bond usually…", ["Rises", "Falls", "Does not move"], 1, "Its fixed coupon looks less attractive, so its price drops."], ["A yield curve is inverted when…", ["Long-term yields are below short-term yields", "All yields are equal", "Long-term yields are far above short-term yields"], 0, "Investors often read inversion as a warning about growth."]], "world": [["A new tariff on imported steel most directly…", ["Lowers costs for carmakers", "Raises costs for steel buyers", "Cuts domestic steel prices"], 1, "A tariff is a tax on imports, which pushes up what buyers pay."], ["In a sudden global scare, investors often move money toward…", ["Safe havens such as Treasuries", "Small speculative stocks", "High-yield bonds"], 0, "Safe havens tend to hold value when fear rises."]], "ahead": [["Before a report comes out, the number economists expect is called the…", ["Revision", "Consensus", "Guidance"], 1, "Markets react to the gap between the actual figure and consensus."], ["A company’s forecast of its own future results is called…", ["Guidance", "A dividend", "A buyback"], 0, "Guidance can move a stock more than the past quarter does."]], "market": [["The S&P 500 mainly tracks…", ["30 industrial companies", "Large U.S. companies", "Only technology companies"], 1, "It covers about 500 of the largest U.S. public companies."], ["A bull market describes…", ["Prices rising over a sustained period", "Prices falling sharply", "A market closed for a holiday"], 0, "Bulls expect prices to go up."]], "sectors": [["Which sector usually benefits most directly from higher oil prices?", ["Airlines", "Energy", "Utilities"], 1, "Producers earn more for each barrel they sell."], ["Which sector is usually considered cyclical?", ["Consumer discretionary", "Consumer staples", "Health care"], 0, "People delay cars, travel, and other wants in slowdowns."]], "news": [["An IPO is when a company…", ["Buys back its own shares", "Goes private", "First sells shares to the public"], 2, "IPO stands for initial public offering."], ["A leveraged buyout is paid for largely with…", ["Borrowed money", "Newly listed public shares", "Government grants"], 0, "The acquired company usually carries the debt."]], "comm": [["All else equal, a stronger U.S. dollar makes American exports…", ["Cheaper abroad", "More expensive abroad", "Free of tariffs"], 1, "Foreign buyers need more of their own currency."], ["Which group coordinates oil output targets among many producing countries?", ["OPEC and its partners", "The Federal Reserve", "The World Bank"], 0, "Their production targets can move oil prices."]]};
+function fxQuizList(key) { return FX_QUIZ[key] ? [FX_QUIZ[key]].concat(FX_MORE[key] || []) : []; }
+function fxQuizHtml(key) {
+  return '<div class="fx-quiz" data-k="' + key + '">' + fxQuizList(key).map(function (qd, n) {
+    return '<div class="fx-qn" data-n="' + n + '"><p class="fx-qq">' + ufaEsc(qd[0]) + '</p><div class="fx-qo">' + qd[1].map(function (o, i) { return '<button type="button" class="fx-opt" data-i="' + i + '" onclick="fxAns(this)">' + ufaEsc(o) + '</button>'; }).join('') + '</div><p class="fx-qf" aria-live="polite"></p></div>';
+  }).join('') + '</div>';
+}
 var FX_SVG_O = '<svg viewBox="0 0 320 130" width="100%" style="max-width:420px;display:block" role="img" aria-label="';
 var FX_CHART = {
   'Yield curve': FX_SVG_O + 'Normal and inverted yield curves"><line x1="30" y1="104" x2="300" y2="104" stroke="#C9D3C9"/><path d="M40 86 Q120 70 180 52 T290 30" fill="none" stroke="#3D6B3D" stroke-width="2.5"/><path d="M40 26 Q120 40 180 62 T290 92" fill="none" stroke="#A33D3D" stroke-width="2.5"/><text x="292" y="22" font-size="11" fill="#3D6B3D" text-anchor="end">Normal</text><text x="292" y="80" font-size="11" fill="#A33D3D" text-anchor="end">Inverted</text><text x="165" y="122" font-size="11" fill="#6B7D6B" text-anchor="middle">Short maturity to long maturity</text></svg>',
@@ -26871,10 +26890,11 @@ function fxProgress() {
 }
 function fxQuiz(btn) { var root = btn.closest('.fx-terms'); var p = root && root.querySelector('.fx-quiz'); if (!p) return; var o = p.classList.toggle('open'); btn.setAttribute('aria-expanded', o ? 'true' : 'false'); }
 function fxAns(b) {
-  var q = b.closest('.fx-quiz'), key = q.dataset.k, d = FX_QUIZ[key], ok = +b.dataset.i === d[2];
+  var q = b.closest('.fx-qn'), key = b.closest('.fx-quiz').dataset.k, d = fxQuizList(key)[+q.dataset.n], ok = +b.dataset.i === d[2];
   q.querySelectorAll('.fx-opt').forEach(function (x) { x.classList.remove('ok', 'no'); });
   b.classList.add(ok ? 'ok' : 'no');
   q.querySelector('.fx-qf').textContent = ok ? 'Correct. ' + d[3] : 'Not quite. Try another answer.';
+  if (window.ufaTrack) ufaTrack(ok ? 'quiz_right' : 'quiz_wrong', key + ' q' + (+q.dataset.n + 1) + ': ' + b.textContent);
 }
 
 function learnGuideDraw() {
@@ -26918,9 +26938,9 @@ function learnGuideDraw() {
   var qd = FX_QUIZ[box.key];
   var strip = '<div class="fx-take"><b>Key takeaway</b>' + ufaEsc(FX_TAKE[box.key] || box.blurb) + '</div>' +
     '<div class="fx-meta"><span class="fx-rt">' + mins + ' min read</span><span class="fx-prog-w"><span class="fx-prog"><i id="fx-prog-bar"></i></span><span id="fx-prog" data-s="' + slide.id + '"></span></span>' +
-    '<span class="fx-acts">' + (qd ? '<button type="button" class="fx-btn2" aria-expanded="false" onclick="fxQuiz(this)">Practice question</button>' : '') +
+    '<span class="fx-acts">' + (qd ? '<button type="button" class="fx-btn2" aria-expanded="false" onclick="fxQuiz(this)">Practice questions</button>' : '') +
     '<button type="button" class="fx-btn2 fx-mark' + (isRead ? ' on' : '') + '" data-k="' + rk + '" onclick="fxMark(this)">' + (isRead ? 'Read' : 'Mark as read') + '</button></span></div>' +
-    (qd ? '<div class="fx-quiz" data-k="' + box.key + '"><p class="fx-qq">' + ufaEsc(qd[0]) + '</p><div class="fx-qo">' + qd[1].map(function (o, i) { return '<button type="button" class="fx-opt" data-i="' + i + '" onclick="fxAns(this)">' + ufaEsc(o) + '</button>'; }).join('') + '</div><p class="fx-qf" aria-live="polite"></p></div>' : '');
+    (qd ? fxQuizHtml(box.key) : '');
   var termsPanel = '<div class="fx-terms" id="learn-terms">' +
     '<div class="fx-terms-head">' + (box.n ? '<span class="fx-badge">' + box.n + '</span>' : '') +
       '<div><h4 class="fx-h3">' + ufaEsc(fxTitleCase(box.title)) + '</h4><p class="fx-sub" style="margin:2px 0 0;">' + ufaEsc(box.blurb) + '</p></div></div>' + strip +
@@ -26938,9 +26958,9 @@ function learnGuideDraw() {
         var on = b.key === box.key;
         return '<button type="button" class="fx-tile t-' + b.key + (on ? ' on' : '') + (fxStore(slide.id + ':' + b.key) ? ' read' : '') + '" aria-pressed="' + on + '" data-s="' + slide.id + '" data-b="' + b.key + '" onclick="learnGuideSelect(this.dataset.s,this.dataset.b)"><i>' + b.n + '</i><span>' + ufaEsc(fxTitleCase(b.title)) + '</span></button>';
       }).join('') + '</div><div class="lw-take"><p>' + ufaEsc(FX_TAKE[box.key] || box.blurb) + '</p><div class="lw-acts">' +
-      (qd ? '<button type="button" class="fx-btn2" aria-expanded="false" onclick="fxQuiz(this)">Practice question</button>' : '') +
+      (qd ? '<button type="button" class="fx-btn2" aria-expanded="false" onclick="fxQuiz(this)">Practice questions</button>' : '') +
       '<button type="button" class="fx-btn2 fx-mark' + (isRead ? ' on' : '') + '" data-k="' + rk + '" onclick="fxMark(this)">' + (isRead ? 'Read' : 'Mark as read') + '</button></div></div></div>' +
-      (qd ? '<div class="fx-quiz" data-k="' + box.key + '"><p class="fx-qq">' + ufaEsc(qd[0]) + '</p><div class="fx-qo">' + qd[1].map(function (o, i) { return '<button type="button" class="fx-opt" data-i="' + i + '" onclick="fxAns(this)">' + ufaEsc(o) + '</button>'; }).join('') + '</div><p class="fx-qf" aria-live="polite"></p></div>' : '') +
+      (qd ? fxQuizHtml(box.key) : '') +
       '<dl class="lw-terms">' + basics.map(learnTermRow).join('') + '</dl>' +
       (deeper.length ? '<div class="fx-deeper"><button type="button" class="fx-deeper-label fx-dtoggle" aria-expanded="false" onclick="fxDeep(this)">' + fxIcon('sparkle', 15) + ' Going Deeper <span class="fx-dn">' + deeper.length + '</span><span class="fx-tc-chev" aria-hidden="true"></span></button><dl class="lw-terms">' + deeper.map(learnTermRow).join('') + '</dl></div>' : '') +
       '<div class="lw-foot"><span id="fx-prog" data-s="' + slide.id + '"></span>' + (next ? '<button type="button" class="fx-link" data-s="' + slide.id + '" data-b="' + next.key + '" onclick="learnGuideSelect(this.dataset.s,this.dataset.b)">Next: ' + ufaEsc(fxTitleCase(next.title)) + ' &rarr;</button>' : '') + '</div></div>';
@@ -29162,7 +29182,7 @@ function ufaApplyTeams() {
     if (typeof c.teamPublic === 'boolean') TEAM_SECTION_PUBLIC = c.teamPublic;
     if (Array.isArray(c.board)) c.board.forEach(function (b) {
       var o = {}; ['major', 'year', 'hometown', 'bio'].forEach(function (f) { if (b[f]) o[f] = b[f]; });
-      if (Object.keys(o).length && b.name) UFA_EXTRA_BIOS[ufaNormName(b.name)] = o;
+      if (Object.keys(o).length && b.name) UFA_EXTRA_BIOS[ufaNormName(b.name)] = Object.assign({}, UFA_EXTRA_BIOS[ufaNormName(b.name)], o);
     });
     var changed = false;
     UFA_TP_TEAMS.forEach(function (t) {
@@ -32136,7 +32156,7 @@ var L=[
  ['consulting-poolhall',[.085,0,.975,.74],1],
  ['invest-skills',[.02,.08,.93,.88],1],
  ['investment-fun',[0,.06,1,.90],1]
- ,['investment-social',[.105,.34,.875,.98],1],
+ ,['investment-social',[.092,.21,.884,.695],1],
  ['offer-network',[.0,.30,.95,.95]],['offer-skills',[.03,.04,.97,.96]],['offer-leadership',[.07,.06,.945,.92]],
  ['Board-Longhorns',[.17,.21,.86,.84]],
  ['analyst-team',[.065,.19,.94,.84]],['investment-header',[.0,.11,1,.86]],['teams-card-consulting',[.012,.20,.975,.86]],
@@ -32201,7 +32221,7 @@ var R=[
 ];
 var G=56,MIN=1000;
 /* width to height on phones: lower is taller */
-var PHONE={'#tab-investment .iv-social':1.65,'#tab-consulting .two-col':1.95,'#tab-consulting .iv-social':2.2,'#page-about .story-grid':1.72};
+var PHONE={'#tab-investment .iv-social':2.4,'#tab-consulting .two-col':1.95,'#tab-consulting .iv-social':2.2,'#page-about .story-grid':1.72};
 function imp(e,m){for(var k in m)e.style.setProperty(k,m[k],'important');}
 function un(e,k){k.forEach(function(p){e.style.removeProperty(p);});}
 function textBox(el){var t=1e9,b=-1e9;var w=document.createTreeWalker(el,4);var n,r=document.createRange();while((n=w.nextNode())){if(!n.textContent.trim())continue;var p=n.parentElement;if(p.closest('.off,[hidden]'))continue;r.selectNodeContents(n);var q=r.getBoundingClientRect();if(!q.height)continue;t=Math.min(t,q.top);b=Math.max(b,q.bottom);}
@@ -33019,6 +33039,7 @@ html body:not(#u) #page-home .prog-list .prog-desc{padding-bottom:22px}
     var tab=document.getElementById('ptab-content-leaderboard');
     var lists=['leaderboard-all','leaderboard-tier'].map(function(i){return document.getElementById(i);});
     if(!tab||!tab.offsetParent||innerWidth<=860||!lists[0]||!lists[1]) return;
+    if(document.documentElement.classList.contains('lb-lock')) return; /* ufa-dec31 sizes the lists then */
     var cur=lists[0].getBoundingClientRect().height, box=lists[0].getBoundingClientRect();
     var grid=document.getElementById('leaderboard-grid').getBoundingClientRect();
     var h=Math.round(Math.max(248,Math.min(374,innerHeight-(box.top+scrollY)-24)));
@@ -33056,7 +33077,7 @@ html body:not(#u) #page-home .prog-list .prog-desc{padding-bottom:22px}
     var bar=document.getElementById('resources-filter');
     if(!bar) return;
     var host=bar.parentNode, tool=host.querySelector('.res-toolbar');
-    var start=document.createElement('button'); start.type='button'; start.className='rq-start'; start.textContent='Don’t know where to start?';
+    var start=document.createElement('button'); start.type='button'; start.className='rq-start'; start.innerHTML='<span>Don’t know where to start?<small>Answer five quick questions and get your guides in order</small></span><i>Find my guides →</i>';
     host.insertBefore(start,tool||bar);
     var Q=[['What year are you?',[['Freshman','fr'],['Sophomore','so'],['Junior','jr'],['Senior','sr']]],
       ['Where are you in recruiting?',[['Just exploring','explore'],['Applying this semester','apply'],['Interviewing soon','interview']]],
@@ -33089,7 +33110,7 @@ html body:not(#u) #page-home .prog-list .prog-desc{padding-bottom:22px}
         card.innerHTML=head('Question '+(n+1)+' of '+Q.length)+'<h3>'+Q[n][0]+'</h3>'+Q[n][1].map(function(o){return '<button type="button" class="rq-opt" data-v="'+o[1]+'">'+o[0]+'</button>';}).join('')+(n?'<button type="button" class="rq-link" data-x="back">← Back</button>':'');
       } else {
         card.innerHTML=head('Your results')+'<h3>Start here, in this order</h3>'+picks(ans).map(function(r){
-          return '<div class="rq-pick"><div><b>'+ufaEsc(r.name)+'</b><small>'+ufaEsc(r.desc)+'</small></div><button type="button" class="rq-get" data-i="'+RESOURCES.indexOf(r)+'">'+(r.type==='link'||r.type==='pdf-link'?'Open':'Download')+'</button></div>';
+          return '<div class="rq-pick"><div><b>'+ufaEsc(r.name)+'</b><small>'+ufaEsc(r.desc)+'</small></div><span class="rq-acts">'+(r.type==='link'||r.type==='pdf-link'?'':'<button type="button" class="rq-view" data-view="'+RESOURCES.indexOf(r)+'">View</button>')+'<button type="button" class="rq-get" data-i="'+RESOURCES.indexOf(r)+'">'+(r.type==='link'||r.type==='pdf-link'?'Open':'Download')+'</button></span></div>';
         }).join('')+'<button type="button" class="rq-link" data-x="again">Start over</button>';
       }
       var f=card.querySelector('.rq-opt,.rq-get'); if(f) f.focus({preventScroll:true});
@@ -33104,6 +33125,7 @@ html body:not(#u) #page-home .prog-list .prog-desc{padding-bottom:22px}
       if(x==='close') return close();
       if(x==='back'){ans.pop();return draw();}
       if(x==='again'){ans=[];return draw();}
+      if(b.hasAttribute('data-view')) return resView(+b.getAttribute('data-view'));
       if(b.hasAttribute('data-i')) return resOpen(+b.getAttribute('data-i'));
       ans.push(b.getAttribute('data-v')); draw();
     });
@@ -33148,6 +33170,132 @@ html body:not(#u) #page-home .prog-list .prog-desc{padding-bottom:22px}
     if(t) new MutationObserver(function(){ if(!document.getElementById('att-events')&&allAttendanceData.length) draw(); }).observe(t,{childList:true});
   }
 })();
+</script>
+
+<style id="ufa-dec31">
+html body:not(#u):not(#v):not(#w) #recruit-tab-nav>.ufa-pill{display:none!important}
+@media (min-width:901px){html body .prog{aspect-ratio:2.5/1!important} html body:not(#u):not(#v):not(#w) .prog .prog-item h3{padding:clamp(28px,3.4vw,58px) 0!important}}
+@media (max-width:900px){html body .prog .prog-item{margin-bottom:36px}}
+html body:not(#u):not(#v) #recruit-tab-nav{background:none!important;box-shadow:none!important;border:0!important;border-bottom:1px solid rgba(46,74,46,.18)!important;border-radius:0!important;padding:0!important;gap:0!important}
+html body:not(#u):not(#v):not(#w) #recruit-tab-nav .admin-tab{background:none!important;box-shadow:none!important;border:0!important;border-bottom:3px solid transparent!important;border-radius:0!important;color:#6B7D6B!important;padding-top:12px!important;padding-bottom:12px!important;transform:none!important}
+html body:not(#u):not(#v):not(#w) #recruit-tab-nav .admin-tab.active{color:#1C2B1C!important;border-bottom-color:#2E4A2E!important;font-weight:600!important}
+html body:not(#u):not(#v) .rq-start{display:flex;width:100%;box-sizing:border-box;justify-content:space-between;align-items:center;gap:16px;border-radius:12px;padding:20px 24px;margin:0 0 18px;text-align:left;font-size:18px}
+.rq-start small{display:block;font:400 13.5px var(--font-body);opacity:.8;margin-top:3px}
+.rq-start i{font-style:normal;font-size:13.5px;background:#fff;color:#1C2B1C;border-radius:99px;padding:9px 16px;white-space:nowrap}
+@media (max-width:520px){.rq-start i{display:none}}
+.rq-acts{display:flex;gap:8px;flex:none}
+html body:not(#u):not(#v) #rq .rq-view{padding:9px 16px;min-height:38px;border-radius:99px;border:1px solid #2E4A2E;background:none;color:#2E4A2E;font-size:13px;font-weight:600;cursor:pointer}
+.res-view{background:none;border:0;padding:6px 4px;margin-left:auto;margin-right:12px;font:600 13px var(--font-body);color:#6B7D6B;cursor:pointer;text-decoration:underline}
+.res-view+.res-act{margin-left:0!important}
+html body #board-directory .ufa-board-card{height:auto!important;min-height:0!important;align-self:start}
+html body #board-directory .ufa-board-card:not(.bh-open)>*:not(.ufa-board-head){display:none!important}
+html body #board-directory .ufa-board-head{cursor:pointer;position:relative}
+html body #board-directory .ufa-board-head::after{content:"+";position:absolute;right:4px;bottom:2px;font-size:22px;color:#3D6B3D}
+html body #board-directory .bh-open>.ufa-board-head::after{content:"\2212"}
+#seal-pop{position:fixed;inset:0;z-index:100001;background:rgba(20,36,20,.55);display:flex;align-items:center;justify-content:center;padding:20px}
+#seal-pop[hidden]{display:none}
+#seal-pop>div{background:#FCFCFC;border-radius:16px;padding:28px 24px;max-width:320px;width:100%;text-align:center}
+#seal-pop svg{width:120px;height:120px}
+#seal-pop h3{font:500 22px var(--font-display);margin:14px 0 6px;color:#1C2B1C}
+#seal-pop p{font-size:14px;line-height:1.6;color:#4A5A4A;margin:0 0 16px}
+#seal-pop button{border:0;border-radius:99px;background:#2E4A2E;color:#fff;padding:10px 22px;font-weight:600;cursor:pointer}
+.fx-qn+.fx-qn{border-top:1px solid rgba(46,74,46,.14);margin-top:14px;padding-top:14px}
+html.lb-lock,html.lb-lock body{overflow:hidden!important}
+.use-t{width:100%;border-collapse:collapse;font-size:13px;margin:0 0 26px}
+.use-t th,.use-t td{text-align:left;padding:8px 10px;border-bottom:1px solid rgba(46,74,46,.14)}
+</style>
+
+<script id="ufa-dec31-js">
+(function(){
+  document.addEventListener('click',function(e){
+    var h=e.target.closest&&e.target.closest('#board-directory .ufa-board-head'); if(h) h.parentNode.classList.toggle('bh-open');
+  });
+  document.addEventListener('click',function(e){
+    var pop=document.getElementById('seal-pop');
+    if(pop&&!pop.hidden&&(e.target===pop||e.target.closest('#seal-pop button'))){pop.hidden=true;return;}
+    var b=e.target.closest&&e.target.closest('[data-seal]'); if(!b) return;
+    if(!pop){pop=document.createElement('div');pop.id='seal-pop';document.body.appendChild(pop);}
+    var name=(b.querySelector('.seal-l')||{}).textContent||'Badge', svg=b.querySelector('svg');
+    var aria=b.getAttribute('aria-label')||'', status=aria.slice(aria.lastIndexOf('. ')+2);
+    pop.innerHTML='<div role="dialog" aria-modal="true">'+(svg?svg.outerHTML:'')+'<h3></h3><p></p><button type="button">Close</button></div>';
+    var t=pop.querySelector('textPath'),a=pop.querySelector('path[id]'); if(t&&a){a.id='seal-arc-pop';t.setAttribute('href','#seal-arc-pop');}
+    pop.querySelector('h3').textContent=name;
+    pop.querySelector('p').textContent=(b.getAttribute('title')||'')+'. '+(/^\d/.test(status)?'Progress: '+status:status)+'.';
+    pop.hidden=false;
+  });
+  document.addEventListener('keydown',function(e){var p=document.getElementById('seal-pop'); if(e.key==='Escape'&&p) p.hidden=true;});
+
+  var was=false;
+  function lb(){
+    var c=document.getElementById('ptab-content-leaderboard'), all=document.getElementById('leaderboard-all');
+    var on=!!(c&&all&&c.offsetParent&&innerWidth>=900&&innerHeight>=600);
+    if(on){
+      if(!was) scrollTo(0,0);
+      var h=innerHeight-(all.getBoundingClientRect().top+scrollY)-16;
+      on=h>=220; if(on) ['leaderboard-all','leaderboard-tier'].forEach(function(id){var el=document.getElementById(id); if(el) el.style.setProperty('height',h+'px','important');});
+    }
+    if(!on&&was) ['leaderboard-all','leaderboard-tier'].forEach(function(id){var el=document.getElementById(id); if(el) el.style.removeProperty('height');});
+    document.documentElement.classList.toggle('lb-lock',on); was=on;
+  }
+  setInterval(lb,400); addEventListener('resize',lb);
+
+  window.resView=async function(i){
+    var r=RESOURCES[i]; if(!r) return;
+    if(r.type==='link'||r.type==='pdf-link') return resOpen(i);
+    var w=window.open('','_blank');
+    try{
+      var sg=await sb.storage.from('resources').createSignedUrl(r.file,600);
+      if(!sg||!sg.data) throw 0;
+      var u=sg.data.signedUrl;
+      if(!/\.pdf$/i.test(r.file)) u='https://view.officeapps.live.com/op/view.aspx?src='+encodeURIComponent(u);
+      if(w){w.opener=null;w.location=u;} else location.href=u;
+      if(window.ufaTrack) ufaTrack('view_file',r.name);
+    }catch(e){ if(w) w.close(); ufaNotice('Could not open that file. Try Download instead.'); }
+  };
+
+  /* Site activity log (see privacy policy). Never records typed values. */
+  var Q=[], dead=0, sid=Math.random().toString(36).slice(2,10), aid;
+  try{aid=localStorage.getItem('ufa_aid'); if(!aid){aid=Date.now().toString(36)+Math.random().toString(36).slice(2,10);localStorage.setItem('ufa_aid',aid);}}catch(e){aid=sid;}
+  function tab(){var ids=['overview','leaderboard','events','pitch','profile','recruiting','mock','board','learn','admin'];
+    for(var i=0;i<ids.length;i++){var c=document.getElementById('ptab-content-'+ids[i]); if(c&&c.offsetParent) return ids[i];} return null;}
+  window.ufaTrack=function(event,label){
+    if(dead) return;
+    Q.push({event:event,label:label?String(label).slice(0,120):null,page:location.pathname.slice(0,80),tab:tab(),anon_id:aid,session_id:sid});
+    if(Q.length>=20) flush();
+  };
+  function flush(){
+    if(dead||!Q.length||typeof sb==='undefined') return;
+    var batch=Q.splice(0,50);
+    sb.from('ufa_activity').insert(batch).then(function(r){ if(r&&r.error) dead=1; },function(){});
+  }
+  setInterval(flush,6000);
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden') flush();});
+  var last='';
+  setInterval(function(){var k=location.pathname+'|'+(tab()||''); if(k!==last){last=k;ufaTrack('view',tab()||location.pathname);}},700);
+  document.addEventListener('click',function(e){
+    var el=e.target.closest&&e.target.closest('button,a,[role="button"],summary,select,.ufa-board-head'); if(!el||el.matches('.fx-opt')) return;
+    /* cards: log the title only, never the description text */
+    var t=el.querySelector('.res-title,h3,h4');
+    var l=el.getAttribute('aria-label')||(t?t.textContent:el.tagName==='SELECT'?el.id:el.textContent)||el.id||'';
+    ufaTrack('click',l.replace(/\s+/g,' ').trim().replace(/[^\s@]+@[^\s@]+/g,'(email)').slice(0,80));
+  },true);
+})();
+
+async function loadUsage(days){
+  var host=document.getElementById('usage-body'); if(!host) return;
+  days=days||30; host.innerHTML=ufaSkel();
+  var r=await sb.rpc('ufa_usage',{days:days});
+  if(r.error||!r.data){host.innerHTML='<div class="ufa-empty">Usage tracking is not set up yet. Run the SQL file in Supabase, then reload.</div>';return;}
+  var d=r.data, table=function(title,rows,cols){
+    return '<h3 style="font:500 18px var(--font-display);margin:0 0 6px;">'+title+'</h3>'+(rows&&rows.length?'<div style="overflow-x:auto"><table class="use-t"><tr>'+cols.map(function(c){return '<th>'+c[1]+'</th>';}).join('')+'</tr>'+rows.map(function(x){return '<tr>'+cols.map(function(c){return '<td>'+ufaEsc(x[c[0]]==null?'':String(x[c[0]]))+'</td>';}).join('')+'</tr>';}).join('')+'</table></div>':'<p class="ufa-empty">Nothing yet.</p>');
+  };
+  host.innerHTML='<p style="margin:0 0 18px;">Last '+days+' days. '+[7,30,120].map(function(n){return '<button type="button" class="ufa-btn-ghost ufa-btn-sm" onclick="loadUsage('+n+')">'+n+' days</button>';}).join(' ')+'</p>'+
+    table('Tabs and pages',d.views,[['name','Tab or page'],['opens','Opens'],['people','People']])+
+    table('Most clicked',d.clicks,[['name','Button or link'],['tab','Tab'],['clicks','Clicks'],['people','People']])+
+    table('Practice questions',d.quiz,[['who','Who'],['answers','Answers'],['correct','Correct']])+
+    table('Members',d.members,[['who','Member'],['visits','Visits'],['actions','Actions'],['learn','Learn actions'],['last','Last seen']])+
+    table('Latest activity',d.recent,[['at','Time'],['who','Who'],['event','Event'],['label','Detail']]);
+}
 </script>
 </body>
 </html>
